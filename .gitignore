@@ -1,0 +1,24 @@
+# Checkpoints, weights, datasets & raw artifacts
+*.pt
+*.pth
+*.ckpt
+*.hdf5
+*.h5
+data/
+outputs/
+external/
+
+# Temp & local caches
+.tmp/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+
+# SSH keys, secrets & OS files
+*.key
+*.pem
+id_ed25519*
+.DS_Store

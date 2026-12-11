@@ -1,0 +1,48 @@
+{
+  "env": "ks1d",
+  "method": "unconstrained_rssm",
+  "seed": 43,
+  "id_control": {
+    "j_uncontrolled": 10.755975723266602,
+    "j_controlled": 35.578887939453125,
+    "paired_gain_pct": -286.50714111328125,
+    "plan_ms_per_step": 13.356913905590773
+  },
+  "zero_shot_energy_control": {
+    "j_uncontrolled": 4.412141799926758,
+    "j_controlled": 0.5962134599685669,
+    "paired_gain_pct": 63.302433013916016,
+    "plan_ms_per_step": 11.732861585915089
+  },
+  "zero_shot_goal_control": {
+    "j_uncontrolled": 8.806676864624023,
+    "j_controlled": 4.581536293029785,
+    "paired_gain_pct": 46.83974075317383,
+    "plan_ms_per_step": 10.642805136740208
+  },
+  "sensor_dropout_50pct": {
+    "j_uncontrolled": 10.755975723266602,
+    "j_controlled": 34.936004638671875,
+    "paired_gain_pct": -275.6227111816406,
+    "plan_ms_per_step": 11.392483580857515
+  },
+  "ood_control": {
+    "j_uncontrolled": 7.138940811157227,
+    "j_controlled": 41.97425079345703,
+    "paired_gain_pct": -546.4339599609375,
+    "plan_ms_per_step": 11.194245982915163
+  },
+  "action_gradient_audit": {
+    "pooled_pearson": 0.5955812931060791,
+    "sign_agreement": 0.81640625,
+    "median_actuator_corr": -0.021885313093662262,
+    "per_state_cosine": 0.5441163778305054
+  },
+  "long_rollout_100step": {
+    "long_rel_l2": 0.3332193195819855,
+    "spectral_log_err": 2.282590389251709,
+    "blowup_rate": 0.0,
+    "max_hamiltonian": 1.1432757377624512
+  },
+  "pdebench": {}
+}

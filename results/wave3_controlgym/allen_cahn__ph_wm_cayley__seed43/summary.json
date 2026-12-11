@@ -1,0 +1,26 @@
+{
+  "env": "controlgym_allen_cahn",
+  "method": "ph_wm_cayley",
+  "seed": 43,
+  "best_epoch": 50,
+  "best_val_loss": 0.24732965230941772,
+  "num_params": 721412,
+  "id_control": {
+    "j_uncontrolled": 4.949471950531006,
+    "j_controlled": 4.921915531158447,
+    "paired_gain_pct": 0.26781463623046875,
+    "plan_ms_per_step": 88.7720225378871
+  },
+  "sensor_dropout_50pct": {
+    "j_uncontrolled": 4.949471950531006,
+    "j_controlled": 5.016754150390625,
+    "paired_gain_pct": -1.8794257640838623,
+    "plan_ms_per_step": 88.22145704180002
+  },
+  "action_gradient_audit": {
+    "pooled_pearson": 0.4816438853740692,
+    "sign_agreement": 0.703125,
+    "median_actuator_corr": 0.7563020586967468,
+    "per_state_cosine": 0.5595352649688721
+  }
+}

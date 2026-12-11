@@ -1,0 +1,26 @@
+{
+  "env": "controlgym_allen_cahn",
+  "method": "unconstrained_rssm",
+  "seed": 42,
+  "best_epoch": 15,
+  "best_val_loss": 0.32563793659210205,
+  "num_params": 589524,
+  "id_control": {
+    "j_uncontrolled": 4.949471950531006,
+    "j_controlled": 4.736782073974609,
+    "paired_gain_pct": 4.574193000793457,
+    "plan_ms_per_step": 22.879754099994898
+  },
+  "sensor_dropout_50pct": {
+    "j_uncontrolled": 4.949471950531006,
+    "j_controlled": 4.743647575378418,
+    "paired_gain_pct": 4.502309799194336,
+    "plan_ms_per_step": 23.070491943508387
+  },
+  "action_gradient_audit": {
+    "pooled_pearson": 0.47347116470336914,
+    "sign_agreement": 0.6953125,
+    "median_actuator_corr": 0.31077343225479126,
+    "per_state_cosine": 0.4822240173816681
+  }
+}

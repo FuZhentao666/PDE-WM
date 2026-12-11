@@ -1,0 +1,26 @@
+{
+  "env": "controlgym_allen_cahn",
+  "method": "ph_dreamer_rk4",
+  "seed": 42,
+  "best_epoch": 45,
+  "best_val_loss": 0.09307350218296051,
+  "num_params": 721412,
+  "id_control": {
+    "j_uncontrolled": 4.949471950531006,
+    "j_controlled": 4.641925811767578,
+    "paired_gain_pct": 6.476080894470215,
+    "plan_ms_per_step": 120.32098136842251
+  },
+  "sensor_dropout_50pct": {
+    "j_uncontrolled": 4.949471950531006,
+    "j_controlled": 4.683473587036133,
+    "paired_gain_pct": 5.571693420410156,
+    "plan_ms_per_step": 122.08667127415538
+  },
+  "action_gradient_audit": {
+    "pooled_pearson": 0.6481509804725647,
+    "sign_agreement": 0.8203125,
+    "median_actuator_corr": 0.7831567525863647,
+    "per_state_cosine": 0.7973768711090088
+  }
+}

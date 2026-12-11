@@ -1,0 +1,20 @@
+{
+  "env": "ns2d_turb",
+  "horizon": 16,
+  "total_solver_steps": 6400,
+  "num_100_trajs": 400,
+  "num_95_trajs": 380,
+  "num_pert_pairs": 160,
+  "pert_eps": 0.05,
+  "num_sensors": 16,
+  "noise_std": 0.02,
+  "ood_param": 250.0,
+  "action_dim": 4,
+  "observable_dim": 3,
+  "spatial_dim": 2,
+  "spatial_shape": [
+    64,
+    64
+  ],
+  "channels": 1
+}

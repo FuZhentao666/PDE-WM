@@ -1,0 +1,19 @@
+{
+  "env": "ks1d",
+  "horizon": 20,
+  "total_solver_steps": 8000,
+  "num_100_trajs": 400,
+  "num_95_trajs": 380,
+  "num_pert_pairs": 200,
+  "pert_eps": 0.05,
+  "num_sensors": 8,
+  "noise_std": 0.02,
+  "ood_param": 0.121,
+  "action_dim": 8,
+  "observable_dim": 3,
+  "spatial_dim": 1,
+  "spatial_shape": [
+    128
+  ],
+  "channels": 1
+}
