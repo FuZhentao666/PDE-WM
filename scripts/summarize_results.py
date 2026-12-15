@@ -37,6 +37,11 @@ def main() -> int:
         rec = json.loads(sp.read_text(encoding="utf-8"))
         grouped[(rec["env"], rec["method"])].append(rec)
 
+    def _agg(sub: dict) -> float:
+        ju = float(sub["j_uncontrolled"])
+        jc = float(sub["j_controlled"])
+        return (ju - jc) / max(1e-6, ju) * 100.0
+
     rows = []
     for (env, method), recs in sorted(grouped.items()):
         rows.append(
@@ -45,7 +50,9 @@ def main() -> int:
                 "method": method,
                 "seeds": len(recs),
                 "id_gain_pct": _mean_std([r["id_control"]["paired_gain_pct"] for r in recs]),
+                "agg_id_pct": _mean_std([_agg(r["id_control"]) for r in recs]),
                 "zs_energy_pct": _mean_std([r["zero_shot_energy_control"]["paired_gain_pct"] for r in recs]),
+                "zs_energy_agg_pct": _mean_std([_agg(r["zero_shot_energy_control"]) for r in recs]),
                 "zs_goal_pct": _mean_std([r["zero_shot_goal_control"]["paired_gain_pct"] for r in recs]),
                 "drop50_pct": _mean_std([r["sensor_dropout_50pct"]["paired_gain_pct"] for r in recs]),
                 "ood_gain_pct": _mean_std([r["ood_control"]["paired_gain_pct"] for r in recs]),

@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Evaluate Wave-3 burgers1d checkpoints on external PDEBench Burgers HDF5 data.
+"""Strictly Matched-Protocol PDEBench 1D Burgers Evaluation.
 
-Uses HTTP 206 byte-range streaming via HF-Mirror (`HTTPRangeFile` + `h5py`) so
-only the needed leading trajectories (~26 MiB) are fetched instead of downloading
-an entire 7.85 GiB HDF5 archive, then caches the resampled `.pt` slice locally.
+Implements two fair, matched-information protocols over PDEBench trajectories (t=0..40):
+  1. protocol_openloop: ALL models observe ONLY initial condition u_0 with zero actions.
+     - Fields models (FNO, Route B) report physical Rel-L2, spectral log error, blow-up rate.
+     - Route A (decoder-free) reports latent Rel-L2 & blow-up rate against encoded true trajectory.
+  2. protocol_matched_sparse_8: ALL models observe the EXACT SAME 8 sparse noisy probes at every t=0..40:
+     - ph_* / rssm: online Kalman/filter assimilation on [y_0..y_t].
+     - fno_mpc: sequential sensor nudging (0.5 * u_pred + 0.5 * interp(y_t)) + exact sensor site injection.
+     - act_jepa / lewm_pde / pdejepa_act: sequential sensor nudging in interpolated grid + exact sensor site injection.
 """
 
 from __future__ import annotations
@@ -15,16 +20,10 @@ import math
 import os
 import statistics
 import sys
-import time
 import urllib.request
 from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
-
-# Route all requests directly through HF-Mirror without proxy interference
-for _pk in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY", "all_proxy", "ALL_PROXY"):
-    os.environ.pop(_pk, None)
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -35,8 +34,9 @@ import torch
 import torch.nn.functional as F
 
 from pde_wm.models.fno_baseline import ActionFNO
+from pde_wm.models.route_a_act_jepa import ActPDEJEPA
 from pde_wm.models.route_b_ph_wm import PortHamiltonianPDEWorldModel
-from pde_wm.utils.runtime import apply_cuda_memory_cap, resolve_device, spectral_log_error
+from pde_wm.utils.runtime import apply_cuda_memory_cap, resolve_device, seed_everything, spectral_log_error
 from scripts.run_experiment import _reconstruct_grid_from_sparse, build_method
 
 
@@ -48,6 +48,13 @@ def _safe_float(val: float | torch.Tensor) -> float | None:
 def _safe_mean(vals: List[float | None]) -> float | None:
     clean = [v for v in vals if v is not None and math.isfinite(v)]
     return float(statistics.mean(clean)) if clean else None
+
+
+def _safe_std(vals: List[float | None]) -> float | None:
+    clean = [v for v in vals if v is not None and math.isfinite(v)]
+    if not clean:
+        return None
+    return float(statistics.pstdev(clean)) if len(clean) == 1 else float(statistics.stdev(clean))
 
 
 class HTTPRangeFile(io.RawIOBase):
@@ -62,8 +69,7 @@ class HTTPRangeFile(io.RawIOBase):
         self.cache: OrderedDict[int, bytes] = OrderedDict()
         self.bytes_fetched = 0
 
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        self._opener = opener
+        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         req = urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "PDE-WM-HTTPRange/1.0"})
         with self._opener.open(req, timeout=25) as resp:
             cr = resp.headers.get("Content-Range")
@@ -162,22 +168,21 @@ def _extract_tensor_from_h5(
 
     time_stride = max(1, int(round(target_dt / max(dt_pb, 1e-8))))
     raw_t = min(int(ds.shape[1]), int(max_steps) * time_stride)
-    raw = np.asarray(ds[:max_trajs, :raw_t], dtype=np.float32)  # [N, T_raw, X]
+    raw = np.asarray(ds[:max_trajs, :raw_t], dtype=np.float32)
     raw_sub = raw[:, ::time_stride][:, :max_steps]
 
     t_tensor = torch.from_numpy(raw_sub)
     if t_tensor.ndim == 3:
-        t_tensor = t_tensor.unsqueeze(2)  # [N, T, 1, X]
+        t_tensor = t_tensor.unsqueeze(2)
     elif t_tensor.ndim == 4 and t_tensor.shape[2] > 1:
         t_tensor = t_tensor[:, :, :1, :]
-    n, t, c, x = t_tensor.shape
+    n, t_len, c, x = t_tensor.shape
     if x != target_x:
         t_tensor = F.interpolate(
-            t_tensor.reshape(n * t, c, x), size=target_x, mode="linear", align_corners=False
-        ).reshape(n, t, c, target_x)
+            t_tensor.reshape(n * t_len, c, x), size=target_x, mode="linear", align_corners=False
+        ).reshape(n, t_len, c, target_x)
 
-    effective_dt = dt_pb * float(time_stride)
-    return t_tensor, dt_pb, time_stride, effective_dt
+    return t_tensor, dt_pb, time_stride, dt_pb * float(time_stride)
 
 
 def _load_or_stream_pdebench(
@@ -188,44 +193,42 @@ def _load_or_stream_pdebench(
     max_trajs: int,
     max_steps: int,
     target_dt: float,
-) -> Dict[str, Any]:
+    target_x: int = 128,
+) -> Tuple[torch.Tensor, str]:
     import h5py
 
     cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_pt = cache_dir / f"{Path(filename).stem}_n{max_trajs}_dt{target_dt:g}.pt"
-
     if local_h5 is not None and local_h5.exists():
-        print(f"[PDEBench] Loading local HDF5: {local_h5}")
         with h5py.File(local_h5, "r") as hf:
-            trajs, dt_pb, stride, eff_dt = _extract_tensor_from_h5(hf, max_trajs, max_steps, target_dt)
-        return {
-            "trajs": trajs,
-            "dt_pb": dt_pb,
-            "time_stride": stride,
-            "effective_dt": eff_dt,
-            "source": str(local_h5),
-            "bytes_fetched": 0,
-        }
+            trajs, _, _, _ = _extract_tensor_from_h5(hf, max_trajs, max_steps, target_dt, target_x=target_x)
+        return trajs, str(local_h5)
 
-    if cache_pt.exists():
-        payload = torch.load(cache_pt, map_location="cpu", weights_only=False)
-        if payload["trajs"].shape[1] >= min(max_steps, payload["trajs"].shape[1]):
-            print(f"[PDEBench] Reusing cached slice: {cache_pt} shape={tuple(payload['trajs'].shape)}")
-            return payload
+    exact_pt = cache_dir / f"{Path(filename).stem}_n{max_trajs}_dt{target_dt:g}.pt"
+    cand_pts = [exact_pt] if exact_pt.exists() else []
+    cand_pts.extend(sorted(p for p in cache_dir.glob("*Burgers*.pt") if p not in cand_pts))
+    cand_pts.extend(sorted(p for p in cache_dir.glob("*.pt") if p not in cand_pts))
+    for pt_path in cand_pts:
+        payload = torch.load(pt_path, map_location="cpu", weights_only=False)
+        if isinstance(payload, dict) and "trajs" in payload and payload["trajs"].shape[0] >= max_trajs:
+            trajs = payload["trajs"][:max_trajs, :max_steps]
+            b, t_len, c, x = trajs.shape
+            if x != target_x:
+                trajs = F.interpolate(trajs.reshape(b * t_len, c, x), size=target_x, mode="linear", align_corners=False).reshape(b, t_len, c, target_x)
+            return trajs, str(pt_path)
 
+    for h5p in sorted(list(cache_dir.glob("*.hdf5")) + list(cache_dir.glob("*.h5"))):
+        with h5py.File(h5p, "r") as hf:
+            trajs, _, _, _ = _extract_tensor_from_h5(hf, max_trajs, max_steps, target_dt, target_x=target_x)
+        return trajs, str(h5p)
+
+    for _pk in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY", "all_proxy", "ALL_PROXY"):
+        os.environ.pop(_pk, None)
+    os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
     url = f"https://hf-mirror.com/datasets/{repo_id}/resolve/main/{filename}"
     print(f"[PDEBench] Streaming leading trajectories via HTTP Range from {url}...")
-    t0 = time.perf_counter()
     range_fh = HTTPRangeFile(url)
     with h5py.File(range_fh, "r") as hf:
-        trajs, dt_pb, stride, eff_dt = _extract_tensor_from_h5(hf, max_trajs, max_steps, target_dt)
-    elapsed = time.perf_counter() - t0
-    fetched_mib = range_fh.bytes_fetched / (1024 * 1024)
-    print(
-        f"[PDEBench] Streamed shape={tuple(trajs.shape)} dt_pb={dt_pb:.4f} stride={stride} "
-        f"effective_dt={eff_dt:.4f} ({fetched_mib:.2f} MiB in {elapsed:.1f}s)"
-    )
-
+        trajs, dt_pb, stride, eff_dt = _extract_tensor_from_h5(hf, max_trajs, max_steps, target_dt, target_x=target_x)
     payload = {
         "trajs": trajs,
         "dt_pb": dt_pb,
@@ -234,202 +237,311 @@ def _load_or_stream_pdebench(
         "source": f"{repo_id}/{filename}",
         "bytes_fetched": range_fh.bytes_fetched,
     }
-    torch.save(payload, cache_pt)
-    print(f"[PDEBench] Cached slice -> {cache_pt}")
-    return payload
+    torch.save(payload, exact_pt)
+    return trajs, str(exact_pt)
 
 
-@torch.no_grad()
-def _eval_checkpoint_on_pdebench(ckpt_path: Path, pb_trajs: torch.Tensor, device: torch.device) -> Dict[str, Any]:
+def _load_ckpt(ckpt_path: Path, device: torch.device):
     ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    sd = ckpt["model"]
     meta = ckpt["meta"]
     summary = ckpt.get("summary", {})
     method = summary.get("method") or ckpt_path.parent.name.split("__")[1]
     dt_val = float(summary.get("dt", 0.2))
-
-    model = build_method(method, meta, device, dt=dt_val)
-    model.load_state_dict(ckpt["model"], strict=True)
+    filter_v2 = "obs_pred_head.0.weight" in sd
+    route_b_v3 = int(summary.get("route_b_version", 1)) >= 3
+    rank = 8
+    if "dynamics.op_net.5.weight" in sd:
+        probe = build_method(
+            method, meta, torch.device("cpu"), dt=dt_val, rank=8, filter_v2=filter_v2, route_b_v3=route_b_v3
+        )
+        d = int(getattr(probe, "latent_dim", 64))
+        adim = int(meta["action_dim"])
+        out_dim = int(sd["dynamics.op_net.5.weight"].shape[0])
+        if out_dim > d * adim + d and (out_dim - d * adim - d) % (3 * d) == 0:
+            rank = (out_dim - d * adim - d) // (3 * d)
+    model = build_method(method, meta, device, dt=dt_val, rank=rank, filter_v2=filter_v2, route_b_v3=route_b_v3)
+    model.load_state_dict(sd, strict=True)
     model.eval()
+    return model, meta, method
 
-    trajs = pb_trajs.to(device)
-    b, total_t, c, x_res = trajs.shape
-    steps = total_t - 1
-    zero_a = torch.zeros(b, steps, int(meta["action_dim"]), device=device)
-    u0 = trajs[:, 0]
-    u_true_seq = trajs[:, 1:]
 
-    n_sensors = int(meta["num_sensors"])
-    idx_s = torch.linspace(0, x_res - 1, n_sensors, device=device).long()
-    y_full = trajs[:, :, :, idx_s].reshape(b, total_t, n_sensors * c)
-    m_full = torch.ones_like(y_full)
-
-    n_10pct = max(1, int(round(0.1 * x_res)))
-    idx_10 = torch.linspace(0, x_res - 1, n_10pct, device=device).long()
-    y_10_0 = u0[:, :, idx_10].reshape(b, n_10pct * c)
-    m_10_0 = torch.ones_like(y_10_0)
-    u0_from_10 = _reconstruct_grid_from_sparse(u0, y_10_0, m_10_0)
-
-    out: Dict[str, Any] = {"method": method, "seed": int(ckpt_path.parent.name.split("__seed")[-1]), "steps": steps}
+@torch.no_grad()
+def eval_protocol_openloop(model, u_seq: torch.Tensor) -> Dict[str, Any]:
+    """Protocol 1: All models observe ONLY initial field u_0 for t=1..steps."""
+    b, t_tot, c, n = u_seq.shape
+    steps = t_tot - 1
+    device = u_seq.device
+    u0 = u_seq[:, 0]
+    u_true = u_seq[:, 1:]
+    true_flat = u_true.reshape(b, steps, -1)
+    true_norm = true_flat.norm(dim=-1).clamp(min=1e-6)
+    zero_a = torch.zeros(b, steps, getattr(model, "action_dim", 4), device=device)
 
     if isinstance(model, ActionFNO):
-        pred_seq = model.rollout_field(u0, zero_a)
-        pred_10 = model.rollout_field(u0_from_10, zero_a)
-        out["openloop_rel_l2"] = _safe_float(
-            ((pred_seq - u_true_seq).reshape(b, steps, -1).norm(dim=-1)
-             / u_true_seq.reshape(b, steps, -1).norm(dim=-1).clamp(min=1e-6)).mean()
-        )
-        out["openloop_spec_err"] = _safe_float(spectral_log_error(pred_seq[:, -1], u_true_seq[:, -1])) if torch.isfinite(pred_seq[:, -1]).all() else None
-        out["sparse_assim_rel_l2"] = _safe_float(
-            ((pred_10 - u_true_seq).reshape(b, steps, -1).norm(dim=-1)
-             / u_true_seq.reshape(b, steps, -1).norm(dim=-1).clamp(min=1e-6)).mean()
-        )
-        out["sparse_assim_spec_err"] = _safe_float(spectral_log_error(pred_10[:, -1], u_true_seq[:, -1])) if torch.isfinite(pred_10[:, -1]).all() else None
-        out["blowup_rate"] = float((~torch.isfinite(pred_seq) | (pred_seq.abs() > 100.0)).any(dim=-1).any(dim=-1).any(dim=-1).float().mean().item())
-        return out
+        pred = model.rollout_field(u0, zero_a)
+        pred_flat = pred.reshape(b, steps, -1)
+        finite = torch.isfinite(pred_flat)
+        blown = (~finite) | (pred_flat.abs() > 100.0)
+        return {
+            "rel_l2": _safe_float(((pred_flat - true_flat).norm(dim=-1) / true_norm).mean()) if finite.all() else None,
+            "latent_rel_l2": None,
+            "spectral_log_err": _safe_float(spectral_log_error(pred[:, -1], u_true[:, -1])) if torch.isfinite(pred[:, -1]).all() else None,
+            "blowup_rate": float(blown.any(dim=-1).any(dim=-1).float().mean().item()),
+        }
 
     if isinstance(model, PortHamiltonianPDEWorldModel):
         z0 = model.encode_privileged(u0)
-        z_ol = model.rollout_latent(z0, zero_a)
-        u_ol = model.decode(z_ol.reshape(b * steps, -1)).view_as(u_true_seq)
-        out["openloop_rel_l2"] = _safe_float(
-            ((u_ol - u_true_seq).reshape(b, steps, -1).norm(dim=-1)
-             / u_true_seq.reshape(b, steps, -1).norm(dim=-1).clamp(min=1e-6)).mean()
-        )
-        out["openloop_spec_err"] = _safe_float(spectral_log_error(u_ol[:, -1], u_true_seq[:, -1])) if torch.isfinite(u_ol[:, -1]).all() else None
+        z_pred = model.rollout_latent(z0, zero_a)
+        z_true = model.encode_privileged(u_true.reshape(b * steps, c, n)).view(b, steps, -1)
+        z_finite = torch.isfinite(z_pred)
+        blown = (~z_finite) | (z_pred.abs() > 100.0)
+        u_dec = model.decode(z_pred.reshape(b * steps, -1)).view_as(u_true) if z_finite.all() else None
+        rel_l2 = _safe_float(((u_dec.reshape(b, steps, -1) - true_flat).norm(dim=-1) / true_norm).mean()) if (u_dec is not None and torch.isfinite(u_dec).all()) else None
+        spec_err = _safe_float(spectral_log_error(u_dec[:, -1], u_true[:, -1])) if (u_dec is not None and torch.isfinite(u_dec[:, -1]).all()) else None
+        lat_rel = _safe_float(((z_pred - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean()) if z_finite.all() else None
+        return {
+            "rel_l2": rel_l2,
+            "latent_rel_l2": lat_rel,
+            "spectral_log_err": spec_err,
+            "blowup_rate": float(blown.any(dim=-1).any(dim=-1).float().mean().item()),
+        }
 
-        z_ass, _ = model.filter_sparse_sequence(y_full, m_full, zero_a)
-        z_ass_roll = z_ass[:, 1:]
-        u_ass = model.decode(z_ass_roll.reshape(b * steps, -1)).view_as(u_true_seq)
-        out["sparse_assim_rel_l2"] = _safe_float(
-            ((u_ass - u_true_seq).reshape(b, steps, -1).norm(dim=-1)
-             / u_true_seq.reshape(b, steps, -1).norm(dim=-1).clamp(min=1e-6)).mean()
-        )
-        out["sparse_assim_spec_err"] = _safe_float(spectral_log_error(u_ass[:, -1], u_true_seq[:, -1])) if torch.isfinite(u_ass[:, -1]).all() else None
-        out["max_hamiltonian"] = _safe_float(model.hamiltonian(z_ol).amax())
-        out["blowup_rate"] = float((~torch.isfinite(z_ol) | (z_ol.abs() > 100.0)).any(dim=-1).any(dim=-1).float().mean().item())
-        return out
-
+    # ActPDEJEPA (decoder-free)
     z0, _, _ = model.encode(u0)
-    z_ol = model.rollout_latent(z0, zero_a)
-    z_true, _, _ = model.encode(u_true_seq.reshape(b * steps, *u_true_seq.shape[2:]))
+    z_pred = model.rollout_latent(z0, zero_a)
+    z_true, _, _ = model.encode(u_true.reshape(b * steps, c, n))
     z_true = z_true.view(b, steps, -1)
-    out["openloop_latent_rel_l2"] = _safe_float(((z_ol - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean())
+    z_finite = torch.isfinite(z_pred)
+    blown = (~z_finite) | (z_pred.abs() > 100.0)
+    lat_rel = _safe_float(((z_pred - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean()) if z_finite.all() else None
+    return {
+        "rel_l2": None,
+        "latent_rel_l2": lat_rel,
+        "spectral_log_err": None,
+        "blowup_rate": float(blown.any(dim=-1).any(dim=-1).float().mean().item()),
+    }
 
-    z0_sp, _, _ = model.encode(u0_from_10)
-    z_sp = model.rollout_latent(z0_sp, zero_a)
-    out["sparse_10pct_latent_rel_l2"] = _safe_float(((z_sp - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean())
-    out["blowup_rate"] = float((~torch.isfinite(z_ol) | (z_ol.abs() > 100.0)).any(dim=-1).any(dim=-1).float().mean().item())
-    return out
+
+@torch.no_grad()
+def eval_protocol_matched_sparse_8(
+    model,
+    u_seq: torch.Tensor,
+    y_seq: torch.Tensor,
+    m_seq: torch.Tensor,
+    sensor_idx: torch.Tensor,
+) -> Dict[str, Any]:
+    """Protocol 2: ALL models receive the EXACT SAME 8 sparse noisy probes at t=0..steps."""
+    b, t_tot, c, n = u_seq.shape
+    steps = t_tot - 1
+    device = u_seq.device
+    u_true = u_seq[:, 1:]
+    true_flat = u_true.reshape(b, steps, -1)
+    true_norm = true_flat.norm(dim=-1).clamp(min=1e-6)
+    zero_a = torch.zeros(b, steps, getattr(model, "action_dim", 4), device=device)
+
+    if isinstance(model, PortHamiltonianPDEWorldModel):
+        z_post, _, z_prior = model.filter_sparse_sequence(y_seq, m_seq, zero_a, return_priors=True)
+        z_roll = z_post[:, 1:]
+        z_pri_roll = z_prior[:, 1:]
+        z_true = model.encode_privileged(u_true.reshape(b * steps, c, n)).view(b, steps, -1)
+
+        u_post = model.decode(z_roll.reshape(b * steps, -1)).view_as(u_true)
+        u_pri = model.decode(z_pri_roll.reshape(b * steps, -1)).view_as(u_true)
+        finite = torch.isfinite(u_post)
+        blown = (~torch.isfinite(z_roll)) | (z_roll.abs() > 100.0)
+        return {
+            "rel_l2": _safe_float(((u_post.reshape(b, steps, -1) - true_flat).norm(dim=-1) / true_norm).mean()) if finite.all() else None,
+            "prior_rel_l2": _safe_float(((u_pri.reshape(b, steps, -1) - true_flat).norm(dim=-1) / true_norm).mean()) if torch.isfinite(u_pri).all() else None,
+            "latent_rel_l2": _safe_float(((z_roll - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean()),
+            "spectral_log_err": _safe_float(spectral_log_error(u_post[:, -1], u_true[:, -1])) if torch.isfinite(u_post[:, -1]).all() else None,
+            "blowup_rate": float(blown.any(dim=-1).any(dim=-1).float().mean().item()),
+        }
+
+    if isinstance(model, ActionFNO):
+        # Match Kalman sequential updates: initial grid reconstruction + exact site injection,
+        # then sequential predict -> 0.5*u_pred + 0.5*interp(y_t) + exact site injection.
+        u_cur = _reconstruct_grid_from_sparse(u_seq[:, 0], y_seq[:, 0], m_seq[:, 0], sensor_idx=sensor_idx)
+        u_cur[:, :, sensor_idx] = y_seq[:, 0].view(b, c, -1)
+        preds_prior = []
+        preds_post = []
+        u_prev = u_cur
+        a_prev = zero_a[:, 0]
+        use_hist = getattr(model, "history_len", 1) == 2
+        for k in range(steps):
+            u_pred = (
+                model.step_field(u_cur, zero_a[:, k], u_prev=u_prev, a_prev=a_prev)
+                if use_hist
+                else model.step_field(u_cur, zero_a[:, k])
+            )
+            preds_prior.append(u_pred)
+            u_obs = _reconstruct_grid_from_sparse(u_pred, y_seq[:, k + 1], m_seq[:, k + 1], sensor_idx=sensor_idx)
+            u_assim = 0.5 * u_pred + 0.5 * u_obs
+            u_assim[:, :, sensor_idx] = y_seq[:, k + 1].view(b, c, -1)
+            preds_post.append(u_assim)
+            u_prev = u_cur
+            a_prev = zero_a[:, k]
+            u_cur = u_assim
+
+        u_pri_seq = torch.stack(preds_prior, dim=1)
+        u_post_seq = torch.stack(preds_post, dim=1)
+        post_flat = u_post_seq.reshape(b, steps, -1)
+        finite = torch.isfinite(post_flat)
+        blown = (~finite) | (post_flat.abs() > 100.0)
+        return {
+            "rel_l2": _safe_float(((post_flat - true_flat).norm(dim=-1) / true_norm).mean()) if finite.all() else None,
+            "prior_rel_l2": _safe_float(((u_pri_seq.reshape(b, steps, -1) - true_flat).norm(dim=-1) / true_norm).mean()) if torch.isfinite(u_pri_seq).all() else None,
+            "latent_rel_l2": None,
+            "spectral_log_err": _safe_float(spectral_log_error(u_post_seq[:, -1], u_true[:, -1])) if torch.isfinite(u_post_seq[:, -1]).all() else None,
+            "blowup_rate": float(blown.any(dim=-1).any(dim=-1).float().mean().item()),
+        }
+
+    # ActPDEJEPA sequential observation nudging + exact site injection in encoded space
+    u_cur = _reconstruct_grid_from_sparse(u_seq[:, 0], y_seq[:, 0], m_seq[:, 0], sensor_idx=sensor_idx)
+    u_cur[:, :, sensor_idx] = y_seq[:, 0].view(b, c, -1)
+    z_cur, _, _ = model.encode(u_cur)
+    zs_post = []
+    zs_prior = []
+    for k in range(steps):
+        z_pred = model.predictor.forward_step(z_cur, zero_a[:, k])
+        zs_prior.append(z_pred)
+        u_obs = _reconstruct_grid_from_sparse(u_cur, y_seq[:, k + 1], m_seq[:, k + 1], sensor_idx=sensor_idx)
+        u_cur = 0.5 * u_cur + 0.5 * u_obs
+        u_cur[:, :, sensor_idx] = y_seq[:, k + 1].view(b, c, -1)
+        z_obs, _, _ = model.encode(u_cur)
+        z_cur = 0.5 * z_pred + 0.5 * z_obs
+        zs_post.append(z_cur)
+
+    z_post_seq = torch.stack(zs_post, dim=1)
+    z_pri_seq = torch.stack(zs_prior, dim=1)
+    z_true, _, _ = model.encode(u_true.reshape(b * steps, c, n))
+    z_true = z_true.view(b, steps, -1)
+    z_finite = torch.isfinite(z_post_seq)
+    blown = (~z_finite) | (z_post_seq.abs() > 100.0)
+    return {
+        "rel_l2": None,
+        "prior_rel_l2": None,
+        "latent_rel_l2": _safe_float(((z_post_seq - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean()) if z_finite.all() else None,
+        "prior_latent_rel_l2": _safe_float(((z_pri_seq - z_true).norm(dim=-1) / z_true.norm(dim=-1).clamp(min=1e-6)).mean()),
+        "spectral_log_err": None,
+        "blowup_rate": float(blown.any(dim=-1).any(dim=-1).float().mean().item()),
+    }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Evaluate Wave-3 burgers1d models on PDEBench Burgers via HTTP-Range streaming")
-    parser.add_argument("--runs-dir", type=Path, default=Path("outputs/wave3_main"))
-    parser.add_argument("--out-dir", type=Path, default=Path("outputs/wave3_pdebench"))
+    parser = argparse.ArgumentParser(description="Matched-Protocol PDEBench Burgers1D Evaluation.")
+    parser.add_argument("--runs-dir", type=Path, default=Path("outputs/wave4_main"))
+    parser.add_argument("--out-dir", type=Path, default=Path("outputs/wave4_pdebench"))
     parser.add_argument("--cache-dir", type=Path, default=Path("data/pdebench_cache"))
+    parser.add_argument("--h5", type=Path, default=None)
     parser.add_argument("--repo-id", default="pdebench/Burgers")
     parser.add_argument("--filename", default="1D_Burgers_Sols_Nu0.01.hdf5")
     parser.add_argument("--target-dt", type=float, default=0.05)
-    parser.add_argument("--local-h5", type=Path, default=None)
-    parser.add_argument("--max-trajs", type=int, default=32)
-    parser.add_argument("--max-steps", type=int, default=101)
-    parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    parser.add_argument("--num-trajs", type=int, default=32)
+    parser.add_argument("--steps", type=int, default=40)
+    parser.add_argument("--num-sensors", type=int, default=8)
+    parser.add_argument("--noise-std", type=float, default=0.02)
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", default="auto")
+    parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    seed_everything(args.seed)
     device = resolve_device(args.device)
     apply_cuda_memory_cap(device)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
 
-    try:
-        payload = _load_or_stream_pdebench(
-            repo_id=args.repo_id,
-            filename=args.filename,
-            cache_dir=args.cache_dir,
-            local_h5=args.local_h5,
-            max_trajs=args.max_trajs,
-            max_steps=args.max_steps,
-            target_dt=args.target_dt,
-        )
-    except Exception as exc:
-        msg = f"[PDEBench] Streaming skipped due to network/hub error: {exc}"
-        print(msg, file=sys.stderr)
-        (args.out_dir / "pdebench_summary.json").write_text(
-            json.dumps({"status": "skipped_network_error", "error": str(exc)}, indent=2), encoding="utf-8"
-        )
-        return 0
+    max_n = 4 if args.smoke else args.num_trajs
+    max_t = 11 if args.smoke else args.steps + 1
 
-    pb_trajs = payload["trajs"]
-    dt_pb = float(payload["dt_pb"])
-    time_stride = int(payload["time_stride"])
-    effective_dt = float(payload["effective_dt"])
+    u_seq, source_desc = _load_or_stream_pdebench(
+        repo_id=args.repo_id,
+        filename=args.filename,
+        cache_dir=args.cache_dir,
+        local_h5=args.h5,
+        max_trajs=max_n,
+        max_steps=max_t,
+        target_dt=args.target_dt,
+        target_x=128,
+    )
+    u_seq = u_seq.to(device)
 
-    methods = [
-        "act_jepa",
-        "lewm_pde",
-        "pdejepa_act",
-        "ph_wm_cayley",
-        "ph_dreamer_rk4",
-        "unconstrained_rssm",
-        "platent_reactive",
-        "fno_mpc",
-    ]
-    records: List[Dict[str, Any]] = []
-    for method in methods:
-        for seed in args.seeds:
-            ckpt_path = args.runs_dir / f"burgers1d__{method}__seed{seed}" / "checkpoint.pt"
-            if not ckpt_path.exists():
-                continue
-            records.append(_eval_checkpoint_on_pdebench(ckpt_path, pb_trajs, device))
+    b, t_tot, c, n = u_seq.shape
+    sensor_idx = torch.linspace(0, n - 1, args.num_sensors, device=device).long()
+    obs_rng = torch.Generator(device=device)
+    obs_rng.manual_seed(2027)
+    raw_probes = u_seq.index_select(-1, sensor_idx).reshape(b, t_tot, c * args.num_sensors)
+    noise = args.noise_std * torch.randn(raw_probes.shape, device=device, generator=obs_rng)
+    y_seq = raw_probes + noise
+    m_seq = torch.ones_like(y_seq)
 
-    grouped: Dict[str, List[Dict[str, Any]]] = {}
-    for r in records:
-        grouped.setdefault(r["method"], []).append(r)
+    ckpts = sorted(args.runs_dir.glob("burgers1d__*/checkpoint.pt"))
+    if not ckpts:
+        raise FileNotFoundError(f"No burgers1d checkpoints found under {args.runs_dir}")
 
-    aggregated = []
-    for method, items in sorted(grouped.items()):
-        aggregated.append({
+    per_run: List[Dict[str, Any]] = []
+    by_method: Dict[str, List[Dict[str, Any]]] = {}
+    for cp in ckpts:
+        model, _, method = _load_ckpt(cp, device)
+        p_ol = eval_protocol_openloop(model, u_seq)
+        p_sp = eval_protocol_matched_sparse_8(model, u_seq, y_seq, m_seq, sensor_idx)
+        rec = {
+            "checkpoint": str(cp),
             "method": method,
-            "n_seeds": len(items),
-            "openloop_rel_l2_mean": _safe_mean([x.get("openloop_rel_l2") for x in items]),
-            "openloop_spec_err_mean": _safe_mean([x.get("openloop_spec_err") for x in items]),
-            "sparse_assim_rel_l2_mean": _safe_mean([x.get("sparse_assim_rel_l2") for x in items]),
-            "sparse_assim_spec_err_mean": _safe_mean([x.get("sparse_assim_spec_err") for x in items]),
-            "openloop_latent_rel_l2_mean": _safe_mean([x.get("openloop_latent_rel_l2") for x in items]),
-            "sparse_10pct_latent_rel_l2_mean": _safe_mean([x.get("sparse_10pct_latent_rel_l2") for x in items]),
-            "blowup_rate_mean": _safe_mean([x.get("blowup_rate") for x in items]),
-        })
+            "protocol_openloop": p_ol,
+            "protocol_matched_sparse_8": p_sp,
+        }
+        per_run.append(rec)
+        by_method.setdefault(method, []).append(rec)
 
-    out = {
-        "status": "ok",
-        "source": payload["source"],
-        "dt_pb": dt_pb,
-        "time_stride": time_stride,
-        "effective_dt": effective_dt,
-        "tensor_shape": list(pb_trajs.shape),
-        "records": records,
-        "aggregated": aggregated,
+    summary_rows: List[Dict[str, Any]] = []
+    for method, recs in sorted(by_method.items()):
+        summary_rows.append(
+            {
+                "method": method,
+                "seeds": len(recs),
+                "openloop_rel_l2_mean": _safe_mean([r["protocol_openloop"]["rel_l2"] for r in recs]),
+                "openloop_latent_rel_l2_mean": _safe_mean([r["protocol_openloop"]["latent_rel_l2"] for r in recs]),
+                "openloop_spec_err_mean": _safe_mean([r["protocol_openloop"]["spectral_log_err"] for r in recs]),
+                "openloop_blowup_mean": _safe_mean([r["protocol_openloop"]["blowup_rate"] for r in recs]),
+                "sparse8_rel_l2_mean": _safe_mean([r["protocol_matched_sparse_8"]["rel_l2"] for r in recs]),
+                "sparse8_rel_l2_std": _safe_std([r["protocol_matched_sparse_8"]["rel_l2"] for r in recs]),
+                "sparse8_prior_rel_l2_mean": _safe_mean([r["protocol_matched_sparse_8"]["prior_rel_l2"] for r in recs]),
+                "sparse8_latent_rel_l2_mean": _safe_mean([r["protocol_matched_sparse_8"]["latent_rel_l2"] for r in recs]),
+                "sparse8_spec_err_mean": _safe_mean([r["protocol_matched_sparse_8"]["spectral_log_err"] for r in recs]),
+                "sparse8_blowup_mean": _safe_mean([r["protocol_matched_sparse_8"]["blowup_rate"] for r in recs]),
+            }
+        )
+
+    out_payload = {
+        "source": source_desc,
+        "num_trajs": int(b),
+        "steps": int(t_tot - 1),
+        "num_sensors": int(args.num_sensors),
+        "noise_std": float(args.noise_std),
+        "summary": summary_rows,
+        "per_run": per_run,
     }
-    (args.out_dir / "pdebench_summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    json_path = args.out_dir / "pdebench_matched_summary.json"
+    json_path.write_text(json.dumps(out_payload, indent=2), encoding="utf-8")
 
-    md = [
-        f"# Wave-3 External PDEBench Burgers Evaluation ({payload['source']})",
+    headers = list(summary_rows[0].keys())
+    md_lines = [
+        "# Matched-Protocol PDEBench Burgers1D Evaluation",
         "",
-        f"Evaluated shape: `{tuple(pb_trajs.shape)}` (X resampled to 128, `dt_pb={dt_pb:.4f}`, `time_stride={time_stride}`, `effective_dt={effective_dt:.4f}`, {pb_trajs.shape[1] - 1} steps).",
+        f"Source: `{source_desc}` | trajs={b} | steps={t_tot - 1} | sensors={args.num_sensors} | noise_std={args.noise_std}",
         "",
-        "| Method | Seeds | OpenLoop Rel-L2 | OpenLoop SpecErr | Sparse Assim Rel-L2 | Sparse Assim SpecErr | Latent Rel-L2 | Blowup |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join(["---"] * len(headers)) + " |",
     ]
-    for row in aggregated:
-        ol = f"{row['openloop_rel_l2_mean']:.4f}" if row["openloop_rel_l2_mean"] is not None else "—"
-        os_ = f"{row['openloop_spec_err_mean']:.3f}" if row["openloop_spec_err_mean"] is not None else "—"
-        sa = f"{row['sparse_assim_rel_l2_mean']:.4f}" if row["sparse_assim_rel_l2_mean"] is not None else "—"
-        sas = f"{row['sparse_assim_spec_err_mean']:.3f}" if row["sparse_assim_spec_err_mean"] is not None else "—"
-        lat = f"{row['openloop_latent_rel_l2_mean']:.4f}" if row["openloop_latent_rel_l2_mean"] is not None else "—"
-        bu = f"{row['blowup_rate_mean']:.3f}" if row["blowup_rate_mean"] is not None else "N/A"
-        md.append(f"| {row['method']} | {row['n_seeds']} | {ol} | {os_} | {sa} | {sas} | {lat} | {bu} |")
-    (args.out_dir / "pdebench_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"[PDEBench] Saved summary -> {args.out_dir / 'pdebench_summary.md'}")
+    for r in summary_rows:
+        vals = [f"{r[h]:.4f}" if isinstance(r[h], float) else ("N/A" if r[h] is None else str(r[h])) for h in headers]
+        md_lines.append("| " + " | ".join(vals) + " |")
+    md_path = args.out_dir / "pdebench_matched_summary.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+    print("\n".join(md_lines))
+    print(f"\nSaved -> {json_path} and {md_path}")
     return 0
 
 

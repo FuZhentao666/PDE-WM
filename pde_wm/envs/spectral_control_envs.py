@@ -38,6 +38,7 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
         state: torch.Tensor,
         action: torch.Tensor,
         param_override: float | None = None,
+        forcing_params: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Advance state by one control step under action [B, action_dim]."""
 
@@ -45,12 +46,19 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
     def compute_functionals(self, state: torch.Tensor) -> torch.Tensor:
         """Return physical observables [B, Q] (e.g. energy, enstrophy/dissipation proxy)."""
 
+    @staticmethod
+    def sensor_indices(state: torch.Tensor, num_sensors: int = 8) -> torch.Tensor:
+        if state.ndim == 3:
+            return torch.linspace(0, state.shape[-1] - 1, num_sensors, device=state.device).long()
+        raise ValueError("sensor_indices expects 1D field [B, C, N]")
+
     def observe_sparse(
         self,
         state: torch.Tensor,
         num_sensors: int = 8,
         noise_std: float = 0.02,
         dropout_mask: torch.Tensor | None = None,
+        noise_override: torch.Tensor | None = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Sample uniform spatial sensor measurements y_t = C u_t + eps.
 
@@ -61,8 +69,7 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
         b = state.shape[0]
         if state.ndim == 3:
             # [B, C, N]
-            n = state.shape[-1]
-            idx = torch.linspace(0, n - 1, num_sensors, device=state.device).long()
+            idx = self.sensor_indices(state, num_sensors=num_sensors)
             vals = state.index_select(-1, idx).reshape(b, -1)
         else:
             # [B, C, H, W] -> sample grid of sensors
@@ -73,7 +80,9 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
             grid_vals = state.index_select(-2, iy).index_select(-1, ix).reshape(b, -1)
             vals = grid_vals[:, : state.shape[1] * num_sensors]
 
-        if noise_std > 0:
+        if noise_override is not None:
+            vals = vals + noise_override.to(vals.device, dtype=vals.dtype)
+        elif noise_std > 0:
             vals = vals + noise_std * torch.randn_like(vals)
 
         if dropout_mask is None:
@@ -111,6 +120,7 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
         direction: torch.Tensor,
         eps: float = 1e-3,
         param_override: float | None = None,
+        forcing_params: torch.Tensor | None = None,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Compute O(2)-cost central finite difference along unit/Rademacher direction v.
 
@@ -118,8 +128,12 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
             next_plus, next_minus, fd_tangent = (next_plus - next_minus) / (2 * eps)
         """
         with torch.no_grad():
-            next_plus = self.step(state, action + eps * direction, param_override=param_override)
-            next_minus = self.step(state, action - eps * direction, param_override=param_override)
+            next_plus = self.step(
+                state, action + eps * direction, param_override=param_override, forcing_params=forcing_params
+            )
+            next_minus = self.step(
+                state, action - eps * direction, param_override=param_override, forcing_params=forcing_params
+            )
             tangent = (next_plus - next_minus) / (2.0 * eps)
         return next_plus, next_minus, tangent
 
@@ -182,7 +196,9 @@ class ControlledBurgers1D(BaseSpectralPDEEnv):
         state: torch.Tensor,
         action: torch.Tensor,
         param_override: float | None = None,
+        forcing_params: torch.Tensor | None = None,
     ) -> torch.Tensor:
+        _ = forcing_params
         nu = self.nu if param_override is None else float(param_override)
         force = torch.einsum("ba,an->bn", action.clamp(-2.0, 2.0), self.actuator_basis).unsqueeze(1)
         lin = -nu * self.k_rfft.square()
@@ -272,7 +288,9 @@ class ControlledKuramotoSivashinsky1D(BaseSpectralPDEEnv):
         state: torch.Tensor,
         action: torch.Tensor,
         param_override: float | None = None,
+        forcing_params: torch.Tensor | None = None,
     ) -> torch.Tensor:
+        _ = forcing_params
         mu = self.mu if param_override is None else float(param_override)
         ctrl = torch.einsum("ba,an->bn", action.clamp(-2.0, 2.0), self.actuator_basis).unsqueeze(1)
         total_force = ctrl + mu * self.static_forcing_cos
@@ -319,14 +337,22 @@ class ControlledNS2DVorticity(BaseSpectralPDEEnv):
         self.channels = 1
         self.resolution = resolution
         self.reynolds = reynolds
-        self.dt = dt
-        self.substeps = substeps
+
+        # CFL auto-scaling: preserve control interval T_ctrl = dt * substeps across resolutions
+        t_ctrl = float(dt) * int(substeps)
+        if resolution > 64:
+            substeps = max(int(substeps), int(round(float(substeps) * (float(resolution) / 64.0))))
+            dt = t_ctrl / float(substeps)
+        self.dt = float(dt)
+        self.substeps = int(substeps)
         self.kf = kf
         self.action_dim = action_dim
         self.observable_dim = 3
 
         y = torch.linspace(0.0, 2.0 * math.pi, resolution + 1)[:-1].view(1, resolution, 1)
         x = torch.linspace(0.0, 2.0 * math.pi, resolution + 1)[:-1].view(1, 1, resolution)
+        self.register_buffer("y_grid", y)
+        self.register_buffer("x_grid", x)
         # Curl of [sin(k y), 0] e_x is -k cos(k y)
         base_curl = -float(kf) * torch.cos(float(kf) * y).expand(1, resolution, resolution)
         self.register_buffer("base_curl", base_curl)
@@ -348,7 +374,6 @@ class ControlledNS2DVorticity(BaseSpectralPDEEnv):
         self.register_buffer("k2", k2)
         self.register_buffer("inv_k2", inv_k2)
         self.register_buffer("dealias", dealias)
-        _ = x
 
     def sample_initial_state(
         self, batch_size: int, device: torch.device, param_scale: float = 1.0
@@ -370,17 +395,8 @@ class ControlledNS2DVorticity(BaseSpectralPDEEnv):
         adv_hat = torch.fft.rfft2(-(u * wx + v * wy), dim=(-2, -1)) * self.dealias
         return adv_hat + curl_force_hat
 
-    def step(
-        self,
-        state: torch.Tensor,
-        action: torch.Tensor,
-        param_override: float | None = None,
-    ) -> torch.Tensor:
-        re = self.reynolds if param_override is None else float(param_override)
-        ctrl_curl = torch.einsum("ba,ahw->bhw", action.clamp(-1.5, 1.5), self.ctrl_curls)
-        total_curl = (self.base_curl + ctrl_curl).unsqueeze(1)
+    def _integrate(self, state: torch.Tensor, total_curl: torch.Tensor, re: float) -> torch.Tensor:
         curl_force_hat = torch.fft.rfft2(total_curl, dim=(-2, -1))
-
         lin = -(1.0 / re) * self.k2
         denom = 1.0 - 0.5 * self.dt * lin
         numer = 1.0 + 0.5 * self.dt * lin
@@ -397,6 +413,19 @@ class ControlledNS2DVorticity(BaseSpectralPDEEnv):
             w = torch.fft.irfft2(w_next_hat, s=(self.resolution, self.resolution), dim=(-2, -1))
         return w
 
+    def step(
+        self,
+        state: torch.Tensor,
+        action: torch.Tensor,
+        param_override: float | None = None,
+        forcing_params: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        _ = forcing_params
+        re = self.reynolds if param_override is None else float(param_override)
+        ctrl_curl = torch.einsum("ba,ahw->bhw", action.clamp(-1.5, 1.5), self.ctrl_curls)
+        total_curl = (self.base_curl + ctrl_curl).unsqueeze(1)
+        return self._integrate(state, total_curl, re)
+
     def compute_functionals(self, state: torch.Tensor) -> torch.Tensor:
         w_hat = torch.fft.rfft2(state, dim=(-2, -1))
         psi_hat = w_hat * self.inv_k2
@@ -408,6 +437,116 @@ class ControlledNS2DVorticity(BaseSpectralPDEEnv):
         return torch.stack([enstrophy, kinetic_energy, dissipation], dim=-1)
 
 
+class ControlledNS2DPhaseForced(ControlledNS2DVorticity):
+    """Feedback-mandatory 2D Navier-Stokes with random per-episode forcing phase/amplitude.
+
+    Uses 4 quadrature actuators [-kf*cos(kf*y), -kf*sin(kf*y), -kf*cos(kf*x), -kf*sin(kf*x)]
+    so no constant open-loop action can stabilize randomized phase forcing (phi_y, phi_x ~ U[0, 2pi)).
+    """
+
+    def __init__(
+        self,
+        resolution: int = 64,
+        reynolds: float = 100.0,
+        dt: float = 0.01,
+        substeps: int = 5,
+        kf: int = 4,
+        action_dim: int = 4,
+    ) -> None:
+        super().__init__(
+            resolution=resolution, reynolds=reynolds, dt=dt, substeps=substeps, kf=kf, action_dim=action_dim
+        )
+        self.name = "ns2d_phase"
+        kf_f = float(kf)
+        c_y = (-kf_f * torch.cos(kf_f * self.y_grid)).squeeze(0).expand(resolution, resolution)
+        s_y = (-kf_f * torch.sin(kf_f * self.y_grid)).squeeze(0).expand(resolution, resolution)
+        c_x = (-kf_f * torch.cos(kf_f * self.x_grid)).squeeze(0).expand(resolution, resolution)
+        s_x = (-kf_f * torch.sin(kf_f * self.x_grid)).squeeze(0).expand(resolution, resolution)
+        quad_curls = torch.stack([c_y, s_y, c_x, s_x], dim=0)[:action_dim]
+        self.ctrl_curls[: quad_curls.shape[0]].copy_(quad_curls)
+
+    @staticmethod
+    def sample_forcing_params(batch_size: int, device: torch.device) -> torch.Tensor:
+        phi_y = torch.rand(batch_size, device=device) * (2.0 * math.pi)
+        phi_x = torch.rand(batch_size, device=device) * (2.0 * math.pi)
+        amp = torch.rand(batch_size, device=device) * 0.5 + 0.8
+        return torch.stack([phi_y, phi_x, amp], dim=-1)  # [B, 3]
+
+    def step(
+        self,
+        state: torch.Tensor,
+        action: torch.Tensor,
+        param_override: float | None = None,
+        forcing_params: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        re = self.reynolds if param_override is None else float(param_override)
+        b = state.shape[0]
+        if forcing_params is None:
+            base_curl = state.new_zeros((b, self.resolution, self.resolution))
+        else:
+            fp = forcing_params.to(device=state.device, dtype=state.dtype)
+            phi_y = fp[:, 0].view(b, 1, 1)
+            phi_x = fp[:, 1].view(b, 1, 1)
+            amp = fp[:, 2].view(b, 1, 1)
+            kf_f = float(self.kf)
+            base_curl = -amp * kf_f * (
+                torch.cos(kf_f * self.y_grid + phi_y) + 0.5 * torch.cos(kf_f * self.x_grid + phi_x)
+            )
+        ctrl_curl = torch.einsum("ba,ahw->bhw", action.clamp(-1.5, 1.5), self.ctrl_curls)
+        total_curl = (base_curl + ctrl_curl).unsqueeze(1)
+        return self._integrate(state, total_curl, re)
+
+
+class ControlledNS2DPhaseJets(ControlledNS2DPhaseForced):
+    """Multi-scale 2D Navier-Stokes with random phase forcing and 8 localized Gaussian vortex jets.
+
+    Unlike global cos/sin actuators in ns2d_phase, the 8 localized zero-mean jets inject energy
+    across ALL 4 dyadic spatial frequency bands while still requiring online phase estimation
+    because (phi_y, phi_x, amp) randomize each episode.
+    """
+
+    def __init__(
+        self,
+        resolution: int = 64,
+        reynolds: float = 100.0,
+        dt: float = 0.01,
+        substeps: int = 5,
+        kf: int = 4,
+        action_dim: int = 8,
+    ) -> None:
+        super().__init__(
+            resolution=resolution, reynolds=reynolds, dt=dt, substeps=substeps, kf=kf, action_dim=action_dim
+        )
+        self.name = "ns2d_jets"
+        centers = [
+            (0.000 * math.pi, 0.250 * math.pi),
+            (0.375 * math.pi, 1.000 * math.pi),
+            (0.500 * math.pi, 1.750 * math.pi),
+            (0.875 * math.pi, 0.500 * math.pi),
+            (1.000 * math.pi, 1.250 * math.pi),
+            (1.375 * math.pi, 0.000 * math.pi),
+            (1.500 * math.pi, 0.750 * math.pi),
+            (1.875 * math.pi, 1.500 * math.pi),
+        ]
+        sigma_env = 1.20
+        target_rms = 1.6 * float(kf) / math.sqrt(2.0)
+        yg = self.y_grid.squeeze(0)
+        xg = self.x_grid.squeeze(0)
+        jets = []
+        for idx, (cy, cx) in enumerate(centers[:action_dim]):
+            dy = torch.remainder(yg - cy + math.pi, 2.0 * math.pi) - math.pi
+            dx = torch.remainder(xg - cx + math.pi, 2.0 * math.pi) - math.pi
+            r2 = dy.square() + dx.square()
+            env_g = torch.exp(-0.5 * r2 / (sigma_env * sigma_env))
+            sharp_g = torch.exp(-0.5 * r2 / (0.20 * 0.20))
+            carrier = torch.cos(float(kf) * dy) if idx % 2 == 0 else torch.cos(float(kf) * dx)
+            g = env_g * (0.45 + carrier) + 0.40 * sharp_g
+            g = g - g.mean()
+            g = g / g.square().mean().sqrt().clamp(min=1e-6) * target_rms
+            jets.append(g)
+        self.ctrl_curls[: len(jets)].copy_(torch.stack(jets, dim=0))
+
+
 def build_env(env_name: str, **kwargs) -> BaseSpectralPDEEnv:
     key = env_name.lower()
     if key == "burgers1d":
@@ -416,4 +555,8 @@ def build_env(env_name: str, **kwargs) -> BaseSpectralPDEEnv:
         return ControlledKuramotoSivashinsky1D(**kwargs)
     if key in {"ns2d_turb", "ns2d"}:
         return ControlledNS2DVorticity(**kwargs)
+    if key == "ns2d_phase":
+        return ControlledNS2DPhaseForced(**kwargs)
+    if key == "ns2d_jets":
+        return ControlledNS2DPhaseJets(**kwargs)
     raise ValueError(f"Unknown internal spectral env: {env_name}")

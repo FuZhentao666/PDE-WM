@@ -237,6 +237,12 @@ def run_job_queue(
     slots: list[GPUSlot],
     log_dir: Path,
     poll_seconds: float = 2.0,
+    rescan_seconds: float = 60.0,
+    job_vram_mb: int | None = None,
+    safety_reserve_mb: int = 14336,
+    max_shared_util: int = 40,
+    max_jobs_per_idle_gpu: int = 2,
+    max_slots: int = 16,
 ) -> int:
     """Dispatch queued commands onto discovered GPU slots without harming other jobs."""
     if not slots:
@@ -248,6 +254,7 @@ def run_job_queue(
     active: list[tuple[GPUSlot, dict[str, str], subprocess.Popen[bytes], object]] = []
     free_slots = list(slots)
     failures = 0
+    last_scan = time.monotonic()
 
     try:
         while pending or active:
@@ -289,6 +296,36 @@ def run_job_queue(
                         print(f"[DONE rc=0] {name} on GPU {slot.gpu_index}")
                     free_slots.append(slot)
             active = still_active
+
+            # Periodically scan for newly freed completely idle (exclusive) GPUs
+            now = time.monotonic()
+            if pending and job_vram_mb is not None and (now - last_scan) >= rescan_seconds:
+                last_scan = now
+                try:
+                    gpus_live, apps_live = query_live_nvidia_smi()
+                    known_gpu_ids = {s.gpu_index for s, _, _, _ in active} | {s.gpu_index for s in free_slots}
+                    total_slots_owned = len(active) + len(free_slots)
+                    new_slots, _ = plan_gpu_slots(
+                        gpus=gpus_live,
+                        apps=apps_live,
+                        job_vram_mb=job_vram_mb,
+                        safety_reserve_mb=safety_reserve_mb,
+                        max_shared_util=max_shared_util,
+                        max_jobs_per_idle_gpu=max_jobs_per_idle_gpu,
+                        allow_shared=False,
+                    )
+                    for ns in new_slots:
+                        if total_slots_owned >= max_slots:
+                            break
+                        if ns.gpu_index not in known_gpu_ids and ns.mode == "exclusive":
+                            free_slots.append(ns)
+                            total_slots_owned += 1
+                            print(
+                                f"[DYNAMIC-SLOT] Acquired newly idle exclusive GPU {ns.gpu_index} "
+                                f"slot {ns.slot_id} (mem_frac={ns.mem_fraction})"
+                            )
+                except Exception as exc:
+                    print(f"[DYNAMIC-SLOT WARN] rescan skipped: {exc}", file=sys.stderr)
     except KeyboardInterrupt:
         for _, _, proc, fh in active:
             proc.terminate()
@@ -338,7 +375,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     jobs = json.loads(args.jobs_file.read_text(encoding="utf-8"))
-    return run_job_queue(jobs=jobs, slots=slots, log_dir=args.log_dir)
+    return run_job_queue(
+        jobs=jobs,
+        slots=slots,
+        log_dir=args.log_dir,
+        job_vram_mb=args.job_vram_mb,
+        safety_reserve_mb=args.safety_reserve_mb,
+        max_shared_util=args.max_shared_util,
+        max_jobs_per_idle_gpu=args.max_jobs_per_idle_gpu,
+        max_slots=args.max_slots,
+    )
 
 
 if __name__ == "__main__":

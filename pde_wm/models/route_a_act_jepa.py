@@ -23,7 +23,7 @@ def _dyadic_band_masks_1d(n: int, num_bands: int, device: torch.device) -> torch
     k_max = max(1.0, float(k.max().item()))
     if num_bands == 1:
         return torch.ones(1, k.shape[0], device=device)
-    edges = [0.0] + [k_max * (2.0 ** (i - num_bands + 1)) for i in range(1, num_bands)] + [k_max + 1.0]
+    edges = [0.0] + [k_max * (2.0 ** (i - num_bands)) for i in range(1, num_bands)] + [k_max + 1.0]
     masks = []
     for m in range(num_bands):
         lo, hi = edges[m], edges[m + 1]
@@ -234,6 +234,7 @@ class ActPDEJEPA(nn.Module):
         use_geometry_proj: bool = False,
         use_sens: bool = True,
         use_idm: bool = True,
+        sens_mode: str = "tangent",
     ) -> None:
         super().__init__()
         self.spatial_dim = spatial_dim
@@ -241,7 +242,12 @@ class ActPDEJEPA(nn.Module):
         self.num_bands = num_bands
         self.band_dim = band_dim
         self.latent_dim = num_bands * band_dim
-        self.use_sens = use_sens
+        if not use_sens:
+            sens_mode = "none"
+        if sens_mode not in {"tangent", "endpoints_only", "none"}:
+            raise ValueError(f"Unsupported sens_mode={sens_mode!r}")
+        self.sens_mode = sens_mode
+        self.use_sens = sens_mode != "none"
         self.use_idm = use_idm
 
         self.encoder = SpectralBandEncoder(
@@ -335,7 +341,7 @@ class ActPDEJEPA(nn.Module):
             idm_loss = z_seq.new_zeros(())
 
         # 4. O(2) Rademacher Tangent Action-Sensitivity Alignment (fp32 analytic JVP + endpoints)
-        if self.use_sens and pert_batch is not None:
+        if self.sens_mode != "none" and pert_batch is not None:
             with torch.amp.autocast(device_type=u_seq.device.type, enabled=False):
                 a_base = pert_batch["a_t"].float()
                 v_dir = pert_batch["v_dir"].float()
@@ -345,15 +351,20 @@ class ActPDEJEPA(nn.Module):
                     z_p0, _, _ = self.encode(pert_batch["u_t"].float())
                     z_phys_plus, _, _ = self.encode(pert_batch["u_next_plus"].float())
                     z_phys_minus, _, _ = self.encode(pert_batch["u_next_minus"].float())
-                    target_tangent = (z_phys_plus - z_phys_minus) / (2.0 * eps_fd)
 
-                pred_tangent = self.predictor.action_jvp(z_p0.float(), v_dir)
-                sens_loss, mean_cos = rademacher_tangent_sensitivity_loss(pred_tangent, target_tangent)
                 ep_plus = self.predictor.forward_step(z_p0.float(), a_base + eps_fd * v_dir)
                 ep_minus = self.predictor.forward_step(z_p0.float(), a_base - eps_fd * v_dir)
-                sens_loss = sens_loss + 0.5 * (
-                    F.mse_loss(ep_plus, z_phys_plus) + F.mse_loss(ep_minus, z_phys_minus)
-                )
+                ep_loss = 0.5 * (F.mse_loss(ep_plus, z_phys_plus) + F.mse_loss(ep_minus, z_phys_minus))
+
+                if self.sens_mode == "tangent":
+                    target_tangent = (z_phys_plus - z_phys_minus) / (2.0 * eps_fd)
+                    pred_tangent = self.predictor.action_jvp(z_p0.float(), v_dir)
+                    tan_loss, mean_cos = rademacher_tangent_sensitivity_loss(pred_tangent, target_tangent)
+                    sens_loss = tan_loss + ep_loss
+                else:
+                    # endpoints_only ablation: same perturbation budget & endpoints, zero tangent/JVP term
+                    sens_loss = ep_loss
+                    mean_cos = z_seq.new_zeros(())
         else:
             sens_loss = z_seq.new_zeros(())
             mean_cos = z_seq.new_zeros(())

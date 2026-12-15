@@ -1,6 +1,6 @@
 # PDE-WM: World Models for Partial Differential Equation Fields (ICML 2027)
 
-> **当前状态（Wave-1 / Wave-2 / Wave-3 实验已完成并归档）**：已完成 **路线 A（`ActPDE-JEPA`）** 与 **路线 B（`pH-PDE-WM`）** 的三波次实验矩阵：Wave-3 主实验 `72` 组（3 PDE × 8 方法 × 3 seeds × 80 epochs + warmup + best-val ckpt）、组件消融 `36` 组、`dt=2.0` 刚性训练 `4` 组、`500` 步与 `dt ∈ [0.2, 4.0]` 压力测试 `188` 条、NS2D `64×64 → 128×128` 零样本超分 `24` 条，以及外部 `ControlGym (allen_cahn)` `14` 组与 `PDEBench (Burgers Nu=0.01)` `24` 组零样本评测。完整汇总见 [`results/wave3_analysis_report.md`](results/wave3_analysis_report.md) 与 [`docs/EXTERNAL_REVIEW_BRIEF.md`](docs/EXTERNAL_REVIEW_BRIEF.md)。
+> **当前状态（Wave-1 至 Wave-6 实验已完成并归档）**：围绕 2026-12-11 外部技术审查建议完成全面整改并推进至 **Wave-6**——新增**必须反馈的 2D 环境 `ns2d_phase` 与 8 喷流多尺度环境 `ns2d_jets`（`1000` 轨 / 36 探针）**、**Route B v3（物理核心 vs 稀疏同化严格梯度隔离 + Huber 新息 + 全轨迹 `obs_encoder` + 稳健 Softplus/SmoothL1 读出头 + Woodbury `r=8`）**、**6 维统一深度诊断 `D1–D6`**（含冻结向量场刚性 `rk4` 100% 爆炸 vs `cayley` 0% 爆炸、同步 `batch=1` Pareto、CFL-clean `128x128` 迁移），以及 `ControlGym allen_cahn (noise=0.05/0.5)` 与统一协议 `PDEBench Burgers1D` 评测。最新总览见 [`results/wave6_analysis_report.md`](results/wave6_analysis_report.md) 与 [`docs/EXTERNAL_REVIEW_BRIEF.md`](docs/EXTERNAL_REVIEW_BRIEF.md)。
 
 ---
 
@@ -18,19 +18,19 @@
 
 | 阶段 | 时间窗口 | 可用硬件资源 | 核心任务分工 |
 | :--- | :--- | :--- | :--- |
-| **Phase 1 突发算力期** | `2026-12-10` – `2026-12-17` | **共享 4–8× RTX PRO 5000 (72 GB)** | 已完成 Wave-1 (48) + Wave-2 (72) + Wave-3 (112) 全套训练及 Stress / ControlGym / PDEBench 评测；后续支持 Wave-4 定点补强 |
-| **Phase 2 稳态冲刺期** | `2026-12-18` – `2027-01-22` | **2× RTX 4090 (24 GB) + 1× RTX 5080 (16 GB)** | 确定最终论文主线（路线 B / 融合 / 双线补强）、追加多尺度刚性与高维控制实验、理论完备化与论文成稿 |
+| **Phase 1 突发算力期** | `2026-12-10` – `2026-12-17` | **共享 4–8× RTX PRO 5000 (72 GB)** | 已完成 Wave-1 ~ Wave-6 全套训练、反馈必选环境（`ns2d_phase` / `ns2d_jets`）、Route B v2/v3 迭代、`D1–D6` 诊断、ControlGym 与 PDEBench 评测 |
+| **Phase 2 稳态冲刺期** | `2026-12-18` – `2027-01-22` | **2× RTX 4090 (24 GB) + 1× RTX 5080 (16 GB)** | 依据外部审查裁决聚焦 ICML 2027 主线（Route B v3 主线与/或 Route A 多尺度防过拟合补强）、理论完备化与论文成稿 |
 
 ---
 
-## 3. 并行路线 A & B 核心技术架构（含 Reviewer #2 加固）
+## 3. 并行路线 A & B 核心技术架构（含 Wave-4/5/6 审稿加固）
 
-| 并行路线 | 核心创新与加固机制 | 直接对标与避让的 2026 竞品 | 评测基准组合 |
+| 并行路线 | 核心创新与 Wave-4/5/6 加固机制 | 直接对标与消融基线 | 评测基准与诊断矩阵 |
 | :--- | :--- | :--- | :--- |
-| **路线 A：`ActPDE-JEPA`** | 分带 `Band-Wise SIGReg`（Sobolev 分辨率无关频谱保真）+ **$O(2)$ Rademacher 切空间敏感度对齐（同总仿真预算）** + IDM + 无奖励物理观测量读出头 + 梯度混合零样本 MPC | `PDE-JEPA`, `LeWM`, 坐标增强 `FNO-MPC` | 1D Burgers, 1D KS, 2D NS2D (`64→128`), `ControlGym allen_cahn`, `PDEBench Burgers` |
-| **路线 B：`pH-PDE-WM`** | **双端口耗散吸引球** Port-Hamiltonian 潜算子（含供能端口 $F_{\text{env}}$）+ **闭式预测-校正 Cayley 保结构积分** + **特权-稀疏神经 Kalman 信念同化** + 能量安全势垒 MPC | `ph_dreamer_rk4`, 宽匹配残差 `unconstrained_rssm`, 潜空间想象 `platent_reactive`, 坐标增强 `FNO-MPC` | 8–16 稀疏探针 + 50% 丢包, 500 步/`dt∈[0.2,4.0]` 刚性压力测试, `64→128` 迁移, `ControlGym`, `PDEBench` |
+| **路线 A：`ActPDE-JEPA`** | 修正对称 dyadic 4 频带 `Band-Wise SIGReg` + **同仿真步数同端点 $O(2)$ Rademacher JVP 切空间对齐** + IDM + 无奖励物理观测量读出头 + 梯度混合潜空间 MPC | `act_jepa_endpoints_only`, `act_jepa_no_bands`, `act_jepa_no_idm`, `lewm_pde`, `pdejepa_act`, `fno_mpc`, `fno_hist_mpc` | `burgers1d`, `ks1d`, **`ns2d_phase` (5 seeds)**, **`ns2d_jets` (1000 trajs)**, `ControlGym`, `D1–D6` |
+| **路线 B：`pH-PDE-WM` (v3)** | 双端口耗散 pH 单元（$J, R, F_{\text{env}}$）+ **Woodbury (`r=8`) Cayley 保结构积分** + **物理核心（`priv_encoder/decoder/dynamics/readout_head`）与稀疏滤波同化器（Huber 新息 `filter_v2` + 全轨迹 `obs_encoder`）严格梯度隔离** + 校准能量势垒 | `ph_dreamer_rk4`, `ph_wm_fixed_gain`, `ph_wm_no_history`, `unconstrained_rssm`, `fno_mpc`, `fno_hist_mpc` | 8–36 稀疏探针 + 50% 丢包 + 历史打乱、`D2` 500 步物理滚动、`D3` 冻结场刚性缩放、`D4` 同权势垒开关、`D6` `128×128` 超分、`ControlGym` & `PDEBench` |
 
-*(其余两条已调研备选路线 C `CF-FlowWM` 与路线 D `WorldAdapter-PDE` 完整规划亦保留在 [`docs/02_experimental_routes_plan.md`](docs/02_experimental_routes_plan.md) 中。)*
+*(其余备选路线 C `CF-FlowWM` 与路线 D `WorldAdapter-PDE` 规划保留于 [`docs/02_experimental_routes_plan.md`](docs/02_experimental_routes_plan.md)。)*
 
 ---
 
@@ -41,27 +41,31 @@ PDE-WM/
 ├── docs/
 │   ├── 01_literature_survey.md          # 2021–2026.12 前沿文献调研与科研空白
 │   ├── 02_experimental_routes_plan.md   # 四路线设计 + 第 9 节审稿加固与并行执行规范
-│   ├── EXTERNAL_REVIEW_BRIEF.md         # 面向外部审稿/独立审查的完整研究与结果摘要
+│   ├── EXTERNAL_REVIEW_BRIEF.md         # 面向外部审查者的最新整改对照与 Waves 4-6 报告摘要
 │   └── references.bib                   # 73 条已核验 BibTeX 文献库
 ├── pde_wm/
-│   ├── envs/                            # 可微谱 PDE 环境 (Burgers/KS/2D-NS) 与 ControlGym/PDEBench 适配器
-│   ├── losses/                          # Band-Wise SIGReg, Rademacher JVP 切空间对齐, IDM
-│   ├── models/                          # ActPDEJEPA, PortHamiltonianPDEWorldModel (Cayley/RK4/GRU), 坐标增强 ActionFNO
-│   ├── planners/                        # 梯度混合潜空间 MPC + 动作梯度审计 (cos theta / Pearson / sign)
-│   └── utils/                           # 显存限额安全控制、随机种子、能谱 E(k) 与日志
+│   ├── envs/                            # 可微谱 PDE 环境 (burgers1d / ks1d / ns2d_phase / ns2d_jets / ns2d_turb) 与外部适配
+│   ├── losses/                          # 对称 4 频带 SIGReg, Rademacher JVP 切空间对齐, IDM
+│   ├── models/                          # ActPDEJEPA, PortHamiltonianPDEWorldModel (v1/v2/v3, Woodbury Cayley/RK4/GRU), ActionFNO (hist 1/2)
+│   ├── planners/                        # 梯度混合潜空间 MPC + 多步/部署动作梯度审计
+│   └── utils/                           # 显存限额、随机种子、能谱 E(k) 与运行时日志
 ├── results/
-│   ├── wave3_analysis_report.md         # Wave-3 全面分析报告（主表/消融/刚性/超分/ControlGym/PDEBench）
-│   ├── wave2_analysis_report.md         # Wave-2 收敛与六维审稿公平性审计报告
-│   └── wave{1,2,3}_*/                   # 全部轻量 JSON/JSONL/CSV/MD 原始实验汇总（不含 .pt 权重）
+│   ├── wave6_analysis_report.md         # Wave-6 最终报告（Route B v3 1D/外部/1000-traj ns2d_jets + D1–D6 + 坦诚局限）
+│   ├── wave5_analysis_report.md         # Wave-5 报告（ns2d_phase 5-seed + ns2d_jets 首次实验 + Wave-6 诊断目标）
+│   ├── wave4_analysis_report.md         # Wave-4 报告（反馈必选 ns2d_phase + D1–D6 诊断基线 + ControlGym/PDEBench）
+│   ├── wave{4,5,6}_archive/             # Wave-4/5/6 全部轻量汇总表格、D1–D6 JSON/MD 与逐种子 summary（不含 .pt）
+│   └── wave{1,2,3}_*/                   # Wave-1/2/3 历史原始汇总与报告（保留不变）
 ├── scripts/
-│   ├── remote/                          # ssh_connect.py (环境变量注入连接), gpu_scheduler.py, setup_pro5000_env.sh
-│   ├── generate_datasets.py             # 严格同总预算离线/扰动/特权-稀疏数据集生成
-│   ├── run_experiment.py                # 统一训练、评测、消融与审计主入口
-│   ├── run_wave3_stress_tests.py        # 500 步 / 刚性 dt / 64->128 NS2D 超分压力评测
-│   ├── run_controlgym_benchmark.py      # ControlGym allen_cahn 外部闭环控制评测
-│   ├── run_pdebench_eval.py             # PDEBench 1D Burgers HTTP-Range 零样本稀疏同化评测
-│   ├── analyze_wave3_results.py         # Wave-3 报告自动生成脚本
-│   └── run_pro5000_wave{1,2,3}.sh       # pro5000 一键波次调度脚本
+│   ├── remote/                          # ssh_connect.py (环境变量注入), gpu_scheduler.py (动态共享/独占避让), setup_pro5000_env.sh
+│   ├── generate_datasets.py             # 严格划分 train / pert / val_id（仅选模）/ test_id / test_ood
+│   ├── run_experiment.py                # 统一训练、闭环/丢包/打乱评测、filter_field_audit 与梯度审计
+│   ├── run_wave4_diagnostics.py         # D1–D6 统一深度诊断套件
+│   ├── run_wave3_stress_tests.py        # 历史 Wave-3 压力与超分评测
+│   ├── run_controlgym_benchmark.py      # ControlGym allen_cahn 外部基准（对齐 C 矩阵 + 实时训练噪声采样）
+│   ├── run_pdebench_eval.py             # PDEBench 1D Burgers 统一协议零样本评测
+│   ├── summarize_results.py             # 多波次汇总表与统计脚本
+│   └── run_pro5000_wave{1..6}.sh        # pro5000 各波次一键并行调度脚本
 └── tests/
-    └── test_local_sanity.py             # 本地零依赖单元测试（编译/调度器安全/密钥规范化）
+    ├── test_local_sanity.py             # 本地编译、SSH 密钥规范化与调度器安全单元测试
+    └── test_wave{4,5,6}_sanity.py       # Wave-4/5/6 模型 API 契约、AST 与脚本语法测试
 ```

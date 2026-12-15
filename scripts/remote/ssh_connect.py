@@ -211,6 +211,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
         "--exclude=outputs",
         "--exclude=data",
         "--exclude=external",
+        "--exclude=results",
     ]
     tar_cmd = ["tar", *excludes, "-czf", "-", "-C", str(REPO_ROOT), "."]
     tar_proc = subprocess.run(tar_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
@@ -224,7 +225,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
             args.port,
             remote_cmd,
             stdin_bytes=tar_proc.stdout,
-            timeout=120,
+            timeout=300,
         )
     sys.stdout.write(proc.stdout.decode("utf-8", errors="replace"))
     if proc.stderr:

@@ -38,6 +38,7 @@ class GradientHybridLatentMPC:
         self.action_weight = action_weight
         self.energy_limit = energy_limit
         self.energy_penalty = energy_penalty
+        self.last_barrier_trigger_rate: float = 0.0
 
     def plan_step(
         self,
@@ -47,6 +48,7 @@ class GradientHybridLatentMPC:
         objective: str = "stabilize",
         z_goal: torch.Tensor | None = None,
         field_cost_fn: Callable[[torch.Tensor], torch.Tensor] | None = None,
+        rng: torch.Generator | None = None,
     ) -> Tuple[torch.Tensor, float]:
         """Plan optimal action sequence for batch of initial states z0 [B, ...].
 
@@ -94,9 +96,15 @@ class GradientHybridLatentMPC:
         std = torch.full_like(mean, 0.6 * self.action_bound)
         z0_rep = z0.unsqueeze(1).expand(-1, self.cem_samples, *z0.shape[1:]).reshape(b * self.cem_samples, *z0.shape[1:])
 
+        gen_dev = rng.device if (rng is not None and hasattr(rng, "device")) else torch.device("cpu")
         with torch.no_grad():
             for _ in range(self.cem_iters):
-                noise = torch.randn(b, self.cem_samples, self.horizon, self.action_dim, device=device)
+                if rng is not None:
+                    noise = torch.randn(
+                        b, self.cem_samples, self.horizon, self.action_dim, generator=rng, device=gen_dev
+                    ).to(device)
+                else:
+                    noise = torch.randn(b, self.cem_samples, self.horizon, self.action_dim, device=device)
                 cand = (mean.unsqueeze(1) + std.unsqueeze(1) * noise).clamp(-self.action_bound, self.action_bound)
                 costs = eval_trajectory_cost(z0_rep, cand.view(b * self.cem_samples, self.horizon, self.action_dim))
                 costs = costs.view(b, self.cem_samples)
@@ -118,6 +126,14 @@ class GradientHybridLatentMPC:
                 with torch.no_grad():
                     a_opt.clamp_(-self.action_bound, self.action_bound)
 
+        if self.energy_limit is not None:
+            with torch.no_grad():
+                z_opt = rollout_fn(z0.detach(), a_opt.detach().clamp(-self.action_bound, self.action_bound))
+                h_opt = 0.5 * z_opt.reshape(z_opt.shape[0], self.horizon, -1).square().sum(dim=-1)
+                self.last_barrier_trigger_rate = float((h_opt > self.energy_limit).float().mean().item())
+        else:
+            self.last_barrier_trigger_rate = 0.0
+
         latency_ms = (time.perf_counter() - t0) * 1000.0
         return a_opt.detach()[:, 0], latency_ms
 
@@ -130,6 +146,7 @@ def audit_action_gradients(
     horizon: int = 1,
     objective: str = "stabilize",
     eps: float = 1e-3,
+    forcing_params: torch.Tensor | None = None,
 ) -> Dict[str, float]:
     """Compute Kong & Fresca (2611.13203) held-out action-gradient audit statistics.
 
@@ -151,8 +168,8 @@ def audit_action_gradients(
             a_p = actions + e_i
             a_m = actions - e_i
             for _ in range(horizon):
-                s_p = env.step(s_p, a_p)
-                s_m = env.step(s_m, a_m)
+                s_p = env.step(s_p, a_p, forcing_params=forcing_params)
+                s_m = env.step(s_m, a_m, forcing_params=forcing_params)
                 j_p = j_p + env.compute_step_cost(s_p, a_p, objective=objective)
                 j_m = j_m + env.compute_step_cost(s_m, a_m, objective=objective)
             hf_grads[:, i] = (j_p - j_m) / (2.0 * eps)
