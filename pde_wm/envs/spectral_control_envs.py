@@ -102,7 +102,7 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
     ) -> torch.Tensor:
         """Evaluate per-sample scalar control cost [B]."""
         act_pen = action_weight * action.square().mean(dim=-1)
-        if objective == "goal" and target_state is not None:
+        if objective in ("goal", "goal_phys") and target_state is not None:
             diff = (state - target_state).reshape(state.shape[0], -1)
             return diff.square().mean(dim=-1) + act_pen
         if objective == "target_energy":
@@ -485,6 +485,8 @@ class ControlledNS2DPhaseForced(ControlledNS2DVorticity):
             base_curl = state.new_zeros((b, self.resolution, self.resolution))
         else:
             fp = forcing_params.to(device=state.device, dtype=state.dtype)
+            if fp.ndim == 3:
+                fp = fp[:, 0]
             phi_y = fp[:, 0].view(b, 1, 1)
             phi_x = fp[:, 1].view(b, 1, 1)
             amp = fp[:, 2].view(b, 1, 1)
@@ -547,16 +549,104 @@ class ControlledNS2DPhaseJets(ControlledNS2DPhaseForced):
         self.ctrl_curls[: len(jets)].copy_(torch.stack(jets, dim=0))
 
 
+class ControlledNS2DPhaseJetsSwitch(ControlledNS2DPhaseJets):
+    """Non-stationary 2D multi-scale vortex jets with unknown mid-episode forcing switches or drift."""
+
+    def __init__(
+        self,
+        resolution: int = 64,
+        reynolds: float = 100.0,
+        dt: float = 0.01,
+        substeps: int = 5,
+        kf: int = 4,
+        action_dim: int = 8,
+    ) -> None:
+        super().__init__(
+            resolution=resolution, reynolds=reynolds, dt=dt, substeps=substeps, kf=kf, action_dim=action_dim
+        )
+        self.name = "ns2d_jets_switch"
+
+    @staticmethod
+    def sample_forcing_schedule(
+        batch_size: int,
+        horizon: int,
+        device: torch.device,
+        mode: str = "jump",
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        fp0 = ControlledNS2DPhaseJets.sample_forcing_params(batch_size, device)
+        phi_y0 = fp0[:, 0:1]
+        phi_x0 = fp0[:, 1:2]
+        amp0 = fp0[:, 2:3]
+        t_grid = torch.arange(horizon, device=device, dtype=fp0.dtype).unsqueeze(0)
+
+        if mode == "drift":
+            phi_y = torch.remainder(phi_y0 + 0.25 * t_grid, 2.0 * math.pi)
+            phi_x = torch.remainder(phi_x0 - 0.20 * t_grid, 2.0 * math.pi)
+            amp = amp0.expand(batch_size, horizon)
+            fp_seq = torch.stack([phi_y, phi_x, amp], dim=-1)
+            return fp_seq, torch.zeros(batch_size, dtype=torch.long, device=device)
+
+        if mode != "jump":
+            raise ValueError(f"Unknown forcing schedule mode={mode!r}")
+
+        low = min(6, max(1, horizon // 3))
+        high_excl = min(13, max(low + 1, horizon - 1))
+        t_switch = torch.randint(low, high_excl, (batch_size,), device=device)
+        sgn_y = torch.randint(0, 2, (batch_size, 1), device=device, dtype=fp0.dtype) * 2.0 - 1.0
+        sgn_x = torch.randint(0, 2, (batch_size, 1), device=device, dtype=fp0.dtype) * 2.0 - 1.0
+        dphi_y = sgn_y * (0.6 + 0.8 * torch.rand(batch_size, 1, device=device, dtype=fp0.dtype)) * math.pi
+        dphi_x = sgn_x * (0.6 + 0.8 * torch.rand(batch_size, 1, device=device, dtype=fp0.dtype)) * math.pi
+        amp1 = torch.rand(batch_size, 1, device=device, dtype=fp0.dtype) * 0.5 + 0.8
+
+        after = (t_grid >= t_switch.unsqueeze(1)).to(fp0.dtype)
+        phi_y = torch.remainder(phi_y0 + after * dphi_y, 2.0 * math.pi)
+        phi_x = torch.remainder(phi_x0 + after * dphi_x, 2.0 * math.pi)
+        amp = (1.0 - after) * amp0 + after * amp1
+        fp_seq = torch.stack([phi_y, phi_x, amp], dim=-1)
+        return fp_seq, t_switch
+
+
+class ControlledNS2DTurbJetsSwitch(ControlledNS2DPhaseJetsSwitch):
+    """High-Re (Re=1000, w_scale=2.0, dt=0.0025, substeps=40) turbulent vortex jets with switches/drift."""
+
+    def __init__(
+        self,
+        resolution: int = 64,
+        reynolds: float = 1000.0,
+        dt: float = 0.0025,
+        substeps: int = 40,
+        kf: int = 4,
+        action_dim: int = 8,
+    ) -> None:
+        super().__init__(
+            resolution=resolution, reynolds=reynolds, dt=dt, substeps=substeps, kf=kf, action_dim=action_dim
+        )
+        self.name = "ns2d_turb_switch"
+
+    def sample_initial_state(
+        self, batch_size: int, device: torch.device, param_scale: float = 2.0
+    ) -> torch.Tensor:
+        return super().sample_initial_state(batch_size, device, param_scale=param_scale)
+
+
 def build_env(env_name: str, **kwargs) -> BaseSpectralPDEEnv:
     key = env_name.lower()
     if key == "burgers1d":
         return ControlledBurgers1D(**kwargs)
     if key == "ks1d":
         return ControlledKuramotoSivashinsky1D(**kwargs)
+    if key == "ks1d_burnin":
+        env = ControlledKuramotoSivashinsky1D(**kwargs)
+        env.name = "ks1d_burnin"
+        return env
     if key in {"ns2d_turb", "ns2d"}:
         return ControlledNS2DVorticity(**kwargs)
     if key == "ns2d_phase":
         return ControlledNS2DPhaseForced(**kwargs)
     if key == "ns2d_jets":
         return ControlledNS2DPhaseJets(**kwargs)
+    if key == "ns2d_jets_switch":
+        return ControlledNS2DPhaseJetsSwitch(**kwargs)
+    if key == "ns2d_turb_switch":
+        return ControlledNS2DTurbJetsSwitch(**kwargs)
     raise ValueError(f"Unknown internal spectral env: {env_name}")

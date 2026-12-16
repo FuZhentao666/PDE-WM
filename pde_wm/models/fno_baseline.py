@@ -73,11 +73,13 @@ class ActionFNO(nn.Module):
         modes: int = 16,
         n_layers: int = 4,
         history_len: int = 1,
+        max_train_window: int = 20,
     ) -> None:
         super().__init__()
         self.spatial_dim = spatial_dim
         self.action_dim = action_dim
         self.history_len = int(history_len)
+        self.max_train_window = int(max_train_window)
         if self.history_len not in (1, 2):
             raise ValueError(f"Unsupported history_len={history_len}; expected 1 or 2")
         coord_dim = 2 if spatial_dim == 1 else 4
@@ -152,20 +154,37 @@ class ActionFNO(nn.Module):
 
     def compute_training_loss(self, u_seq: torch.Tensor, a_seq: torch.Tensor) -> Tuple[torch.Tensor, Dict[str, float]]:
         b, t_p1 = u_seq.shape[0], u_seq.shape[1]
+        if self.max_train_window > 0 and (t_p1 - 1) > self.max_train_window:
+            start = int(torch.randint(0, (t_p1 - 1) - self.max_train_window + 1, (1,), device=u_seq.device).item())
+            u_win = u_seq[:, start : start + self.max_train_window + 1]
+            a_win = a_seq[:, start : start + self.max_train_window]
+            u_prev_init = u_seq[:, start - 1] if start > 0 else None
+            a_prev_init = a_seq[:, start - 1] if start > 0 else None
+        else:
+            u_win = u_seq
+            a_win = a_seq
+            u_prev_init = None
+            a_prev_init = None
+
+        tw_p1 = u_win.shape[1]
         if self.history_len == 2:
-            u_prev_seq = torch.cat([u_seq[:, :1], u_seq[:, :-2]], dim=1)
-            a_prev_seq = torch.cat([torch.zeros_like(a_seq[:, :1]), a_seq[:, :-1]], dim=1)
+            if u_prev_init is None:
+                u_prev_seq = torch.cat([u_win[:, :1], u_win[:, :-2]], dim=1)
+                a_prev_seq = torch.cat([torch.zeros_like(a_win[:, :1]), a_win[:, :-1]], dim=1)
+            else:
+                u_prev_seq = torch.cat([u_prev_init.unsqueeze(1), u_win[:, :-2]], dim=1)
+                a_prev_seq = torch.cat([a_prev_init.unsqueeze(1), a_win[:, :-1]], dim=1)
             step1 = self.step_field(
-                u_seq[:, :-1].reshape(b * (t_p1 - 1), *u_seq.shape[2:]),
-                a_seq.reshape(b * (t_p1 - 1), -1),
-                u_prev=u_prev_seq.reshape(b * (t_p1 - 1), *u_seq.shape[2:]),
-                a_prev=a_prev_seq.reshape(b * (t_p1 - 1), -1),
-            ).view_as(u_seq[:, 1:])
+                u_win[:, :-1].reshape(b * (tw_p1 - 1), *u_win.shape[2:]),
+                a_win.reshape(b * (tw_p1 - 1), -1),
+                u_prev=u_prev_seq.reshape(b * (tw_p1 - 1), *u_win.shape[2:]),
+                a_prev=a_prev_seq.reshape(b * (tw_p1 - 1), -1),
+            ).view_as(u_win[:, 1:])
         else:
             step1 = self.step_field(
-                u_seq[:, :-1].reshape(b * (t_p1 - 1), *u_seq.shape[2:]),
-                a_seq.reshape(b * (t_p1 - 1), -1),
-            ).view_as(u_seq[:, 1:])
-        pred = self.rollout_field(u_seq[:, 0], a_seq)
-        loss = 0.5 * F.mse_loss(step1, u_seq[:, 1:]) + 0.5 * F.mse_loss(pred, u_seq[:, 1:])
+                u_win[:, :-1].reshape(b * (tw_p1 - 1), *u_win.shape[2:]),
+                a_win.reshape(b * (tw_p1 - 1), -1),
+            ).view_as(u_win[:, 1:])
+        pred = self.rollout_field(u_win[:, 0], a_win, u_prev=u_prev_init, a_prev=a_prev_init)
+        loss = 0.5 * F.mse_loss(step1, u_win[:, 1:]) + 0.5 * F.mse_loss(pred, u_win[:, 1:])
         return loss, {"loss": float(loss.item())}

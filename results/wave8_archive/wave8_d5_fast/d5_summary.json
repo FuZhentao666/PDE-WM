@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "env": "ks1d_burnin",
+      "method": "ph_wm_cayley",
+      "hybrid_track_cond_true_p50_ms": 57.69515968859196,
+      "hybrid_track_cond_false_p50_ms": 57.74328485131264,
+      "track_cond_off_speedup_x": 0.9991665669377037,
+      "puregrad_decode_track_cond_false_p50_ms": 258.0737257376313,
+      "puregrad_decode_track_cond_false_p95_ms": 259.68236355111003,
+      "n_iters": 200
+    },
+    {
+      "env": "ks1d_burnin",
+      "method": "ph_wm_cayley_do",
+      "hybrid_track_cond_true_p50_ms": 59.961896389722824,
+      "hybrid_track_cond_false_p50_ms": 59.86118037253618,
+      "track_cond_off_speedup_x": 1.0016824930039778,
+      "puregrad_decode_track_cond_false_p50_ms": 263.50355707108974,
+      "puregrad_decode_track_cond_false_p95_ms": 269.87439189106226,
+      "n_iters": 200
+    },
+    {
+      "env": "ns2d_jets_switch",
+      "method": "ph_wm_cayley",
+      "hybrid_track_cond_true_p50_ms": 59.801201336085796,
+      "hybrid_track_cond_false_p50_ms": 59.75877866148949,
+      "track_cond_off_speedup_x": 1.0007098986215335,
+      "puregrad_decode_track_cond_false_p50_ms": 276.5152370557189,
+      "puregrad_decode_track_cond_false_p95_ms": 278.95995965227485,
+      "n_iters": 200
+    },
+    {
+      "env": "ns2d_jets_switch",
+      "method": "ph_wm_cayley_do",
+      "hybrid_track_cond_true_p50_ms": 59.808687306940556,
+      "hybrid_track_cond_false_p50_ms": 60.06430834531784,
+      "track_cond_off_speedup_x": 0.995744210739801,
+      "puregrad_decode_track_cond_false_p50_ms": 275.9933890774846,
+      "puregrad_decode_track_cond_false_p95_ms": 278.3287500962615,
+      "n_iters": 200
+    }
+  ]
+}

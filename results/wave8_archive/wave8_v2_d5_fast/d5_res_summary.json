@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "env": "ks1d_burnin",
+      "method": "res_ph_cayley",
+      "puregrad_parseval_p50_ms": 180.02879712730646,
+      "puregrad_parseval_p95_ms": 194.46694646030664,
+      "puregrad_parseval_mean_ms": 180.8541235141456,
+      "n_iters": 200
+    },
+    {
+      "env": "ks1d_burnin",
+      "method": "res_ph_cayley_do",
+      "puregrad_parseval_p50_ms": 199.33841936290264,
+      "puregrad_parseval_p95_ms": 200.35448344424367,
+      "puregrad_parseval_mean_ms": 199.3528125062585,
+      "n_iters": 200
+    },
+    {
+      "env": "ns2d_jets_switch",
+      "method": "res_ph_cayley",
+      "puregrad_parseval_p50_ms": 192.39124283194542,
+      "puregrad_parseval_p95_ms": 193.43794025480747,
+      "puregrad_parseval_mean_ms": 192.44803163222969,
+      "n_iters": 200
+    },
+    {
+      "env": "ns2d_jets_switch",
+      "method": "res_ph_cayley_do",
+      "puregrad_parseval_p50_ms": 199.93314519524574,
+      "puregrad_parseval_p95_ms": 200.63348077237606,
+      "puregrad_parseval_mean_ms": 199.8775511328131,
+      "n_iters": 200
+    }
+  ]
+}

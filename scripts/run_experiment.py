@@ -91,6 +91,118 @@ def build_method(
         return PortHamiltonianPDEWorldModel(
             sdim, sshape, adim, obs_dim, qdim, ch, integrator="cayley", dt_default=dt, filter_mode="kalman", rank=rank, filter_v2=filter_v2, route_b_v3=route_b_v3
         ).to(device)
+    if method == "ph_wm_cayley_do":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            dynamics_structure="ph",
+            grad_isolation=True,
+            use_disturbance_port=True,
+            disturbance_dim=8,
+            delta_max=2.0,
+        ).to(device)
+    if method == "ph_wm_free_lowrank":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            dynamics_structure="free_lowrank",
+            grad_isolation=True,
+            use_disturbance_port=False,
+        ).to(device)
+    if method == "ph_wm_free_lowrank_do":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            dynamics_structure="free_lowrank",
+            grad_isolation=True,
+            use_disturbance_port=True,
+            disturbance_dim=8,
+            delta_max=2.0,
+        ).to(device)
+    if method == "ph_wm_cayley_no_iso":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            dynamics_structure="ph",
+            grad_isolation=False,
+            use_disturbance_port=False,
+        ).to(device)
+    if method == "ph_wm_free_lowrank_no_iso":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            dynamics_structure="free_lowrank",
+            grad_isolation=False,
+            use_disturbance_port=False,
+        ).to(device)
+    if method == "ph_wm_rk4_free_lowrank":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            integrator="rk4",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            dynamics_structure="free_lowrank",
+            grad_isolation=True,
+            use_disturbance_port=False,
+        ).to(device)
     if method == "ph_wm_no_fenv":
         return PortHamiltonianPDEWorldModel(
             sdim, sshape, adim, obs_dim, qdim, ch, integrator="cayley", m_env=0.0, dt_default=dt, filter_mode="kalman", rank=rank, filter_v2=filter_v2, route_b_v3=route_b_v3
@@ -114,6 +226,161 @@ def build_method(
     if method == "platent_reactive":
         return PortHamiltonianPDEWorldModel(
             sdim, sshape, adim, obs_dim, qdim, ch, integrator="unconstrained_gru", reactive_policy=True, dt_default=dt, filter_mode="kalman", rank=rank, filter_v2=filter_v2, route_b_v3=route_b_v3
+        ).to(device)
+
+    latent_res = 48 if sdim == 2 else 32
+    rank_res = 8
+    if method == "res_ph_cayley":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="ph",
+            grad_isolation=True,
+            use_disturbance_port=False,
+            pod_anchored=True,
+            track_cond=False,
+        ).to(device)
+    if method == "res_ph_cayley_do":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="ph",
+            grad_isolation=True,
+            use_disturbance_port=True,
+            disturbance_dim=8,
+            delta_max=2.0,
+            pod_anchored=True,
+            track_cond=False,
+        ).to(device)
+    if method == "res_free_lowrank":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="free_lowrank",
+            grad_isolation=True,
+            use_disturbance_port=False,
+            pod_anchored=True,
+            track_cond=False,
+        ).to(device)
+    if method == "res_free_lowrank_do":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="free_lowrank",
+            grad_isolation=True,
+            use_disturbance_port=True,
+            disturbance_dim=8,
+            delta_max=2.0,
+            pod_anchored=True,
+            track_cond=False,
+        ).to(device)
+    if method == "res_ph_no_iso":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="cayley",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="ph",
+            grad_isolation=False,
+            use_disturbance_port=False,
+            pod_anchored=True,
+            track_cond=False,
+        ).to(device)
+    if method == "res_ph_no_history":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="cayley",
+            dt_default=dt,
+            use_kalman=False,
+            filter_mode="no_history",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="ph",
+            grad_isolation=True,
+            use_disturbance_port=False,
+            pod_anchored=True,
+            track_cond=False,
+        ).to(device)
+    if method == "res_gru_rssm":
+        return PortHamiltonianPDEWorldModel(
+            sdim,
+            sshape,
+            adim,
+            obs_dim,
+            qdim,
+            ch,
+            latent_dim=latent_res,
+            integrator="unconstrained_gru",
+            dt_default=dt,
+            filter_mode="kalman",
+            rank=rank_res,
+            filter_v2=True,
+            route_b_v3=True,
+            dynamics_structure="ph",
+            grad_isolation=True,
+            use_disturbance_port=False,
+            pod_anchored=True,
+            track_cond=False,
         ).to(device)
 
     if method == "fno_mpc":
@@ -201,22 +468,46 @@ def evaluate_closed_loop_control(
     cem_seed: int = 0,
     sensor_idx: torch.Tensor | None = None,
     collect_trajs: bool = False,
+    planner_cost: str = "decode",
+    mpc_mode: str = "grad",
+    plan_horizon: int = 6,
 ) -> Dict[str, object]:
     """Run closed-loop control evaluation and compare paired gain against uncontrolled rollout."""
     b = init_states.shape[0]
     device = init_states.device
     fp_dev = forcing_params[:b].to(device) if forcing_params is not None else None
-    mpc = GradientHybridLatentMPC(
-        action_dim=env.action_dim,
-        horizon=6,
-        cem_samples=48,
-        cem_iters=2,
-        cem_elites=8,
-        grad_steps=4,
-        grad_lr=0.06,
-        action_bound=1.2,
-        energy_limit=energy_limit,
-    )
+
+    def _fp_at(k: int) -> torch.Tensor | None:
+        if fp_dev is None:
+            return None
+        if fp_dev.ndim == 3:
+            return fp_dev[:, min(k, fp_dev.shape[1] - 1)]
+        return fp_dev
+
+    if mpc_mode == "grad":
+        mpc = GradientHybridLatentMPC(
+            action_dim=env.action_dim,
+            horizon=int(plan_horizon),
+            cem_samples=0,
+            cem_iters=0,
+            cem_elites=1,
+            grad_steps=20,
+            grad_lr=0.15,
+            action_bound=1.2,
+            energy_limit=energy_limit,
+        )
+    else:
+        mpc = GradientHybridLatentMPC(
+            action_dim=env.action_dim,
+            horizon=int(plan_horizon),
+            cem_samples=48,
+            cem_iters=2,
+            cem_elites=8,
+            grad_steps=4,
+            grad_lr=0.06,
+            action_bound=1.2,
+            energy_limit=energy_limit,
+        )
     cem_rng = torch.Generator(device=device)
     cem_rng.manual_seed(int(cem_seed))
     shuf_rng = torch.Generator(device="cpu")
@@ -243,8 +534,8 @@ def evaluate_closed_loop_control(
     j_unc = torch.zeros(b, device=device)
     zero_a = torch.zeros(b, env.action_dim, device=device)
     with torch.no_grad():
-        for _ in range(horizon):
-            u_unc = env.step(u_unc, zero_a, param_override=param_override, forcing_params=fp_dev)
+        for k_step in range(horizon):
+            u_unc = env.step(u_unc, zero_a, param_override=param_override, forcing_params=_fp_at(k_step))
             j_unc = j_unc + env.compute_step_cost(
                 u_unc, zero_a, objective=objective, target_state=target_states
             )
@@ -254,8 +545,8 @@ def evaluate_closed_loop_control(
     j_ctrl = torch.zeros(b, device=device)
     latencies = []
     barrier_rates = []
-    collect_steps = {max(0, horizon // 4), max(0, horizon // 2), max(0, (3 * horizon) // 4)}
-    collected_states, collected_actions, collected_mus, collected_fps = [], [], [], []
+    collect_steps = sorted({0, max(1, horizon // 4), max(1, horizon // 2), max(1, (3 * horizon) // 4), max(0, horizon - 1)})
+    collected_states, collected_actions, collected_mus, collected_ws, collected_fps, collected_steps = [], [], [], [], [], []
 
     is_route_a = isinstance(model, ActPDEJEPA)
     is_route_b = isinstance(model, PortHamiltonianPDEWorldModel)
@@ -270,9 +561,74 @@ def evaluate_closed_loop_control(
             else:
                 z_goal = target_states
 
+    goal_field_cost_fn = None
+    if objective == "goal_phys" and target_states is not None:
+        tgt_flat = target_states.reshape(b, 1, -1)
+        if is_route_b:
+            def _b_goal_phys_cost(z_traj: torch.Tensor) -> torch.Tensor:
+                n_tot, h_len = z_traj.shape[0], z_traj.shape[1]
+                t_exp = tgt_flat
+                if t_exp.shape[0] != n_tot:
+                    rep = n_tot // t_exp.shape[0]
+                    t_exp = t_exp.unsqueeze(1).expand(-1, rep, -1, -1).reshape(n_tot, 1, -1)
+                chunk_n = max(1, 512 // max(1, h_len))
+                if n_tot <= chunk_n:
+                    u_dec = model.decode(z_traj.reshape(n_tot * h_len, -1)).reshape(n_tot, h_len, -1)
+                    return (u_dec - t_exp).square().mean(dim=(-2, -1))
+                mse_chunks = []
+                for i0 in range(0, n_tot, chunk_n):
+                    i1 = min(n_tot, i0 + chunk_n)
+                    zc = z_traj[i0:i1]
+                    u_dec = model.decode(zc.reshape((i1 - i0) * h_len, -1)).reshape(i1 - i0, h_len, -1)
+                    mse_chunks.append((u_dec - t_exp[i0:i1]).square().mean(dim=(-2, -1)))
+                return torch.cat(mse_chunks, dim=0)
+            goal_field_cost_fn = _b_goal_phys_cost
+        elif not is_route_a:
+            def _fno_goal_phys_cost(u_traj: torch.Tensor) -> torch.Tensor:
+                n_tot, h_len = u_traj.shape[0], u_traj.shape[1]
+                u_flat = u_traj.reshape(n_tot, h_len, -1)
+                t_exp = tgt_flat
+                if t_exp.shape[0] != n_tot:
+                    rep = n_tot // t_exp.shape[0]
+                    t_exp = t_exp.unsqueeze(1).expand(-1, rep, -1, -1).reshape(n_tot, 1, -1)
+                return (u_flat - t_exp).square().mean(dim=(-2, -1))
+            goal_field_cost_fn = _fno_goal_phys_cost
+    elif is_route_b and planner_cost == "decode" and objective in ("stabilize", "target_energy"):
+        energy_scale = 0.5 if int(getattr(env, "spatial_dim", 1)) == 2 else 1.0
+
+        def _b_decode_energy_cost(z_traj: torch.Tensor) -> torch.Tensor:
+            if getattr(model, "pod_anchored", False) and getattr(model, "decoder", None) is None:
+                e_step = energy_scale * z_traj.square().sum(dim=-1)
+                if objective == "target_energy":
+                    return (e_step - 0.25).square().mean(dim=-1)
+                return e_step.mean(dim=-1)
+            n_tot, h_len = z_traj.shape[0], z_traj.shape[1]
+            chunk_n = max(1, 512 // max(1, h_len))
+            if n_tot <= chunk_n:
+                u_dec = model.decode(z_traj.reshape(n_tot * h_len, -1)).reshape(n_tot, h_len, -1)
+                e_step = energy_scale * u_dec.square().mean(dim=-1)
+                if objective == "target_energy":
+                    return (e_step - 0.25).square().mean(dim=-1)
+                return e_step.mean(dim=-1)
+            cost_chunks = []
+            for i0 in range(0, n_tot, chunk_n):
+                i1 = min(n_tot, i0 + chunk_n)
+                zc = z_traj[i0:i1]
+                u_dec = model.decode(zc.reshape((i1 - i0) * h_len, -1)).reshape(i1 - i0, h_len, -1)
+                e_step = energy_scale * u_dec.square().mean(dim=-1)
+                if objective == "target_energy":
+                    cost_chunks.append((e_step - 0.25).square().mean(dim=-1))
+                else:
+                    cost_chunks.append(e_step.mean(dim=-1))
+            return torch.cat(cost_chunks, dim=0)
+
+        goal_field_cost_fn = _b_decode_energy_cost
+
     history_y = []
     history_m = []
     history_a = []
+    w_b = None
+    state_b = None
     if is_route_b:
         y0, m0 = env.observe_sparse(
             u_ctrl,
@@ -282,7 +638,7 @@ def evaluate_closed_loop_control(
             noise_override=_noise_at(0),
         )
         with torch.no_grad():
-            mu_b, logvar_b = model.belief_filter.init_belief(y0, m0)
+            mu_b, state_b, w_b = model.belief_init_online(y0, m0)
         if shuffle_history:
             history_y.append(y0)
             history_m.append(m0)
@@ -290,6 +646,7 @@ def evaluate_closed_loop_control(
     prev_act = torch.zeros(b, env.action_dim, device=device)
     u_prev_in = None
     a_prev_in = None
+    warm_seq: torch.Tensor | None = None
     for step_idx in range(horizon):
         if is_route_a:
             if sensor_dropout_prob > 0 or eval_drop50_mask is not None or sensor_idx is not None:
@@ -305,14 +662,17 @@ def evaluate_closed_loop_control(
                 u_in = u_ctrl
             with torch.no_grad():
                 z0, _, _ = model.encode(u_in)
-            act, ms = mpc.plan_step(
+            act, ms, a_opt_seq = mpc.plan_step(
                 z0,
                 rollout_fn=model.rollout_latent,
                 readout_fn=model.predict_observables,
                 objective=objective,
                 z_goal=z_goal,
                 rng=cem_rng,
+                return_seq=True,
+                warm_start=warm_seq,
             )
+            warm_seq = torch.cat([a_opt_seq[:, 1:], a_opt_seq.new_zeros((b, 1, env.action_dim))], dim=1)
         elif is_route_b:
             if step_idx > 0:
                 yk, mk = env.observe_sparse(
@@ -329,20 +689,26 @@ def evaluate_closed_loop_control(
                     y_hist = torch.stack(history_y, dim=1)
                     m_hist = torch.stack(history_m, dim=1)
                     a_hist = torch.stack(history_a, dim=1)
-                    perm = torch.randperm(y_hist.shape[1], generator=shuf_rng)
+                    n_past = y_hist.shape[1] - 1
+                    perm_past = torch.randperm(n_past, generator=shuf_rng)
+                    y_shuf = torch.cat([y_hist[:, perm_past], y_hist[:, -1:]], dim=1)
+                    m_shuf = torch.cat([m_hist[:, perm_past], m_hist[:, -1:]], dim=1)
+                    a_shuf = a_hist[:, perm_past]
                     with torch.no_grad():
-                        mu_shuf, _ = model.filter_sparse_sequence(y_hist[:, perm], m_hist[:, perm], a_hist)
-                        mu_b = mu_shuf[:, -1]
+                        if getattr(model, "use_disturbance_port", False):
+                            mu_shuf, _, w_shuf = model.filter_sparse_sequence(
+                                y_shuf, m_shuf, a_shuf, return_disturbance=True
+                            )
+                            mu_b = mu_shuf[:, -1]
+                            w_b = w_shuf[:, -1]
+                        else:
+                            mu_shuf, _ = model.filter_sparse_sequence(y_shuf, m_shuf, a_shuf)
+                            mu_b = mu_shuf[:, -1]
                 else:
                     with torch.no_grad():
-                        mu_prior, _ = model.dynamics.forward_step(mu_b, prev_act)
-                        y_prior_hat = (
-                            model.obs_pred_head(mu_prior)
-                            if getattr(model, "obs_pred_head", None) is not None
-                            else None
-                        )
-                        mu_b, logvar_b = model.belief_filter.assimilate_step(
-                            mu_prior, logvar_b, prev_act, yk, mk, y_prior_hat=y_prior_hat
+                        # Online belief_step_online computes prior observation y_prior_hat and assimilates (yk, mk)
+                        mu_b, state_b, w_b = model.belief_step_online(
+                            mu_b, state_b, prev_act, yk, mk, w_prev=w_b
                         )
             if method == "platent_reactive" and model.reactive_policy is not None:
                 t0 = time.perf_counter()
@@ -351,14 +717,23 @@ def evaluate_closed_loop_control(
                 ms = (time.perf_counter() - t0) * 1000.0
                 mpc.last_barrier_trigger_rate = 0.0
             else:
-                act, ms = mpc.plan_step(
+                if getattr(model, "use_disturbance_port", False) and w_b is not None:
+                    w_fixed = w_b.detach()
+                    rollout_fn_b = lambda z_in, a_in, _w=w_fixed: model.rollout_latent(z_in, a_in, w_dist=_w)
+                else:
+                    rollout_fn_b = model.rollout_latent
+                act, ms, a_opt_seq = mpc.plan_step(
                     mu_b,
-                    rollout_fn=model.rollout_latent,
+                    rollout_fn=rollout_fn_b,
                     readout_fn=model.predict_observables,
+                    field_cost_fn=goal_field_cost_fn,
                     objective=objective,
                     z_goal=z_goal,
                     rng=cem_rng,
+                    return_seq=True,
+                    warm_start=warm_seq,
                 )
+                warm_seq = torch.cat([a_opt_seq[:, 1:], a_opt_seq.new_zeros((b, 1, env.action_dim))], dim=1)
             prev_act = act
         else:
             if sensor_dropout_prob > 0 or eval_drop50_mask is not None or sensor_idx is not None:
@@ -372,7 +747,9 @@ def evaluate_closed_loop_control(
                 u_in = _reconstruct_grid_from_sparse(u_ctrl, yk, mk, sensor_idx=sensor_idx)
             else:
                 u_in = u_ctrl
-            if objective == "target_energy":
+            if goal_field_cost_fn is not None:
+                fno_cost_fn = goal_field_cost_fn
+            elif objective == "target_energy":
                 fno_cost_fn = lambda traj: (
                     env.compute_functionals(traj.reshape(-1, *traj.shape[2:]))[:, 0].view(traj.shape[0], traj.shape[1]) - 0.25
                 ).square().mean(dim=-1)
@@ -404,29 +781,36 @@ def evaluate_closed_loop_control(
             else:
                 fno_rollout_fn = model.rollout_field
 
-            act, ms = mpc.plan_step(
+            act, ms, a_opt_seq = mpc.plan_step(
                 u_in,
                 rollout_fn=fno_rollout_fn,
                 field_cost_fn=fno_cost_fn,
                 objective=objective,
                 z_goal=z_goal,
                 rng=cem_rng,
+                return_seq=True,
+                warm_start=warm_seq,
             )
+            warm_seq = torch.cat([a_opt_seq[:, 1:], a_opt_seq.new_zeros((b, 1, env.action_dim))], dim=1)
             u_prev_in = u_in.detach().clone()
             a_prev_in = act.detach().clone()
 
         if collect_trajs and step_idx in collect_steps:
             collected_states.append(u_ctrl.detach().clone())
             collected_actions.append(act.detach().clone())
+            collected_steps.append(torch.full((b,), int(step_idx), dtype=torch.long))
             if is_route_b:
                 collected_mus.append(mu_b.detach().clone())
-            if fp_dev is not None:
-                collected_fps.append(fp_dev.detach().clone())
+                if w_b is not None:
+                    collected_ws.append(w_b.detach().clone())
+            fp_cur = _fp_at(step_idx)
+            if fp_cur is not None:
+                collected_fps.append(fp_cur.detach().clone())
 
         latencies.append(ms)
         barrier_rates.append(float(getattr(mpc, "last_barrier_trigger_rate", 0.0)))
         with torch.no_grad():
-            u_ctrl = env.step(u_ctrl, act, param_override=param_override, forcing_params=fp_dev)
+            u_ctrl = env.step(u_ctrl, act, param_override=param_override, forcing_params=_fp_at(step_idx))
             j_ctrl = j_ctrl + env.compute_step_cost(
                 u_ctrl, act, objective=objective, target_state=target_states
             )
@@ -438,15 +822,20 @@ def evaluate_closed_loop_control(
         | (~torch.isfinite(j_ctrl))
         | (final_e > 100.0 * init_e.clamp(min=1.0))
     )
-    per_traj_gain = (j_unc - j_ctrl) / j_unc.clamp(min=1e-6) * 100.0
+    delta_j = j_unc - j_ctrl
+    per_traj_gain = delta_j / j_unc.clamp(min=1e-6) * 100.0
     q25, q75 = torch.quantile(per_traj_gain.float(), torch.tensor([0.25, 0.75], device=device))
+    k_worst = max(1, int(math.ceil(0.1 * b)))
+    worst_10_gain = per_traj_gain.sort().values[:k_worst].mean()
 
     result: Dict[str, object] = {
         "j_uncontrolled": float(j_unc.mean().item()),
         "j_controlled": float(j_ctrl.mean().item()),
+        "delta_j_abs": float(delta_j.mean().item()),
         "paired_gain_pct": float(per_traj_gain.mean().item()),
         "aggregate_gain_pct": float(((j_unc.mean() - j_ctrl.mean()) / j_unc.mean().clamp(min=1e-6) * 100.0).item()),
         "median_gain_pct": float(per_traj_gain.median().item()),
+        "worst_10pct_gain_pct": float(worst_10_gain.item()),
         "gain_std_across_trajs": float(per_traj_gain.std(unbiased=True).item()) if b > 1 else 0.0,
         "gain_iqr_across_trajs": float((q75 - q25).item()),
         "failure_rate": float(diverged.float().mean().item()),
@@ -463,7 +852,9 @@ def evaluate_closed_loop_control(
             "states": torch.cat(collected_states, dim=0),
             "actions": torch.cat(collected_actions, dim=0),
             "mus": torch.cat(collected_mus, dim=0) if collected_mus else None,
+            "ws": torch.cat(collected_ws, dim=0) if collected_ws else None,
             "forcing_params": torch.cat(collected_fps, dim=0) if collected_fps else None,
+            "steps": torch.cat(collected_steps, dim=0) if collected_steps else None,
         }
     return result
 
@@ -488,7 +879,8 @@ def evaluate_passive_long_rollout(
     u_true = [init_states]
     u = init_states.clone()
     for k in range(steps):
-        u = env.step(u, zero_a[:, k], forcing_params=fp_dev)
+        fp_k = fp_dev[:, min(k, fp_dev.shape[1] - 1)] if (fp_dev is not None and fp_dev.ndim == 3) else fp_dev
+        u = env.step(u, zero_a[:, k], forcing_params=fp_k)
         u_true.append(u)
     u_true_seq = torch.stack(u_true[1:], dim=1)  # [B, steps, ...]
 
@@ -553,8 +945,11 @@ def evaluate_filter_field_audit(
     num_sensors: int = 8,
     noise_std: float = 0.02,
     forcing_params: torch.Tensor | None = None,
+    eval_noise: torch.Tensor | None = None,
+    eval_drop50_mask: torch.Tensor | None = None,
+    eval_block_drop_mask: torch.Tensor | None = None,
 ) -> Dict[str, float]:
-    """Compare Route B pre-update prior (mu_prior) vs post-update (mu_post) decoded field Rel-L2."""
+    """Compare Route B pre-update prior vs post-update vs causally past-shuffled posterior."""
     b = init_states.shape[0]
     device = init_states.device
     fp_dev = forcing_params[:b].to(device) if forcing_params is not None else None
@@ -563,24 +958,50 @@ def evaluate_filter_field_audit(
     u_true = [init_states]
     u = init_states.clone()
     for k in range(steps):
-        u = env.step(u, zero_a[:, k], forcing_params=fp_dev)
+        fp_k = fp_dev[:, min(k, fp_dev.shape[1] - 1)] if (fp_dev is not None and fp_dev.ndim == 3) else fp_dev
+        u = env.step(u, zero_a[:, k], forcing_params=fp_k)
         u_true.append(u)
     u_true_seq = torch.stack(u_true[1:], dim=1)  # [B, steps, ...]
     true_flat = u_true_seq.reshape(b, steps, -1)
     true_norm = true_flat.norm(dim=-1).clamp(min=1e-6)
 
-    y_clean, m_clean, y_drop, m_drop = [], [], [], []
+    y_clean, m_clean, y_drop, m_drop, y_blk, m_blk = [], [], [], [], [], []
     rng = torch.Generator(device=device)
     rng.manual_seed(2027)
     for k in range(steps + 1):
         st = init_states if k == 0 else u_true_seq[:, k - 1]
-        yc, mc = env.observe_sparse(st, num_sensors=num_sensors, noise_std=noise_std)
-        dm = (torch.rand(mc.shape, device=device, generator=rng) > 0.5).float()
-        yd, md = env.observe_sparse(st, num_sensors=num_sensors, noise_std=noise_std, dropout_mask=dm)
+        n_k = (
+            eval_noise[:b, min(k, eval_noise.shape[1] - 1)].to(device)
+            if (eval_noise is not None and eval_noise.ndim == 3)
+            else (eval_noise[:b].to(device) if eval_noise is not None else None)
+        )
+        yc, mc = env.observe_sparse(st, num_sensors=num_sensors, noise_std=noise_std, noise_override=n_k)
+        if eval_drop50_mask is not None:
+            dm = (
+                eval_drop50_mask[:b, min(k, eval_drop50_mask.shape[1] - 1)].to(device)
+                if eval_drop50_mask.ndim == 3
+                else eval_drop50_mask[:b].to(device)
+            )
+        else:
+            dm = (torch.rand(mc.shape, device=device, generator=rng) > 0.5).float()
+        yd, md = env.observe_sparse(
+            st, num_sensors=num_sensors, noise_std=noise_std, dropout_mask=dm, noise_override=n_k
+        )
         y_clean.append(yc)
         m_clean.append(mc)
         y_drop.append(yd)
         m_drop.append(md)
+        if eval_block_drop_mask is not None:
+            bm = (
+                eval_block_drop_mask[:b, min(k, eval_block_drop_mask.shape[1] - 1)].to(device)
+                if eval_block_drop_mask.ndim == 3
+                else eval_block_drop_mask[:b].to(device)
+            )
+            yb, mb = env.observe_sparse(
+                st, num_sensors=num_sensors, noise_std=noise_std, dropout_mask=bm, noise_override=n_k
+            )
+            y_blk.append(yb)
+            m_blk.append(mb)
 
     y_c = torch.stack(y_clean, dim=1)
     m_c = torch.stack(m_clean, dim=1)
@@ -591,21 +1012,41 @@ def evaluate_filter_field_audit(
         u_rec = model.decode(z_sub.reshape(b * steps, -1)).reshape(b, steps, -1)
         return float(((u_rec - true_flat).norm(dim=-1) / true_norm).mean().item())
 
+    def _causal_past_shuffled_post(y_s: torch.Tensor, m_s: torch.Tensor) -> torch.Tensor:
+        shuf_gen = torch.Generator(device="cpu")
+        shuf_gen.manual_seed(77)
+        posts = []
+        for k in range(1, steps + 1):
+            perm_past = torch.randperm(k, generator=shuf_gen)
+            y_in = torch.cat([y_s[:, perm_past], y_s[:, k : k + 1]], dim=1)
+            m_in = torch.cat([m_s[:, perm_past], m_s[:, k : k + 1]], dim=1)
+            a_in = zero_a[:, perm_past]
+            mu_s, _ = model.filter_sparse_sequence(y_in, m_in, a_in)
+            posts.append(mu_s[:, -1])
+        return torch.stack(posts, dim=1)
+
     post_c, _, prior_c = model.filter_sparse_sequence(y_c, m_c, zero_a, return_priors=True)
     post_d, _, prior_d = model.filter_sparse_sequence(y_d, m_d, zero_a, return_priors=True)
+    post_shuf_c = _causal_past_shuffled_post(y_c, m_c)
+    post_shuf_d = _causal_past_shuffled_post(y_d, m_d)
 
-    perm = torch.randperm(steps + 1, generator=torch.Generator(device="cpu").manual_seed(77))
-    post_shuf_c, _ = model.filter_sparse_sequence(y_c[:, perm], m_c[:, perm], zero_a)
-    post_shuf_d, _ = model.filter_sparse_sequence(y_d[:, perm], m_d[:, perm], zero_a)
-
-    return {
+    out: Dict[str, float] = {
         "clean_prior_rel_l2": _rel_l2(prior_c[:, 1:]),
         "clean_post_rel_l2": _rel_l2(post_c[:, 1:]),
-        "clean_shuffled_rel_l2": _rel_l2(post_shuf_c[:, 1:]),
+        "clean_shuffled_rel_l2": _rel_l2(post_shuf_c),
         "drop50_prior_rel_l2": _rel_l2(prior_d[:, 1:]),
         "drop50_post_rel_l2": _rel_l2(post_d[:, 1:]),
-        "drop50_shuffled_rel_l2": _rel_l2(post_shuf_d[:, 1:]),
+        "drop50_shuffled_rel_l2": _rel_l2(post_shuf_d),
     }
+    if y_blk:
+        y_b = torch.stack(y_blk, dim=1)
+        m_b = torch.stack(m_blk, dim=1)
+        post_blk, _, prior_blk = model.filter_sparse_sequence(y_b, m_b, zero_a, return_priors=True)
+        post_shuf_blk = _causal_past_shuffled_post(y_b, m_b)
+        out["block_prior_rel_l2"] = _rel_l2(prior_blk[:, 1:])
+        out["block_post_rel_l2"] = _rel_l2(post_blk[:, 1:])
+        out["block_shuffled_rel_l2"] = _rel_l2(post_shuf_blk)
+    return out
 
 
 def measure_batch1_latency(
@@ -618,27 +1059,56 @@ def measure_batch1_latency(
     energy_limit: float | None = None,
     n_warmup: int = 3,
     n_iters: int = 20,
+    planner_cost: str = "decode",
+    mpc_mode: str = "grad",
+    plan_horizon: int = 6,
 ) -> Dict[str, float]:
     """Measure synchronized batch=1 planning latency (p50 and p95 in milliseconds)."""
     device = sample_state.device
     s1 = sample_state[:1]
-    mpc = GradientHybridLatentMPC(
-        action_dim=env.action_dim,
-        horizon=6,
-        cem_samples=48,
-        cem_iters=2,
-        cem_elites=8,
-        grad_steps=4,
-        grad_lr=0.06,
-        action_bound=1.2,
-        energy_limit=energy_limit,
-    )
+    if mpc_mode == "grad":
+        mpc = GradientHybridLatentMPC(
+            action_dim=env.action_dim,
+            horizon=int(plan_horizon),
+            cem_samples=0,
+            cem_iters=0,
+            cem_elites=1,
+            grad_steps=20,
+            grad_lr=0.15,
+            action_bound=1.2,
+            energy_limit=energy_limit,
+        )
+    else:
+        mpc = GradientHybridLatentMPC(
+            action_dim=env.action_dim,
+            horizon=int(plan_horizon),
+            cem_samples=48,
+            cem_iters=2,
+            cem_elites=8,
+            grad_steps=4,
+            grad_lr=0.06,
+            action_bound=1.2,
+            energy_limit=energy_limit,
+        )
     is_route_a = isinstance(model, ActPDEJEPA)
     is_route_b = isinstance(model, PortHamiltonianPDEWorldModel)
+    w0 = None
+    b_decode_cost_fn = None
     if is_route_b:
         y0, m0 = env.observe_sparse(s1, num_sensors=num_sensors, noise_std=noise_std)
         with torch.no_grad():
-            z0, _ = model.belief_filter.init_belief(y0, m0)
+            z0, _, w0 = model.belief_init_online(y0, m0)
+        if planner_cost == "decode":
+            energy_scale = 0.5 if int(getattr(env, "spatial_dim", 1)) == 2 else 1.0
+
+            def _b_decode_cost(z_traj: torch.Tensor) -> torch.Tensor:
+                if getattr(model, "pod_anchored", False) and getattr(model, "decoder", None) is None:
+                    return (energy_scale * z_traj.square().sum(dim=-1)).mean(dim=-1)
+                n_tot, h_len = z_traj.shape[0], z_traj.shape[1]
+                u_dec = model.decode(z_traj.reshape(n_tot * h_len, -1)).reshape(n_tot, h_len, -1)
+                return (energy_scale * u_dec.square().mean(dim=-1)).mean(dim=-1)
+
+            b_decode_cost_fn = _b_decode_cost
     elif is_route_a:
         with torch.no_grad():
             z0, _, _ = model.encode(s1)
@@ -655,7 +1125,16 @@ def measure_batch1_latency(
         if is_route_b and method == "platent_reactive" and model.reactive_policy is not None:
             with torch.no_grad():
                 _ = model.reactive_policy(z0) * 1.2
-        elif is_route_a or is_route_b:
+        elif is_route_b:
+            rfn = (lambda z_in, a_in: model.rollout_latent(z_in, a_in, w_dist=w0)) if w0 is not None else model.rollout_latent
+            _, _ = mpc.plan_step(
+                z0,
+                rollout_fn=rfn,
+                readout_fn=model.predict_observables,
+                field_cost_fn=b_decode_cost_fn,
+                objective="stabilize",
+            )
+        elif is_route_a:
             _, _ = mpc.plan_step(z0, rollout_fn=model.rollout_latent, readout_fn=model.predict_observables, objective="stabilize")
         else:
             _, _ = mpc.plan_step(s1, rollout_fn=model.rollout_field, field_cost_fn=fno_cost_fn, objective="stabilize")
@@ -674,31 +1153,64 @@ def measure_batch1_latency(
     }
 
 
-def _make_horizon_cost_fn(env, model, horizon: int, latent_override: torch.Tensor | None = None):
+def _make_horizon_cost_fn(
+    env,
+    model,
+    horizon: int,
+    latent_override: torch.Tensor | None = None,
+    w_dist_override: torch.Tensor | None = None,
+    include_action_penalty: bool = True,
+    planner_cost: str = "decode",
+):
+    aw = 0.01 if include_action_penalty else 0.0
+    energy_scale = 0.5 if int(getattr(env, "spatial_dim", 1)) == 2 else 1.0
+
     def _cost(s: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
+        is_seq = a.ndim == 3
+        h_eff = a.shape[1] if is_seq else horizon
         cost = torch.zeros(s.shape[0], device=s.device)
         if isinstance(model, ActPDEJEPA):
             z, _, _ = model.encode(s)
-            for _ in range(horizon):
-                z = model.predictor.forward_step(z, a)
-                cost = cost + model.predict_observables(z)[:, 0] + 0.01 * a.square().mean(dim=-1)
+            for k in range(h_eff):
+                ak = a[:, k] if is_seq else a
+                z = model.predictor.forward_step(z, ak)
+                cost = cost + model.predict_observables(z)[:, 0] + aw * ak.square().mean(dim=-1)
             return cost
         if isinstance(model, PortHamiltonianPDEWorldModel):
             z = latent_override if latent_override is not None else model.encode_privileged(s)
-            for _ in range(horizon):
-                z, _ = model.dynamics.forward_step(z, a)
-                cost = cost + model.predict_observables(z)[:, 0] + 0.01 * a.square().mean(dim=-1)
+            w_lat0 = (
+                model.belief_filter.project_disturbance(w_dist_override)
+                if (w_dist_override is not None and getattr(model, "use_disturbance_port", False))
+                else None
+            )
+            use_parseval = bool(
+                planner_cost == "decode"
+                and getattr(model, "pod_anchored", False)
+                and getattr(model, "decoder", None) is None
+            )
+            for k in range(h_eff):
+                ak = a[:, k] if is_seq else a
+                wk = ((0.98 ** k) * w_lat0) if w_lat0 is not None else None
+                z, _ = model.dynamics.forward_step(z, ak, w_dist=wk)
+                if use_parseval:
+                    q0_k = energy_scale * z.square().sum(dim=-1)
+                elif planner_cost == "decode":
+                    q0_k = energy_scale * model.decode(z).reshape(s.shape[0], -1).square().mean(dim=-1)
+                else:
+                    q0_k = model.predict_observables(z)[:, 0]
+                cost = cost + q0_k + aw * ak.square().mean(dim=-1)
             return cost
         cur = s
         u_p = s
-        a_p = torch.zeros_like(a)
+        a_p = torch.zeros(s.shape[0], a.shape[-1], device=s.device, dtype=a.dtype)
         use_hist = getattr(model, "history_len", 1) == 2
-        for _ in range(horizon):
-            nxt = model.step_field(cur, a, u_prev=u_p, a_prev=a_p) if use_hist else model.step_field(cur, a)
+        for k in range(h_eff):
+            ak = a[:, k] if is_seq else a
+            nxt = model.step_field(cur, ak, u_prev=u_p, a_prev=a_p) if use_hist else model.step_field(cur, ak)
             u_p = cur
-            a_p = a
+            a_p = ak
             cur = nxt
-            cost = cost + env.compute_functionals(cur)[:, 0] + 0.01 * a.square().mean(dim=-1)
+            cost = cost + env.compute_functionals(cur)[:, 0] + aw * ak.square().mean(dim=-1)
         return cost
 
     return _cost
@@ -719,6 +1231,12 @@ def main() -> int:
             "lewm_pde",
             "pdejepa_act",
             "ph_wm_cayley",
+            "ph_wm_cayley_do",
+            "ph_wm_free_lowrank",
+            "ph_wm_free_lowrank_do",
+            "ph_wm_cayley_no_iso",
+            "ph_wm_free_lowrank_no_iso",
+            "ph_wm_rk4_free_lowrank",
             "ph_wm_no_fenv",
             "ph_wm_no_barrier",
             "ph_wm_no_kalman",
@@ -727,6 +1245,13 @@ def main() -> int:
             "ph_dreamer_rk4",
             "unconstrained_rssm",
             "platent_reactive",
+            "res_ph_cayley",
+            "res_ph_cayley_do",
+            "res_free_lowrank",
+            "res_free_lowrank_do",
+            "res_ph_no_iso",
+            "res_ph_no_history",
+            "res_gru_rssm",
             "fno_mpc",
             "fno_hist_mpc",
         ],
@@ -738,8 +1263,12 @@ def main() -> int:
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--dt", type=float, default=0.2)
     parser.add_argument("--precision", default="bf16", choices=["bf16", "fp16", "fp32"])
+    parser.add_argument("--use-barrier", action="store_true", help="Enable MPC energy safety barrier (default OFF in Wave-7).")
     parser.add_argument("--pdebench-h5", type=Path, default=None, help="Optional PDEBench 2D HDF5 for passive audit.")
     parser.add_argument("--no-best-ckpt", action="store_true", help="Disable best validation checkpoint restoration.")
+    parser.add_argument("--planner-cost", default="decode", choices=["decode", "readout"])
+    parser.add_argument("--mpc-mode", default="grad", choices=["grad", "hybrid"])
+    parser.add_argument("--plan-horizon", type=int, default=6)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
@@ -751,7 +1280,11 @@ def main() -> int:
     data = torch.load(args.dataset, map_location="cpu", weights_only=False)
     meta = data["meta"]
     env_name = meta["env"]
-    env_kwargs = {"resolution": meta["spatial_shape"][0]} if env_name in ("ns2d_turb", "ns2d_phase", "ns2d_jets") else {}
+    env_kwargs = (
+        {"resolution": meta["spatial_shape"][0]}
+        if env_name in ("ns2d_turb", "ns2d_phase", "ns2d_jets", "ns2d_jets_switch", "ns2d_turb_switch")
+        else {}
+    )
     env = build_env(env_name, **env_kwargs).to(device)
 
     model = build_method(args.method, meta, device, dt=args.dt)
@@ -771,6 +1304,17 @@ def main() -> int:
         optimizer = torch.optim.AdamW(wm_params, lr=args.lr, weight_decay=1e-4)
         policy_optimizer = torch.optim.AdamW(pol_params, lr=args.lr, weight_decay=1e-4)
         policy_scheduler = torch.optim.lr_scheduler.LambdaLR(policy_optimizer, lr_lambda=_lr_lambda)
+    elif isinstance(model, PortHamiltonianPDEWorldModel) and getattr(model, "pod_anchored", False):
+        gal_params = [p for n, p in model.named_parameters() if n.startswith("dynamics.gal_") and p.requires_grad]
+        other_params = [
+            p for n, p in model.named_parameters() if (not n.startswith("dynamics.gal_")) and p.requires_grad
+        ]
+        param_groups = []
+        if gal_params:
+            param_groups.append({"params": gal_params, "lr": 3.0 * args.lr, "weight_decay": 1e-2})
+        if other_params:
+            param_groups.append({"params": other_params, "lr": args.lr, "weight_decay": 1e-2})
+        optimizer = torch.optim.AdamW(param_groups)
     else:
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=_lr_lambda)
@@ -778,6 +1322,15 @@ def main() -> int:
     use_95_split = args.method in ("act_jepa", "act_jepa_endpoints_only", "act_jepa_no_idm", "act_jepa_no_bands")
     train_split = data["train_95"] if use_95_split else data["train_100"]
     pert_split = data["pert_5"] if use_95_split else None
+
+    if isinstance(model, PortHamiltonianPDEWorldModel) and getattr(model, "pod_anchored", False):
+        n_sens_meta = int(meta["num_sensors"])
+        model.init_pod_anchor(
+            train_split["u"],
+            train_split["a"],
+            lambda u_in: env.observe_sparse(u_in.to(device), num_sensors=n_sens_meta, noise_std=0.0)[0].cpu(),
+            noise_std=float(meta["noise_std"]),
+        )
 
     train_ds = TensorDataset(
         train_split["u"],
@@ -814,6 +1367,30 @@ def main() -> int:
     best_epoch = args.epochs
     best_state = None
 
+    if isinstance(model, PortHamiltonianPDEWorldModel) and getattr(model, "pod_anchored", False):
+        model.eval()
+        val_loss_sum = 0.0
+        val_batches = 0
+        with torch.no_grad():
+            for u_v, a_v, q_v, y_v, m_v in val_loader:
+                u_v = u_v.to(device)
+                a_v = a_v.to(device)
+                q_v = q_v.to(device)
+                y_v = y_v.to(device)
+                m_v = m_v.to(device)
+                with autocast_context(device, args.precision):
+                    v_loss, v_stats = model.compute_training_loss(u_v, a_v, y_v, m_v, q_v)
+                val_loss_sum += float(v_stats.get("val_loss_clean", v_loss.item()))
+                val_batches += 1
+        val_loss_0 = val_loss_sum / max(1, val_batches)
+        if math.isfinite(val_loss_0):
+            best_val_loss = val_loss_0
+            best_epoch = 0
+            best_state = copy.deepcopy({k: v.detach().cpu() for k, v in model.state_dict().items()})
+        logger.log({"epoch": 0, "val_loss": val_loss_0})
+        print(f"  Epoch 000/{args.epochs} | val_loss={val_loss_0:.5f}", flush=True)
+        model.train()
+
     for epoch in range(1, args.epochs + 1):
         model.train()
         epoch_stats: Dict[str, float] = {}
@@ -848,7 +1425,16 @@ def main() -> int:
                 else:
                     loss, stats = model.compute_training_loss(u_b, a_b)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            if isinstance(model, PortHamiltonianPDEWorldModel) and model.grad_isolation:
+                core_params = [p for p in model.core_parameters() if p.requires_grad]
+                assim_params = [p for p in model.assimilation_parameters() if p.requires_grad]
+                core_norm = float(torch.nn.utils.clip_grad_norm_(core_params, 1.0)) if core_params else 0.0
+                assim_norm = float(torch.nn.utils.clip_grad_norm_(assim_params, 1.0)) if assim_params else 0.0
+                epoch_stats["core_clip_rate"] = epoch_stats.get("core_clip_rate", 0.0) + float(core_norm > 1.0)
+                epoch_stats["assim_clip_rate"] = epoch_stats.get("assim_clip_rate", 0.0) + float(assim_norm > 1.0)
+            else:
+                glob_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0))
+                epoch_stats["global_clip_rate"] = epoch_stats.get("global_clip_rate", 0.0) + float(glob_norm > 1.0)
             optimizer.step()
 
             if policy_optimizer is not None and isinstance(model, PortHamiltonianPDEWorldModel) and epoch > args.warmup_epochs:
@@ -922,13 +1508,7 @@ def main() -> int:
     # Comprehensive Multi-Axis Evaluation on strictly disjoint test_id & test_ood
     model.eval()
     energy_limit: float | None = None
-    use_barrier = args.method in (
-        "ph_wm_cayley",
-        "ph_wm_no_fenv",
-        "ph_wm_no_kalman",
-        "ph_wm_fixed_gain",
-        "ph_wm_no_history",
-    )
+    use_barrier = bool(args.use_barrier)
     if use_barrier and isinstance(model, PortHamiltonianPDEWorldModel):
         with torch.no_grad():
             u_samp = train_split["u"][:64]
@@ -948,9 +1528,20 @@ def main() -> int:
         id_goal = (raw_goal[:n_test_id, -1] if raw_goal.ndim == test_id_split["u"].ndim else raw_goal[:n_test_id]).to(device)
     else:
         id_goal = test_id_split["u"][:n_test_id, -1].to(device)
+    raw_decorr_goal = test_id_split.get("eval_goal_decorr_u")
+    id_goal_decorr = (
+        (
+            raw_decorr_goal[:n_test_id, -1]
+            if raw_decorr_goal.ndim == test_id_split["u"].ndim
+            else raw_decorr_goal[:n_test_id]
+        ).to(device)
+        if raw_decorr_goal is not None
+        else None
+    )
     id_fp = test_id_split["forcing_params"][:n_test_id].to(device) if test_id_split.get("forcing_params") is not None else None
     id_noise = test_id_split.get("eval_noise")
     id_drop50 = test_id_split.get("eval_drop50_mask")
+    id_block_drop = test_id_split.get("eval_block_drop_mask")
 
     ood_u0 = test_ood_split["u"][:n_test_ood, 0].to(device)
     ood_fp = test_ood_split["forcing_params"][:n_test_ood].to(device) if test_ood_split.get("forcing_params") is not None else None
@@ -975,6 +1566,9 @@ def main() -> int:
         eval_noise=id_noise,
         cem_seed=args.seed * 100 + 1,
         collect_trajs=True,
+        planner_cost=args.planner_cost,
+        mpc_mode=args.mpc_mode,
+        plan_horizon=args.plan_horizon,
     )
     deployed_pack = id_ctrl.pop("_collected", None)
 
@@ -992,6 +1586,9 @@ def main() -> int:
         forcing_params=id_fp,
         eval_noise=id_noise,
         cem_seed=args.seed * 100 + 2,
+        planner_cost=args.planner_cost,
+        mpc_mode=args.mpc_mode,
+        plan_horizon=args.plan_horizon,
     )
     # 3. Zero-Shot Goal-Field Tracking
     zs_goal_ctrl = evaluate_closed_loop_control(
@@ -1008,7 +1605,31 @@ def main() -> int:
         forcing_params=id_fp,
         eval_noise=id_noise,
         cem_seed=args.seed * 100 + 3,
+        planner_cost=args.planner_cost,
+        mpc_mode=args.mpc_mode,
+        plan_horizon=args.plan_horizon,
     )
+    # 3b. Zero-Shot Decorrelated Physical-Space Goal Tracking (decoder MSE against independent goal)
+    zs_goal_phys_ctrl: Dict[str, object] = {}
+    if id_goal_decorr is not None:
+        zs_goal_phys_ctrl = evaluate_closed_loop_control(
+            env,
+            model,
+            args.method,
+            id_u0,
+            horizon,
+            n_sensors,
+            noise_std,
+            objective="goal_phys",
+            target_states=id_goal_decorr,
+            energy_limit=energy_limit,
+            forcing_params=id_fp,
+            eval_noise=id_noise,
+            cem_seed=args.seed * 100 + 6,
+            planner_cost=args.planner_cost,
+            mpc_mode=args.mpc_mode,
+            plan_horizon=args.plan_horizon,
+        )
     # 4. 50% Runtime Sensor Dropout Stress Test (paired dropout masks + noise)
     dropout_ctrl = evaluate_closed_loop_control(
         env,
@@ -1025,7 +1646,32 @@ def main() -> int:
         eval_noise=id_noise,
         eval_drop50_mask=id_drop50,
         cem_seed=args.seed * 100 + 4,
+        planner_cost=args.planner_cost,
+        mpc_mode=args.mpc_mode,
+        plan_horizon=args.plan_horizon,
     )
+    # 4b. Consecutive Blackout Sensor Outage Stress Test
+    block_blackout_ctrl: Dict[str, object] = {}
+    if id_block_drop is not None:
+        block_blackout_ctrl = evaluate_closed_loop_control(
+            env,
+            model,
+            args.method,
+            id_u0,
+            horizon,
+            n_sensors,
+            noise_std,
+            objective="stabilize",
+            sensor_dropout_prob=0.5,
+            energy_limit=energy_limit,
+            forcing_params=id_fp,
+            eval_noise=id_noise,
+            eval_drop50_mask=id_block_drop,
+            cem_seed=args.seed * 100 + 7,
+            planner_cost=args.planner_cost,
+            mpc_mode=args.mpc_mode,
+            plan_horizon=args.plan_horizon,
+        )
     # 5. OOD Physical Parameter Transfer
     ood_ctrl = evaluate_closed_loop_control(
         env,
@@ -1041,7 +1687,35 @@ def main() -> int:
         forcing_params=ood_fp,
         eval_noise=ood_noise,
         cem_seed=args.seed * 100 + 5,
+        planner_cost=args.planner_cost,
+        mpc_mode=args.mpc_mode,
+        plan_horizon=args.plan_horizon,
     )
+    # 5c. Non-Stationary Continuous Forcing Drift Split (ns2d_jets_switch)
+    drift_ctrl: Dict[str, object] = {}
+    if data.get("test_drift") is not None:
+        drift_split = data["test_drift"]
+        n_drift = min(64, int(drift_split["u"].shape[0]))
+        drift_u0 = drift_split["u"][:n_drift, 0].to(device)
+        drift_fp = drift_split["forcing_params"][:n_drift].to(device) if drift_split.get("forcing_params") is not None else None
+        drift_noise = drift_split.get("eval_noise")
+        drift_ctrl = evaluate_closed_loop_control(
+            env,
+            model,
+            args.method,
+            drift_u0,
+            horizon,
+            n_sensors,
+            noise_std,
+            objective="stabilize",
+            energy_limit=energy_limit,
+            forcing_params=drift_fp,
+            eval_noise=drift_noise,
+            cem_seed=args.seed * 100 + 8,
+            planner_cost=args.planner_cost,
+            mpc_mode=args.mpc_mode,
+            plan_horizon=args.plan_horizon,
+        )
 
     # 5b. Route B Causal History-Shuffle Control & Pre/Post Update Field Audit
     shuffled_history_ctrl: Dict[str, object] = {}
@@ -1061,18 +1735,25 @@ def main() -> int:
             eval_noise=id_noise,
             shuffle_history=True,
             cem_seed=args.seed * 100 + 1,
+            planner_cost=args.planner_cost,
+            mpc_mode=args.mpc_mode,
+            plan_horizon=args.plan_horizon,
         )
+        n_fa = min(16, n_test_id)
         filter_audit = evaluate_filter_field_audit(
             env,
             model,
-            id_u0[: min(16, n_test_id)],
+            id_u0[:n_fa],
             steps=min(20, horizon),
             num_sensors=n_sensors,
             noise_std=noise_std,
-            forcing_params=id_fp[: min(16, n_test_id)] if id_fp is not None else None,
+            forcing_params=id_fp[:n_fa] if id_fp is not None else None,
+            eval_noise=id_noise[:n_fa] if id_noise is not None else None,
+            eval_drop50_mask=id_drop50[:n_fa] if id_drop50 is not None else None,
+            eval_block_drop_mask=id_block_drop[:n_fa] if id_block_drop is not None else None,
         )
 
-    # 6. Held-out Multi-Horizon Action-Gradient Audit (Kong & Fresca 2026)
+    # 6. Held-out Multi-Horizon Action-Gradient Audit (full [B, H, A] sequences, with & without action penalty)
     audit_split = data["audit"]
     n_audit = min(32, int(audit_split["u"].shape[0]))
     audit_u = audit_split["u"][:n_audit].to(device)
@@ -1081,33 +1762,91 @@ def main() -> int:
 
     grad_audit_multi: Dict[str, Dict[str, float]] = {}
     for h_audit in (1, 3, 6):
+        if h_audit == 1:
+            audit_seq = audit_a.unsqueeze(1)
+        else:
+            aud_gen = torch.Generator(device="cpu").manual_seed(2027 + h_audit)
+            tail = (torch.rand(n_audit, h_audit - 1, env.action_dim, generator=aud_gen) * 2.0 - 1.0) * 0.8
+            audit_seq = torch.cat([audit_a.unsqueeze(1), tail.to(device)], dim=1)
         grad_audit_multi[f"h{h_audit}"] = audit_action_gradients(
             env,
             audit_u,
-            audit_a,
-            _make_horizon_cost_fn(env, model, h_audit),
+            audit_seq,
+            _make_horizon_cost_fn(
+                env, model, h_audit, include_action_penalty=True, planner_cost=args.planner_cost
+            ),
             horizon=h_audit,
             objective="stabilize",
             forcing_params=audit_fp,
+            include_action_penalty=True,
+        )
+        grad_audit_multi[f"h{h_audit}_no_pen"] = audit_action_gradients(
+            env,
+            audit_u,
+            audit_seq,
+            _make_horizon_cost_fn(
+                env, model, h_audit, include_action_penalty=False, planner_cost=args.planner_cost
+            ),
+            horizon=h_audit,
+            objective="stabilize",
+            forcing_params=audit_fp,
+            include_action_penalty=False,
         )
     grad_audit = grad_audit_multi["h1"]
 
-    # 6b. Deployed Multi-Horizon Action-Gradient Audit on real closed-loop trajectory states & posteriors
+    # 6b. Deployed Multi-Horizon Action-Gradient Audit stratified uniformly across early/mid/late rollout steps
     grad_audit_deployed: Dict[str, Dict[str, float]] = {}
     if isinstance(deployed_pack, dict):
-        dep_s = deployed_pack["states"][:32]
-        dep_a = deployed_pack["actions"][:32]
-        dep_mu = deployed_pack["mus"][:32] if deployed_pack.get("mus") is not None else None
-        dep_fp = deployed_pack["forcing_params"][:32] if deployed_pack.get("forcing_params") is not None else None
+        n_total_dep = deployed_pack["states"].shape[0]
+        n_take = min(36, n_total_dep)
+        dep_idx = torch.linspace(0, n_total_dep - 1, n_take, dtype=torch.long)
+        dep_s = deployed_pack["states"][dep_idx]
+        dep_a0 = deployed_pack["actions"][dep_idx]
+        dep_mu = deployed_pack["mus"][dep_idx] if deployed_pack.get("mus") is not None else None
+        dep_w = deployed_pack["ws"][dep_idx] if deployed_pack.get("ws") is not None else None
+        dep_fp = deployed_pack["forcing_params"][dep_idx] if deployed_pack.get("forcing_params") is not None else None
         for h_audit in (1, 3, 6):
+            if h_audit == 1:
+                dep_seq = dep_a0.unsqueeze(1)
+            else:
+                dep_gen = torch.Generator(device="cpu").manual_seed(3027 + h_audit)
+                tail = (torch.rand(n_take, h_audit - 1, env.action_dim, generator=dep_gen) * 2.0 - 1.0) * 0.8
+                dep_seq = torch.cat([dep_a0.unsqueeze(1), tail.to(device)], dim=1)
             grad_audit_deployed[f"h{h_audit}"] = audit_action_gradients(
                 env,
                 dep_s,
-                dep_a,
-                _make_horizon_cost_fn(env, model, h_audit, latent_override=dep_mu),
+                dep_seq,
+                _make_horizon_cost_fn(
+                    env,
+                    model,
+                    h_audit,
+                    latent_override=dep_mu,
+                    w_dist_override=dep_w,
+                    include_action_penalty=True,
+                    planner_cost=args.planner_cost,
+                ),
                 horizon=h_audit,
                 objective="stabilize",
                 forcing_params=dep_fp,
+                include_action_penalty=True,
+            )
+            grad_audit_deployed[f"h{h_audit}_no_pen"] = audit_action_gradients(
+                env,
+                dep_s,
+                dep_seq,
+                _make_horizon_cost_fn(
+                    env,
+                    model,
+                    h_audit,
+                    latent_override=dep_mu,
+                    w_dist_override=dep_w,
+                    include_action_penalty=False,
+                    planner_cost=args.planner_cost,
+                ),
+                horizon=h_audit,
+                objective="stabilize",
+                forcing_params=dep_fp,
+                include_action_penalty=False,
             )
 
     # 7. 100-Step Long Rollout & Sparse Assimilation Stability
@@ -1125,7 +1864,16 @@ def main() -> int:
 
     # 8. Synchronized Batch=1 Latency Benchmark (p50 / p95)
     latency_b1 = measure_batch1_latency(
-        env, model, args.method, id_u0, n_sensors, noise_std, energy_limit=energy_limit
+        env,
+        model,
+        args.method,
+        id_u0,
+        n_sensors,
+        noise_std,
+        energy_limit=energy_limit,
+        planner_cost=args.planner_cost,
+        mpc_mode=args.mpc_mode,
+        plan_horizon=args.plan_horizon,
     )
 
     # 9. Optional PDEBench 2D passive spectral benchmark
@@ -1158,13 +1906,29 @@ def main() -> int:
         "best_epoch": best_epoch,
         "best_val_loss": best_val_loss if math.isfinite(best_val_loss) else None,
         "route_b_version": 3 if (isinstance(model, PortHamiltonianPDEWorldModel) and getattr(model, "route_b_v3", False)) else (2 if getattr(model, "filter_v2", False) else 1),
+        "pod_anchored": bool(getattr(model, "pod_anchored", False)),
+        "rank": getattr(model, "rank", None),
+        "planner_cost": args.planner_cost,
+        "mpc_mode": args.mpc_mode,
+        "plan_horizon": int(args.plan_horizon),
+        "dynamics_structure": getattr(model, "dynamics_structure", None),
+        "grad_isolation": getattr(model, "grad_isolation", None),
+        "use_disturbance_port": getattr(model, "use_disturbance_port", None),
+        "disturbance_dim": getattr(model, "disturbance_dim", None),
+        "delta_max": getattr(model, "delta_max", None),
+        "use_barrier": bool(use_barrier),
+        "energy_limit": energy_limit,
+        "dataset_sha256": meta.get("dataset_sha256"),
         "num_params": num_params,
         "eval_split": "test_id/test_ood" if "test_id" in data else "val_id/val_ood",
         "id_control": id_ctrl,
         "zero_shot_energy_control": zs_energy_ctrl,
         "zero_shot_goal_control": zs_goal_ctrl,
+        "zero_shot_goal_phys_control": zs_goal_phys_ctrl,
         "sensor_dropout_50pct": dropout_ctrl,
+        "block_blackout_control": block_blackout_ctrl,
         "ood_control": ood_ctrl,
+        "drift_control": drift_ctrl,
         "shuffled_history_control": shuffled_history_ctrl,
         "filter_field_audit": filter_audit,
         "action_gradient_audit": grad_audit,

@@ -1,0 +1,1242 @@
+{
+  "source": "data/pdebench_cache/1D_Burgers_Sols_Nu0.01_n32_dt0.05.pt",
+  "source_sha256": "815bb8f1c51f52ed4d4766dca60296a509a9926a78c7d9c18f0d033a5ebf302e",
+  "tensor_sha256": "bede2400d353d9f07e5b110226d129b9228b44237cc6e18dc4cbe69c01796898",
+  "pod_fit_source": "data/generated_v4/burgers1d_dataset.pt",
+  "num_trajs": 32,
+  "steps": 40,
+  "num_sensors": 8,
+  "noise_std": 0.02,
+  "summary": [
+    {
+      "method": "POD_DMDc_KF",
+      "seeds": 1,
+      "openloop_rel_l2_mean": 1.4571075439453125,
+      "openloop_latent_rel_l2_mean": null,
+      "openloop_spec_err_mean": 3.7678682804107666,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 1.5624711513519287,
+      "sparse8_post_rel_l2_mean": 1.5496480464935303,
+      "sparse8_post_rel_l2_std": 0.0,
+      "sparse8_assim_gain_pct": 0.8206938635189035,
+      "sparse8_latent_rel_l2_mean": null,
+      "sparse8_spec_err_mean": 4.421523571014404,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "act_jepa",
+      "seeds": 3,
+      "openloop_rel_l2_mean": null,
+      "openloop_latent_rel_l2_mean": 0.889111320177714,
+      "openloop_spec_err_mean": null,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": null,
+      "sparse8_post_rel_l2_mean": null,
+      "sparse8_post_rel_l2_std": null,
+      "sparse8_assim_gain_pct": null,
+      "sparse8_latent_rel_l2_mean": 0.24330684542655945,
+      "sparse8_spec_err_mean": null,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "act_jepa_endpoints_only",
+      "seeds": 3,
+      "openloop_rel_l2_mean": null,
+      "openloop_latent_rel_l2_mean": 0.8804526726404825,
+      "openloop_spec_err_mean": null,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": null,
+      "sparse8_post_rel_l2_mean": null,
+      "sparse8_post_rel_l2_std": null,
+      "sparse8_assim_gain_pct": null,
+      "sparse8_latent_rel_l2_mean": 0.23869659503300986,
+      "sparse8_spec_err_mean": null,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "fno_mpc",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.138680895169576,
+      "openloop_latent_rel_l2_mean": null,
+      "openloop_spec_err_mean": 4.595717271169026,
+      "openloop_blowup_mean": 0.010416666666666666,
+      "sparse8_prior_rel_l2_mean": 0.2535901168982188,
+      "sparse8_post_rel_l2_mean": 0.24908623099327087,
+      "sparse8_post_rel_l2_std": 9.951980885802004e-05,
+      "sparse8_assim_gain_pct": 1.7760494612475846,
+      "sparse8_latent_rel_l2_mean": null,
+      "sparse8_spec_err_mean": 3.2811015446980796,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "frame_interp",
+      "seeds": 1,
+      "openloop_rel_l2_mean": 1.4064501523971558,
+      "openloop_latent_rel_l2_mean": null,
+      "openloop_spec_err_mean": 1.4821786880493164,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.2803657352924347,
+      "sparse8_post_rel_l2_mean": 0.25405967235565186,
+      "sparse8_post_rel_l2_std": 0.0,
+      "sparse8_assim_gain_pct": 9.382766731228541,
+      "sparse8_latent_rel_l2_mean": null,
+      "sparse8_spec_err_mean": 3.1532044410705566,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "lewm_pde",
+      "seeds": 3,
+      "openloop_rel_l2_mean": null,
+      "openloop_latent_rel_l2_mean": 1.3311465581258137,
+      "openloop_spec_err_mean": null,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": null,
+      "sparse8_post_rel_l2_mean": null,
+      "sparse8_post_rel_l2_std": null,
+      "sparse8_assim_gain_pct": null,
+      "sparse8_latent_rel_l2_mean": 0.3598499298095703,
+      "sparse8_spec_err_mean": null,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "pdejepa_act",
+      "seeds": 3,
+      "openloop_rel_l2_mean": null,
+      "openloop_latent_rel_l2_mean": 1.6232632398605347,
+      "openloop_spec_err_mean": null,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": null,
+      "sparse8_post_rel_l2_mean": null,
+      "sparse8_post_rel_l2_std": null,
+      "sparse8_assim_gain_pct": null,
+      "sparse8_latent_rel_l2_mean": 0.4997238318125407,
+      "sparse8_spec_err_mean": null,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "persistence",
+      "seeds": 1,
+      "openloop_rel_l2_mean": 1.4064501523971558,
+      "openloop_latent_rel_l2_mean": null,
+      "openloop_spec_err_mean": 1.4821786880493164,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.2570324242115021,
+      "sparse8_post_rel_l2_mean": 0.25405967235565186,
+      "sparse8_post_rel_l2_std": 0.0,
+      "sparse8_assim_gain_pct": 1.1565668669895346,
+      "sparse8_latent_rel_l2_mean": null,
+      "sparse8_spec_err_mean": 3.1532044410705566,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_dreamer_rk4@wave4_main",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.0927386283874512,
+      "openloop_latent_rel_l2_mean": 0.7878687381744385,
+      "openloop_spec_err_mean": 3.308253844579061,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 1.0169430375099182,
+      "sparse8_post_rel_l2_mean": 0.99874347448349,
+      "sparse8_post_rel_l2_std": 0.047247732198300446,
+      "sparse8_assim_gain_pct": 1.7896344588770265,
+      "sparse8_latent_rel_l2_mean": 0.768486499786377,
+      "sparse8_spec_err_mean": 1.2657960255940754,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_dreamer_rk4@wave6_route_b_1d",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.1019341945648193,
+      "openloop_latent_rel_l2_mean": 0.6278513868649801,
+      "openloop_spec_err_mean": 2.901620546976725,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.5934002796808878,
+      "sparse8_post_rel_l2_mean": 0.5741616487503052,
+      "sparse8_post_rel_l2_std": 0.0453618435346484,
+      "sparse8_assim_gain_pct": 3.2421000780330913,
+      "sparse8_latent_rel_l2_mean": 0.48366665840148926,
+      "sparse8_spec_err_mean": 2.115485946337382,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_cayley@wave4_main",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.1008054812749226,
+      "openloop_latent_rel_l2_mean": 0.8317232131958008,
+      "openloop_spec_err_mean": 3.087749163309733,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 1.0216306845347087,
+      "sparse8_post_rel_l2_mean": 1.0027685165405273,
+      "sparse8_post_rel_l2_std": 0.034026989400951724,
+      "sparse8_assim_gain_pct": 1.8462804886065036,
+      "sparse8_latent_rel_l2_mean": 0.7892552216847738,
+      "sparse8_spec_err_mean": 1.2748690843582153,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_cayley@wave6_route_b_1d",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.1013814210891724,
+      "openloop_latent_rel_l2_mean": 0.6280263861020406,
+      "openloop_spec_err_mean": 2.9174925486246743,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.5959527492523193,
+      "sparse8_post_rel_l2_mean": 0.5767836372057596,
+      "sparse8_post_rel_l2_std": 0.04016386073817956,
+      "sparse8_assim_gain_pct": 3.2165489748321834,
+      "sparse8_latent_rel_l2_mean": 0.4880675971508026,
+      "sparse8_spec_err_mean": 2.1275611321131387,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_cayley_do",
+      "seeds": 2,
+      "openloop_rel_l2_mean": 1.0867740511894226,
+      "openloop_latent_rel_l2_mean": 0.6407339870929718,
+      "openloop_spec_err_mean": 2.590511918067932,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.5588079690933228,
+      "sparse8_post_rel_l2_mean": 0.5373523831367493,
+      "sparse8_post_rel_l2_std": 0.029962194606394568,
+      "sparse8_assim_gain_pct": 3.8395275556620296,
+      "sparse8_latent_rel_l2_mean": 0.47138676047325134,
+      "sparse8_spec_err_mean": 1.9445618987083435,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_fixed_gain@wave4_main",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.065429409344991,
+      "openloop_latent_rel_l2_mean": 0.7484110395113627,
+      "openloop_spec_err_mean": 2.929415464401245,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.7640833059946696,
+      "sparse8_post_rel_l2_mean": 0.7483919858932495,
+      "sparse8_post_rel_l2_std": 0.06333726694039614,
+      "sparse8_assim_gain_pct": 2.0536137850824234,
+      "sparse8_latent_rel_l2_mean": 0.5442017614841461,
+      "sparse8_spec_err_mean": 1.4689619541168213,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_fixed_gain@wave6_route_b_1d",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.0973728497823079,
+      "openloop_latent_rel_l2_mean": 0.6321423848470052,
+      "openloop_spec_err_mean": 2.8892970085144043,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.7085864345232645,
+      "sparse8_post_rel_l2_mean": 0.6884710391362509,
+      "sparse8_post_rel_l2_std": 0.033505796870761634,
+      "sparse8_assim_gain_pct": 2.8388061649172376,
+      "sparse8_latent_rel_l2_mean": 0.7505314548810323,
+      "sparse8_spec_err_mean": 3.124659299850464,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_free_lowrank",
+      "seeds": 2,
+      "openloop_rel_l2_mean": 1.0747976303100586,
+      "openloop_latent_rel_l2_mean": 0.6562322080135345,
+      "openloop_spec_err_mean": 2.6276646852493286,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.5070876032114029,
+      "sparse8_post_rel_l2_mean": 0.4878305345773697,
+      "sparse8_post_rel_l2_std": 0.07111427212531023,
+      "sparse8_assim_gain_pct": 3.7975822150014196,
+      "sparse8_latent_rel_l2_mean": 0.5548120439052582,
+      "sparse8_spec_err_mean": 1.9467297792434692,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_no_history@wave4_main",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.0769253174463909,
+      "openloop_latent_rel_l2_mean": 0.819695790608724,
+      "openloop_spec_err_mean": 2.8071812788645425,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.7316304445266724,
+      "sparse8_post_rel_l2_mean": 0.7267155051231384,
+      "sparse8_post_rel_l2_std": 0.006067918234963999,
+      "sparse8_assim_gain_pct": 0.671778961674244,
+      "sparse8_latent_rel_l2_mean": 0.6123160719871521,
+      "sparse8_spec_err_mean": 1.1732781330744426,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "ph_wm_no_history@wave6_route_b_1d",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.1020865043004353,
+      "openloop_latent_rel_l2_mean": 0.6285294493039449,
+      "openloop_spec_err_mean": 2.9140737056732178,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.7575341065724691,
+      "sparse8_post_rel_l2_mean": 0.7530844211578369,
+      "sparse8_post_rel_l2_std": 0.016551421847691258,
+      "sparse8_assim_gain_pct": 0.5873907690790582,
+      "sparse8_latent_rel_l2_mean": 0.5509653290112814,
+      "sparse8_spec_err_mean": 1.1959184010823567,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "unconstrained_rssm@wave4_main",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 2.0763509273529053,
+      "openloop_latent_rel_l2_mean": 1.4875510533650715,
+      "openloop_spec_err_mean": 2.8614538510640464,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.8882284760475159,
+      "sparse8_post_rel_l2_mean": 0.7191052635510763,
+      "sparse8_post_rel_l2_std": 0.08908125095769771,
+      "sparse8_assim_gain_pct": 19.040507826208483,
+      "sparse8_latent_rel_l2_mean": 0.5362514654795328,
+      "sparse8_spec_err_mean": 1.8145112593968709,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "unconstrained_rssm@wave6_route_b_1d",
+      "seeds": 3,
+      "openloop_rel_l2_mean": 1.7190933227539062,
+      "openloop_latent_rel_l2_mean": 1.2737973928451538,
+      "openloop_spec_err_mean": 2.978233257929484,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 0.6512410243352255,
+      "sparse8_post_rel_l2_mean": 0.47004835804303485,
+      "sparse8_post_rel_l2_std": 0.03894460802795557,
+      "sparse8_assim_gain_pct": 27.8226738675053,
+      "sparse8_latent_rel_l2_mean": 0.468140443166097,
+      "sparse8_spec_err_mean": 2.066986560821533,
+      "sparse8_blowup_mean": 0.0
+    },
+    {
+      "method": "zero_field",
+      "seeds": 1,
+      "openloop_rel_l2_mean": 1.0,
+      "openloop_latent_rel_l2_mean": null,
+      "openloop_spec_err_mean": 1.177026391029358,
+      "openloop_blowup_mean": 0.0,
+      "sparse8_prior_rel_l2_mean": 1.0,
+      "sparse8_post_rel_l2_mean": 1.0,
+      "sparse8_post_rel_l2_std": 0.0,
+      "sparse8_assim_gain_pct": 0.0,
+      "sparse8_latent_rel_l2_mean": null,
+      "sparse8_spec_err_mean": 1.177026391029358,
+      "sparse8_blowup_mean": 0.0
+    }
+  ],
+  "per_run": [
+    {
+      "checkpoint": "non_learned://zero_field",
+      "method": "zero_field",
+      "protocol_openloop": {
+        "rel_l2": 1.0,
+        "latent_rel_l2": null,
+        "spectral_log_err": 1.177026391029358,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 1.0,
+        "prior_rel_l2": 1.0,
+        "latent_rel_l2": null,
+        "spectral_log_err": 1.177026391029358,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "non_learned://persistence",
+      "method": "persistence",
+      "protocol_openloop": {
+        "rel_l2": 1.4064501523971558,
+        "latent_rel_l2": null,
+        "spectral_log_err": 1.4821786880493164,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.25405967235565186,
+        "prior_rel_l2": 0.2570324242115021,
+        "latent_rel_l2": null,
+        "spectral_log_err": 3.1532044410705566,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "non_learned://frame_interp",
+      "method": "frame_interp",
+      "protocol_openloop": {
+        "rel_l2": 1.4064501523971558,
+        "latent_rel_l2": null,
+        "spectral_log_err": 1.4821786880493164,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.25405967235565186,
+        "prior_rel_l2": 0.2803657352924347,
+        "latent_rel_l2": null,
+        "spectral_log_err": 3.1532044410705566,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "classical://POD_DMDc_KF?fit=data/generated_v4/burgers1d_dataset.pt",
+      "method": "POD_DMDc_KF",
+      "protocol_openloop": {
+        "rel_l2": 1.4571075439453125,
+        "latent_rel_l2": null,
+        "spectral_log_err": 3.7678682804107666,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 1.5496480464935303,
+        "prior_rel_l2": 1.5624711513519287,
+        "latent_rel_l2": null,
+        "spectral_log_err": 4.421523571014404,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__act_jepa__seed42/checkpoint.pt",
+      "method": "act_jepa",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 0.8693665862083435,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.24094438552856445,
+        "prior_latent_rel_l2": 0.25978222489356995,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__act_jepa__seed43/checkpoint.pt",
+      "method": "act_jepa",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 0.875779926776886,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.24047665297985077,
+        "prior_latent_rel_l2": 0.2582695484161377,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__act_jepa__seed44/checkpoint.pt",
+      "method": "act_jepa",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 0.9221874475479126,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.24849949777126312,
+        "prior_latent_rel_l2": 0.276067316532135,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__act_jepa_endpoints_only__seed42/checkpoint.pt",
+      "method": "act_jepa_endpoints_only",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 0.8723596930503845,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.24134965240955353,
+        "prior_latent_rel_l2": 0.2525041103363037,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__act_jepa_endpoints_only__seed43/checkpoint.pt",
+      "method": "act_jepa_endpoints_only",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 0.8784477114677429,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.23625941574573517,
+        "prior_latent_rel_l2": 0.24690985679626465,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__act_jepa_endpoints_only__seed44/checkpoint.pt",
+      "method": "act_jepa_endpoints_only",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 0.8905506134033203,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.23848071694374084,
+        "prior_latent_rel_l2": 0.24916629493236542,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__fno_mpc__seed42/checkpoint.pt",
+      "method": "fno_mpc",
+      "protocol_openloop": {
+        "rel_l2": 0.9848765730857849,
+        "latent_rel_l2": null,
+        "spectral_log_err": 4.308319568634033,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.24908879399299622,
+        "prior_rel_l2": 0.2535873055458069,
+        "latent_rel_l2": null,
+        "spectral_log_err": 3.285428524017334,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__fno_mpc__seed43/checkpoint.pt",
+      "method": "fno_mpc",
+      "protocol_openloop": {
+        "rel_l2": 0.9935399889945984,
+        "latent_rel_l2": null,
+        "spectral_log_err": 4.37348747253418,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.24898545444011688,
+        "prior_rel_l2": 0.25339046120643616,
+        "latent_rel_l2": null,
+        "spectral_log_err": 3.2822976112365723,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__fno_mpc__seed44/checkpoint.pt",
+      "method": "fno_mpc",
+      "protocol_openloop": {
+        "rel_l2": 1.4376261234283447,
+        "latent_rel_l2": null,
+        "spectral_log_err": 5.105344772338867,
+        "blowup_rate": 0.03125
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.24918444454669952,
+        "prior_rel_l2": 0.25379258394241333,
+        "latent_rel_l2": null,
+        "spectral_log_err": 3.275578498840332,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__lewm_pde__seed42/checkpoint.pt",
+      "method": "lewm_pde",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 1.3132455348968506,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.3575296401977539,
+        "prior_latent_rel_l2": 0.38135847449302673,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__lewm_pde__seed43/checkpoint.pt",
+      "method": "lewm_pde",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 1.3273168802261353,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.3612140119075775,
+        "prior_latent_rel_l2": 0.3810851573944092,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__lewm_pde__seed44/checkpoint.pt",
+      "method": "lewm_pde",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 1.3528772592544556,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.3608061373233795,
+        "prior_latent_rel_l2": 0.38164347410202026,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__pdejepa_act__seed42/checkpoint.pt",
+      "method": "pdejepa_act",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 1.423406958580017,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.4702020585536957,
+        "prior_latent_rel_l2": 0.5167307257652283,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__pdejepa_act__seed43/checkpoint.pt",
+      "method": "pdejepa_act",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 1.5860636234283447,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.481280654668808,
+        "prior_latent_rel_l2": 0.5381355881690979,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__pdejepa_act__seed44/checkpoint.pt",
+      "method": "pdejepa_act",
+      "protocol_openloop": {
+        "rel_l2": null,
+        "latent_rel_l2": 1.8603191375732422,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": null,
+        "prior_rel_l2": null,
+        "latent_rel_l2": 0.5476887822151184,
+        "prior_latent_rel_l2": 0.6111301183700562,
+        "spectral_log_err": null,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_dreamer_rk4__seed42/checkpoint.pt",
+      "method": "ph_dreamer_rk4@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.0896166563034058,
+        "latent_rel_l2": 0.6610588431358337,
+        "spectral_log_err": 3.4561927318573,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 1.047493815422058,
+        "prior_rel_l2": 1.0629973411560059,
+        "latent_rel_l2": 0.7415266036987305,
+        "spectral_log_err": 1.3066589832305908,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_dreamer_rk4__seed43/checkpoint.pt",
+      "method": "ph_dreamer_rk4@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.1282548904418945,
+        "latent_rel_l2": 0.9294412732124329,
+        "spectral_log_err": 3.293632745742798,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.9531574249267578,
+        "prior_rel_l2": 0.9745786786079407,
+        "latent_rel_l2": 0.8268030285835266,
+        "spectral_log_err": 1.1336352825164795,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_dreamer_rk4__seed44/checkpoint.pt",
+      "method": "ph_dreamer_rk4@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.0603443384170532,
+        "latent_rel_l2": 0.7731060981750488,
+        "spectral_log_err": 3.174936056137085,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.995579183101654,
+        "prior_rel_l2": 1.013253092765808,
+        "latent_rel_l2": 0.7371298670768738,
+        "spectral_log_err": 1.3570938110351562,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_cayley__seed42/checkpoint.pt",
+      "method": "ph_wm_cayley@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.1014219522476196,
+        "latent_rel_l2": 0.8223310708999634,
+        "spectral_log_err": 3.3106577396392822,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 1.0183944702148438,
+        "prior_rel_l2": 1.0355547666549683,
+        "latent_rel_l2": 0.8255082368850708,
+        "spectral_log_err": 1.3169924020767212,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_cayley__seed43/checkpoint.pt",
+      "method": "ph_wm_cayley@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.1273671388626099,
+        "latent_rel_l2": 1.009406328201294,
+        "spectral_log_err": 2.745490312576294,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.9637352228164673,
+        "prior_rel_l2": 0.9874114990234375,
+        "latent_rel_l2": 0.8546298146247864,
+        "spectral_log_err": 1.0436887741088867,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_cayley__seed44/checkpoint.pt",
+      "method": "ph_wm_cayley@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.0736273527145386,
+        "latent_rel_l2": 0.663432240486145,
+        "spectral_log_err": 3.207099437713623,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 1.026175856590271,
+        "prior_rel_l2": 1.0419257879257202,
+        "latent_rel_l2": 0.6876276135444641,
+        "spectral_log_err": 1.463926076889038,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_fixed_gain__seed42/checkpoint.pt",
+      "method": "ph_wm_fixed_gain@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 0.9968544244766235,
+        "latent_rel_l2": 0.6815444827079773,
+        "spectral_log_err": 2.86948561668396,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.8211948275566101,
+        "prior_rel_l2": 0.8356108665466309,
+        "latent_rel_l2": 0.5425824522972107,
+        "spectral_log_err": 1.670183777809143,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_fixed_gain__seed43/checkpoint.pt",
+      "method": "ph_wm_fixed_gain@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.0991874933242798,
+        "latent_rel_l2": 1.0172690153121948,
+        "spectral_log_err": 2.7028751373291016,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7180253863334656,
+        "prior_rel_l2": 0.7312954068183899,
+        "latent_rel_l2": 0.6604129672050476,
+        "spectral_log_err": 1.1389944553375244,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_fixed_gain__seed44/checkpoint.pt",
+      "method": "ph_wm_fixed_gain@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.1002463102340698,
+        "latent_rel_l2": 0.546419620513916,
+        "spectral_log_err": 3.215885639190674,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7059557437896729,
+        "prior_rel_l2": 0.725343644618988,
+        "latent_rel_l2": 0.42960986495018005,
+        "spectral_log_err": 1.5977076292037964,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_no_history__seed42/checkpoint.pt",
+      "method": "ph_wm_no_history@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.0628498792648315,
+        "latent_rel_l2": 0.8551441431045532,
+        "spectral_log_err": 2.712101697921753,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7332861423492432,
+        "prior_rel_l2": 0.7384490966796875,
+        "latent_rel_l2": 0.6391960978507996,
+        "spectral_log_err": 1.2312284708023071,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_no_history__seed43/checkpoint.pt",
+      "method": "ph_wm_no_history@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.097346305847168,
+        "latent_rel_l2": 0.7822274565696716,
+        "spectral_log_err": 3.0162100791931152,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7213231325149536,
+        "prior_rel_l2": 0.7261912226676941,
+        "latent_rel_l2": 0.5848725438117981,
+        "spectral_log_err": 1.1949564218521118,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__ph_wm_no_history__seed44/checkpoint.pt",
+      "method": "ph_wm_no_history@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.0705797672271729,
+        "latent_rel_l2": 0.821715772151947,
+        "spectral_log_err": 2.6932320594787598,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7255372405052185,
+        "prior_rel_l2": 0.7302510142326355,
+        "latent_rel_l2": 0.6128795742988586,
+        "spectral_log_err": 1.0936495065689087,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__unconstrained_rssm__seed42/checkpoint.pt",
+      "method": "unconstrained_rssm@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 1.9919357299804688,
+        "latent_rel_l2": 1.4704772233963013,
+        "spectral_log_err": 2.706928253173828,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.6490792632102966,
+        "prior_rel_l2": 0.8226830363273621,
+        "latent_rel_l2": 0.5217532515525818,
+        "spectral_log_err": 1.801626443862915,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__unconstrained_rssm__seed43/checkpoint.pt",
+      "method": "unconstrained_rssm@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 2.0291361808776855,
+        "latent_rel_l2": 1.4925498962402344,
+        "spectral_log_err": 2.4495909214019775,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.688866913318634,
+        "prior_rel_l2": 0.8446471095085144,
+        "latent_rel_l2": 0.5233373045921326,
+        "spectral_log_err": 1.4012280702590942,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave4_main/burgers1d__unconstrained_rssm__seed44/checkpoint.pt",
+      "method": "unconstrained_rssm@wave4_main",
+      "protocol_openloop": {
+        "rel_l2": 2.2079808712005615,
+        "latent_rel_l2": 1.4996260404586792,
+        "spectral_log_err": 3.427842378616333,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.8193696141242981,
+        "prior_rel_l2": 0.9973552823066711,
+        "latent_rel_l2": 0.5636638402938843,
+        "spectral_log_err": 2.2406792640686035,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_dreamer_rk4__seed42/checkpoint.pt",
+      "method": "ph_dreamer_rk4@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.111838936805725,
+        "latent_rel_l2": 0.6169278025627136,
+        "spectral_log_err": 2.5424866676330566,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.5566286444664001,
+        "prior_rel_l2": 0.5778849720954895,
+        "latent_rel_l2": 0.4534251391887665,
+        "spectral_log_err": 1.723460078239441,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_dreamer_rk4__seed43/checkpoint.pt",
+      "method": "ph_dreamer_rk4@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.098137378692627,
+        "latent_rel_l2": 0.6672645807266235,
+        "spectral_log_err": 3.0678305625915527,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.625673234462738,
+        "prior_rel_l2": 0.641616940498352,
+        "latent_rel_l2": 0.5461608171463013,
+        "spectral_log_err": 2.3926026821136475,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_dreamer_rk4__seed44/checkpoint.pt",
+      "method": "ph_dreamer_rk4@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.095826268196106,
+        "latent_rel_l2": 0.599361777305603,
+        "spectral_log_err": 3.0945444107055664,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.5401830673217773,
+        "prior_rel_l2": 0.560698926448822,
+        "latent_rel_l2": 0.4514140188694,
+        "spectral_log_err": 2.2303950786590576,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_cayley__seed42/checkpoint.pt",
+      "method": "ph_wm_cayley@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.1139172315597534,
+        "latent_rel_l2": 0.6145456433296204,
+        "spectral_log_err": 2.5617868900299072,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.561302125453949,
+        "prior_rel_l2": 0.5824310183525085,
+        "latent_rel_l2": 0.45877858996391296,
+        "spectral_log_err": 1.727899432182312,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_cayley__seed43/checkpoint.pt",
+      "method": "ph_wm_cayley@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.0983940362930298,
+        "latent_rel_l2": 0.6699947714805603,
+        "spectral_log_err": 3.0843279361724854,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.6223843693733215,
+        "prior_rel_l2": 0.638545036315918,
+        "latent_rel_l2": 0.5481125712394714,
+        "spectral_log_err": 2.3922080993652344,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_cayley__seed44/checkpoint.pt",
+      "method": "ph_wm_cayley@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.0918329954147339,
+        "latent_rel_l2": 0.5995387434959412,
+        "spectral_log_err": 3.106362819671631,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.5466644167900085,
+        "prior_rel_l2": 0.5668821930885315,
+        "latent_rel_l2": 0.45731163024902344,
+        "spectral_log_err": 2.26257586479187,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_fixed_gain__seed42/checkpoint.pt",
+      "method": "ph_wm_fixed_gain@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.114966869354248,
+        "latent_rel_l2": 0.6255298852920532,
+        "spectral_log_err": 2.6331303119659424,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7054459452629089,
+        "prior_rel_l2": 0.7273768782615662,
+        "latent_rel_l2": 0.788303792476654,
+        "spectral_log_err": 2.5278048515319824,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_fixed_gain__seed43/checkpoint.pt",
+      "method": "ph_wm_fixed_gain@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.0943588018417358,
+        "latent_rel_l2": 0.6702458262443542,
+        "spectral_log_err": 2.944368600845337,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7100921869277954,
+        "prior_rel_l2": 0.727327823638916,
+        "latent_rel_l2": 0.7987483143806458,
+        "spectral_log_err": 2.922159433364868,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_fixed_gain__seed44/checkpoint.pt",
+      "method": "ph_wm_fixed_gain@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.08279287815094,
+        "latent_rel_l2": 0.6006514430046082,
+        "spectral_log_err": 3.0903921127319336,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.6498749852180481,
+        "prior_rel_l2": 0.6710546016693115,
+        "latent_rel_l2": 0.6645422577857971,
+        "spectral_log_err": 3.924013614654541,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_no_history__seed42/checkpoint.pt",
+      "method": "ph_wm_no_history@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.1150966882705688,
+        "latent_rel_l2": 0.6159868836402893,
+        "spectral_log_err": 2.5529136657714844,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7616732716560364,
+        "prior_rel_l2": 0.7657659649848938,
+        "latent_rel_l2": 0.5372630953788757,
+        "spectral_log_err": 1.0551936626434326,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_no_history__seed43/checkpoint.pt",
+      "method": "ph_wm_no_history@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.0991522073745728,
+        "latent_rel_l2": 0.6701648831367493,
+        "spectral_log_err": 3.083366870880127,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7635759115219116,
+        "prior_rel_l2": 0.7680269479751587,
+        "latent_rel_l2": 0.5730785727500916,
+        "spectral_log_err": 1.2016044855117798,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__ph_wm_no_history__seed44/checkpoint.pt",
+      "method": "ph_wm_no_history@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.0920106172561646,
+        "latent_rel_l2": 0.5994365811347961,
+        "spectral_log_err": 3.105940580368042,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.7340040802955627,
+        "prior_rel_l2": 0.7388094067573547,
+        "latent_rel_l2": 0.5425543189048767,
+        "spectral_log_err": 1.330957055091858,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__unconstrained_rssm__seed42/checkpoint.pt",
+      "method": "unconstrained_rssm@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.6670225858688354,
+        "latent_rel_l2": 1.2586933374404907,
+        "spectral_log_err": 2.479562997817993,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.44807878136634827,
+        "prior_rel_l2": 0.6473435759544373,
+        "latent_rel_l2": 0.4083515703678131,
+        "spectral_log_err": 1.835852861404419,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__unconstrained_rssm__seed43/checkpoint.pt",
+      "method": "unconstrained_rssm@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.705952525138855,
+        "latent_rel_l2": 1.3331891298294067,
+        "spectral_log_err": 2.8736414909362793,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.5150138139724731,
+        "prior_rel_l2": 0.6598213911056519,
+        "latent_rel_l2": 0.5507804155349731,
+        "spectral_log_err": 2.0415923595428467,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave6_route_b_1d/burgers1d__unconstrained_rssm__seed44/checkpoint.pt",
+      "method": "unconstrained_rssm@wave6_route_b_1d",
+      "protocol_openloop": {
+        "rel_l2": 1.7843048572540283,
+        "latent_rel_l2": 1.229509711265564,
+        "spectral_log_err": 3.5814952850341797,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.4470524787902832,
+        "prior_rel_l2": 0.6465581059455872,
+        "latent_rel_l2": 0.44528934359550476,
+        "spectral_log_err": 2.323514461517334,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave7_main/burgers1d__ph_wm_cayley_do__seed42/checkpoint.pt",
+      "method": "ph_wm_cayley_do",
+      "protocol_openloop": {
+        "rel_l2": 1.0938888788223267,
+        "latent_rel_l2": 0.6115574240684509,
+        "spectral_log_err": 2.3570444583892822,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.5161659121513367,
+        "prior_rel_l2": 0.5356867909431458,
+        "latent_rel_l2": 0.42357420921325684,
+        "spectral_log_err": 1.962752342224121,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave7_main/burgers1d__ph_wm_cayley_do__seed43/checkpoint.pt",
+      "method": "ph_wm_cayley_do",
+      "protocol_openloop": {
+        "rel_l2": 1.0796592235565186,
+        "latent_rel_l2": 0.6699105501174927,
+        "spectral_log_err": 2.823979377746582,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.5585388541221619,
+        "prior_rel_l2": 0.5819291472434998,
+        "latent_rel_l2": 0.5191993117332458,
+        "spectral_log_err": 1.926371455192566,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave7_main/burgers1d__ph_wm_free_lowrank__seed42/checkpoint.pt",
+      "method": "ph_wm_free_lowrank",
+      "protocol_openloop": {
+        "rel_l2": 1.0665050745010376,
+        "latent_rel_l2": 0.6272706985473633,
+        "spectral_log_err": 2.3143320083618164,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.43754515051841736,
+        "prior_rel_l2": 0.4584072530269623,
+        "latent_rel_l2": 0.5817784070968628,
+        "spectral_log_err": 1.94512939453125,
+        "blowup_rate": 0.0
+      }
+    },
+    {
+      "checkpoint": "outputs/wave7_main/burgers1d__ph_wm_free_lowrank__seed43/checkpoint.pt",
+      "method": "ph_wm_free_lowrank",
+      "protocol_openloop": {
+        "rel_l2": 1.0830901861190796,
+        "latent_rel_l2": 0.6851937174797058,
+        "spectral_log_err": 2.940997362136841,
+        "blowup_rate": 0.0
+      },
+      "protocol_matched_sparse_8": {
+        "rel_l2": 0.538115918636322,
+        "prior_rel_l2": 0.5557679533958435,
+        "latent_rel_l2": 0.5278456807136536,
+        "spectral_log_err": 1.9483301639556885,
+        "blowup_rate": 0.0
+      }
+    }
+  ]
+}

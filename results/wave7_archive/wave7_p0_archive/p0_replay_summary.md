@@ -1,0 +1,34 @@
+# Wave-7 P0 Classical Baseline & Archive Replay Summary
+
+| env | baseline | condition | n | j0_mean | j_ctrl_mean | delta_j_abs | paired_gain_pct | worst_10pct_gain_pct | negative_gain_rate | archive_j0_match |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ks1d | DMDc_KF_LQR_d13_drift0 | ID | 64 | 10.9683 | 0.6263 | 10.3420 | 93.1250 | 83.6593 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_H6_d13_drift0 | ID | 64 | 10.9683 | 0.6161 | 10.3522 | 93.2410 | 83.8754 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_d13_drift0 | D50 | 64 | 10.9683 | 0.7415 | 10.2268 | 92.0940 | 82.4555 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_H6_d13_drift0 | D50 | 64 | 10.9683 | 0.7394 | 10.2289 | 92.1244 | 82.5903 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_d13_drift0 | OOD | 64 | 6.9172 | 0.6832 | 6.2340 | 88.7210 | 73.4732 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_H6_d13_drift0 | OOD | 64 | 6.9172 | 0.6744 | 6.2428 | 88.8794 | 73.8338 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_d13_drift0 | ZSG | 64 | 9.8588 | 3.0685 | 6.7903 | 68.0936 | 47.3428 | 0.0000 | True |
+| ks1d | DMDc_KF_LQR_H6_d13_drift0 | ZSG | 64 | 9.8588 | 3.0518 | 6.8070 | 68.4073 | 49.0899 | 0.0000 | True |
+| ks1d | best_const_cross_episode | ID | 64 | 10.9683 | 11.0649 | -0.0966 | -9.0060 | -90.3733 | 0.5156 | True |
+| ks1d | best_const_cross_episode | OOD | 64 | 6.9172 | 9.3781 | -2.4610 | -48.1204 | -150.5738 | 0.8125 | True |
+| ns2d_jets | two_frame_then_hold | ID | 64 | 31.9980 | 26.3394 | 5.6586 | 17.3461 | 2.1127 | 0.0156 | True |
+| ns2d_jets | two_frame_then_hold | OOD | 64 | 35.5526 | 27.9732 | 7.5794 | 21.0828 | 2.5852 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | ID | 64 | 31.9980 | 25.5253 | 6.4727 | 20.1435 | 5.2174 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | ID | 64 | 31.9980 | 25.4614 | 6.5366 | 20.3559 | 5.8136 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | D50 | 64 | 31.9980 | 26.1646 | 5.8334 | 18.1971 | 4.8103 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | D50 | 64 | 31.9980 | 26.1031 | 5.8949 | 18.3985 | 5.2579 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | OOD | 64 | 35.5526 | 27.5843 | 7.9684 | 22.4080 | 3.0861 | 0.0000 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | OOD | 64 | 35.5526 | 27.5241 | 8.0286 | 22.5673 | 3.1983 | 0.0000 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | ZSG | 64 | 50.8057 | 52.2493 | -1.4436 | -2.8252 | -34.8603 | 0.5312 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | ZSG | 64 | 50.8057 | 52.3110 | -1.5053 | -2.9753 | -35.5464 | 0.5469 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | ID | 64 | 31.9980 | 25.0959 | 6.9021 | 21.3908 | 3.9183 | 0.0469 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | ID | 64 | 31.9980 | 25.0158 | 6.9822 | 21.6539 | 4.6632 | 0.0469 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | D50 | 64 | 31.9980 | 25.3029 | 6.6951 | 20.8069 | 4.2511 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | D50 | 64 | 31.9980 | 25.2383 | 6.7597 | 21.0171 | 4.8191 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | OOD | 64 | 35.5526 | 26.9781 | 8.5745 | 24.1128 | 2.2392 | 0.0156 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | OOD | 64 | 35.5526 | 26.8894 | 8.6632 | 24.3455 | 2.6238 | 0.0000 | True |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | ZSG | 64 | 50.8057 | 53.3471 | -2.5413 | -4.6901 | -41.2267 | 0.5781 | True |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | ZSG | 64 | 50.8057 | 53.4949 | -2.6892 | -4.9728 | -42.9908 | 0.5781 | True |
+| ns2d_jets | best_const_cross_episode | ID | 64 | 31.9980 | 31.9980 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | True |
+| ns2d_jets | best_const_cross_episode | OOD | 64 | 35.5526 | 35.5526 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | True |

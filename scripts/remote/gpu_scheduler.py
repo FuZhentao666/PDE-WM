@@ -115,6 +115,7 @@ def plan_gpu_slots(
     max_shared_util: int = 40,
     max_jobs_per_idle_gpu: int = 2,
     allow_shared: bool = True,
+    max_slots_per_idle_shared_gpu: int = 1,
 ) -> tuple[list[GPUSlot], list[dict[str, object]]]:
     """Compute safe, non-disruptive execution slots across available GPUs."""
     apps_by_uuid: dict[str, list[ComputeApp]] = {}
@@ -190,22 +191,28 @@ def plan_gpu_slots(
             )
             continue
 
-        # Polite mode: at most 1 slot on a shared GPU, capped strictly below safety reserve
-        alloc_mb = min(job_vram_mb, usable_mb)
-        mem_frac = round(min(0.85, alloc_mb / max(1, gpu.mem_total_mb)), 3)
-        slots.append(
-            GPUSlot(
-                gpu_index=gpu.index,
-                gpu_name=gpu.name,
-                mode="shared",
-                slot_id=0,
-                allocated_vram_mb=alloc_mb,
-                mem_fraction=mem_frac,
-                mem_free_mb=gpu.mem_free_mb,
-                util_pct=gpu.util_pct,
-                foreign_pids=foreign_pids,
-            )
+        # Polite mode: at most 1 slot on a shared GPU (or up to max_slots_per_idle_shared_gpu when util <= 5%), capped strictly below safety reserve
+        n_shared = (
+            min(int(max_slots_per_idle_shared_gpu), usable_mb // job_vram_mb)
+            if (gpu.util_pct <= 5 and max_slots_per_idle_shared_gpu > 1)
+            else 1
         )
+        alloc_mb = job_vram_mb if n_shared > 1 else min(job_vram_mb, usable_mb)
+        mem_frac = round(min(0.85, alloc_mb / max(1, gpu.mem_total_mb)), 3)
+        for s_idx in range(n_shared):
+            slots.append(
+                GPUSlot(
+                    gpu_index=gpu.index,
+                    gpu_name=gpu.name,
+                    mode="shared",
+                    slot_id=s_idx,
+                    allocated_vram_mb=alloc_mb,
+                    mem_fraction=mem_frac,
+                    mem_free_mb=gpu.mem_free_mb,
+                    util_pct=gpu.util_pct,
+                    foreign_pids=foreign_pids,
+                )
+            )
 
     # Prioritize exclusive idle GPUs before shared GPUs
     slots.sort(key=lambda s: (0 if s.mode == "exclusive" else 1, s.gpu_index, s.slot_id))
@@ -243,6 +250,7 @@ def run_job_queue(
     max_shared_util: int = 40,
     max_jobs_per_idle_gpu: int = 2,
     max_slots: int = 16,
+    max_slots_per_idle_shared_gpu: int = 1,
 ) -> int:
     """Dispatch queued commands onto discovered GPU slots without harming other jobs."""
     if not slots:
@@ -266,6 +274,11 @@ def run_job_queue(
                 env = os.environ.copy()
                 env["CUDA_VISIBLE_DEVICES"] = str(slot.gpu_index)
                 env["PDE_WM_CUDA_MEM_FRACTION"] = str(slot.mem_fraction)
+                env.setdefault("OMP_NUM_THREADS", "4")
+                env.setdefault("MKL_NUM_THREADS", "4")
+                env.setdefault("OPENBLAS_NUM_THREADS", "4")
+                env.setdefault("NUMEXPR_NUM_THREADS", "4")
+                env.setdefault("PYTHONUNBUFFERED", "1")
                 log_path = log_dir / f"{name}.log"
                 fh = open(log_path, "wb")
                 proc = subprocess.Popen(
@@ -276,7 +289,8 @@ def run_job_queue(
                 )
                 print(
                     f"[DISPATCH] {name} -> GPU {slot.gpu_index} ({slot.mode}, "
-                    f"mem_frac={slot.mem_fraction}) | log={log_path}"
+                    f"mem_frac={slot.mem_fraction}) | log={log_path}",
+                    flush=True,
                 )
                 active.append((slot, job, proc, fh))
 
@@ -291,9 +305,9 @@ def run_job_queue(
                     name = job.get("name", "unnamed")
                     if rc != 0:
                         failures += 1
-                        print(f"[FAILED rc={rc}] {name} on GPU {slot.gpu_index}", file=sys.stderr)
+                        print(f"[FAILED rc={rc}] {name} on GPU {slot.gpu_index}", file=sys.stderr, flush=True)
                     else:
-                        print(f"[DONE rc=0] {name} on GPU {slot.gpu_index}")
+                        print(f"[DONE rc=0] {name} on GPU {slot.gpu_index}", flush=True)
                     free_slots.append(slot)
             active = still_active
 
@@ -313,6 +327,7 @@ def run_job_queue(
                         max_shared_util=max_shared_util,
                         max_jobs_per_idle_gpu=max_jobs_per_idle_gpu,
                         allow_shared=False,
+                        max_slots_per_idle_shared_gpu=max_slots_per_idle_shared_gpu,
                     )
                     for ns in new_slots:
                         if total_slots_owned >= max_slots:
@@ -322,10 +337,11 @@ def run_job_queue(
                             total_slots_owned += 1
                             print(
                                 f"[DYNAMIC-SLOT] Acquired newly idle exclusive GPU {ns.gpu_index} "
-                                f"slot {ns.slot_id} (mem_frac={ns.mem_fraction})"
+                                f"slot {ns.slot_id} (mem_frac={ns.mem_fraction})",
+                                flush=True,
                             )
                 except Exception as exc:
-                    print(f"[DYNAMIC-SLOT WARN] rescan skipped: {exc}", file=sys.stderr)
+                    print(f"[DYNAMIC-SLOT WARN] rescan skipped: {exc}", file=sys.stderr, flush=True)
     except KeyboardInterrupt:
         for _, _, proc, fh in active:
             proc.terminate()
@@ -346,6 +362,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--max-jobs-per-idle-gpu", type=int, default=2)
     parser.add_argument("--no-shared", action="store_true", help="Only use completely idle GPUs.")
     parser.add_argument("--max-slots", type=int, default=16)
+    parser.add_argument("--max-slots-per-idle-shared-gpu", type=int, default=1)
     args = parser.parse_args(argv)
 
     gpus, apps = query_live_nvidia_smi()
@@ -357,6 +374,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_shared_util=args.max_shared_util,
         max_jobs_per_idle_gpu=args.max_jobs_per_idle_gpu,
         allow_shared=not args.no_shared,
+        max_slots_per_idle_shared_gpu=args.max_slots_per_idle_shared_gpu,
     )
     slots = slots[: args.max_slots]
 
@@ -384,6 +402,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_shared_util=args.max_shared_util,
         max_jobs_per_idle_gpu=args.max_jobs_per_idle_gpu,
         max_slots=args.max_slots,
+        max_slots_per_idle_shared_gpu=args.max_slots_per_idle_shared_gpu,
     )
 
 
