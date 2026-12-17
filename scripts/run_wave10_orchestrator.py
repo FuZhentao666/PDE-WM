@@ -60,7 +60,10 @@ def run_worker(task, out):
     if kind in ("prepare", "train"):
         from pde_wm.wave10 import training
         metrics = getattr(training, kind)(**cfg)
-    elif kind in ("bank", "eval", "replay"):
+    elif kind == "bank":
+        from pde_wm.wave10.bank import generate
+        metrics = generate(**cfg)
+    elif kind in ("eval", "replay"):
         from pde_wm.wave10.experiment import run
         metrics = run(kind, out, **cfg)
     elif kind == "decision":
