@@ -487,6 +487,7 @@ def load_or_build_v2_dataset(
     device: torch.device,
     smoke: bool = False,
     synthetic_fallback: bool = False,
+    seed_offset: int = 0,
 ):
     if env_name in ("allen_cahn", "allen_cahn_sym"):
         adapter_cls = ControlGymAllenCahnSymAdapter if env_name == "allen_cahn_sym" else ControlGymAllenCahnAdapter
@@ -533,10 +534,11 @@ def load_or_build_v2_dataset(
     n_test = 8 if smoke else 32
     n_pert = 64 if smoke else 320
 
-    train_sp = _generate_split_v2(env, n_train, horizon, seed_offset=10000, device=device)
-    val_sp = _generate_split_v2(env, n_val, horizon, seed_offset=20000, device=device)
-    test_sp = _generate_split_v2(env, n_test, horizon, seed_offset=30000, device=device)
-    pert_sp = _build_pert_split(env, train_sp, n_pairs=n_pert, eps=0.05, seed=40000)
+    off = int(seed_offset)
+    train_sp = _generate_split_v2(env, n_train, horizon, seed_offset=off + 10000, device=device)
+    val_sp = _generate_split_v2(env, n_val, horizon, seed_offset=off + 20000, device=device)
+    test_sp = _generate_split_v2(env, n_test, horizon, seed_offset=off + 30000, device=device)
+    pert_sp = _build_pert_split(env, train_sp, n_pairs=n_pert, eps=0.05, seed=off + 40000)
 
     meta = {
         "env": f"controlgym_{env_name}",
@@ -788,6 +790,7 @@ def run_one_model(
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False)
 
+    eff_epochs = 0 if method in ("res_linear_exact", "res_zero_exp_sat", "res_zero_imp_nosat") else int(epochs)
     if isinstance(model, PortHamiltonianPDEWorldModel) and getattr(model, "pod_anchored", False):
         gal_params = [p for n, p in model.named_parameters() if n.startswith("dynamics.gal_") and p.requires_grad]
         other_params = [
@@ -798,16 +801,23 @@ def run_one_model(
             param_groups.append({"params": gal_params, "lr": 3e-3, "weight_decay": 1e-2})
         if other_params:
             param_groups.append({"params": other_params, "lr": 1e-3, "weight_decay": 1e-2})
-        optimizer = torch.optim.AdamW(param_groups)
+        optimizer = torch.optim.AdamW(param_groups) if param_groups else None
     else:
-        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
-    warmup = min(5, max(1, epochs // 5))
-    scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer,
-        lr_lambda=lambda ep: float(ep + 1) / warmup if ep < warmup else 0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * (ep - warmup) / max(1, epochs - warmup))),
+        req_params = [p for p in model.parameters() if p.requires_grad]
+        optimizer = torch.optim.AdamW(req_params, lr=1e-3, weight_decay=1e-4) if req_params else None
+    warmup = min(5, max(1, eff_epochs // 5)) if eff_epochs > 0 else 1
+    scheduler = (
+        torch.optim.lr_scheduler.LambdaLR(
+            optimizer,
+            lr_lambda=lambda ep: float(ep + 1) / warmup
+            if ep < warmup
+            else 0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * (ep - warmup) / max(1, eff_epochs - warmup))),
+        )
+        if optimizer is not None
+        else None
     )
     prec = "bf16" if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else "fp32"
-    best_val, best_ep, best_state = float("inf"), epochs, None
+    best_val, best_ep, best_state = float("inf"), eff_epochs, None
 
     if isinstance(model, PortHamiltonianPDEWorldModel) and getattr(model, "pod_anchored", False):
         model.eval()
@@ -824,7 +834,7 @@ def run_one_model(
             best_val, best_ep = v_avg0, 0
             best_state = copy.deepcopy({k: v.detach().cpu() for k, v in model.state_dict().items()})
 
-    for ep in range(1, epochs + 1):
+    for ep in range(1, eff_epochs + 1):
         model.train()
         for u_b, a_b, q_b, y_b, m_b in train_loader:
             u_b, a_b, q_b, y_b, m_b = u_b.to(device), a_b.to(device), q_b.to(device), y_b.to(device), m_b.to(device)
@@ -952,6 +962,7 @@ def main() -> int:
     parser.add_argument("--planner-cost", default="decode", choices=["decode", "readout"])
     parser.add_argument("--mpc-mode", default="grad", choices=["grad", "hybrid"])
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43])
+    parser.add_argument("--seed-offset", type=int, default=0)
     parser.add_argument("--use-barrier", action="store_true")
     parser.add_argument("--synthetic-fallback", action="store_true")
     parser.add_argument("--skip-classical", action="store_true")
@@ -989,6 +1000,7 @@ def main() -> int:
         device=device,
         smoke=args.smoke,
         synthetic_fallback=args.synthetic_fallback,
+        seed_offset=args.seed_offset,
     )
 
     runs: List[Dict[str, Any]] = []

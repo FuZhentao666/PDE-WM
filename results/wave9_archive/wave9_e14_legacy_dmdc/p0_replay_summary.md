@@ -1,0 +1,30 @@
+# Wave-7 P0 Classical Baseline & Archive Replay Summary
+
+| env | baseline | condition | n | j0_mean | j_ctrl_mean | delta_j_abs | paired_gain_pct | worst_10pct_gain_pct | negative_gain_rate | archive_j0_match |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| burgers1d | DMDc_KF_LQR_d13_drift0 | ID | 64 | 3.7380 | 1.4860 | 2.2520 | 58.1533 | 29.0039 | 0.0000 | N/A |
+| burgers1d | DMDc_KF_LQR_H6_d13_drift0 | ID | 64 | 3.7380 | 1.4849 | 2.2531 | 58.1856 | 29.0764 | 0.0000 | N/A |
+| burgers1d | DMDc_KF_LQR_d13_drift0 | D50 | 64 | 3.7380 | 1.5093 | 2.2287 | 57.4135 | 27.5508 | 0.0000 | N/A |
+| burgers1d | DMDc_KF_LQR_H6_d13_drift0 | D50 | 64 | 3.7380 | 1.5084 | 2.2297 | 57.4409 | 27.6396 | 0.0000 | N/A |
+| burgers1d | DMDc_KF_LQR_d13_drift0 | OOD | 64 | 4.0815 | 1.5570 | 2.5245 | 59.7445 | 36.8923 | 0.0000 | N/A |
+| burgers1d | DMDc_KF_LQR_H6_d13_drift0 | OOD | 64 | 4.0815 | 1.5560 | 2.5255 | 59.7779 | 36.9911 | 0.0000 | N/A |
+| burgers1d | DMDc_KF_LQR_d13_drift0 | ZSG | 64 | 0.5211 | 0.4417 | 0.0794 | 16.9444 | -12.5961 | 0.2031 | N/A |
+| burgers1d | DMDc_KF_LQR_H6_d13_drift0 | ZSG | 64 | 0.5211 | 0.4400 | 0.0811 | 17.2393 | -11.9204 | 0.2031 | N/A |
+| ns2d_jets | two_frame_then_hold | ID | 64 | 31.9980 | 26.3394 | 5.6586 | 17.3461 | 2.1127 | 0.0156 | N/A |
+| ns2d_jets | two_frame_then_hold | OOD | 64 | 35.5526 | 27.9732 | 7.5794 | 21.0828 | 2.5852 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | ID | 64 | 31.9980 | 25.5197 | 6.4783 | 20.1623 | 5.2305 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | ID | 64 | 31.9980 | 25.4542 | 6.5438 | 20.3798 | 5.8107 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | D50 | 64 | 31.9980 | 26.1625 | 5.8356 | 18.2037 | 4.8174 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | D50 | 64 | 31.9980 | 26.1002 | 5.8979 | 18.4077 | 5.2397 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | OOD | 64 | 35.5526 | 27.5816 | 7.9710 | 22.4132 | 3.1444 | 0.0000 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | OOD | 64 | 35.5526 | 27.5221 | 8.0306 | 22.5691 | 3.2588 | 0.0000 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift0 | ZSG | 64 | 50.8057 | 52.1704 | -1.3647 | -2.6461 | -34.6638 | 0.5312 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift0 | ZSG | 64 | 50.8057 | 52.2355 | -1.4298 | -2.7976 | -35.2572 | 0.5312 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | ID | 64 | 31.9980 | 25.0875 | 6.9105 | 21.4193 | 3.9241 | 0.0469 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | ID | 64 | 31.9980 | 25.0053 | 6.9928 | 21.6893 | 4.6736 | 0.0469 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | D50 | 64 | 31.9980 | 25.3012 | 6.6968 | 20.8123 | 4.2235 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | D50 | 64 | 31.9980 | 25.2352 | 6.7628 | 21.0272 | 4.7669 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | OOD | 64 | 35.5526 | 26.9705 | 8.5822 | 24.1288 | 2.2102 | 0.0156 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | OOD | 64 | 35.5526 | 26.8833 | 8.6693 | 24.3559 | 2.6036 | 0.0000 | N/A |
+| ns2d_jets | DMDc_KF_LQR_d48_drift4 | ZSG | 64 | 50.8057 | 53.2799 | -2.4741 | -4.5287 | -41.0124 | 0.5469 | N/A |
+| ns2d_jets | DMDc_KF_LQR_H6_d48_drift4 | ZSG | 64 | 50.8057 | 53.4250 | -2.6192 | -4.7993 | -42.5101 | 0.5781 | N/A |

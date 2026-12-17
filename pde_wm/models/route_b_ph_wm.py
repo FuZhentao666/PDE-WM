@@ -198,6 +198,13 @@ def fit_pod_dmdc_anchor(
         q_cov = 0.5 * (q_cov + q_cov.T)
         p0_cov = 0.5 * (p0_cov + p0_cov.T)
         mu0_prior = z_tr[:, 0].mean(0)
+        z_flat_all = z_tr.reshape(-1, d_target)
+        mu_all_prior = z_flat_all.mean(0)
+        if z_flat_all.shape[0] >= 2:
+            p_all_cov = torch.cov(z_flat_all.T) + 1e-6 * eye_d
+        else:
+            p_all_cov = eye_d.clone()
+        p_all_cov = 0.5 * (p_all_cov + p_all_cov.T)
 
         # Continuous-time Cayley inverse generator: A_lin = (I + 0.5 h M)(I - 0.5 h M)^{-1}
         denom_a = a_lin + eye_d
@@ -238,6 +245,8 @@ def fit_pod_dmdc_anchor(
             "q_cov": q_cov.float().cpu(),
             "p0_cov": p0_cov.float().cpu(),
             "mu0_prior": mu0_prior.float().cpu(),
+            "p_all_cov": p_all_cov.float().cpu(),
+            "mu_all_prior": mu_all_prior.float().cpu(),
             "r_obs_var": r_obs_var.float().cpu(),
             "r_obs_cov": r_obs_cov.float().cpu(),
             "dist_basis": dist_basis.float().cpu(),
@@ -262,6 +271,11 @@ class DissipativePortHamiltonianCell(nn.Module):
         dynamics_structure: str = "ph",
         pod_anchored: bool = False,
         track_cond: bool = False,
+        s_pos_saturate: bool | None = None,
+        s_pos_placement: str | None = None,
+        zero_residual: bool = False,
+        gal_kj: int | None = None,
+        gal_kr: int | None = None,
     ) -> None:
         super().__init__()
         self.latent_dim = latent_dim
@@ -275,8 +289,25 @@ class DissipativePortHamiltonianCell(nn.Module):
         if dynamics_structure not in {"ph", "free_lowrank"}:
             raise ValueError(f"Unsupported dynamics_structure={dynamics_structure!r}")
         self.dynamics_structure = dynamics_structure
+        if s_pos_saturate is None:
+            self.s_pos_saturate = self.dynamics_structure == "ph"
+        else:
+            self.s_pos_saturate = bool(s_pos_saturate)
+        if s_pos_placement is None:
+            self.s_pos_placement = "explicit" if self.dynamics_structure == "ph" else "implicit"
+        else:
+            if s_pos_placement not in {"explicit", "implicit"}:
+                raise ValueError(f"Unsupported s_pos_placement={s_pos_placement!r}")
+            self.s_pos_placement = str(s_pos_placement)
+        self.zero_residual = bool(zero_residual)
 
-        if integrator == "unconstrained_gru":
+        if integrator == "linear_exact":
+            if not self.pod_anchored:
+                raise ValueError("integrator='linear_exact' requires pod_anchored=True")
+            self.rank = 0
+            self.op_net = None
+            self.register_buffer("eye_d", torch.eye(latent_dim))
+        elif integrator == "unconstrained_gru":
             # Parameter-matched residual GRU+MLP transition (~0.68M 1D / ~1.20M 2D)
             self.gru = nn.GRUCell(latent_dim + action_dim, latent_dim)
             self.res_mlp = nn.Sequential(
@@ -299,15 +330,23 @@ class DissipativePortHamiltonianCell(nn.Module):
             self.rank = min(int(rank), latent_dim)
             if self.pod_anchored:
                 self.op_net = None
-                self.k_j = 64 if latent_dim >= 48 else 48
-                self.k_r = 32 if latent_dim >= 48 else 24
+                self.k_j = int(gal_kj) if gal_kj is not None else (64 if latent_dim >= 48 else 48)
+                self.k_r = int(gal_kr) if gal_kr is not None else (32 if latent_dim >= 48 else 24)
                 inv_sqrt_d = 1.0 / math.sqrt(float(latent_dim))
-                self.gal_wj = nn.Parameter(torch.zeros(self.k_j, latent_dim))
-                self.gal_pj = nn.Parameter(torch.randn(self.k_j, latent_dim) * (0.5 * inv_sqrt_d))
-                self.gal_qj = nn.Parameter(torch.randn(self.k_j, latent_dim) * (0.5 * inv_sqrt_d))
-                self.gal_wr = nn.Parameter(torch.randn(self.k_r, latent_dim) * (1.0 * inv_sqrt_d))
-                self.gal_l1 = nn.Parameter(torch.randn(self.k_r, latent_dim) * (0.05 * inv_sqrt_d))
-                self.gal_l2 = nn.Parameter(torch.randn(self.k_r, latent_dim) * (0.05 * inv_sqrt_d))
+                if self.zero_residual:
+                    self.gal_wj = nn.Parameter(torch.zeros(self.k_j, latent_dim), requires_grad=False)
+                    self.gal_pj = nn.Parameter(torch.zeros(self.k_j, latent_dim), requires_grad=False)
+                    self.gal_qj = nn.Parameter(torch.zeros(self.k_j, latent_dim), requires_grad=False)
+                    self.gal_wr = nn.Parameter(torch.zeros(self.k_r, latent_dim), requires_grad=False)
+                    self.gal_l1 = nn.Parameter(torch.zeros(self.k_r, latent_dim), requires_grad=False)
+                    self.gal_l2 = nn.Parameter(torch.zeros(self.k_r, latent_dim), requires_grad=False)
+                else:
+                    self.gal_wj = nn.Parameter(torch.zeros(self.k_j, latent_dim))
+                    self.gal_pj = nn.Parameter(torch.randn(self.k_j, latent_dim) * (0.5 * inv_sqrt_d))
+                    self.gal_qj = nn.Parameter(torch.randn(self.k_j, latent_dim) * (0.5 * inv_sqrt_d))
+                    self.gal_wr = nn.Parameter(torch.randn(self.k_r, latent_dim) * (1.0 * inv_sqrt_d))
+                    self.gal_l1 = nn.Parameter(torch.randn(self.k_r, latent_dim) * (0.05 * inv_sqrt_d))
+                    self.gal_l2 = nn.Parameter(torch.randn(self.k_r, latent_dim) * (0.05 * inv_sqrt_d))
             else:
                 out_dim = 3 * latent_dim * self.rank + latent_dim * action_dim + latent_dim
                 self.op_net = nn.Sequential(
@@ -430,17 +469,34 @@ class DissipativePortHamiltonianCell(nn.Module):
     def _anchored_terms(
         self, z: torch.Tensor, action: torch.Tensor, w_dist: torch.Tensor | None = None
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-        m_res, _, r_res = self._galerkin_residuals(z)
-        if self.dynamics_structure == "ph":
-            m_eff = (self.j_base - self.r_base).to(dtype=z.dtype).unsqueeze(0) + m_res
-            r_eff = self.r_base.to(dtype=z.dtype).unsqueeze(0) + r_res
+        if self.zero_residual:
+            m_res = z.new_zeros((z.shape[0], self.latent_dim, self.latent_dim))
+            r_res = z.new_zeros((z.shape[0], self.latent_dim, self.latent_dim))
+        else:
+            m_res, _, r_res = self._galerkin_residuals(z)
+
+        if self.s_pos_saturate:
             r_max = self.z_scale.to(dtype=z.dtype).clamp(min=1.0)
             sat = (1.0 + (z.norm(dim=-1, keepdim=True) / r_max).pow(4)).pow(-0.25)
+        else:
+            sat = z.new_ones((z.shape[0], 1))
+
+        if self.s_pos_placement == "explicit":
+            m_eff = (self.j_base - self.r_base).to(dtype=z.dtype).unsqueeze(0) + m_res
             s_pos_term = torch.matmul(z * sat, self.s_pos.to(dtype=z.dtype).T)
         else:
-            m_eff = (self.j_base - self.r_base + self.s_pos).to(dtype=z.dtype).unsqueeze(0) + m_res
-            r_eff = self.r_base.to(dtype=z.dtype).unsqueeze(0).expand(z.shape[0], -1, -1)
+            m_eff = (
+                (self.j_base - self.r_base).to(dtype=z.dtype).unsqueeze(0)
+                + sat.unsqueeze(-1) * self.s_pos.to(dtype=z.dtype).unsqueeze(0)
+                + m_res
+            )
             s_pos_term = z.new_zeros(())
+
+        if self.dynamics_structure == "ph":
+            r_eff = self.r_base.to(dtype=z.dtype).unsqueeze(0) + r_res
+        else:
+            r_eff = self.r_base.to(dtype=z.dtype).unsqueeze(0).expand(z.shape[0], -1, -1)
+
         ga_fenv = (
             torch.matmul(action, self.g_base.to(dtype=z.dtype).T)
             + self.f_base.to(dtype=z.dtype).unsqueeze(0)
@@ -469,6 +525,32 @@ class DissipativePortHamiltonianCell(nn.Module):
         return_aux: bool = True,
     ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
         step_dt = self.dt_default if dt is None else float(dt)
+        if self.integrator == "linear_exact" and self.pod_anchored:
+            orig_dtype = z.dtype
+            with torch.amp.autocast(device_type=z.device.type, enabled=False):
+                z32 = z.float()
+                a32 = action.float()
+                w32 = w_dist.float() if w_dist is not None else None
+                z_next_fp32 = (
+                    torch.matmul(z32, self.a_lin.float().T)
+                    + torch.matmul(a32, self.b_lin.float().T)
+                    + self.f_lin.float()
+                    + step_dt * self._bounded_disturbance(w32, z32)
+                )
+                if abs(step_dt - self.dt_default) > 1e-6:
+                    z_next_fp32 = z32 + (step_dt / max(self.dt_default, 1e-6)) * (z_next_fp32 - z32)
+                if not return_aux:
+                    return z_next_fp32.to(orig_dtype), {}
+                dh = 0.5 * (z_next_fp32.square().sum(dim=-1) - z32.square().sum(dim=-1))
+                return z_next_fp32.to(orig_dtype), {
+                    "power_residual": z32.new_zeros(()),
+                    "fenv_norm": z32.new_zeros(()),
+                    "b_norm_sq": z32.new_zeros(()),
+                    "dh": dh.mean(),
+                    "diss": z32.new_zeros(()),
+                    "supply": z32.new_zeros(()),
+                }
+
         if self.integrator == "unconstrained_gru":
             inp = torch.cat([z, action], dim=-1)
             h_next = self.gru(inp, z)
@@ -524,7 +606,9 @@ class DissipativePortHamiltonianCell(nn.Module):
                 rhs_vec = z32 + half * torch.bmm(m_eff, z32.unsqueeze(-1)).squeeze(-1) + step_dt * ga_fenv
                 singular_fallback = z32.new_zeros(())
                 z_next_col, info = torch.linalg.solve_ex(lhs_mat, rhs_vec.unsqueeze(-1), check_errors=False)
-                if self.dynamics_structure != "ph" and (self.training or self.track_cond):
+                if (self.dynamics_structure != "ph" or self.s_pos_placement == "implicit") and (
+                    self.training or self.track_cond
+                ):
                     if bool((info != 0).any()):
                         singular_fallback = z32.new_ones(())
                         z_next_col = torch.linalg.solve(lhs_mat + 1e-5 * eye_d, rhs_vec.unsqueeze(-1))
@@ -543,9 +627,16 @@ class DissipativePortHamiltonianCell(nn.Module):
                 supply = (z_mid * ga_fenv).sum(dim=-1)
                 power_res = (dh - step_dt * (-diss + supply)).abs().mean()
                 fenv_norm = f_env.square().mean()
+                b_norm_sq_sample = ga_fenv.square().sum(dim=-1)
+                b_norm_sq = b_norm_sq_sample.mean()
             return z_next_fp32.to(orig_dtype), {
                 "power_residual": power_res,
                 "fenv_norm": fenv_norm,
+                "b_norm_sq": b_norm_sq,
+                "b_norm_sq_sample": b_norm_sq_sample,
+                "dh": dh.mean(),
+                "diss": diss.mean(),
+                "supply": supply.mean(),
                 "cayley_cond_max": cond_max,
                 "singular_fallback": singular_fallback,
             }
@@ -634,10 +725,19 @@ class NeuralKalmanBeliefFilter(nn.Module):
         self.delta_max = float(delta_max) if delta_max is not None else None
         self.pod_anchored = bool(pod_anchored)
         resolved_mode = filter_mode if filter_mode is not None else ("kalman" if use_kalman else "no_history")
-        if resolved_mode not in {"kalman", "fixed_gain", "no_history"}:
+        if resolved_mode not in {
+            "kalman",
+            "fixed_gain",
+            "no_history",
+            "diag_r_kalman",
+            "fixed_gain_anchored",
+            "lmmse_alltime",
+        }:
             raise ValueError(f"Unsupported filter_mode={resolved_mode!r}")
         self.filter_mode = resolved_mode
-        self.use_kalman = resolved_mode != "no_history"
+        self.use_kalman = resolved_mode not in {"no_history", "lmmse_alltime"}
+        self.last_innov_mahal: torch.Tensor | None = None
+        self.last_p_trace: torch.Tensor | None = None
 
         if self.pod_anchored:
             self.obs_encoder = None
@@ -651,6 +751,9 @@ class NeuralKalmanBeliefFilter(nn.Module):
             self.register_buffer("q_cov", 1e-4 * torch.eye(latent_dim))
             self.register_buffer("p0_cov", torch.eye(latent_dim))
             self.register_buffer("mu0_prior", torch.zeros(latent_dim))
+            self.register_buffer("p_all_cov", torch.eye(latent_dim))
+            self.register_buffer("mu_all_prior", torch.zeros(latent_dim))
+            self.register_buffer("k_fixed", torch.zeros(latent_dim, obs_dim))
             self.register_buffer("r_obs_var", 1e-2 * torch.ones(obs_dim))
             self.register_buffer("r_obs_cov", 1e-2 * torch.eye(obs_dim))
             self.register_buffer("eye_lat", torch.eye(latent_dim), persistent=False)
@@ -708,6 +811,18 @@ class NeuralKalmanBeliefFilter(nn.Module):
             if key in anchor:
                 buf = getattr(self, key)
                 buf.copy_(anchor[key].to(device=buf.device, dtype=buf.dtype))
+        if "p_all_cov" in anchor:
+            self.p_all_cov.copy_(anchor["p_all_cov"].to(device=self.p_all_cov.device, dtype=self.p_all_cov.dtype))
+        elif "p0_cov" in anchor:
+            self.p_all_cov.copy_(anchor["p0_cov"].to(device=self.p_all_cov.device, dtype=self.p_all_cov.dtype))
+        if "mu_all_prior" in anchor:
+            self.mu_all_prior.copy_(
+                anchor["mu_all_prior"].to(device=self.mu_all_prior.device, dtype=self.mu_all_prior.dtype)
+            )
+        elif "mu0_prior" in anchor:
+            self.mu_all_prior.copy_(
+                anchor["mu0_prior"].to(device=self.mu_all_prior.device, dtype=self.mu_all_prior.dtype)
+            )
         if "r_obs_cov" in anchor:
             self.r_obs_cov.copy_(
                 anchor["r_obs_cov"].to(device=self.r_obs_cov.device, dtype=self.r_obs_cov.dtype)
@@ -716,6 +831,23 @@ class NeuralKalmanBeliefFilter(nn.Module):
             self.r_obs_cov.copy_(
                 torch.diag(anchor["r_obs_var"]).to(device=self.r_obs_cov.device, dtype=self.r_obs_cov.dtype)
             )
+        with torch.no_grad():
+            a_d = self.a_lin.double()
+            q_d = self.q_cov.double()
+            c_d = self.c_site.double()
+            r_d = self.r_obs_cov.double()
+            p_dare = self.p0_cov.double().clone()
+            eye_d = torch.eye(self.latent_dim, dtype=torch.float64, device=p_dare.device)
+            k_ss = torch.zeros(self.latent_dim, self.obs_dim, dtype=torch.float64, device=p_dare.device)
+            for _ in range(200):
+                p_pr_d = a_d @ p_dare @ a_d.T + q_d
+                pc_d = p_pr_d @ c_d.T
+                s_d = c_d @ pc_d + r_d
+                k_ss = torch.linalg.solve(s_d.T, pc_d.T).T
+                ikc_d = eye_d - k_ss @ c_d
+                p_dare = ikc_d @ p_pr_d @ ikc_d.T + k_ss @ r_d @ k_ss.T
+                p_dare = 0.5 * (p_dare + p_dare.T)
+            self.k_fixed.copy_(k_ss.to(device=self.k_fixed.device, dtype=self.k_fixed.dtype))
         if self.disturbance_dim > 0 and "dist_basis" in anchor:
             db = anchor["dist_basis"][:, : self.disturbance_dim]
             self.dist_proj.weight.data.copy_(
@@ -742,15 +874,29 @@ class NeuralKalmanBeliefFilter(nn.Module):
             m32 = mask_curr.float()
             c_s = self.c_site.float()
 
-            c_m = m32.unsqueeze(-1) * c_s.unsqueeze(0)  # [B, M, D]
             y_hat = torch.matmul(mu32, c_s.T) if y_prior_hat is None else y_prior_hat.float()
             innov = (y32 - y_hat) * m32
 
+            if self.filter_mode == "fixed_gain_anchored":
+                mu_post = mu32 + torch.matmul(innov, self.k_fixed.float().T)
+                p_post = self.p0_cov.float().unsqueeze(0).expand(mu32.shape[0], -1, -1)
+                self.last_innov_mahal = innov.square().sum(dim=-1).detach()
+                self.last_p_trace = p_post.diagonal(dim1=-2, dim2=-1).sum(dim=-1).detach()
+                innov_in = innov / (1.0 + 0.25 * innov.abs()) if self.huber_innov else innov
+                return mu_post, p_post, innov_in, p_post.diagonal(dim1=-2, dim2=-1).clamp(min=1e-6)
+
+            c_m = m32.unsqueeze(-1) * c_s.unsqueeze(0)  # [B, M, D]
             pc = torch.bmm(p32, c_m.transpose(-1, -2))  # [B, D, M]
             mm = m32.unsqueeze(-1) * m32.unsqueeze(-2)  # [B, M, M]
-            r_masked = self.r_obs_cov.float().unsqueeze(0) * mm
+            r_base = (
+                torch.diag(self.r_obs_var.float()) if self.filter_mode == "diag_r_kalman" else self.r_obs_cov.float()
+            )
+            r_masked = r_base.unsqueeze(0) * mm
             s_mat = torch.bmm(c_m, pc) + r_masked + torch.diag_embed(1.0 - m32)
-            k_kf = torch.linalg.solve(s_mat, pc.transpose(-1, -2)).transpose(-1, -2)  # [B, D, M]
+            rhs_kf = torch.cat([pc.transpose(-1, -2), innov.unsqueeze(-1)], dim=-1)
+            sol_kf = torch.linalg.solve(s_mat, rhs_kf)
+            k_kf = sol_kf[:, :, : self.latent_dim].transpose(-1, -2)  # [B, D, M]
+            sinv_innov = sol_kf[:, :, -1]
             mu_post = mu32 + torch.bmm(k_kf, innov.unsqueeze(-1)).squeeze(-1)
 
             ikc = self.eye_lat.float().unsqueeze(0) - torch.bmm(k_kf, c_m)
@@ -759,13 +905,19 @@ class NeuralKalmanBeliefFilter(nn.Module):
             )
             p_post = 0.5 * (p_post + p_post.transpose(-1, -2))
 
+            self.last_innov_mahal = (innov * sinv_innov).sum(dim=-1).detach()
+            self.last_p_trace = p_post.diagonal(dim1=-2, dim2=-1).sum(dim=-1).detach()
             innov_in = innov / (1.0 + 0.25 * innov.abs()) if self.huber_innov else innov
             return mu_post, p_post, innov_in, p32.diagonal(dim1=-2, dim2=-1).clamp(min=1e-6)
 
     def init_belief_anchored(self, y0: torch.Tensor, mask0: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         b = int(y0.shape[0])
-        mu_pr = self.mu0_prior.float().unsqueeze(0).expand(b, -1)
-        p_pr = self.p0_cov.float().unsqueeze(0).expand(b, -1, -1)
+        if self.filter_mode == "lmmse_alltime":
+            mu_pr = self.mu_all_prior.float().unsqueeze(0).expand(b, -1)
+            p_pr = self.p_all_cov.float().unsqueeze(0).expand(b, -1, -1)
+        else:
+            mu_pr = self.mu0_prior.float().unsqueeze(0).expand(b, -1)
+            p_pr = self.p0_cov.float().unsqueeze(0).expand(b, -1, -1)
         mu0, p0, _, _ = self._anchored_kalman_update(mu_pr, p_pr, y0, mask0, y_prior_hat=None)
         return mu0.to(y0.dtype), p0
 
@@ -783,11 +935,20 @@ class NeuralKalmanBeliefFilter(nn.Module):
     ) -> Tuple[torch.Tensor, ...]:
         _ = a_prev
         b = int(y_curr.shape[0])
+        is_reset = bool(reset_prior or self.filter_mode in ("no_history", "lmmse_alltime"))
         with torch.amp.autocast(device_type=y_curr.device.type, enabled=False):
-            if reset_prior or self.filter_mode == "no_history":
-                mu_pr_eff = self.mu0_prior.float().unsqueeze(0).expand(b, -1)
-                p_pr = self.p0_cov.float().unsqueeze(0).expand(b, -1, -1)
+            if is_reset:
+                if self.filter_mode == "lmmse_alltime":
+                    mu_pr_eff = self.mu_all_prior.float().unsqueeze(0).expand(b, -1)
+                    p_pr = self.p_all_cov.float().unsqueeze(0).expand(b, -1, -1)
+                else:
+                    mu_pr_eff = self.mu0_prior.float().unsqueeze(0).expand(b, -1)
+                    p_pr = self.p0_cov.float().unsqueeze(0).expand(b, -1, -1)
                 y_hat_eff = None
+            elif self.filter_mode == "fixed_gain_anchored":
+                mu_pr_eff = mu_prior.float()
+                p_pr = self.p0_cov.float().unsqueeze(0).expand(b, -1, -1)
+                y_hat_eff = y_prior_hat
             else:
                 mu_pr_eff = mu_prior.float()
                 a_l = self.a_lin.float()
@@ -799,7 +960,7 @@ class NeuralKalmanBeliefFilter(nn.Module):
                 mu_pr_eff, p_pr, y_curr, mask_curr, y_prior_hat=y_hat_eff
             )
             if return_disturbance and self.disturbance_dim > 0:
-                if reset_prior or self.filter_mode == "no_history":
+                if is_reset:
                     w_post = mu_post.new_zeros((b, self.disturbance_dim))
                 else:
                     w_cur = mu_post.new_zeros((b, self.disturbance_dim)) if w_prev is None else w_prev.float()
@@ -959,6 +1120,11 @@ class PortHamiltonianPDEWorldModel(nn.Module):
         pod_anchored: bool = False,
         max_train_window: int = 20,
         track_cond: bool = False,
+        s_pos_saturate: bool | None = None,
+        s_pos_placement: str | None = None,
+        zero_residual: bool = False,
+        gal_kj: int | None = None,
+        gal_kr: int | None = None,
     ) -> None:
         super().__init__()
         self.spatial_dim = spatial_dim
@@ -1013,12 +1179,22 @@ class PortHamiltonianPDEWorldModel(nn.Module):
             dynamics_structure=self.dynamics_structure,
             pod_anchored=self.pod_anchored,
             track_cond=self.track_cond,
+            s_pos_saturate=s_pos_saturate,
+            s_pos_placement=s_pos_placement,
+            zero_residual=zero_residual,
+            gal_kj=gal_kj,
+            gal_kr=gal_kr,
         )
+        self.s_pos_saturate = bool(self.dynamics.s_pos_saturate)
+        self.s_pos_placement = str(self.dynamics.s_pos_placement)
+        self.zero_residual = bool(self.dynamics.zero_residual)
+        self.gal_kj = getattr(self.dynamics, "k_j", None)
+        self.gal_kr = getattr(self.dynamics, "k_r", None)
         self.belief_filter = NeuralKalmanBeliefFilter(
             obs_dim=obs_dim,
             latent_dim=latent_dim,
             action_dim=action_dim,
-            use_kalman=(resolved_mode != "no_history"),
+            use_kalman=(resolved_mode not in {"no_history", "lmmse_alltime"}),
             filter_mode=resolved_mode,
             filter_v2=self.filter_v2,
             huber_innov=self.route_b_v3,
@@ -1186,7 +1362,7 @@ class PortHamiltonianPDEWorldModel(nn.Module):
             else None
         )
         if self.pod_anchored:
-            reset_p = self.filter_mode == "no_history"
+            reset_p = self.filter_mode in ("no_history", "lmmse_alltime")
             if reset_p:
                 mu_prior = mu_prev
                 y_prior_hat = None
@@ -1266,14 +1442,14 @@ class PortHamiltonianPDEWorldModel(nn.Module):
             )
             mus, logvars, priors, ws = [mu], [logvar], [mu], ([w] if w is not None else [])
             for k in range(t - 1):
-                if return_priors or (self.filter_mode != "no_history") or (not self.pod_anchored):
+                if return_priors or (self.filter_mode not in ("no_history", "lmmse_alltime")) or (not self.pod_anchored):
                     w_lat = self.belief_filter.project_disturbance(w) if self.use_disturbance_port else None
                     mu_prior, _ = self.dynamics.forward_step(mu, a_seq[:, k], w_dist=w_lat, return_aux=False)
                 else:
                     mu_prior = mu
                 priors.append(mu_prior)
                 if self.pod_anchored:
-                    reset_p = self.filter_mode == "no_history"
+                    reset_p = self.filter_mode in ("no_history", "lmmse_alltime")
                     y_prior_hat = None if reset_p else self.predict_obs(mu_prior)
                     if self.use_disturbance_port:
                         mu, state_cur, w = self.belief_filter.assimilate_step_anchored(

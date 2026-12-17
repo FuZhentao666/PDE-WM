@@ -251,18 +251,51 @@ def _load_ckpt(ckpt_path: Path, device: torch.device):
     dt_val = float(summary.get("dt", 0.2))
     filter_v2 = "obs_pred_head.0.weight" in sd
     route_b_v3 = int(summary.get("route_b_version", 1)) >= 3
+    latent_dim = int(sd["pod_basis"].shape[1]) if "pod_basis" in sd else summary.get("latent_dim")
+    gal_kj = int(sd["dynamics.gal_wj"].shape[0]) if "dynamics.gal_wj" in sd else summary.get("gal_kj")
+    gal_kr = int(sd["dynamics.gal_wr"].shape[0]) if "dynamics.gal_wr" in sd else summary.get("gal_kr")
     rank = 8
     if "dynamics.op_net.5.weight" in sd:
         probe = build_method(
-            method, meta, torch.device("cpu"), dt=dt_val, rank=8, filter_v2=filter_v2, route_b_v3=route_b_v3
+            method,
+            meta,
+            torch.device("cpu"),
+            dt=dt_val,
+            rank=8,
+            filter_v2=filter_v2,
+            route_b_v3=route_b_v3,
+            latent_dim=latent_dim,
+            gal_kj=gal_kj,
+            gal_kr=gal_kr,
         )
         d = int(getattr(probe, "latent_dim", 64))
         adim = int(meta["action_dim"])
         out_dim = int(sd["dynamics.op_net.5.weight"].shape[0])
         if out_dim > d * adim + d and (out_dim - d * adim - d) % (3 * d) == 0:
             rank = (out_dim - d * adim - d) // (3 * d)
-    model = build_method(method, meta, device, dt=dt_val, rank=rank, filter_v2=filter_v2, route_b_v3=route_b_v3)
-    model.load_state_dict(sd, strict=True)
+    model = build_method(
+        method,
+        meta,
+        device,
+        dt=dt_val,
+        rank=rank,
+        filter_v2=filter_v2,
+        route_b_v3=route_b_v3,
+        latent_dim=latent_dim,
+        gal_kj=gal_kj,
+        gal_kr=gal_kr,
+    )
+    incompat = model.load_state_dict(sd, strict=False)
+    allowed_missing = {
+        "belief_filter.p_all_cov",
+        "belief_filter.mu_all_prior",
+        "belief_filter.k_fixed",
+    }
+    if incompat.unexpected_keys:
+        raise RuntimeError(f"Unexpected state_dict keys loading {ckpt_path}: {incompat.unexpected_keys}")
+    extra_missing = set(incompat.missing_keys) - allowed_missing
+    if extra_missing:
+        raise RuntimeError(f"Missing required state_dict keys loading {ckpt_path}: {sorted(extra_missing)}")
     model.eval()
     return model, meta, method
 

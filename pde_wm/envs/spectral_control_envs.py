@@ -59,15 +59,23 @@ class BaseSpectralPDEEnv(nn.Module, ABC):
         noise_std: float = 0.02,
         dropout_mask: torch.Tensor | None = None,
         noise_override: torch.Tensor | None = None,
+        sensor_coords: torch.Tensor | None = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Sample uniform spatial sensor measurements y_t = C u_t + eps.
+        """Sample uniform or custom-coordinate spatial sensor measurements y_t = C u_t + eps.
 
         Returns:
             y_sparse: [B, C * num_sensors]
             mask: [B, C * num_sensors] binary indicator (1=valid, 0=dropped)
         """
         b = state.shape[0]
-        if state.ndim == 3:
+        if sensor_coords is not None:
+            sc = sensor_coords.to(device=state.device, dtype=torch.long)
+            if state.ndim == 3:
+                idx = sc.reshape(-1)
+                vals = state.index_select(-1, idx).reshape(b, -1)
+            else:
+                vals = state[:, :, sc[:, 0], sc[:, 1]].reshape(b, -1)
+        elif state.ndim == 3:
             # [B, C, N]
             idx = self.sensor_indices(state, num_sensors=num_sensors)
             vals = state.index_select(-1, idx).reshape(b, -1)
@@ -585,6 +593,37 @@ class ControlledNS2DPhaseJetsSwitch(ControlledNS2DPhaseJets):
             amp = amp0.expand(batch_size, horizon)
             fp_seq = torch.stack([phi_y, phi_x, amp], dim=-1)
             return fp_seq, torch.zeros(batch_size, dtype=torch.long, device=device)
+
+        if mode == "fast_drift":
+            phi_y = torch.remainder(phi_y0 + 0.45 * t_grid + 0.40 * torch.sin(0.25 * t_grid), 2.0 * math.pi)
+            phi_x = torch.remainder(phi_x0 - 0.35 * t_grid + 0.30 * torch.cos(0.20 * t_grid), 2.0 * math.pi)
+            amp = amp0 * (1.0 + 0.15 * torch.sin(0.18 * t_grid))
+            fp_seq = torch.stack([phi_y, phi_x, amp], dim=-1)
+            return fp_seq, torch.zeros(batch_size, dtype=torch.long, device=device)
+
+        if mode == "multi_jump":
+            phi_y = phi_y0.expand(batch_size, horizon).clone()
+            phi_x = phi_x0.expand(batch_size, horizon).clone()
+            amp = amp0.expand(batch_size, horizon).clone()
+            first_sw = torch.full((batch_size,), max(1, horizon), dtype=torch.long, device=device)
+            t_cur = torch.randint(7, 13, (batch_size, 1), device=device)
+            first_sw = t_cur.squeeze(1).clamp(max=max(0, horizon - 1))
+            max_segments = max(2, horizon // 6 + 2)
+            for _ in range(max_segments):
+                if not bool((t_cur < horizon).any()):
+                    break
+                sgn_y = torch.randint(0, 2, (batch_size, 1), device=device, dtype=fp0.dtype) * 2.0 - 1.0
+                sgn_x = torch.randint(0, 2, (batch_size, 1), device=device, dtype=fp0.dtype) * 2.0 - 1.0
+                dphi_y = sgn_y * (0.6 + 0.8 * torch.rand(batch_size, 1, device=device, dtype=fp0.dtype)) * math.pi
+                dphi_x = sgn_x * (0.6 + 0.8 * torch.rand(batch_size, 1, device=device, dtype=fp0.dtype)) * math.pi
+                amp_new = torch.rand(batch_size, 1, device=device, dtype=fp0.dtype) * 0.5 + 0.8
+                active = t_grid >= t_cur
+                phi_y = torch.where(active, torch.remainder(phi_y + dphi_y, 2.0 * math.pi), phi_y)
+                phi_x = torch.where(active, torch.remainder(phi_x + dphi_x, 2.0 * math.pi), phi_x)
+                amp = torch.where(active, amp_new.expand_as(amp), amp)
+                t_cur = t_cur + torch.randint(9, 15, (batch_size, 1), device=device)
+            fp_seq = torch.stack([phi_y, phi_x, amp], dim=-1)
+            return fp_seq, first_sw
 
         if mode != "jump":
             raise ValueError(f"Unknown forcing schedule mode={mode!r}")
