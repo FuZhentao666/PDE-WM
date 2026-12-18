@@ -8,7 +8,7 @@ from .bank import case, effort, energy, f_at, finite, step
 from .common import atomic, base, environment, ident, load, tensor_id
 from .observer import Causal, restore_observer
 from .physical import _device, maps
-from .teaching import layout
+from .design import NAMES, positions
 from .telemetry import event_codes, summarize
 
 
@@ -32,7 +32,7 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         audit = WorkAudit(pde, [a[2] for a in arms for _ in range(n)], device)
         decomposition = {}
     proj, pde = proj.to(device), pde.to(device)
-    sensors_at = layout(bank["meta"], sensors).to(device)
+    sensors_at = positions(bank["meta"], sensors, env, fit_ds).to(device)
     labels = ["zero", *map(arm_id, arms)]
     controller, sources = [], {}
     pack = load(base(env, fit_ds) / "anchor.pt")
@@ -122,6 +122,8 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     zero = tracks["field"][:n]
     bank["zero"] = zero
     bank["pair_id"] = ident(dict(parent=bank["pair_id"], zero=tensor_id(zero), backend=device, sensors=sensors))
+    if sensors in NAMES:
+        bank["pair_id"] = ident(dict(parent=bank["pair_id"], coordinates=tensor_id(sensors_at)))
     rows = {}
     for i, label in enumerate(labels):
         t = {key: val[i*n:(i+1)*n] for key, val in tracks.items()}
@@ -141,4 +143,5 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     return dict(device_name=name, evaluation_seed=bank["eval_seed"], rows=rows,
                 max_one_step_zero_difference=float((zero[:, 0]-cpu_zero[:, 0]).abs().max()),
                 zero_id=tensor_id(zero), input_id=bank["input_id"], observer=sources,
+                coordinate_id=tensor_id(sensors_at),
                 max_bytes=torch.cuda.max_memory_allocated() if device == "cuda" else 0)

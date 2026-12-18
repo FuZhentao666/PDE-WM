@@ -57,7 +57,7 @@ def _streams(env, ds, train, pde, seed, n, horizon):
 
 
 @torch.no_grad()
-def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1):
+def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1, collect_grid=False):
     if protocol != 1:
         raise ValueError(protocol)
     name = _device(device)
@@ -71,6 +71,10 @@ def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1):
     seed = 5_000_000 + 100*ds + shard
     idx, u, fp, schedule, feedback, rnd = _streams(env, ds, train, pde, seed, n, horizon)
     default, shifted = [layout(meta, key).to(device) for key in ("default", "shifted")]
+    if collect_grid:
+        from .design import NAMES, path, positions, sidecar
+        sites = {j: positions(meta, j, env, ds).to(device) for j in NAMES}
+        sensor_log = {j: [] for j in sites}
     proj = proj.to(device)
     basis = pack["anchor"]["pod_basis"].to(device)
     linear = torch.cat([basis/len(basis), proj], dim=1)
@@ -87,6 +91,9 @@ def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1):
         z, work = feature.split([basis.shape[1], pde.action_dim], dim=1)
         y = pde.observe_sparse(u, meta["num_sensors"], noise_std=0., sensor_coords=default)[0]
         y_alt = pde.observe_sparse(u, meta["num_sensors"], noise_std=0., sensor_coords=shifted)[0]
+        if collect_grid:
+            for j, loc in sites.items():
+                sensor_log[j].append(pde.observe_sparse(u, meta["num_sensors"], noise_std=0., sensor_coords=loc)[0])
         q = energy(u)
         failed = failed | ~finite(u) | ~q.isfinite()
         crossed = crossed | (q > 100.*initial)
@@ -108,6 +115,17 @@ def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1):
                     split="train_100", physical=int((crossed | failed).sum()), nonfinite=int(failed.sum()),
                     usable=int(payload["valid"][:, :-1].sum()), stream_id=ident(hashes(payload)))
     dest = file_for(env, ds, shard)
+    if collect_grid:
+        if load(dest)["meta"] != meta_out:
+            raise ValueError("Replaying the teacher with new sensors changed a trajectory")
+        measurements = {j:torch.stack(vals, 1).cpu() for j,vals in sensor_log.items()}
+        info = dict(env=env, ds=ds, shard=shard, stream=meta_out["stream_id"], protocol=protocol,
+                    coord_id=load(path(env, ds))["meta"]["coord_id"], hashes=hashes(measurements))
+        dest = sidecar(env,ds,shard)
+        if dest.exists() and load(dest)["meta"] != info:
+            raise ValueError("Different measurements cached")
+        atomic(dest,dict(meta=info, clean=measurements))
+        return dict(**info,path=str(dest),hardware=name)
     if dest.exists() and load(dest)["meta"] != meta_out:
         raise ValueError("Existing training continuation differs")
     atomic(dest, dict(meta=meta_out, fields=payload, indices=idx, hessian=h))

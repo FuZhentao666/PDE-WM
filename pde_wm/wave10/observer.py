@@ -78,14 +78,15 @@ def labels(env, ds, coverage, sensors="default"):
     pde = environment(meta)
     proj, hess = maps(pde)
     w = basis.T @ proj
-    field = dict(default="clean", shifted="shifted")[sensors]
+    from .design import NAMES, attached, positions
+    field = "clean" if sensors in NAMES else dict(default="clean", shifted="shifted")[sensors]
     if coverage == "offline":
         train = load(dataset(env, ds))["train_100"]
         if hashes(train) != pack["info"]["train"]:
             raise ValueError("Training split mismatch")
         u = train["u"]
         clean = pde.observe_sparse(u.flatten(0, 1), meta["num_sensors"], noise_std=0.,
-                                   sensor_coords=layout(meta, sensors))[0].view(*u.shape[:2], -1)
+                                   sensor_coords=positions(meta, sensors, env, ds))[0].view(*u.shape[:2], -1)
         z = (u.flatten(2) @ basis) / len(basis)
         work = u.flatten(2) @ proj
         payload = dict(clean=clean, z=z, work=work, action=train["a"], valid=torch.ones_like(z[:, :, 0]).bool())
@@ -99,6 +100,8 @@ def labels(env, ds, coverage, sensors="default"):
                     or info["stream_id"] != ident(hashes(content))):
                 raise ValueError("Continuation identities differ")
             ids.append(info["stream_id"])
+            if sensors in NAMES:
+                content["clean"] = attached(env, ds, i, sensors, info["stream_id"])
             chunks.append(content)
         payload = {k: torch.cat([c[v] for c in chunks]) for k, v in
                    zip(("clean", "z", "work", "action", "valid"), (field, "z", "work", "action", "valid"))}

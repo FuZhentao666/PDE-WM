@@ -69,9 +69,10 @@ class FIRTests(unittest.TestCase):
     def test_deterministic_fit_and_bounded_block_reduction(self):
         data = samples()
         first, info = fir.fit(data, .03, block_frames=1)
-        torch.manual_seed(239)
-        torch.rand(1000)
-        second, info2 = fir.fit(data, .03, block_frames=1000)
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(239)
+            torch.rand(1000)
+            second, info2 = fir.fit(data, .03, block_frames=1000)
         torch.testing.assert_close(first.weight, second.weight)
         torch.testing.assert_close(first.bias, second.bias)
         self.assertLess(info["normal_equation_residual"], 1.e-12)

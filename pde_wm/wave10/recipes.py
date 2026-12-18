@@ -39,7 +39,47 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase in ("fir_fit", "fir_panel"):
+        if phase.startswith("grid_"):
+            from .design import NAMES
+            if ds not in (42,202709):
+                raise ValueError("Layout selection is development-only")
+            if phase == "grid_fit":
+                yield job("design", "Hold the number and precision of point sensors fixed and vary their positions.",
+                          env=env, ds=ds, device="cpu", protocol=1)
+            elif phase == "grid_stream":
+                for shard in range(8):
+                    yield job("teach", "Verify a bit-identical teacher and read additional sensor layouts.",
+                              env=env, ds=ds, shard=shard, n=256, horizon=192, device="cuda",
+                              collect_grid=True, protocol=1)
+            elif phase == "grid_fir":
+                for sensors in NAMES:
+                    yield job("fir", "Estimate the actuator readout with fixed ridge and matched measurements.",
+                              env=env, ds=ds, seed=42, objective="fir", coverage="extended", sensors=sensors,
+                              device="cpu", protocol=1)
+            elif phase == "grid_train":
+                for sensors, seed, objective in itertools.product(NAMES, seeds, ("state","contrast","direct")):
+                    yield job("observer", "Use identical training and deployment layouts, with matched streams.",
+                              env=env, ds=ds, seed=seed, objective=objective, coverage="extended",
+                              sensors=sensors, updates=800, protocol=1, device="cuda")
+            elif phase == "grid_test":
+                for sensors in NAMES:
+                    for s in schedules(env):
+                        for seed in (*seeds,42):
+                            models = ("state","contrast","direct") if seed != 42 else ("fir",)
+                            arms = [[obj,"extended",scale,"history"] for obj in models for scale in (.25,.5)]
+                            yield job("panel", "Ablate the geometry of a fixed sensor budget under two feedback scales.",
+                                      env=env, ds=ds, schedule=s, seed=seed, n=64, horizon=500,
+                                      sensors=sensors, arms=arms, device="cuda", protocol=1)
+            elif phase == "grid_baseline":
+                for m, sensors in itertools.product(("linear","dmdc","ph","free","gru"), NAMES):
+                    for t in ([42] if m in FIXED else seeds):
+                        yield job("eval", "Compare recalibrated filters using identical train-only layouts.",
+                                  env=env, ds=ds, seed=t, method=m, n=64, horizon=500, schedule=schedules(env)[0],
+                                  cohort="dev", mode="adaptive", steps=6, policy="original", detail=True,
+                                  sensors=sensors)
+            else:
+                raise ValueError("Unregistered measurement design")
+        elif phase in ("fir_fit", "fir_panel"):
             if ds not in (42, 202709):
                 raise ValueError("Development FIR only")
             for coverage in ("offline", "extended", "noact"):

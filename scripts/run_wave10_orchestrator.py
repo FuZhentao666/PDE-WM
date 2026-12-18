@@ -81,6 +81,9 @@ def run_worker(task, out):
     elif kind == "observer":
         from pde_wm.wave10.observer import train
         metrics = train(out, **cfg)
+    elif kind == "design":
+        from pde_wm.wave10.design import fit
+        metrics = fit(out, **cfg)
     elif kind == "teach":
         from pde_wm.wave10.teaching import run
         metrics = run(out, **cfg)

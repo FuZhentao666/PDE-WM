@@ -4,7 +4,7 @@ from __future__ import annotations
 import torch
 
 from .common import base, dataset, environment, hashes, ident, load, tensor_id
-from .teaching import layout
+from .design import positions
 
 
 @torch.no_grad()
@@ -29,7 +29,7 @@ def sensor_moments(states, basis, coords, pde, noise_std):
 @torch.no_grad()
 def configure(bank, fit_ds, model, dmdc, sensors, noise_std):
     env, meta = bank["env"], bank["meta"]
-    loc = layout(meta, sensors)
+    loc = positions(meta, sensors, env, fit_ds)
     if sensors != "default":
         bank["sensor_coords"] = loc
         bank["pair_id"] = ident(dict(parent=bank["pair_id"], coordinates=tensor_id(loc)))
