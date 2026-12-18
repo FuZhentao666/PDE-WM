@@ -1,28 +1,25 @@
 {
   "status": "in_progress",
-  "snapshot_utc": "2026-12-18T05:06:53+00:00",
+  "snapshot_utc": "2026-12-18T05:21:24+00:00",
   "base": "27ae684fb0f7dcd098eb767501f75c7b51cc9fff",
-  "jobs": 2561,
+  "jobs": 3411,
   "counts": {
     "bank.complete": 46,
-    "decision.complete": 308,
-    "decision.running": 4,
-    "e4_original.complete": 39,
-    "e4_original.running": 9,
-    "eval.complete": 1404,
-    "eval.running": 131,
-    "external.complete": 220,
-    "external.running": 38,
-    "external_candidate.complete": 27,
-    "external_candidate.running": 23,
+    "decision.complete": 312,
+    "e4_original.complete": 48,
+    "eval.complete": 1887,
+    "eval.running": 153,
+    "external.complete": 321,
+    "external_candidate.complete": 141,
+    "feedback.complete": 1,
+    "feedback.running": 7,
     "generation.complete": 7,
     "legacy.complete": 21,
-    "observer.complete": 49,
-    "observer.running": 8,
-    "panel.complete": 10,
+    "observer.complete": 144,
+    "panel.complete": 70,
     "physical.complete": 10,
     "prepare.complete": 7,
-    "replay.complete": 54,
+    "replay.complete": 90,
     "teach.complete": 48,
     "train.complete": 98
   },
@@ -65,6 +62,14 @@
     "bank_turb_42_ed7002c60caaaa50",
     "bank_turb_42_fb455ffc3b523bb5",
     "external_cg_ks_361027_ph_101_5ee1ed2c7b36dbb0",
+    "feedback_turb_42_101_09802f8aefa5f364",
+    "feedback_turb_42_101_5ece254a4acf3e97",
+    "feedback_turb_42_101_7574733cbea3f603",
+    "feedback_turb_42_101_db70035992be6713",
+    "feedback_turb_42_101_edbad40271c61508",
+    "feedback_turb_42_101_efecc6470994a1c0",
+    "feedback_turb_42_101_f8c1fa9c220d8cdb",
+    "feedback_turb_42_101_fd10b80ad62824f6",
     "train_legacy_42_free_101_b8caa7b2c767f608",
     "train_legacy_42_free_102_7102b211d7d86bcb",
     "train_legacy_42_free_103_8ff11ea43dce1542",
@@ -73,19 +78,19 @@
     "train_legacy_42_ph_103_57ae1d0f722a7100"
   ],
   "failed": [],
-  "running_count": 213,
+  "running_count": 160,
   "interpretation": "One JSON object per job in compressed shards, with original configuration, source revision, device, runtime, hashes, attempt evidence, and metrics. Counts include shared inputs and deterministic checks. They are not sample sizes.",
   "paths": "Paths within shards are relative to the production checkout. Raw traces, logs, weights and serialized datasets stay outside Git.",
   "files": {
     "wave10_archive/records/dev_jets.jsonl.gz": {
-      "records": 481,
-      "bytes": 2715000,
-      "uncompressed_sha256": "cf0699ea2077aab0e15b02bf9265a989f2977122c4edd6985339eae892bc4502"
+      "records": 727,
+      "bytes": 7659880,
+      "uncompressed_sha256": "1881641bc0c1a03b5642e125a4853ad9cf405fb02a98cdce28f24cafaffdc87c"
     },
     "wave10_archive/records/dev_ks.jsonl.gz": {
-      "records": 415,
-      "bytes": 1982600,
-      "uncompressed_sha256": "027a23426a4d0043fee0066f4c60aa9bffcfd283b4080969409b0d290ed04dde"
+      "records": 504,
+      "bytes": 3528485,
+      "uncompressed_sha256": "b95c1b987c3a2494f279a70cd851b6f2eacc7c942abe536893201e83364b51b7"
     },
     "wave10_archive/records/dev_legacy.jsonl.gz": {
       "records": 78,
@@ -93,19 +98,19 @@
       "uncompressed_sha256": "b6c55af86996add4cca425fc0ade8df8e9d3a4a836334f9422b5c277ae85f368"
     },
     "wave10_archive/records/dev_turb.jsonl.gz": {
-      "records": 481,
-      "bytes": 2768345,
-      "uncompressed_sha256": "cf7c37338bf174da6bac828c344d370bcae5b3528ec756dfa4e00bb100352ecd"
+      "records": 711,
+      "bytes": 6469499,
+      "uncompressed_sha256": "d9fc87c75b6f187dc7fcd5a87e982093cbd7c7f93813e4cbf00db35a512533f9"
     },
     "wave10_archive/records/e4.jsonl.gz": {
-      "records": 154,
-      "bytes": 664145,
-      "uncompressed_sha256": "6b2d60d9267439d08e8d6ea8998b4396c4c95a9ff285c61b89a14bf02f8994c1"
+      "records": 190,
+      "bytes": 1132662,
+      "uncompressed_sha256": "7772e003f0bda6ddfaa2b62a7885afd7b6d9df99785240e73340aef4dc4a2e44"
     },
     "wave10_archive/records/procedures.jsonl.gz": {
-      "records": 952,
-      "bytes": 2977483,
-      "uncompressed_sha256": "7ead4d0242ac8ab0bf0ef6f4e80bda85a566c20d0cb31823641857a8f51738b0"
+      "records": 1201,
+      "bytes": 3065731,
+      "uncompressed_sha256": "466a407f41aa0672910b04c19ee5106cdd29d8793307ee8c534905e1074066d2"
     },
     "wave10_archive/records/protocols.jsonl.gz": {
       "records": 10,
