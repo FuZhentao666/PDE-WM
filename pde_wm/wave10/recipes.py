@@ -288,6 +288,13 @@ def evaluation(phase, env, ds, seeds):
                     for t in ([42] if m in FIXED else seeds[:1] if phase == "stress_pilot" else seeds):
                         yield control(m, t, "drift", n=16 if phase == "stress_pilot" else 64,
                                       horizon=500, intensity=x)
+    elif phase == "subspace_state":
+        if env != "ks":
+            raise ValueError("The expanded subspace study uses KS")
+        for m in ("linear", "free", "ph", "gru"):
+            for t in seeds:
+                yield control(m, t, n=64, horizon=500, mode="subspace", objective="state",
+                              coverage="extended", observer_seed=t)
     elif phase == "mechanism":
         # Deliberately use the first schedule on both datasets for each of the four controllers.
         for m in ("linear", "free", "ph", "gru"):
