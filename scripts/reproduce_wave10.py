@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration")
+          "integration","crossflow")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -278,6 +278,12 @@ class Rebuild:
                              "decompose_wave10_phase","--out",replay,"--phase",d,"--law",law,
                              *([] if final else ["--development-only"]))
                 self.rebuild((fig/"phase_development.png",), "plot_wave10_phase", *base, "--out", fig)
+            elif suite == "crossflow":
+                final = read(d/"manifest.json")["jobs"]==136
+                require(final or self.partial,"Incomplete replay")
+                self.rebuild(paths(d,"paired.csv paired_blocks.csv policy.csv policy_blocks.csv validation.json"),
+                             script,*out,"--phase",a/"phase","--replay",a/"phase_replay",
+                             *([] if final else ["--development-only"]))
             elif suite == "return":
                 final = read(d/"manifest.json")["jobs"] == 392
                 require(final or self.partial, "Incomplete return path evaluation")
@@ -315,7 +321,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 

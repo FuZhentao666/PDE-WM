@@ -40,6 +40,7 @@ VERSIONS={
     "flux":("440db8a554f988d59e2992c9d061ab1c4cc4ada0","84cabd7577fc3cb1aa196bcd3de69b9926bf0a9a8e69f85aa680294abc180027"),
 }
 VERSIONS["cg_blocks"]=("38026b554d2a25ddaf2b73759d5a387a5077b7d5","f15aed2bcb6ceebd66a57000950f2a18fd895c14945c217b4cd08c683925d009")
+VERSIONS["crossflow"]=("6f71fa0c31818a5c8385e069b25b840a671249c1","5d853701da345bc0234702c690bd4bf0bff825ed8adb6dac4846938b77b8dca3")
 # Each tuple gives the historical CLI parameters, output directory and exact count.
 SERIES={
     "alignment":("alignment","phase/jobs",[("--phase pilot",8),("--phase development",16)]),
@@ -59,8 +60,9 @@ SERIES={
 }
 SERIES["cg_blocks"]=("cg_blocks","cg_blocks/jobs",[("--phase prepare",96),("--phase train",480),
                          ("--phase fir",96),("--phase observer",288),("--phase eval",1152)])
-COUNT=3260
-EXPECTED="6da4fb98db5dce4f76dbacc0279bd062373e7f422ddf55c0cecfca687eb0e1a3"
+SERIES["crossflow"]=("crossflow","crossflow/jobs",[("--phase development",8),("--phase independent",128)])
+COUNT=3396
+EXPECTED="afbfa0b1e3af435e5a0fdf88ca87fecf228faf1a6324b34ba31097241cfb89cc"
 LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS")}
 
@@ -83,6 +85,8 @@ def jobs():
     if k=="cg_blocks":
         from pde_wm import wave10_cg_blocks as blocks
         return [list(blocks.recipes(stage)) for stage in blocks.STAGES]
+    if k=="crossflow":
+        return [list(m.recipe(p)) for p in ("development","independent")]
     if k=="alignment":
         return [list(m.recipe(p)) for p in ("pilot","development")]
     if k=="decoder":
@@ -130,7 +134,8 @@ def pinned_tree(k):
             if p in DOCS or p.endswith(".py") and p.startswith(("pde_wm/","scripts/")):
                 files[p]=t.extractfile(item).read()
     # The receipt naming a commit was necessarily published after that commit.
-    for name in (("phase","return") if k=="return" else (k,) if k in LOCKS else ()):
+    required = {"return":("phase","return"),"crossflow":("phase",)}
+    for name in required.get(k,(k,) if k in LOCKS else ()):
         loc=LOCKS[name]
         pin=json.loads((ROOT/loc).read_bytes())
         require((pin["git_commit"],pin["source_sha256"])==VERSIONS[name],"Invalid source receipt")
@@ -198,7 +203,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":2402,"cuda":858},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":2402,"cuda":994},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 

@@ -69,3 +69,23 @@ def test_replay_rolls_out_exact_comparator_and_detects_tamper():
     headers["g4"]["action_sha256"] = "bad"
     with pytest.raises(ValueError,match="Comparator action"):
         cross.replay_commands(c,net,fp,noise,pde,ops,old,headers)
+
+def test_interaction_sign_matches_the_two_difference_orders():
+    import numpy as np
+    from scripts import summarize_wave10_crossflow as s
+    lu,lv,nu,nv = np.array([[1.,3.],[2.,5.],[6.,4.],[9.,3.]])
+    z = s.effects(lu,lv,nu,nv)
+    np.testing.assert_array_equal(z["interaction"],[2.,-3.])
+    np.testing.assert_array_equal(z["interaction"],z["plant_at_recorded"]-z["plant_at_pure"])
+
+
+def test_no_unmatched_cells_or_selective_means():
+    from scripts import summarize_wave10_crossflow as s
+    first = dict(split="development",horizon=500,dataset=42,interaction=1.)
+    last = dict(first,dataset=202709,interaction=None)
+    stats = s.average([first,last],("split","horizon"),["interaction"])
+    assert stats[0]["mean"] is None and stats[0]["missing_blocks"]==1
+    with pytest.raises(ValueError):
+        s.average([first],("split","horizon"),["interaction"])
+    with pytest.raises(ValueError):
+        s.average([first,last,last],("split","horizon"),["interaction"])
