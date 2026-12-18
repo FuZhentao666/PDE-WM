@@ -38,6 +38,10 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         from .external import recipes
         yield from recipes(phase)
         return
+    if phase in ("withdraw_cpu","withdraw_gpu"):
+        from .withdrawal_refine import recipes
+        yield from recipes(phase,envs,datasets,seeds)
+        return
     if phase=="transport":
         from .transport import recipes
         yield from recipes(phase,envs,datasets,seeds)
