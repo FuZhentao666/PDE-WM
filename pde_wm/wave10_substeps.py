@@ -24,6 +24,9 @@ from .wave10_step_audit import inputs
 STUDY = Path(os.environ.get("WAVE10_SUBSTEPS_OUTPUT","outputs/wave10_substeps"))
 LIMIT = 64
 RULES = ("regular","strict")
+# Complete the time-step x arithmetic comparison. The original fixed float32
+# histories already exist, so they never need a second training or rollout.
+PRECISION = ("fixed64","regular32","strict32")
 
 
 def requirements(speed,dt,cut,reynolds,margin):
@@ -42,9 +45,12 @@ def requirements(speed,dt,cut,reynolds,margin):
 
 class LocalClock:
     def __init__(self,rule):
-        if rule not in RULES:
+        if rule not in RULES+PRECISION:
             raise ValueError(rule)
-        self.margin = 1. if rule=="regular" else .5
+        self.fixed = rule=="fixed64"
+        self.single = rule.endswith("32")
+        self.precision = "fp32" if self.single else "fp64_to_fp32"
+        self.margin = None if self.fixed else (.5 if rule.startswith("strict") else 1.)
         self.choices,self.hit = [],[]
         self.solver = None
         self.models = {}
@@ -61,10 +67,18 @@ class LocalClock:
         u = torch.fft.irfft2(1j*model.ky*psi)
         v = torch.fft.irfft2(-1j*model.kx*psi)
         speed = (u.square()+v.square()).flatten(1).amax(1).sqrt()
-        levels,limit = requirements(speed,model.dt,21,model.reynolds,self.margin)
+        if self.fixed:
+            levels = torch.ones_like(speed,dtype=torch.int64)
+            limit = torch.zeros_like(speed,dtype=torch.bool)
+        else:
+            levels,limit = requirements(speed,model.dt,21,model.reynolds,self.margin)
         self.choices.append(levels)
         self.hit.append(limit)
-        force = inputs(model,x,action.double(),fp.double())
+        # Select resolution in float64 for both treatments. Only the plant
+        # advance changes precision. Controller and decision clock are fixed.
+        if self.single:
+            x,model = state,pde
+        force = inputs(model,x,action.to(x.dtype),fp.to(x.dtype))
         result = torch.empty_like(x)
         for k in levels.unique().tolist():
             if k not in self.models:
@@ -84,7 +98,7 @@ def zero_path(env,schedule,rule):
 
 
 def run(out,*,source,env,method,ds,seed,schedule,rule,device):
-    if env not in ("jets","turb") or rule not in RULES or ds!=42 or device!="cpu":
+    if env not in ("jets","turb") or rule not in RULES+PRECISION or ds!=42 or device!="cpu":
         raise ValueError("Unrecognized time sensitivity")
     ref = json.loads((ROOT/"jobs"/source/"status.json").read_text(encoding="utf-8"))
     c,m = ref["configuration"],ref["metrics"]
@@ -133,7 +147,7 @@ def run(out,*,source,env,method,ds,seed,schedule,rule,device):
     clipped = torch.stack(clock.hit,1)
     trace.update(refinement=history,ceiling=clipped)
     bank["zero"] = field
-    bank["pair_id"] = ident(dict(parent=bank["pair_id"],zero=tensor_id(field),rule=rule,precision="fp64_to_fp32"))
+    bank["pair_id"] = ident(dict(parent=bank["pair_id"],zero=tensor_id(field),rule=rule,precision=clock.precision))
     q = summarize(trace,bank)
     # The general summary records the underlying nominal grid. Replace any
     # apparent fixed time step by the actual per-path histogram and digest.
@@ -143,7 +157,7 @@ def run(out,*,source,env,method,ds,seed,schedule,rule,device):
     diagnostics = check(trace["field"].numpy(),energy(bank["initial"]).numpy(),cap)
     q.update(source=source,checkpoint=weights,reference_action=m["action_sha256"],
              action_sha256=tensor_id(trace["action"]),zero=tensor_id(field),rule=rule,margin=clock.margin,
-             nominal_dt=bank["dt"],nominal_substeps=bank["substeps"],precision="fp64_to_fp32",
+             nominal_dt=bank["dt"],nominal_substeps=bank["substeps"],precision=clock.precision,
              factor_hash=tensor_id(history),limit_steps=clipped.sum(1).tolist(),
              steps=(history.sum(1)*bank["substeps"]).tolist(),max_factor=history.amax(1).tolist(),
              histogram={str(k):int((history==k).sum()) for k in (1,2,4,8,16,32,64)},

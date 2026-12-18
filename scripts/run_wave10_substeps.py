@@ -31,22 +31,23 @@ def source():
 def tasks(phase):
     from pde_wm.wave10.recipes import recipe
     from pde_wm.wave10.common import ident
-    from pde_wm.wave10_substeps import RULES
-    if phase not in ("zero","control"):
+    from pde_wm.wave10_substeps import RULES,PRECISION
+    if phase not in ("zero","control","zero_precision","control_precision"):
         raise ValueError("Invalid phase")
-    if phase=="zero":
+    if phase.startswith("zero"):
         choices=[c for c in recipe("isolate") if c["method"]=="zero"]
     else:
         choices=list(recipe("e4_check"))+[c for c in recipe("isolate") if c.get("mode")=="projection"]
     for c in choices:
         if c["env"] not in ("jets","turb"):
             continue
-        for rule in RULES:
+        for rule in PRECISION if phase.endswith("_precision") else RULES:
             args=dict(source=c["experiment_id"],env=c["env"],ds=c["ds"],method=c["method"],
                       schedule=c["schedule"],seed=c["seed"],device="cpu",rule=rule)
             key=f"adaptive_{c['env']}_{c['method']}_{rule}_"+ident(args)[:16]
-            yield dict(**args,kind="adaptive_steps",phase=phase,hypothesis="Controller cost under a local modal time step",
-                       experiment_id=key)
+            note = ("Time discretization versus precision at fixed decision periods"
+                    if phase.endswith("_precision") else "Controller cost under a local modal time step")
+            yield dict(**args,kind="adaptive_steps",phase=phase,hypothesis=note,experiment_id=key)
 
 
 def worker(c,out):
@@ -64,7 +65,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--worker",type=Path)
     p.add_argument("--out",type=Path)
-    p.add_argument("--phase",choices=("zero","control"))
+    p.add_argument("--phase",choices=("zero","control","zero_precision","control_precision"))
     p.add_argument("--slots",type=int,default=8)
     p.add_argument("--retries",type=int,default=1)
     p.add_argument("--stall",type=int,default=7200)
