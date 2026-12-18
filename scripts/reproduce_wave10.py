@@ -271,6 +271,11 @@ class Rebuild:
                              *([] if final else ["--development-only"]))
                 if final:
                     run("check_wave10_phase_signs", *base)
+                replay = a/"phase_replay"
+                self.rebuild(paths(replay,"by_block.csv summary.csv validation.json"),
+                             "decompose_wave10_phase","--out",replay,"--phase",d,"--law",law,
+                             *([] if final else ["--development-only"]))
+                self.rebuild((fig/"phase_development.png",), "plot_wave10_phase", *base, "--out", fig)
             elif suite == "return":
                 final = read(d/"manifest.json")["jobs"] == 392
                 require(final or self.partial, "Incomplete return path evaluation")

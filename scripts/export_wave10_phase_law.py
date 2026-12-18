@@ -37,6 +37,8 @@ def export(out):
             chosen = {k:ops[k] for k in ("H","native","forcing_span","full","original")}
             chosen["design"] = ph.harmonic_decoder(pde,ph.metadata(env))[0]
             store(out,f"{env}_j{jet}",chosen)
+            if jet==0 and env=="turb":
+                store(out,"jets",dict(curls=pde.ctrl_curls))
 
 
 if __name__ == "__main__":
