@@ -1,4 +1,4 @@
-"""Sensitivity over all 187 directional success events, preserving the earlier 155."""
+"""Preserve the 187-test sensitivity and optionally add all four later replay tests."""
 from __future__ import annotations
 
 import argparse
@@ -17,10 +17,10 @@ from scripts.check_wave10_families import exact, ensure, read
 CHARGE = 187
 
 
-def recalculate(row):
+def recalculate(row,charge=CHARGE):
     entry = dict(row)
-    _,adj,limit,passes = exact(row["wins"],CHARGE)
-    entry.update(all_size=CHARGE,all_adjusted_p=adj,all_lower=limit,all_passes=passes,
+    _,adj,limit,passes = exact(row["wins"],charge)
+    entry.update(all_size=charge,all_adjusted_p=adj,all_lower=limit,all_passes=passes,
                  changes=int(passes!=row["passes"]))
     ensure(passes<=entry["passes"],"Pooled inference promoted an event")
     return entry
@@ -41,16 +41,35 @@ def additional(folder):
         yield entry
 
 
-def run(archive,out):
+def signed(folder):
+    from scripts import check_wave10_signed_replay as reviewer
+    result=reviewer.run(folder)
+    ensure(result["votes"]==128 and result["assigned_tests"]==4,"Incomplete signed replay")
+    for row in read(folder/"sign_tests.csv"):
+        wins=int(row["wins"])
+        p,adjusted,lower,passed=exact(wins,4)
+        entry=recalculate(dict(family="signed_replay",environment=row["environment"],
+                               event_or_left=row["source"],right="",wins=wins,blocks=32,
+                               raw_p=p,original_size=4,adjusted_p=adjusted,lower=lower,passes=passed),191)
+        ensure(math.isclose(float(row["sensitivity_191"]),entry["all_adjusted_p"],rel_tol=1.e-12),
+               "Changed replay sensitivity")
+        yield entry
+
+
+def run(archive,out,with_signed=False):
     previous,report = base.audit(archive)
-    rows = [recalculate(r) for r in previous]
-    rows.extend(additional(archive/"ks_blocks"))
+    charge=191 if with_signed else CHARGE
+    rows = [recalculate(r,charge) for r in previous]
+    rows.extend(recalculate(r,charge) for r in additional(archive/"ks_blocks"))
     sizes = dict(base.FAMILIES,ks_blocks=32)
+    if with_signed:
+        rows.extend(signed(archive/"signed_replay"))
+        sizes["signed_replay"]=4
     ensure(report["assigned"]==155 and Counter(r["family"] for r in rows)==sizes and
-           len(rows)==CHARGE==len({tuple(r[k] for k in ("family","environment","event_or_left","right"))
+           len(rows)==charge==len({tuple(r[k] for k in ("family","environment","event_or_left","right"))
                                    for r in rows}),"Missing or duplicated test")
-    summary = dict(assigned=CHARGE,votes=32*CHARGE,blocks_per_test=32,
-                   threshold=min(w for w in range(33) if exact(w,CHARGE)[3]),families={})
+    summary = dict(assigned=charge,votes=32*charge,blocks_per_test=32,
+                   threshold=min(w for w in range(33) if exact(w,charge)[3]),families={})
     for name,count in sizes.items():
         group = [r for r in rows if r["family"]==name]
         summary["families"][name] = dict(tests=count,passes=sum(r["passes"] for r in group),
@@ -71,6 +90,7 @@ if __name__=="__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--results",type=Path,default=ROOT/"results")
     ap.add_argument("--out",type=Path)
+    ap.add_argument("--with-signed",action="store_true")
     args = ap.parse_args()
     a = args.results/"wave10_archive"
-    run(a,args.out or a/"joint_family")
+    run(a,args.out or a/("all_families" if args.with_signed else "joint_family"),args.with_signed)

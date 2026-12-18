@@ -159,8 +159,17 @@ def average(rows, labels, metrics):
 
 
 def run(out,phase,replay,final):
-    parents = paired.collect(phase,final)
-    paths = load_replays(replay,parents,final)
+    # Phase and Stokes close before independent full-PDE command replay starts.
+    # During this interval validate both complete upstream ledgers first, then
+    # join only the eight development jobs covered by the available replay.
+    upstream = read(phase/"manifest.json")["status"]=="complete"
+    require(upstream or not final,"A complete replay requires complete phase evidence")
+    parents = paired.collect(phase,upstream)
+    paths = load_replays(replay,parents,upstream)
+    if upstream and not final:
+        parents = {k:r for k,r in parents.items() if r["configuration"]["split"]=="development"}
+        require(len(parents)==8,"Missing development parents")
+        paths = {k:paths[k] for k in parents}
     rows,policy = [],[]
     mismatches = {}
     steps = refs = previous = 0
