@@ -59,9 +59,30 @@ def figure(grid,out,name,subtitle,note):
     save(fig,out,name)
 
 
+def independent(results,out):
+    style()
+    records = rows(results/"wave10_archive/ks_block_branches/actions.csv")
+    for q in (-4,-3):
+        grid = {}
+        for row in records:
+            if (row["power"],row["history"],row["segment"])!=(str(q),"both","after_initial"):
+                continue
+            if row["blocks"]!="32" or row["missing_blocks"]!="0":
+                raise ValueError("Incomplete decision branch grid")
+            entry = grid.setdefault((row["model"],row["loss"]),{})
+            for name,suffix in (("mean",""),("ci_low","_lo"),("ci_high","_hi")):
+                entry[row["metric"]+suffix] = float(row[name])
+        if set(grid)!=set(product(MODELS,LOSSES)):
+            raise ValueError("Missing model")
+        figure(grid,out,f"ks_branches_{-q}",
+               f"Independent KS inputs    /    32 dataset and training pairs × 256 starts    /    Matched identification penalty {10.**q:g}",
+               "Pointwise 95% intervals resample complete blocks. S and C denote state and contrast training. These decision probes are descriptive.")
+
+
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--results",type=Path,default=ROOT/"results")
     p.add_argument("--out",type=Path,default=ROOT/"results/wave10_figures")
+    p.add_argument("--independent",action="store_true")
     args = p.parse_args()
-    draw(args.results,args.out)
+    (independent if args.independent else draw)(args.results,args.out)

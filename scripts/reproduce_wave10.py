@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","families","joint_family")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","families","joint_family")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -273,6 +273,7 @@ class Rebuild:
                              *([] if final else ["--development-only"]))
                 if final:
                     run("check_wave10_phase_signs", *base)
+                    self.rebuild((fig/"phase_independent.png",), "plot_wave10_phase_results", *base, "--out", fig)
                 replay = a/"phase_replay"
                 self.rebuild(paths(replay,"by_block.csv summary.csv validation.json"),
                              "decompose_wave10_phase","--out",replay,"--phase",d,"--law",law,
@@ -342,6 +343,11 @@ class Rebuild:
                 files += "first_alarm.csv events.csv sign_tests.csv summary.json.gz"
                 self.rebuild(paths(d, files), script, "--folder", d, *out)
                 run("check_wave10_ks_signs", *out)
+            elif suite == "ks_block_branches":
+                files = "histories_blocks.csv histories.csv actions_blocks.csv actions.csv validation.json"
+                self.rebuild(paths(d,files),"audit_wave10_ks_block_branches","--upstream",a/"ks_blocks",*out)
+                self.rebuild((fig/"ks_branches_3.png",fig/"ks_branches_4.png"),"plot_wave10_ks_actions",
+                             *base,"--out",fig,"--independent")
             elif suite == "joint_family":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out)
             elif suite == "families":
@@ -359,7 +365,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "families", "joint_family"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "families", "joint_family"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 

@@ -29,3 +29,24 @@ def test_identical_plans_incur_no_choice_loss():
     for key in ("save_six","mean_regret_carry","mean_regret_whole","disagree","delta_error","agreement_delta"):
         assert not x[key].any()
     assert sum((SEGMENTS[k] for k in ("initial","early","middle","late")),()) == TIMES
+
+
+def test_independent_reduction_keeps_time_and_history_pairing():
+    from scripts import audit_wave10_ks_block_branches as audit
+    import pytest
+    a = np.ones((2,13,16))
+    a[1,1:]=3.
+    b = np.full_like(a,.25)
+    z = paired(dict(true_w=a,true_c=b,first_w=a,first_c=b,projection_w=a,projection_c=b,
+                    whole_w=b,whole_c=a,carry_w=a,carry_c=b,rmse_c=a,rmse_w=b,
+                    gradient_c=a,gradient_w=b,diff_action=a))
+    doc = dict(meta={},identity={},missing_history_values=1,missing_probes=0,errors={},probes=audit.collapse(z))
+    history,actions = audit.tables(({}, {}, []), doc)
+    assert len(history)==5 and history[-1]["estimator"] is None
+    assert len(actions)==15
+    means = {(r["history"],r["segment"]):r["save_six"] for r in actions}
+    assert means["both","initial"]==.75 and means["whole","late"]==.75
+    assert means["carry","after_initial"]==2.75 and means["both","after_initial"]==1.75
+    doc["probes"]["carry"][0]["worse_better"]=0.
+    with pytest.raises(ValueError,match="Probe identity"):
+        audit.tables(({}, {}, []), doc)

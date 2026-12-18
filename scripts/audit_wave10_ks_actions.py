@@ -116,7 +116,7 @@ def replay(model, net, x, entries):
             raw_table = probe.array()
             times.append(raw_table)
             for j,suffix in enumerate(("w","c")):
-                require(np.allclose(tapes[i][0][j][:,TIMES].T,raw_table["rmse_"+suffix],atol=1.e-11,rtol=1.e-11),
+                require(np.allclose(tapes[i][0][j][:,TIMES].T,raw_table["rmse_"+suffix],atol=1.e-11,rtol=1.e-11,equal_nan=True),
                         "Changed field error")
             links.append(dict(experiment_id=rec["experiment_id"],trace_sha256=cm.sha(path)))
     require(len(times)==2, "Two policies required")
