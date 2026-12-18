@@ -260,6 +260,8 @@ class Rebuild:
                              "--data",law,"--out",law)
                 self.rebuild(paths(law,"frozen.csv frozen.json"), "verify_wave10_frozen_phase",
                              "--data",law,"--out",law)
+                self.rebuild(paths(law,"stokes.csv stokes.json"), "verify_wave10_stokes",
+                             "--data",law,"--out",law)
                 final = read(d/"manifest.json")["jobs"] == 236
                 require(final or self.partial, "Incomplete phase evaluation")
                 prefixes = ["development"] + (["independent"] if final else [])

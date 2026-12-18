@@ -31,12 +31,15 @@ from pde_wm.wave10_batch_stats import complete_mean, estimate
 from scripts.export_wave10_phase import read, raw, open_gzip, require, verify
 from scripts.summarize_wave10_phase import evaluate
 from scripts.verify_wave10_frozen_phase import kernel
+from scripts import wave10_stokes_replay as stokes
 
 FOLDER = ROOT/"results/wave10_archive"
 FIELDS = ("load","pure_cost","pure","actual_cost","proxy","linear","quadratic","residual_energy",
           "pure_clip","actual_clip")
 GROUP = ("split","environment","jet","arm","displacement","rule")
-STATS = (*FIELDS,"gain","saving","failure","proxy_change","closure","ideal_error","bound")
+STOKES = tuple(a+"_"+b for a in ("ideal","recorded") for b in ("initial","forced","energy","effort"))
+STATS = (*FIELDS,*STOKES,"gain","saving","failure","proxy_change","closure","ideal_error","bound",
+         "ideal_stokes","recorded_stokes","command_change","plant_change")
 
 
 def tags(c):
@@ -114,6 +117,8 @@ def extract_one(item):
     z = ph.harmonic_decoder(pde,ph.metadata(e))[0]
     phase = coefficients(fp.double())
     load_values = phase@ops["full"]
+    op = stokes.operator(pde,pde.ctrl_curls.numpy(),h)
+    terms = stokes.drivers(op,x.numpy(),phase.numpy())
     noise = noise.double()
     model = net.double()
     windows = {k:kernel(model,k) for k in range(1,TAPS+1)}
@@ -139,8 +144,10 @@ def extract_one(item):
             err = float((calc[guard]-proxy[guard]).abs().max())
             require(err<3.e-6,"Changed proxy at one or more time steps")
             error["proxy"] = max(error["proxy"],err)
-        values[tag] = vector(coupling(u,v,load_values,ops["H"]))
-    return dict(**meta,error=error,fields=FIELDS,paths=values)
+        work = coupling(u,v,load_values,ops["H"]).numpy()
+        extra = [stokes.parts(op,terms,p.numpy()) for p in (u,v)]
+        values[tag] = vector(np.column_stack((work,*extra)))
+    return dict(**meta,error=error,fields=FIELDS+STOKES,paths=values)
 
 
 def collect(phase, final):
@@ -204,11 +211,27 @@ def check_numbers(values, observed):
     return cols
 
 
+def check_stokes(values, effort, parts):
+    require(values.shape==(len(effort),len(STOKES)),"Invalid Stokes contributions")
+    data = dict(zip(STOKES,values.T))
+    require(np.isfinite(values[:,:4]).all(),"Missing Stokes replay on pure inputs")
+    for tag in ("ideal","recorded"):
+        for key in ("energy","effort"):
+            v = data[tag+"_"+key]
+            require(np.all(np.isnan(v)|(np.isfinite(v)&(v>=-1.e-11))),"Invalid quadratic term")
+        data[tag+"_stokes"] = (data[tag+"_initial"]+data[tag+"_forced"]
+                               -data[tag+"_energy"]-data[tag+"_effort"])
+    require(np.all(np.isfinite(data["recorded_stokes"])==np.isfinite(parts["proxy"])),
+            "Inconsistent action replay coverage")
+    np.testing.assert_allclose(data["recorded_effort"],effort,atol=1.e-8,rtol=1.e-5,equal_nan=True)
+    return data
+
+
 def reduce_row(lookup, record, evidence):
     c,m = record["configuration"], record["metrics"]
     for k,v in exact_record(c,record["trace_validation"],m).items():
         require(evidence[k]==v,"Substituted replay or provenance")
-    require(evidence["fields"]==list(FIELDS) and list(evidence["paths"])==tags(c),"Missing arms or fields")
+    require(evidence["fields"]==list(FIELDS+STOKES) and list(evidence["paths"])==tags(c),"Missing arms or fields")
     require(set(evidence["error"])=={"lag","proxy"} and all(0<=x<3.e-6 for x in evidence["error"].values()),
             "Invalid numerical check")
     outcomes = evaluate(record,500)
@@ -219,15 +242,19 @@ def reduce_row(lookup, record, evidence):
         d = int(tag[3:]) if rule=="lag" else int(tag[1:])-j
         pred = lookup[rule,c["env"],j,d]
         y = np.asarray(m["rows"][tag]["nominal_saving"],float)
-        parts = check_numbers(np.asarray(evidence["paths"][tag],float),y)
+        array = np.asarray(evidence["paths"][tag],float)
+        parts = check_numbers(array[:,:len(FIELDS)],y)
+        effort = np.array(m["rows"][tag]["by_horizon"]["500"]["action_cost"],float)/500.
+        contributions = check_stokes(array[:,len(FIELDS):],effort,parts)
         panel = outcomes[tag]
         if rule=="lag":
             require(np.max(parts["quadratic"])<1.e-10,"Lag command does not match pure input")
         realized = (panel["zero"]-panel["cost"])/500.
         alarms = panel["failure"]|outcomes["zero"]["failure"]
-        metrics = dict(**parts,gain=panel["gain"],saving=realized,failure=alarms,
+        metrics = dict(**parts,**contributions,gain=panel["gain"],saving=realized,failure=alarms,
                        proxy_change=parts["proxy"]-parts["pure"],closure=realized-parts["proxy"],
-                       ideal_error=parts["pure"]-pred)
+                       command_change=contributions["recorded_stokes"]-contributions["ideal_stokes"],
+                       plant_change=realized-contributions["recorded_stokes"],ideal_error=parts["pure"]-pred)
         avg = {k:complete_mean(v) for k,v in metrics.items()}
         err = avg["quadratic"]
         avg["bound"] = 2.*math.sqrt(err*avg["residual_energy"])+err if err is not None else None
