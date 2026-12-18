@@ -49,11 +49,18 @@ class FrozenFilter:
     masks its missing columns are set to zero, as in the original update.
     The shadow P is a design quantity, not a calibrated posterior under mixing.
     """
-    def __init__(self, model, mode="adaptive", calibrated=None):
+    def __init__(self, model, mode="adaptive", calibrated=None, observer=None):
         if model.use_disturbance_port or model.obs_pred_head is not None or not model.pod_anchored:
             raise ValueError("Only anchored comparisons without a disturbance network")
         self.net, self.f, self.mode = model, model.belief_filter, mode
         self.calibrated = calibrated
+        self.observer = observer
+        if observer is not None:
+            # Minimum norm change that replaces the actuator coordinates only.
+            direction = observer.observer.direction.double()
+            if direction.shape[0] != self.f.a_lin.shape[0]:
+                raise ValueError("A model update requires a POD observer")
+            self.embed = torch.linalg.pinv(direction).float()
         self.z = self.p = None
         self.W = projections(dict(a_lin=self.f.a_lin, b_lin=self.f.b_lin))
 
@@ -93,6 +100,9 @@ class FrozenFilter:
                 raise ValueError("The projection oracle requires privileged x_t")
         elif self.calibrated is not None:
             lam = self.calibrated(prior, p, nu, nis, m, gain, ad, fx, k)
+        elif mode in ("observer", "subspace"):
+            if self.observer is None:
+                raise ValueError("The causal observer must be trained before use")
         elif mode not in ("adaptive", "fixed0", "adaptive0", "no_history"):
             raise ValueError(mode)
         if not ((lam >= 0.) & (lam <= 1.)).all():
@@ -103,6 +113,12 @@ class FrozenFilter:
         post = prior + corr
         if mode == "projection":
             post = self.net.encode_privileged(true)
+        if mode in ("observer", "subspace"):
+            estimate, predicted = self.observer.update(k, y, m, previous)
+            if mode == "observer":
+                post = estimate
+            else:
+                post = post + (predicted-post @ self.observer.observer.direction) @ self.embed
         effective = lam[:, None, None]*gain + (1.-lam[:, None, None])*kg
         prev_h = .5 * self.z.square().sum(-1) if self.z is not None else .5 * prior.square().sum(-1)
         hp = .5 * prior.square().sum(-1)

@@ -168,6 +168,16 @@ def evaluation(phase, env, ds, seeds):
                 yield control(m, policy=policy)
             for x in (.25, .5, .75):
                 yield control(m, scale=x)
+    elif phase == "gate_pilot":
+        for m in ("linear", "free", "ph", "gru"):
+            for mode in ("gate_task", "gate_state"):
+                yield control(m, mode=mode, horizon=500)
+            for scale in (.25, .5, 1.):
+                yield control(m, policy="work", scale=scale, horizon=500)
+            for mode in ("observer", "subspace"):
+                for objective in ("state", "contrast"):
+                    yield control(m, objective=objective, observer_seed=first, coverage="extended",
+                                  mode=mode, horizon=500)
     elif phase == "long_pilot":
         # H100 screening exposed saturation and large negative effects even when
         # the single-step objective improved. Test each intervention at H500.

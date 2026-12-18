@@ -25,7 +25,7 @@ def observation(pde, u, bank, k):
 
 def simulate(bank, model=None, dmdc=None, *, mode="adaptive", policy="original", reg=None, scale=1.,
              steps=20, length=6, detail=True, oracle=False, actions=None, calibrated=None,
-             save_states=False):
+             save_states=False, observer=None):
     """A row indexed by k stores pre-action x_k/prior/posterior and post-action cost c(x_{k+1},a_k)."""
     pde = environment(bank["meta"], bank["refine"])
     n, h = bank["n"], bank["horizon"]
@@ -33,7 +33,11 @@ def simulate(bank, model=None, dmdc=None, *, mode="adaptive", policy="original",
     fp, param = bank["forcing"], bank["param"]
     threshold = 100. * energy(u).clamp_min(1.)
     spec = Spectrum(pde) if detail else None
-    filt = FrozenFilter(model, mode, calibrated) if model is not None else None
+    filt = FrozenFilter(model, mode, calibrated, observer=observer) if model is not None else None
+    if policy == "work":
+        from .physical import maps
+        project = maps(pde)[0]
+        direction = model.pod_basis.T @ project
     classical = ClassicalFilter(dmdc) if dmdc is not None else None
     if policy == "fallback" and (filt is None or classical is None):
         raise ValueError("A fallback requires both controllers")
@@ -75,7 +79,11 @@ def simulate(bank, model=None, dmdc=None, *, mode="adaptive", policy="original",
                 row.update({k1: v.float() for k1, v in aux.items() if v.ndim == 1})
                 if detail:
                     row.update(prior=aux["prior"].float(), posterior=aux["posterior"].float(), y=y)
-        if model is not None or oracle:
+        if model is not None and policy == "work":
+            estimate = post @ direction
+            act = -scale * estimate.clamp(-1.2, 1.2)
+            row["work_error"] = norm(estimate-u.flatten(1) @ project)
+        elif model is not None or oracle:
             planner_length = length
             info = None
             if oracle:
@@ -170,7 +178,8 @@ def openloop_bound(net, initial, actions):
 def run(kind, out, *, env, ds, schedule, method, seed, cohort="dev", refine=1, intensity=1.,
         n=None, horizon=None, mask="all", noise_std=None, offset=0, train_ds=None,
         legacy=False, mode="adaptive", policy="original", reg=None, scale=1., steps=20, length=6,
-        detail=True, save_states=False, source=None):
+        detail=True, save_states=False, source=None, objective="contrast", coverage="extended",
+        observer_seed=None, sensors="default"):
     bank = case(env, ds, schedule, cohort, refine, intensity, n, horizon, mask, noise_std, offset)
     fit_ds = ds if train_ds is None else train_ds
     model, dmdc, actions = None, None, None
@@ -194,9 +203,22 @@ def run(kind, out, *, env, ds, schedule, method, seed, cohort="dev", refine=1, i
         if method == "dmdc" or policy == "fallback":
             dmdc = load(base(env, fit_ds) / "anchor.pt")["dmdc"]
             extra["classical_id"] = ident(hashes(dmdc))
+    calibrated = observer = None
+    if mode in ("gate_task", "gate_state"):
+        from .calibration import fit
+        calibrated, info = fit(model, env, fit_ds, mode)
+        extra.update(info)
+    if mode in ("observer", "subspace"):
+        from .observer import Causal, restore_observer
+        obs, info = restore_observer(env, fit_ds, observer_seed or seed, objective, coverage, sensors)
+        if info["anchor_id"] != extra["anchor_id"]:
+            raise ValueError("Observer must use the identical POD basis")
+        extra["observer"] = info
+        observer = Causal(obs)
     trace, snapshots = simulate(bank, model, dmdc, mode=mode, policy=policy, reg=reg, scale=scale,
                                 steps=steps, length=length, detail=detail, oracle=method=="oracle",
-                                actions=actions, save_states=save_states)
+                                actions=actions, save_states=save_states, calibrated=calibrated,
+                                observer=observer)
     metrics = summarize(trace, bank)
     metrics.update(extra)
     metrics["action_sha256"] = tensor_id(trace["action"])
