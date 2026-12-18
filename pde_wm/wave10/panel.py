@@ -61,6 +61,9 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         if objective == "fir":
             from .fir import restore_observer as restore_fir
             read = restore_fir
+        elif objective == "load_filter":
+            from .load_filter import restore_observer as restore_load
+            read = restore_load
         else:
             read = restore_observer
         obs, state = read(env, fit_ds, seed, objective, coverage, sensors, device)

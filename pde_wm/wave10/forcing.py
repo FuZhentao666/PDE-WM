@@ -9,7 +9,8 @@ import torch
 
 from .physical import maps
 
-PROJECTIONS = ("forcing_span", "orthogonal", "random_span", "matched_norm")
+NULLS = ("random_span", "random2", "random3", "random4", "random5")
+PROJECTIONS = ("forcing_span", "orthogonal", "matched_norm", *NULLS)
 
 
 def coefficients(fp):
@@ -33,12 +34,16 @@ def geometry(pde,device):
         raise ValueError("Degenerate input geometry")
     proj = q[:rank].T @ q[:rank]
     g = torch.Generator().manual_seed(960010)
-    u = torch.randn(q.shape[1],rank,generator=g,dtype=torch.double)
-    rnd = torch.linalg.qr(u,mode="reduced").Q
-    info = dict(singular=sing.tolist(),rank=rank,random_seed=960010,relative_cutoff=1.e-5)
+    nulls = {}
+    for key in NULLS:
+        u = torch.randn(q.shape[1],rank,generator=g,dtype=torch.double)
+        rnd = torch.linalg.qr(u,mode="reduced").Q
+        nulls[key] = (rnd @ rnd.T).float().to(device)
+    info = dict(singular=sing.tolist(),rank=rank,random_seed=960010,relative_cutoff=1.e-5,
+                projection=proj.tolist(),nulls=list(NULLS))
     return {"forcing_span":proj.float().to(device),
             "orthogonal":(torch.eye(len(proj))-proj).float().to(device),
-            "random_span":(rnd @ rnd.T).float().to(device),
+            **nulls,
             "map":response.to(device)}, info
 
 

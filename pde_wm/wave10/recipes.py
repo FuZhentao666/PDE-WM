@@ -39,7 +39,55 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase=="force_oracle":
+        if phase in ("load_fit","load_train","load_test"):
+            if env not in ("jets","turb") or ds not in (42,202709):
+                raise ValueError("Development load-filter comparison")
+            for sensors in ("default","task_grid"):
+                if phase=="load_fit":
+                    yield job("load_filter","Predict actuator load from action-corrected sensor increments.",
+                              env=env,ds=ds,seed=42,objective="load_filter",coverage="forcing",
+                              sensors=sensors,device="cpu",protocol=1)
+                elif phase=="load_train":
+                    if sensors=="task_grid":
+                        for s in seeds:
+                            yield job("observer","Predict actuator load from matched alternative sensors.",
+                                      env=env,ds=ds,seed=s,objective="direct",coverage="forcing",
+                                      sensors=sensors,updates=800,device="cuda",protocol=1)
+                else:
+                    for sched in schedules(env):
+                        for s in (*seeds,42):
+                            if s==42:
+                                arms=[["load_filter","forcing",scale,"history"] for scale in (.25,.5,1.)]
+                            else:
+                                arms=[["direct","forcing",scale,"forcing_span"] for scale in (.25,.5,1.)]
+                                if sensors=="task_grid":
+                                    arms.extend([["contrast","extended",scale,"forcing_span"]
+                                                 for scale in (.125,.25,.5)])
+                            yield job("panel","Compare causal recurrent and linear predictions of actuator loads.",
+                                      env=env,ds=ds,schedule=sched,seed=s,n=64,horizon=500,
+                                      arms=arms,sensors=sensors,device="cuda",protocol=1)
+        elif phase=="force_cross":
+            from .forcing import NULLS
+            if env not in ("jets","turb") or ds not in (42,202709):
+                raise ValueError("Development forcing intervention")
+            # Five fixed rotation draws, as well as a matched-norm control.
+            for seed in (*seeds,42):
+                arms = []
+                if seed!=42:
+                    arms = [["contrast","extended",.25,m] for m in
+                            ("history","forcing_span","matched_norm","orthogonal",*NULLS)]
+                    yield job("panel","Separate actuator geometry from restricted dimensionality at fixed gain.",
+                              env=env,ds=ds,schedule="multi_jump",seed=seed,n=64,horizon=500,
+                              arms=arms,device="cuda",protocol=1)
+                methods = ("fir",) if seed==42 else ("state","direct","contrast")
+                arms = [[obj,"extended",s,"forcing_span"] for obj in methods for s in (.125,.25,.5)]
+                if seed!=42:
+                    arms.extend([["direct","forcing",s,"forcing_span"] for s in (.25,.5)])
+                for sched in schedules(env):
+                    yield job("panel","Vary estimation, scale and disturbance under a fixed force projection.",
+                              env=env,ds=ds,schedule=sched,seed=seed,n=64,horizon=500,
+                              arms=arms,device="cuda",protocol=1)
+        elif phase=="force_oracle":
             if env not in ("jets","turb") or ds not in (42,202709):
                 raise ValueError("Development forcing oracle")
             yield job("physical","Privileged reference using contemporaneous loads or full field.",

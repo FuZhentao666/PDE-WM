@@ -33,4 +33,9 @@ def test_matched_length_never_uses_a_larger_box():
     torch.testing.assert_close(outputs["matched_norm"].norm(dim=1),outputs["forcing_span"].norm(dim=1))
     values = outputs["matched_norm"][1:]/z[1:].clamp(-1.2,1.2)
     torch.testing.assert_close(values,values[:,:1].expand_as(values))
-    assert torch.trace(op["random_span"]).item()==pytest.approx(meta["rank"])
+    draws = [op[key] for key in meta["nulls"]]
+    assert len(draws)==5
+    assert all(torch.trace(p).item()==pytest.approx(meta["rank"]) for p in draws)
+    assert all(not torch.allclose(a,b) for i,a in enumerate(draws) for b in draws[:i])
+    for p in draws:
+        torch.testing.assert_close(p@p,p)
