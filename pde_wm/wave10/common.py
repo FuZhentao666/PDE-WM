@@ -18,7 +18,9 @@ METHODS = {"ph": "res_ph_cayley", "linear": "res_linear_exact",
            "free": "res_free_exp_sat", "gru": "res_gru_rssm",
            "lowrank": "res_free_lowrank", "zero_res": "res_zero_exp_sat"}
 ENVS = {"ks": "ks1d_burnin", "jets": "ns2d_jets_switch",
-        "turb": "ns2d_turb_switch", "legacy": "ns2d_jets"}
+        "turb": "ns2d_turb_switch", "legacy": "ns2d_jets",
+        "cg_burgers": "controlgym_burgers", "cg_ac": "controlgym_allen_cahn",
+        "cg_ks": "controlgym_kuramoto_sivashinsky"}
 SPECS = {"ks": (400, 20, 8, .02, 32), "jets": (256, 16, 36, .02, 32),
          "turb": (400, 16, 16, .03, 64), "legacy": (1000, 16, 36, .02, 32)}
 FIXED = {"linear", "zero_res", "zero", "dmdc", "oracle"}

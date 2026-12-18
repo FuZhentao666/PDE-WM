@@ -66,6 +66,9 @@ def run_worker(task, out):
     elif kind in ("eval", "replay"):
         from pde_wm.wave10.experiment import run
         metrics = run(kind, out, **cfg)
+    elif kind == "external":
+        from pde_wm.wave10.external import run
+        metrics = run(out, **cfg)
     elif kind == "decision":
         from pde_wm.wave10.decision import run
         metrics = run(out, **cfg)

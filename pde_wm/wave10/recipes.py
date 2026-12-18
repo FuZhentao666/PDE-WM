@@ -22,6 +22,14 @@ def schedules(env):
 
 
 def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
+    if phase.startswith("external_"):
+        from .external import recipes
+        yield from recipes(phase)
+        return
+    if phase.startswith("decision_"):
+        from .decision import recipes
+        yield from recipes(phase, envs, datasets, seeds)
+        return
     for env, ds in itertools.product(envs, datasets):
         if phase == "prepare":
             yield job("prepare", "One train-only anchor and classical controller for all arms.", env=env, ds=ds)
@@ -52,5 +60,86 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
 
 
 def evaluation(phase, env, ds, seeds):
-    raise ValueError(f"Unknown phase: {phase}")
-    yield
+    if ds not in (42, 202709) and not phase.startswith("confirm"):
+        raise ValueError("Development phases cannot consume reserved datasets")
+    first = seeds[0]
+    sched = schedules(env)[0]
+
+    def control(method="ph", seed=first, schedule=sched, cohort="dev", n=16, horizon=100,
+                mode="adaptive", steps=6, policy="original", detail=True, **kw):
+        if method in FIXED:
+            seed = 42
+        return job("eval", "Compare control on paired exogenous inputs, including all failures.",
+                   env=env, ds=ds, method=method, seed=seed, schedule=schedule, cohort=cohort, n=n,
+                   horizon=horizon, mode=mode, steps=steps, policy=policy, detail=detail, **kw)
+
+    def original(method, seed, schedule, **kw):
+        return control(method, seed, schedule, cohort="e4", n=32, horizon=500, legacy=True,
+                       steps=20, save_states=True, **kw)
+
+    if phase == "e4_check":
+        for s in schedules(env):
+            for m in ("ph", "gru", "linear"):
+                for train in ([42] if m == "linear" else (42, 43, 44)):
+                    yield original(m, train, s)
+    elif phase == "replay":
+        for s in schedules(env):
+            for train in (42, 43, 44):
+                source = original("ph", train, s)
+                for ref, scale in [(1, 1.), (2, 1.), (4, 1.), (1, .25), (1, .50), (1, .75)]:
+                    yield job("replay", "Separate solver failure from a finite executed policy prefix.",
+                              env=env, ds=ds, method="ph", seed=train, schedule=s, cohort="e4",
+                              n=32, horizon=500, source=source["experiment_id"], refine=ref, scale=scale)
+    elif phase == "isolate":
+        for s in schedules(env):
+            for r in (2, 4):
+                yield original("ph", 42, s, refine=r)
+            for x in (.25, .5, .75):
+                yield original("ph", 42, s, scale=x)
+            for mode in ("no_update", "projection", "alternate", "fixed"):
+                yield original("ph", 42, s, mode=mode)
+            for length in (2, 12):
+                yield original("ph", 42, s, length=length)
+            for m in ("zero", "dmdc"):
+                yield control(m, schedule=s, cohort="e4", n=32, horizon=500, save_states=True)
+    elif phase == "oracle":
+        for s in schedules(env):
+            yield control("oracle", schedule=s, horizon=20, steps=2, length=3)
+            yield control("oracle", schedule=s, horizon=100, steps=2, length=3)
+            for m in ("linear", "ph", "free", "gru"):
+                for mode in ("projection", "adaptive"):
+                    yield control(m, schedule=s, steps=2, length=3, mode=mode)
+    elif phase == "filter_pilot":
+        for m in ("linear", "free", "ph"):
+            for mode in ("adaptive", "fixed", "no_history", "no_update", "clip", "mix0.5"):
+                yield control(m, mode=mode)
+            for mode in ("adaptive", "fixed"):
+                for budget in (2, 20):
+                    yield control(m, steps=budget, mode=mode)
+        for mode in ("mix0.25", "mix0.75", "fixed0", "adaptive0", "alternate"):
+            yield control(mode=mode)
+        for mode in ("adaptive", "fixed"):
+            yield control("gru", mode=mode)
+    elif phase == "mpc_pilot":
+        for m in ("linear", "free", "ph", "gru"):
+            for budget in (1, 2, 5, 6, 10, 20, 40):
+                yield control(m, steps=budget)
+            for policy in ("action", "smooth", "trust", "uncertainty", "anchor", "fallback"):
+                yield control(m, policy=policy)
+            for x in (.25, .5, .75):
+                yield control(m, scale=x)
+    elif phase == "short":
+        for s in ("id", "ood"):
+            for m in ("ph", "free", "gru", "linear", "lowrank", "zero_res", "dmdc", "zero"):
+                for seed in ([42] if m in FIXED else seeds):
+                    for mode in (["adaptive", "fixed"] if m in ("ph", "free", "linear", "gru") else ["adaptive"]):
+                        yield control(m, seed, s, "short", n=64, horizon=None, mode=mode, steps=20)
+    elif phase == "development":
+        for s in schedules(env):
+            for m in ("zero", "linear", "dmdc", "ph", "gru", "free", "lowrank", "zero_res"):
+                for seed in ([42] if m in FIXED else seeds):
+                    yield control(m, seed, s, n=64, horizon=500, steps=20, save_states=True)
+                    if m in ("ph", "free", "linear", "gru"):
+                        yield control(m, seed, s, n=64, horizon=500, steps=20, mode="fixed")
+    else:
+        raise ValueError(f"Unknown phase: {phase}")
