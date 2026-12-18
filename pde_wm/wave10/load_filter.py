@@ -23,7 +23,7 @@ TAPS = 6  # six completed transitions, hence seven observations
 RIDGE = 1.e-3  # relative to the mean diagonal of the noisy increment moment
 RANK = 2
 RANK_TOL = 1.e-5
-SENSORS = ("default", "task_grid")
+SENSORS = ("default", "task_grid", "cosine_grid", "sine_grid", "sufficient_grid")
 
 
 def sensor_geometry(pde, coords):

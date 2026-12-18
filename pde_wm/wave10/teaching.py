@@ -57,7 +57,11 @@ def _streams(env, ds, train, pde, seed, n, horizon):
 
 
 @torch.no_grad()
-def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1, collect_grid=False):
+def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1, collect_grid=False,
+        collect_harmonics=False):
+    if collect_grid and collect_harmonics:
+        raise ValueError("Use a separate sidecar per design")
+    additional = collect_grid or collect_harmonics
     if protocol != 1:
         raise ValueError(protocol)
     name = _device(device)
@@ -71,8 +75,14 @@ def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1, collect_g
     seed = 5_000_000 + 100*ds + shard
     idx, u, fp, schedule, feedback, rnd = _streams(env, ds, train, pde, seed, n, horizon)
     default, shifted = [layout(meta, key).to(device) for key in ("default", "shifted")]
-    if collect_grid:
-        from .design import NAMES, path, positions, sidecar
+    if additional:
+        from .design import positions
+        if collect_harmonics:
+            from .harmonics import NAMES, signature, sidecar
+            coord_id = signature(meta)
+        else:
+            from .design import NAMES, path, sidecar
+            coord_id = load(path(env, ds))["meta"]["coord_id"]
         sites = {j: positions(meta, j, env, ds).to(device) for j in NAMES}
         sensor_log = {j: [] for j in sites}
     proj = proj.to(device)
@@ -91,7 +101,7 @@ def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1, collect_g
         z, work = feature.split([basis.shape[1], pde.action_dim], dim=1)
         y = pde.observe_sparse(u, meta["num_sensors"], noise_std=0., sensor_coords=default)[0]
         y_alt = pde.observe_sparse(u, meta["num_sensors"], noise_std=0., sensor_coords=shifted)[0]
-        if collect_grid:
+        if additional:
             for j, loc in sites.items():
                 sensor_log[j].append(pde.observe_sparse(u, meta["num_sensors"], noise_std=0., sensor_coords=loc)[0])
         q = energy(u)
@@ -115,12 +125,12 @@ def run(out, *, env, ds, shard, n, horizon, device="cuda", protocol=1, collect_g
                     split="train_100", physical=int((crossed | failed).sum()), nonfinite=int(failed.sum()),
                     usable=int(payload["valid"][:, :-1].sum()), stream_id=ident(hashes(payload)))
     dest = file_for(env, ds, shard)
-    if collect_grid:
+    if additional:
         if load(dest)["meta"] != meta_out:
             raise ValueError("Replaying the teacher with new sensors changed a trajectory")
         measurements = {j:torch.stack(vals, 1).cpu() for j,vals in sensor_log.items()}
         info = dict(env=env, ds=ds, shard=shard, stream=meta_out["stream_id"], protocol=protocol,
-                    coord_id=load(path(env, ds))["meta"]["coord_id"], hashes=hashes(measurements))
+                    coord_id=coord_id, hashes=hashes(measurements))
         dest = sidecar(env,ds,shard)
         if dest.exists() and load(dest)["meta"] != info:
             raise ValueError("Different measurements cached")

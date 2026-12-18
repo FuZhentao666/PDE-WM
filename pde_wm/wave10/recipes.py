@@ -39,7 +39,50 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase in ("load_fit","load_train","load_test"):
+        if phase.startswith("harmonic_"):
+            from .harmonics import NAMES
+            if env not in ("turb","jets") or ds not in (42,202709):
+                raise ValueError("Development-only observation study")
+            if phase=="harmonic_stream":
+                for shard in range(8):
+                    yield job("teach","Read symmetry-related sensors on the identical training paths.",env=env,ds=ds,
+                              shard=shard,n=256,horizon=192,device="cuda",protocol=1,collect_harmonics=True)
+                continue
+            for sensors in NAMES:
+                key=dict(env=env,ds=ds,sensors=sensors)
+                if phase=="harmonic_fit":
+                    for obj,cov in (("load_filter","forcing"),("fir","extended")):
+                        yield job(obj,"Fit deterministic causal controls at fixed sensor count.",**key,
+                                  seed=42,objective=obj,coverage=cov,device="cpu",protocol=1)
+                elif phase=="harmonic_train":
+                    for s in seeds:
+                        for obj,cov in (("direct","forcing"),("contrast","extended"),
+                                        ("direct","extended"),("state","extended")):
+                            yield job("observer","Recover task directions with the same training budget.",**key,
+                                      seed=s,objective=obj,coverage=cov,updates=800,device="cuda",protocol=1)
+                elif phase in ("harmonic_pilot","harmonic_test"):
+                    pilot = phase=="harmonic_pilot"
+                    for s in ((seeds[0],42) if pilot else (*seeds,42)):
+                        if s==42:
+                            arms=[["load_filter","forcing",q,"forcing_span"] for q in (.25,.5,1.)]
+                            arms.extend([["fir","extended",.25,a] for a in ("history","forcing_span")])
+                        else:
+                            arms=[["direct","forcing",q,"forcing_span"] for q in (.25,.5,1.)]
+                            arms.extend([[obj,"extended",.25,a] for obj in ("contrast","direct","state")
+                                         for a in ("history","forcing_span")])
+                        for schedule in (["multi_jump"] if pilot else schedules(env)):
+                            yield job("panel","Swap directly observed quadratures at equal sensor budget.",**key,
+                                      seed=s,schedule=schedule,n=32 if pilot else 64,horizon=500,
+                                      arms=arms,device="cuda",protocol=1)
+                elif phase=="harmonic_baseline":
+                    for method in ("linear","dmdc","ph","gru","free"):
+                        for t in ([42] if method in FIXED else seeds):
+                            yield job("eval","Recalibrate classical and MPC controls for each harmonic layout.",**key,
+                                      method=method,seed=t,n=64,horizon=500,schedule="multi_jump",cohort="dev",
+                                      mode="adaptive",steps=6,policy="original",detail=True)
+                else:
+                    raise ValueError(phase)
+        elif phase in ("load_fit","load_train","load_test"):
             if env not in ("jets","turb") or ds not in (42,202709):
                 raise ValueError("Development load-filter comparison")
             for sensors in ("default","task_grid"):
@@ -57,7 +100,7 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
                     for sched in schedules(env):
                         for s in (*seeds,42):
                             if s==42:
-                                arms=[["load_filter","forcing",scale,"history"] for scale in (.25,.5,1.)]
+                                arms=[["load_filter","forcing",scale,"forcing_span"] for scale in (.25,.5,1.)]
                             else:
                                 arms=[["direct","forcing",scale,"forcing_span"] for scale in (.25,.5,1.)]
                                 if sensors=="task_grid":

@@ -8,7 +8,7 @@ from .bank import case, effort, energy, f_at, finite, step
 from .common import atomic, base, environment, ident, load, tensor_id
 from .observer import Causal, restore_observer
 from .physical import _device, maps
-from .design import NAMES, positions
+from .design import DESIGNS as NAMES, positions
 from .telemetry import event_codes, summarize
 
 

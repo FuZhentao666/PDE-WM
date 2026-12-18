@@ -10,7 +10,10 @@ import torch
 from .common import atomic, base, dataset, environment, hashes, ident, load, tensor_id
 from .physical import maps
 
+from . import harmonics
+
 NAMES = ("random_grid", "state_grid", "task_grid")
+DESIGNS = (*NAMES,*harmonics.NAMES)
 
 
 def order(covariance, cross, count, noise):
@@ -49,6 +52,8 @@ def sidecar(env, ds, shard):
 
 
 def positions(meta, name, env, train_ds):
+    if name in harmonics.NAMES:
+        return harmonics.coordinates(meta,name)
     if name not in NAMES:
         from .teaching import layout
         return layout(meta, name)
@@ -99,6 +104,8 @@ def fit(out, *, env, ds, protocol=1, device="cpu"):
 
 
 def attached(env, ds, shard, name, stream):
+    if name in harmonics.NAMES:
+        return harmonics.attached(env,ds,shard,name,stream)
     ext = load(sidecar(env,ds,shard))
     loc = load(path(env,ds))
     m = ext["meta"]

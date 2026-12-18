@@ -78,7 +78,7 @@ def labels(env, ds, coverage, sensors="default"):
     pde = environment(meta)
     proj, hess = maps(pde)
     w = basis.T @ proj
-    from .design import NAMES, attached, positions
+    from .design import DESIGNS as NAMES, attached, positions
     field = "clean" if sensors in NAMES else dict(default="clean", shifted="shifted")[sensors]
     if coverage == "offline":
         train = load(dataset(env, ds))["train_100"]
