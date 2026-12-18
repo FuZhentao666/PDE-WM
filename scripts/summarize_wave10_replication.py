@@ -15,7 +15,7 @@ sys.path.insert(0,str(ROOT))
 from pde_wm.wave10 import internal_study as plan, replication as rep
 from pde_wm.wave10.locked_evidence import require,get_rows,OUTCOME
 from pde_wm.wave10.records import Group,same
-from pde_wm.wave10.statistics import DEFAULT_SEED,_replicates
+from scripts.wave10_replication_effects import block_effects,summarize_measures
 from pde_wm.wave10.study import write_csv,write_gz,digest
 
 
@@ -164,7 +164,7 @@ def test_rows(rows):
     return all_tests
 
 
-def summarize(raw):
+def summarize(raw,derived=None):
     by_block=defaultdict(list)
     for r in raw.values():
         c=r["configuration"]
@@ -185,7 +185,11 @@ def summarize(raw):
                                     physical=int(p.physical.sum()),numerical=int(p.numerical.sum()),
                                     latent=int(p.latent.sum()) if p.latent is not None else None,
                                     adverse_rate=float(((g<0)|~np.isfinite(g)).mean())))
-            tests.extend(dict(dataset=d,training_label=t,**r) for r in criteria(e,panels,selected,lag))
+            scored=criteria(e,panels,selected,lag)
+            if derived is not None:
+                index={(r["left"],r["right"]):r for r in scored}
+                derived.append(block_effects(e,d,t,panels,selected,lag,index))
+            tests.extend(dict(dataset=d,training_label=t,**r) for r in scored)
     return samples,tests,test_rows(tests)
 
 
@@ -204,9 +208,11 @@ def main():
     earlier=[r["metrics"] for r in read_records(args.results,stems) if r["configuration"]["kind"]=="generate"]
     require(len(earlier)==15,"Incomplete crossed bank check")
     info["distinct_in_both"]=verify_independence([*earlier,*banks])
-    samples,rows,tests=summarize(raw)
+    derived=[]
+    samples,rows,tests=summarize(raw,derived)
     out=args.out or trial/"replication"
     out.mkdir(parents=True,exist_ok=True)
+    summarize_measures(out,derived,rows)
     write_csv(out/"per_arm.csv",samples)
     write_csv(out/"batch_events.csv",rows)
     write_csv(out/"sign_tests.csv",tests)

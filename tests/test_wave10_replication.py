@@ -100,3 +100,42 @@ def test_batch_assignment_is_an_ordered_complete_diagonal():
         trial.test_rows(rows)
     with pytest.raises(ValueError,match="block"):
         trial.test_rows(rows[:-1])
+
+
+def test_block_effects_keep_cuts_and_mean_of_random_outcomes():
+    from scripts.wave10_replication_effects import block_effects
+    e="turb"
+    panels,selected,lag=synthetic(e)
+    for name in ("reversal","majority","early","withdrawal","middle","random_mean"):
+        panels.pop(name,None)
+        selected.pop(name,None)
+    for cut in (0,10,20,50,100,200,250,500):
+        if f"cut{cut}" not in panels:
+            panels[f"cut{cut}"]=panels["zero"]
+            selected[f"cut{cut}"]=selected["zero"]
+        lag.setdefault(str(cut),[0.]*plan.N)
+    selected["contrast"]["first_latent"][9]=100
+    selected[plan.NULLS[0]]["first_physical"][17]=31
+    for name,p in panels.items():
+        p.J=p.J0*(1-p.gain*.01)
+        p.field=p.J
+        p.action=np.zeros_like(p.J)
+        p.physical=np.asarray(selected[name]["first_physical"])[None,None]>0
+        p.latent=np.asarray(selected[name]["first_latent"])[None,None]>0
+        p.numerical=np.zeros_like(p.physical)
+    events=index((panels,selected,lag))
+    rows,contrasts,accounting=block_effects(e,*rep.BLOCKS[0],panels,selected,lag,events)
+    lookup={r["arm"]:r for r in rows}
+    assert lookup["cut50"]["failure"]==0.
+    assert lookup["cut100"]["failure"]==1./plan.N
+    assert lookup["random_mean"]["failure"]==1./plan.N
+    assert lookup["random_mean"]["gain"]==pytest.approx(.25)
+    assert len(contrasts)==len(rep.endpoints(e))-3+9
+    q=next(r for r in accounting if (r["start"],r["stop"])==(50,250))
+    assert q["total_pp"]==pytest.approx(-1.)
+    assert q["immediate_pp"]==pytest.approx(3.)
+    assert q["downstream_pp"]==pytest.approx(-4.)
+    assert q["reversal"]==1.
+    events["projected","norm"]["first"]=7.
+    with pytest.raises(ValueError,match="differ"):
+        block_effects(e,*rep.BLOCKS[0],panels,selected,lag,events)
