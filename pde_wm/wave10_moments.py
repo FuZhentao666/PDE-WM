@@ -228,7 +228,13 @@ def simulate(env,refine,x,fp,noise,weights,device="cpu",full=True,heartbeat=Fals
     keep=torch.isfinite(u)&torch.isfinite(v)
     if not torch.allclose(u[keep],v[keep],atol=5.e-9,rtol=2.e-6):
         raise ValueError("Equal-effort check failed")
+    excess=(u-v).abs()-(5.e-9+2.e-6*v.abs())
+    worst=excess.masked_fill(~keep,-torch.inf).amax(1)
+    if (worst>0.).any():
+        raise ValueError("Identical effort tolerance exceeded")
     receipt=dict(pairs=n*h,unevaluable=int((~keep).sum()),
+                 unevaluable_by_start=(~keep).sum(1).tolist(),
+                 max_excess_by_start=[float(t) if math.isfinite(t) else None for t in worst],
                  max_finite_abs_error=float((u[keep]-v[keep]).abs().max()) if keep.any() else None)
     return trace,geometry,arms,receipt
 

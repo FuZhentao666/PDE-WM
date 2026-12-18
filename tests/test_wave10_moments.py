@@ -71,6 +71,8 @@ def test_paired_simulation_and_causal_information():
         data,_,arms,proof=m.simulate(env,2,fields,seq,noise,w,full=False)
         assert len(arms)==11
         assert proof["pairs"]==n*h and proof["unevaluable"]==0
+        assert proof["unevaluable_by_start"]==[0]*n
+        assert len(proof["max_excess_by_start"])==n and max(proof["max_excess_by_start"])<=0
         return data["action"]
     changed=fp.clone()
     changed[:,2:]+=1.

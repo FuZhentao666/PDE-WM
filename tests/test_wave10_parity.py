@@ -83,3 +83,27 @@ def test_only_one_independent_registry(tmp_path,monkeypatch):
     monkeypatch.setattr(run_wave10_parity,"PINS",tmp_path/"missing")
     with pytest.raises(ValueError):
         run_wave10_parity.check_pins()
+
+
+def test_registered_block_audit_synthetic_only():
+    from pde_wm.wave10.common import ident
+    from pde_wm.wave10.replication import REPLICA_DATA,binom_tail
+    from pde_wm.wave10.internal_study import DATA_SEEDS
+    assert 32*binom_tail(25,32)<=.05<32*binom_tail(24,32)
+    assert not set(P.ph.BLOCKS).intersection((*DATA_SEEDS,*REPLICA_DATA,42,202709))
+    roots=[v for d,k in P.ph.EVALUATION.items() for v in (d,k,k+17)]
+    assert len(set(roots))==96
+    earlier={e:["zero","training"] for e in P.ph.TASKS}
+    vals={"initial":"i","noise":"n","forcing":"f"}
+    cases={f"{e}_{d}":dict(seed=s,inputs=vals,input_id=ident(vals),starts=[f"{d}x{j}" for j in range(256)])
+           for d,s in P.ph.EVALUATION.items() for e in P.ph.TASKS}
+    run_wave10_parity.validate_inputs(earlier,cases)
+    cases[next(iter(cases))]["starts"][13]="training"
+    with pytest.raises(ValueError):
+        run_wave10_parity.validate_inputs(earlier,cases)
+    if run_wave10_parity.LOCK.is_file():
+        tasks=[c for name in ("parity","moments") for c in run_wave10_parity.recipe("independent",name)]
+        assert len({i["experiment_id"] for i in tasks})==192
+        assert all(t["n"]==256 and t["refine"]==2 and t["horizon"]==500 for t in tasks)
+        assert all(t["preregistration"]==run_wave10_alignment.digest(run_wave10_parity.LOCK) for t in tasks)
+        assert not {t["ds"] for t in tasks}.intersection({42,202709,*DATA_SEEDS,*REPLICA_DATA})

@@ -14,6 +14,7 @@ from scripts import run_wave10_alignment as align
 runner=align.runner
 PINS=ROOT/"results/wave10_archive/planning/phase_lock.json"
 LOCK=align.LOCK
+CERT=align.STUDY/"preflight.json"
 
 
 def recipe(split,kind="parity"):
@@ -73,6 +74,76 @@ def check_pins():
         raise ValueError("Launch independent intervention from its hash-verified publication checkout")
 
 
+def validate_inputs(old,extra):
+    """Check duplicates within each PDE. Cross-PDE common draws are intentional."""
+    from pde_wm.wave10_phase import TASKS,BLOCKS,EVALUATION
+    from pde_wm.wave10.common import ident
+    if set(old)!=set(TASKS) or set(extra)!={f"{e}_{d}" for e in TASKS for d in BLOCKS}:
+        raise ValueError("Incomplete input audit")
+    for e in TASKS:
+        seen=set(old[e])
+        if len(seen)!=len(old[e]):
+            raise ValueError("Earlier population has duplicate starts")
+        for d in BLOCKS:
+            info=extra[f"{e}_{d}"]
+            starts=info["starts"]
+            if (len(starts)!=256 or len(set(starts))!=256 or seen.intersection(starts) or
+                info["seed"]!=EVALUATION[d] or info["input_id"]!=ident(info["inputs"])):
+                raise ValueError("Reused, missing or substituted starts")
+            seen.update(starts)
+
+
+def preflight():
+    """Input-only gate, mandatory before the independent phase."""
+    import torch
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    check_pins()
+    from pde_wm import wave10_phase as ph
+    from pde_wm.wave10 import internal_study as main
+    from pde_wm.wave10.common import base,dataset,hashes,ident,load,tensor_id
+    earlier,extra,dev={}, {}, {}
+    for e in ph.TASKS:
+        ids=[]
+        for d in main.RESERVED:
+            manifest=runner.read(base(e,d)/"generated.json")
+            if manifest["ds"]!=d or manifest["dataset_env"]!=ph.ENVS[e]:
+                raise ValueError("Wrong earlier study manifest")
+            for starts in manifest["starts"].values():
+                ids.extend(starts)
+        dev[e]=[]
+        for d in (42,202709):
+            data=load(dataset(e,d))
+            for name in ("train_100","val_id","test_id","test_ood","test_drift"):
+                dev[e].extend(tensor_id(x) for x in data[name]["u"][:,0])
+        earlier[e]=sorted(ids+dev[e])
+        for d in ph.BLOCKS:
+            x,f,y,seed=ph.inputs(e,d,256,500,"independent")
+            paths=hashes(dict(initial=x,forcing=f,noise=y))
+            extra[f"{e}_{d}"]=dict(starts=[tensor_id(v) for v in x],seed=seed,inputs=paths,input_id=ident(paths))
+    validate_inputs(earlier,extra)
+    payload=dict(publication=pins(),banks=extra,development=dev,
+                 earlier={k:dict(count=len(v),ident=ident(v),starts=v) for k,v in earlier.items()})
+    record=dict(**payload,sha256=ident(payload))
+    if CERT.exists():
+        if runner.read(CERT)!=record:
+            raise ValueError("Input gate changed after publication")
+    else:
+        CERT.parent.mkdir(exist_ok=True,parents=True)
+        runner.dump(CERT,record)
+    print("Separate study input audit",record["sha256"],{k:len(v) for k,v in earlier.items()},
+          "new banks",len(extra))
+
+
+def input_record():
+    from pde_wm.wave10.common import ident
+    info=runner.read(CERT)
+    stamp=info.pop("sha256")
+    if stamp!=ident(info) or info["publication"]!=runner.read(PINS):
+        raise ValueError("Missing or changed eligibility evidence")
+    return info["banks"]
+
+
 def worker(task,out):
     import torch
     torch.set_num_threads(1)
@@ -86,7 +157,13 @@ def worker(task,out):
     if task not in list(recipe(task["split"],task["kind"])):
         raise ValueError("Changed parity configuration")
     config={k:v for k,v in task.items() if k not in ("kind","hypothesis","experiment_id","checkpoint","preregistration")}
-    runner.dump(out/"metrics.json",run(out,**config))
+    independent=task["split"]=="independent"
+    expected=input_record()[f"{task['env']}_{task['ds']}"] if independent else None
+    result=run(out,**config)
+    if independent and (expected["starts"]!=result["starts"] or expected["inputs"]!=result["inputs"]
+                        or expected["seed"]!=result["evaluation_seed"]):
+        raise ValueError("Inputs differ from prior eligibility check")
+    runner.dump(out/"metrics.json",result)
 
 
 def main():
@@ -101,11 +178,14 @@ def main():
     p.add_argument("--shard",type=int,nargs=2,default=(0,1))
     p.add_argument("--plan",action="store_true")
     p.add_argument("--pins",action="store_true")
+    p.add_argument("--preflight",action="store_true")
     args=p.parse_args()
     if args.worker:
         return worker(runner.read(args.worker),args.out)
     if args.pins:
         return print(json.dumps(pins(),indent=2))
+    if args.preflight:
+        return preflight()
     index,total=args.shard
     if not 0<=index<total:
         p.error("Invalid shard")
@@ -117,6 +197,7 @@ def main():
         p.error("Use distinct allocated devices")
     if args.phase=="independent":
         check_pins()
+        input_record()
     runner.HERE=Path(__file__).resolve()
     runner.JOBS=align.STUDY/"geometry"
     runner.source=source
