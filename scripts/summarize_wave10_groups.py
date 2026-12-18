@@ -22,7 +22,7 @@ DS = (42,202709)
 # Every tuple of jobs in a block must be present. No score-dependent censoring.
 BLOCKS = ("standard","observer","stress","transfer","physical","action","feedback","withdraw","grid","law","force")
 PHASES = dict(standard=("development","short"), observer=("panel_dev","panel_short","fir_panel"),
-              stress=("stress_base","panel_stress"), transfer=("transfer","panel_transfer","development","panel_dev"),
+              stress=("stress_base","panel_stress","panel_dev"), transfer=("transfer","panel_transfer","development","panel_dev"),
               physical=("physical",), action=("noact_panel","work_audit"),
               feedback=("feedback_screen",), withdraw=("switch",),
               grid=("grid_baseline","grid_test"),law=("panel_cpu","matched_law","development"),
@@ -39,9 +39,11 @@ def tasks(block):
         elif block=="transfer":
             yield phase,list(recipe(phase,INTERNAL,[202709]))
         elif block=="grid":
-            yield phase,list(recipe(phase,INTERNAL,[42]))
+            yield phase,list(recipe(phase,INTERNAL,DS))
         else:
-            rows = list(recipe(phase, INTERNAL, [42] if block=="stress" else DS))
+            rows = list(recipe(phase, INTERNAL, DS))
+            if block=="stress" and phase=="panel_dev":
+                rows = [c for c in rows if c["schedule"]=="drift"]
             if block in ("standard","observer"):
                 rows += list(recipe(phase, ["legacy"], [42]))
             if block=="law" and phase=="development":
@@ -69,6 +71,8 @@ def condition(c):
 def describe(block,phase,c):
     typ = c["kind"]
     layout = condition(c)
+    if block=="stress" and phase=="panel_dev":
+        layout = "velocity1.0"
     if block == "transfer":
         layout = "frozen" if c.get("train_ds")==42 else "refit"
     if block=="force":
@@ -168,9 +172,10 @@ def register(results, blocks=BLOCKS):
     for block,phase,specs in plans:
         for c in specs:
             add(book,block,phase,c,panels)
-    for suite, names in sorted(panels.items()):
+    # Register all refitted panels before resolving comparisons to the frozen models.
+    for suite, names in sorted(panels.items(), key=lambda x: (x[0].endswith("/frozen"),x[0])):
         block, env, schedule, backend, layout = suite.split("/")
-        ds = [202709] if block=="transfer" else [42] if env=="legacy" or block in ("stress","feedback","grid") else DS
+        ds = [202709] if block=="transfer" else [42] if env=="legacy" or block=="feedback" else DS
         horizons = [20 if env=="ks" else 16] if schedule in ("id","ood") else [20,100,500]
         if block in ("physical","action","feedback","grid","transfer","withdraw"):
             horizons = [20,500] if block in ("grid","physical","feedback") else [500]
