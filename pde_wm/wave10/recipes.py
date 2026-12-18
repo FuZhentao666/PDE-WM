@@ -31,7 +31,13 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase == "prepare":
+        if phase == "physical":
+            if ds not in (42, 202709):
+                raise ValueError("This diagnostic is for development only")
+            for s in schedules(env):
+                yield job("physical", "Compare privileged actuator work and full-state one-step planning.",
+                          env=env, ds=ds, schedule=s, n=64, horizon=500, device="cuda", protocol=1)
+        elif phase == "prepare":
             yield job("prepare", "One train-only anchor and classical controller for all arms.", env=env, ds=ds)
         elif phase in ("banks", "solver_banks", "stress_banks", "confirm_banks"):
             spec = []

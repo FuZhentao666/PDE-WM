@@ -66,6 +66,9 @@ def run_worker(task, out):
     elif kind in ("eval", "replay"):
         from pde_wm.wave10.experiment import run
         metrics = run(kind, out, **cfg)
+    elif kind == "physical":
+        from pde_wm.wave10.physical import run
+        metrics = run(out, **cfg)
     elif kind == "external":
         from pde_wm.wave10.external import run
         metrics = run(out, **cfg)
@@ -180,13 +183,23 @@ def dispatch(tasks, args):
                              OPENBLAS_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", PYTHONUNBUFFERED="1")
             if task.get("device", "cpu") == "cpu":
                 child_env.update(HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1", CUDA_VISIBLE_DEVICES="")
+            assigned = None
+            if task.get("device") == "cuda":
+                if not args.cards:
+                    raise ValueError("GPU jobs need --cards with the allocated local indices")
+                used = {r[-1]["card"] for r in live.values()}
+                assigned = next(i for i in args.cards if i not in used)
+                # The worker inherits exactly one BW1000. CPU workers never inherit this setting.
+                for name in ("ROCR_VISIBLE_DEVICES", "CUDA_VISIBLE_DEVICES"):
+                    child_env.pop(name, None)
+                child_env["HIP_VISIBLE_DEVICES"] = str(assigned)
             command = [sys.executable, "-u", str(HERE), "--worker", str(cfg), "--out", str(attempt)]
             start = time.monotonic()
             with open(attempt / "run.log", "wb") as log:
                 p = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=child_env)
             record = dict(**rev, experiment_id=eid, pid=p.pid, node=NODE, started=timestamp(), status="running",
                           launch=command[2:], device=task.get("device", "cpu"), artifact_path=str(attempt),
-                          configuration=task, failure_reason=None, runtime=None)
+                          configuration=task, failure_reason=None, runtime=None, card=assigned)
             dump(attempt / "run.json", record)
             dump(folder / "status.json", record)
             live[eid] = p, task, folder, attempt, start, record
@@ -204,6 +217,7 @@ def main():
     ap.add_argument("--datasets", type=int, nargs="+", default=[42])
     ap.add_argument("--seeds", type=int, nargs="+", default=TRAIN)
     ap.add_argument("--slots", type=int, default=4)
+    ap.add_argument("--cards", nargs="+", type=int, help="Dedicated free ROCm devices on this host")
     ap.add_argument("--retries", type=int, default=1)
     ap.add_argument("--stall", type=int, default=3600)
     ap.add_argument("--plan", action="store_true")
@@ -214,6 +228,10 @@ def main():
     if args.worker:
         run_worker(read(args.worker), args.out)
         return 0
+    if args.cards:
+        if len(set(args.cards)) != len(args.cards) or min(args.cards) < 0:
+            ap.error("Each device must be a distinct nonnegative index")
+        args.slots = min(args.slots, len(args.cards))
     if args.slots < 1 or not 0 <= args.shard[0] < args.shard[1]:
         ap.error("Invalid slot count or shard")
     if hasattr(os, "nice") and os.nice(0) < 15:
