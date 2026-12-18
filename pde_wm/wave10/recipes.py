@@ -43,6 +43,16 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
                     yield job("observer", "Remove the action channel during both supervised learning and control.",
                               env=env, ds=ds, seed=seed, objective=objective, coverage="noact",
                               sensors="default", updates=800, protocol=1, device="cuda")
+        elif phase == "work_audit":
+            if ds not in (42, 202709):
+                raise ValueError("Development only")
+            for seed in seeds:
+                arms = [[obj, cov, .25, "history"] for obj, cov in
+                        (("state", "extended"), ("contrast", "extended"), ("direct", "extended"),
+                         ("contrast", "offline"), ("contrast", "noact"))]
+                yield job("panel", "Decompose true one-step saving at the same state and exogenous forcing.",
+                          env=env, ds=ds, schedule=schedules(env)[0], seed=seed, n=64, horizon=500, arms=arms,
+                          device="cuda", protocol=1, work_audit=True)
         elif phase == "noact_panel":
             if ds not in (42, 202709):
                 raise ValueError("Development only")

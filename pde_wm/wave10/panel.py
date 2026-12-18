@@ -18,7 +18,8 @@ def arm_id(arm):
 
 @torch.no_grad()
 def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device="cuda", protocol=1,
-        mask="all", noise_std=None, sensors="default", refine=1, intensity=1., offset=0, train_ds=None):
+        mask="all", noise_std=None, sensors="default", refine=1, intensity=1., offset=0, train_ds=None,
+        work_audit=False):
     if protocol != 1 or len(set(map(arm_id, arms))) != len(arms):
         raise ValueError("Ambiguous panel")
     name = _device(device)
@@ -26,6 +27,10 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     bank = case(env, ds, schedule, cohort, refine, intensity, n, horizon, mask, noise_std, offset)
     pde = environment(bank["meta"], refine)
     proj, _ = maps(pde)
+    if work_audit:
+        from .work import WorkAudit
+        audit = WorkAudit(pde, [a[2] for a in arms for _ in range(n)], device)
+        decomposition = {}
     proj, pde = proj.to(device), pde.to(device)
     sensors_at = layout(bank["meta"], sensors).to(device)
     labels = ["zero", *map(arm_id, arms)]
@@ -84,6 +89,11 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         bad = ~finite(values) | (values.abs()>100.).any(1)
         bad = bad | torch.cat([~finite(e) | (e.abs()>100.).any(1) for e in estimates])
         u1 = step(pde, u, action, f)
+        if work_audit:
+            check = audit.record(pde, u[n:], torch.cat(readings), action[n:], u1[n:],
+                                 None if f is None else f[n:], bank["param"])
+            for key, val in check.items():
+                decomposition.setdefault(key, []).append(val)
         field, fee = energy(u1), effort(action)
         cost = field + fee
         costs = costs + cost
@@ -114,6 +124,14 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
             for key in ("latent_flag", "rel_l2", "control_error"):
                 del t[key]
         rows[label] = summarize(t, bank)
+    if work_audit:
+        from .telemetry import describe, list_finite
+        terms = {k: torch.stack(v, 1).cpu() for k, v in decomposition.items()}
+        for i, label in enumerate(labels[1:]):
+            t = {k: v[i*n:(i+1)*n] for k, v in terms.items()}
+            rows[label]["audit"] = {key:list_finite(value.mean(1)) for key, value in t.items()}
+            rows[label]["audit_max_error"] = describe(t["absolute_residual"].max().reshape(1))
+        atomic(out / "work.pt", dict(trace=terms, labels=labels[1:], pair_id=bank["pair_id"]))
     atomic(out / "panel.pt", dict(trace=tracks, labels=labels, pair_id=bank["pair_id"]))
     return dict(device_name=name, evaluation_seed=bank["eval_seed"], rows=rows,
                 max_one_step_zero_difference=float((zero[:, 0]-cpu_zero[:, 0]).abs().max()),
