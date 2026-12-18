@@ -4,9 +4,16 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+# Windows Anaconda MKL and torch ship separate OpenMP runtimes. Use sequential
+# MKL in this mixed-runtime test process so BLAS never loads a second runtime.
+if sys.platform == "win32":
+    os.environ.setdefault("MKL_THREADING_LAYER", "SEQUENTIAL")
 
 import numpy as np
 import torch
@@ -17,6 +24,10 @@ from pde_wm.wave10.decision import (
 )
 from pde_wm.wave10.filters import projections
 from pde_wm.wave10.planning import latent_cost, true_rollout
+from pde_wm.wave10.statistics import group_gain_summary, paired_gain_summary
+from scripts.summarize_wave10_decision import (
+    GROUP, MAIN, _array_path, _bootstrap, _candidate_source, _crossed, _files, _restricted, _rounded,
+)
 
 
 class LinearModel:
@@ -156,6 +167,105 @@ class DecisionTests(unittest.TestCase):
             path = Path(td)/"status.json.gz"
             _publish(path, {"data": torch.tensor([0., torch.inf, torch.nan, 1.])})
             self.assertEqual(json.loads(gzip.decompress(path.read_bytes()))["data"], [0., None, None, 1.])
+
+
+class AggregationTests(unittest.TestCase):
+    @staticmethod
+    def block(seed, start):
+        rows = {}
+        for i, phase in enumerate(MAIN):
+            matrix = (np.arange(41)[None] + i*100 + (np.arange(2)+start)[:, None]*1000 + 10000*seed)
+            path = dict(true=matrix.tolist(), batch_ms=np.arange(41).tolist())
+            independent = {str(k): dict(true=(matrix[:, k]+.5).tolist(), batch_ms=k+.25)
+                           for k in (1, 2, 5, 10, 20, 40)}
+            rows[phase] = dict(true_cost=[[0], [1]], path_data={
+                "ph": dict(path=path, independent=independent)})
+        return rows
+
+    def test_optimizer_axis_is_iteration_and_time_repeats_within_batch(self):
+        blocks = [[self.block(seed, start) for start in (0, 2)] for seed in (0, 1)]
+        path = _array_path(blocks, "ph", "true", independent=False)
+        own = _array_path(blocks, "ph", "true", independent=True)
+        clock = _array_path(blocks, "ph", "batch_ms", independent=True)
+        self.assertEqual(path.shape, (2, 4, 4, 41))
+        self.assertEqual(own.shape, (2, 4, 4, 6))
+        self.assertEqual(path[1, 3, 2, 40], 13240.)
+        self.assertEqual(own[1, 3, 2, 4], 13220.5)
+        self.assertTrue((clock[..., 3] == 10.25).all())
+        np.testing.assert_equal(path[..., -1]-path[..., 1], 39.)
+
+    def test_crossed_bootstrap_consistency_direction_and_failure_preservation(self):
+        rng = np.random.default_rng(212)
+        a, b = rng.normal(size=(2, 2, 3, 11))
+        bad = np.zeros_like(a)
+        bad[-1, 1, 1] = np.nan
+        fixed = np.broadcast_to(b[:, :1], a.shape)
+        out = _bootstrap({"a-b": a-b, "bad": bad, "linear path": fixed}, 257, {"a": a})
+        ref = paired_gain_summary(a, b, B=257)["delta_gain_pp"]
+        tail = group_gain_summary(-a, B=257)["cvar10_pct"]
+        np.testing.assert_allclose(out["a-b"]["ci95"], ref["ci95"])
+        np.testing.assert_allclose(out["a cvar10_pct"]["ci95"], [-x for x in tail["ci95"][::-1]])
+        self.assertAlmostEqual(out["a cvar10_pct"]["estimate"], -tail["estimate"])
+        self.assertIsNone(out["bad"]["estimate"])
+        self.assertEqual(out["bad"]["n_undefined"], 1)
+        self.assertEqual(out["fixed_design"]["training"], 1)
+        self.assertEqual(out["design"]["training"], 3)
+        with self.assertRaisesRegex(ValueError, "Shared Linear"):
+            _bootstrap({"linear path": a}, 17)
+        self.assertIsNone(_rounded(bad, full=True)[1][1][1])
+        self.assertEqual(_rounded(a, full=True)[0][0][0], float(a[0, 0, 0]))
+
+    def test_source_ablation_removes_fixed_columns_only(self):
+        labels = ["zero", "random_0", "path_free_2", "individual_free/fixed",
+                  "local_free_0_-1", "individual_gru/fixed"]
+        orig = np.array([_candidate_source(label) for label in labels])
+        keep = orig != "free"
+        np.testing.assert_array_equal(np.flatnonzero(keep), [0, 1, 5])
+        truth = np.array([[10., 8., 1., np.nan, 6., 4.], [20., 3., 1., 2., 2., 5.]])
+        pred = np.array([[9., 4., 2., np.nan, 6., 4.], [np.nan, 1., 2., 2., 3., 3.]])
+        oracle = np.array([[10., 7., 7., np.nan, 1., 3.], [10., 1., 2., 2., 3., 3.]])
+        full = _restricted(pred, truth, oracle)
+        self.assertTrue(np.isnan(full["regret_pct_zero"]).all())
+        cut = _restricted(pred[:, keep], truth[:, keep], oracle[:, keep])
+        self.assertEqual(cut["regret_pct_zero"].shape, (2,))
+        self.assertEqual(cut["regret_pct_zero"][0], 20.)
+        self.assertEqual(cut["selection_gain"][0], 40.)
+        self.assertEqual(cut["top1"][0], .5)
+        self.assertTrue(np.isnan(cut["regret_pct_zero"][1]))
+        score, _ = _rank(pred[0, keep], truth[0, keep])
+        self.assertAlmostEqual((score["regret"]/truth[0, 0])*100, cut["regret_pct_zero"][0])
+        with self.assertRaisesRegex(ValueError, "Unknown plan"):
+            _candidate_source("path_foreign_1")
+
+    def test_datasets_must_not_reuse_evaluation_inputs(self):
+        reports, panels = [], []
+        for ds in (42, 202709):
+            cfg = {key: 1 for key in GROUP}
+            cfg["ds"] = ds
+            inputs = dict(input_id=str(ds), evaluation_seed=ds)
+            reports.append(dict(configuration=cfg, audit=dict(fixed_inputs=inputs)))
+            panels.append(dict(configuration=cfg, train_labels=[101, 102, 103],
+                               trajectory_ids=list(range(7)), contrasts={"diff": np.full((3, 7), ds)},
+                               tails={}))
+        merged = _crossed(reports, panels, 17)
+        self.assertEqual(merged[0]["contrasts"]["design"]["datasets"], 2)
+        self.assertEqual(merged[0]["contrasts"]["diff"]["estimate"], (42+202709)*.5)
+        reports[0]["audit"]["fixed_inputs"]["input_id"] = "202709"
+        with self.assertRaisesRegex(ValueError, "share input_id"):
+            _crossed(reports, panels, 17)
+
+    def test_ignore_unsuccessful_attempts(self):
+        with tempfile.TemporaryDirectory() as td:
+            parent = Path(td)/"job"
+            for k in (1, 2):
+                p = parent/f"attempt_{k}"/"decision.json.gz"
+                p.parent.mkdir(parents=True)
+                p.touch()
+            status = parent/"status.json"
+            status.write_text(json.dumps(dict(status="running", artifact_path="path/attempt_2")))
+            self.assertEqual(list(_files(parent)), [])
+            status.write_text(json.dumps(dict(status="complete", artifact_path="path/attempt_2")))
+            self.assertEqual(list(_files(parent)), [p])
 
 
 if __name__ == "__main__":

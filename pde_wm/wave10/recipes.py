@@ -35,7 +35,19 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase == "panel_pilot":
+        if phase == "panel_dev":
+            if ds not in (42, 202709):
+                raise ValueError("Development data only")
+            for seed in seeds:
+                for coverage in ("extended", "offline"):
+                    arms = [[obj, coverage, scale, "history"]
+                            for obj in ("state", "contrast", "direct", "rank")
+                            for scale in (.25, .5)]
+                    for s in schedules(env):
+                        yield job("panel", "Isolate the observer loss from the amount of training coverage.",
+                                  env=env, ds=ds, schedule=s, seed=seed, n=64, horizon=500, arms=arms,
+                                  device="cuda", protocol=1)
+        elif phase == "panel_pilot":
             if ds not in (42, 202709):
                 raise ValueError("Pilot requires development data")
             for coverage in ("offline", "extended"):
