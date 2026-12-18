@@ -248,6 +248,8 @@ class Rebuild:
                     generated = tuple(sub/k for k in files if k != "records.jsonl.gz")
                     self.rebuild(generated, script, "--archive", sub/"records.jsonl.gz", *out, *params)
                 check_cg(r)
+                if suite == "external_confirm":
+                    self.rebuild((fig/"external_confirm.png",), "plot_wave10_external", *base, "--out", fig)
             elif suite == "cg_blocks":
                 names = "policy_blocks.csv paired_blocks.csv policy.csv paired.csv events.csv sign_tests.csv summary.json.gz"
                 self.rebuild(paths(d, names), script, *out)
