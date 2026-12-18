@@ -1,0 +1,17 @@
+{
+  "coverage": {
+    "jobs": 16,
+    "observations": 11264000,
+    "readouts": 9549086,
+    "actions": 9549086,
+    "prefixes": 22528,
+    "finite_growth": 9542250,
+    "attempts": 0
+  },
+  "residual": {
+    "readout_error": 7.033872293546903e-07,
+    "action_error": 3.992673125452484e-07,
+    "algebra_error": 1.5080404763522703e-14,
+    "rounded_error": 9.479410864868017e-08
+  }
+}
