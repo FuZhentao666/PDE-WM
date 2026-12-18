@@ -66,6 +66,9 @@ def run_worker(task, out):
     elif kind in ("eval", "replay"):
         from pde_wm.wave10.experiment import run
         metrics = run(kind, out, **cfg)
+    elif kind == "feedback":
+        from pde_wm.wave10.feedback import run
+        metrics = run(out, **cfg)
     elif kind == "panel":
         from pde_wm.wave10.panel import run
         metrics = run(out, **cfg)

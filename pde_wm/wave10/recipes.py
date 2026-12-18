@@ -35,7 +35,24 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase == "panel_dev":
+        if phase in ("feedback_pilot", "feedback_screen"):
+            if ds not in (42, 202709):
+                raise ValueError("Development only")
+            options = [("direct", "policy8"), ("direct", "policy1"), ("direct", "scratch8"),
+                       ("direct", "onpolicy"), ("contrast", "policy8"), ("contrast", "joint8"),
+                       ("state", "policy8"), ("state", "joint8")]
+            if phase == "feedback_pilot":
+                for objective, coverage in options:
+                    yield job("feedback", "Control for distribution shift and access to a differentiable PDE.",
+                              env=env, ds=ds, seed=seeds[0], objective=objective, coverage=coverage,
+                              chunks=256, n=32, span=8, scale=.5, device="cuda", protocol=1)
+            else:
+                for obj, cov in options:
+                    arms = [[obj, cov, scale, "history"] for scale in (.1, .25, .5, .75)]
+                    yield job("panel", "Check realized long-horizon costs after on-policy calibration.",
+                              env=env, ds=ds, seed=seeds[0], schedule=schedules(env)[0],
+                              n=32, horizon=500, arms=arms, device="cuda", protocol=1)
+        elif phase == "panel_dev":
             if ds not in (42, 202709):
                 raise ValueError("Development data only")
             for seed in seeds:
