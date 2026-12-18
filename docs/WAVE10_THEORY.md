@@ -445,3 +445,5 @@ python scripts/verify_wave10_theory.py --output results/wave10_archive/theory/ve
 ```
 
 [Unit tests](../tests/test_wave10_theory.py) also exercise the explicit and implicit branch distinction, signed updates at blackout, frozen gain interpolation, the linear action-gradient map, projected post-transition costs in the three internal environments, constrained regret and a small exhaustive receding-horizon problem. The archived source hashes normalize newlines. Hardware and library changes can perturb FP32 values. Compare the invariant checks and residual scales before interpreting a numerical difference.
+
+The [feedback analysis](WAVE10_FEEDBACK_LIMIT.md) studies a separate, nonlatent load predictor. Its unit-root obstruction and command saturation result apply to differenced feedback under the assumptions stated there. They do not certify the dynamics or the controller studied above.
