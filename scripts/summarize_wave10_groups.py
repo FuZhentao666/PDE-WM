@@ -107,7 +107,9 @@ def add(book,block,phase,c,panels):
         name = base_label(c)
         if phase=="matched_law":
             name += "_work_"+str(c["scale"])
-        book.add(suite+"/"+name,c)
+        # CPU panels and the original zero evaluation share a single untreated arm.
+        # Group rejects any difference in scenario IDs or horizon-by-horizon outcomes.
+        book.add(suite+"/"+name,c,repeat=block=="law" and name=="zero")
         panels[suite].add(name)
         return
     for tag in m["rows"]:
