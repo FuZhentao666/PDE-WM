@@ -169,7 +169,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=ROOT/"public")
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--development",action="store_true",help="Exclude both protected series before opening results")
     args = ap.parse_args()
+    if args.final and args.development:
+        raise ValueError("A development-only ledger cannot be final")
+    def admissible(d):
+        return not args.development or (not d.parent.name.startswith("external_confirm_")
+                 and not set(d.parent.name.split("_")).intersection({"310017","310019","310031","310043","310049"}))
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
     directory = out/"wave10_archive"/"records"
@@ -196,7 +202,7 @@ def main():
     with ThreadPoolExecutor(6) as pool:
         for r in pool.map(original, sorted((ROOT/"initial").glob("*.args"))):
             collect(r)
-        for r in pool.map(read_job, sorted((ROOT/"jobs").glob("*/status.json"))):
+        for r in pool.map(read_job, sorted(filter(admissible,(ROOT/"jobs").glob("*/status.json")))):
             collect(r)
     if args.final and active:
         raise ValueError(f"Still running {len(active)} jobs")
@@ -204,7 +210,8 @@ def main():
     for key, values in sorted(entries.items()):
         path = directory/(key+".jsonl.gz")
         files[path.relative_to(out).as_posix()] = compress(path, values)
-    protocols = [load(p) for p in sorted((ROOT/"matched").glob("*/protocol.json"))]
+    protocols = [load(p) for p in sorted((ROOT/"matched").glob("*/protocol.json"))
+                 if not args.development or p.parent.name.endswith(("_d42","_d202709","_d361027"))]
     path = directory/"protocols.jsonl.gz"
     files[path.relative_to(out).as_posix()] = compress(path, protocols)
     summary = dict(status="final" if args.final else "in_progress", snapshot_utc=current,

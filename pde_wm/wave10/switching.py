@@ -15,7 +15,7 @@ import torch
 from .bank import case, effort, energy, f_at, finite, step
 from .common import ROOT, atomic, environment, ident, load, tensor_id
 from .physical import _device
-from .telemetry import event_codes, summarize
+from .telemetry import event_codes, list_finite, summarize
 
 
 CUTS = (0, 10, 50, 100, 250, 500)
@@ -103,6 +103,17 @@ def run(out, *, env, ds, seed, schedule, source, target, n, horizon, cuts, devic
     for i, cut in enumerate(cuts):
         rows[str(cut)] = summarize({k:v[i*n:(i+1)*n] for k,v in trace.items()}, bank)
     atomic(out/"switch.pt", dict(trace=trace, pair_id=bank["pair_id"], cuts=cuts))
-    return dict(rows=rows, evaluation_seed=bank["eval_seed"], source_actions=tensor_id(reference["target"]["action"]),
+    work = load(Path(status["artifact_path"])/"work.pt")
+    if work["pair_id"]!=bank["pair_id"] or work["labels"]!=pack["labels"][1:]:
+        raise ValueError("The work audit was not made on the action source")
+    j = work["labels"].index(target)
+    saving = work["trace"]["saving"][j*n:(j+1)*n]
+    if saving.shape != (n,horizon):
+        raise ValueError("Mismatched immediate savings")
+    immediate = {"0":[0.]*n}
+    for a,b in zip(cuts,cuts[1:]):
+        immediate[str(b)] = list_finite(saving[:,a:b].sum(1))
+    return dict(rows=rows, immediate=immediate, evaluation_seed=bank["eval_seed"],
+                source_actions=tensor_id(reference["target"]["action"]),
                 validated_steps=n*sum(cuts), zero_id=tensor_id(bank["zero"]), device_name=name,
                 source_id=status["metrics"]["observer"][target]["state_id"], input_id=bank["input_id"])
