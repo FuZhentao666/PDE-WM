@@ -38,7 +38,8 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         if state["anchor_id"] != pack["id"]:
             raise ValueError("Wrong training representation")
         sources[labels[idx+1]] = state
-        controller.append(Causal(obs, reset=history == "reset"))
+        controller.append(Causal(obs, reset=history == "reset",
+                                 no_action=coverage == "noact" or history == "noact"))
         idx += 1
     init = bank["initial"].to(device)
     z = init.new_zeros(n, pde.action_dim)

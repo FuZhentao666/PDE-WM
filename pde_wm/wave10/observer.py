@@ -48,8 +48,9 @@ class Observer(nn.Module):
 
 
 class Causal:
-    def __init__(self, observer, reset=False):
+    def __init__(self, observer, reset=False, no_action=False):
         self.observer = observer
+        self.no_action = no_action
         self.y = self.mask = self.memory = None
         self.reset = reset
 
@@ -58,6 +59,8 @@ class Causal:
         if k == 0 or self.reset:
             self.y = self.mask = torch.zeros_like(y)
             self.memory = None
+            previous = torch.zeros_like(previous)
+        if self.no_action:
             previous = torch.zeros_like(previous)
         estimate, direction, self.memory = self.observer(
             y[:, None], self.y[:, None], mask[:, None], self.mask[:, None], previous[:, None], self.memory)
@@ -87,7 +90,7 @@ def labels(env, ds, coverage, sensors="default"):
         work = u.flatten(2) @ proj
         payload = dict(clean=clean, z=z, work=work, action=train["a"], valid=torch.ones_like(z[:, :, 0]).bool())
         gid = ident(pack["info"]["train"])
-    elif coverage == "extended":
+    elif coverage in ("extended", "noact"):
         chunks, ids = [], []
         for i in range(8):
             sample = load(file_for(env, ds, i))
@@ -205,6 +208,8 @@ def train(out, *, env, ds, seed, objective, coverage, sensors="default", device=
         last_y = torch.cat((torch.zeros_like(y[:, :1]), y[:, :-1]), dim=1)
         last_m = torch.cat((torch.zeros_like(mask[:, :1]), mask[:, :-1]), dim=1)
         prior[:, 0] = 0.
+        if coverage == "noact":
+            prior.zero_()
         pred, act, _ = net(y, last_y, mask, last_m, prior)
         result = losses(net, pred, act, z, target, mask_train, objective)
         opt.param_groups[0]["lr"] = .003*(.1 + .45*(1.+math.cos(math.pi*t/updates)))

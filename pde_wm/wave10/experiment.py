@@ -221,7 +221,7 @@ def run(kind, out, *, env, ds, schedule, method, seed, cohort="dev", refine=1, i
         if info["anchor_id"] != extra["anchor_id"]:
             raise ValueError("Observer must use the identical POD basis")
         extra["observer"] = info
-        observer = Causal(obs)
+        observer = Causal(obs, no_action=coverage == "noact")
     trace, snapshots = simulate(bank, model, dmdc, mode=mode, policy=policy, reg=reg, scale=scale,
                                 steps=steps, length=length, detail=detail, oracle=method=="oracle",
                                 actions=actions, save_states=save_states, calibrated=calibrated,

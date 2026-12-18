@@ -35,7 +35,25 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase in ("feedback_pilot", "feedback_screen"):
+        if phase == "noact":
+            if ds not in (42, 202709):
+                raise ValueError("Development only")
+            for seed in seeds:
+                for objective in ("state", "contrast", "direct"):
+                    yield job("observer", "Remove the action channel during both supervised learning and control.",
+                              env=env, ds=ds, seed=seed, objective=objective, coverage="noact",
+                              sensors="default", updates=800, protocol=1, device="cuda")
+        elif phase == "noact_panel":
+            if ds not in (42, 202709):
+                raise ValueError("Development only")
+            for seed in seeds:
+                arms = [[obj, cov, .5, history] for obj in ("state", "contrast", "direct")
+                        for (cov, history) in (("noact", "history"), ("extended", "noact"),
+                                               ("extended", "history"))]
+                yield job("panel", "Separate action-channel confounding from temporal state inference.",
+                          env=env, ds=ds, schedule=schedules(env)[0], seed=seed, n=64, horizon=500, arms=arms,
+                          device="cuda", protocol=1)
+        elif phase in ("feedback_pilot", "feedback_screen"):
             if ds not in (42, 202709):
                 raise ValueError("Development only")
             options = [("direct", "policy8"), ("direct", "policy1"), ("direct", "scratch8"),
