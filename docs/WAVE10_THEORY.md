@@ -447,3 +447,7 @@ python scripts/verify_wave10_theory.py --output results/wave10_archive/theory/ve
 [Unit tests](../tests/test_wave10_theory.py) also exercise the explicit and implicit branch distinction, signed updates at blackout, frozen gain interpolation, the linear action-gradient map, projected post-transition costs in the three internal environments, constrained regret and a small exhaustive receding-horizon problem. The archived source hashes normalize newlines. Hardware and library changes can perturb FP32 values. Compare the invariant checks and residual scales before interpreting a numerical difference.
 
 The [feedback analysis](WAVE10_FEEDBACK_LIMIT.md) studies a separate, nonlatent load predictor. Its unit-root obstruction and command saturation result apply to differenced feedback under the assumptions stated there. They do not certify the dynamics or the controller studied above.
+
+## 正反指令的代价与动作排序
+
+[三点凸性、中点范数与有限决策遗憾](WAVE10_SIGNED_COSTS.md)给出正反动作和零动作的必要约束、可达到的误差下界以及候选集合改变时的反例。推理条件是固定同一真实初值和外力，并且三个候选使用同一预测函数。相位实验上的对应分析是事后诊断。

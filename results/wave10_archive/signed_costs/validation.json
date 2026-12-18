@@ -1,0 +1,11 @@
+{
+  "descriptive": true,
+  "phase_commit": "1ed890d59dc8c98c4b16c446d6a4826bce6a84a0",
+  "jobs": 128,
+  "verified_reverse_steps": 16384000,
+  "starts_per_flow": 8192,
+  "n_blocks": 32,
+  "intervals_per_panel": 9,
+  "flagged_paths": 0,
+  "replications_added": 0
+}

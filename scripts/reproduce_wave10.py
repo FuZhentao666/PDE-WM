@@ -274,6 +274,10 @@ class Rebuild:
                 if final:
                     run("check_wave10_phase_signs", *base)
                     self.rebuild((fig/"phase_independent.png",fig/"phase_effort.png"), "plot_wave10_phase_results", *base, "--out", fig)
+                    signed = a/"signed_costs"
+                    self.rebuild(paths(signed,"blocks.csv summary.csv joint_blocks.csv joint.csv validation.json"),
+                                 "audit_wave10_signed_costs",*base,"--out",signed)
+                    self.rebuild((fig/"signed_costs.png",), "plot_wave10_signed_costs", *base, "--out", fig)
                 replay = a/"phase_replay"
                 self.rebuild(paths(replay,"by_block.csv summary.csv validation.json"),
                              "decompose_wave10_phase","--out",replay,"--phase",d,"--law",law,
@@ -286,6 +290,8 @@ class Rebuild:
                              script,*out,"--phase",a/"phase","--replay",a/"phase_replay",
                              *([] if final else ["--development-only"]))
                 self.rebuild((fig/"command_development.png",), "plot_wave10_crossflow", *base, "--out", fig)
+                if final:
+                    self.rebuild((fig/"command_independent.png",), "plot_wave10_crossflow", *base, "--out", fig, "--independent")
             elif suite == "kernel":
                 self.rebuild(paths(d, "arms.csv pairs.csv by_seed.csv response.csv validation.json"), script,
                              *base, "--folder", d, *out)

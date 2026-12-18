@@ -274,3 +274,9 @@ The [registered phase analysis](../docs/WAVE10_PHASE_RESULTS.md) is complete. Re
 The [linear replay](../docs/WAVE10_STOKES.md) covers 186,880,000 arm decisions. Under the same aligned Turb commands Stokes loses 0.122 units per period and the full PDE saves 1.029 at the unshifted hardware position. These quantities compare each controller to its own untreated run. The full-system command substitutions remain sealed until all assigned runs finish.
 
 All six CPU shards reported 850 completed main comparisons apiece with zero command failures. The remaining main, baseline, shift, refit and independent series are still closed to interpretation during execution. The current public inventory covers 7,209 jobs. Worker progress is not used for final sample counts.
+
+## 2026-12-18 20:00 China Standard Time · A test of pathwise convexity
+
+The [signed action audit](../docs/WAVE10_SIGNED_COSTS.md) decoded every aligned and opposite path on both actuator grids, with 16,384,000 stepwise reverse receipts. In Turb at the original hardware position, both signs beat zero on 24.60% of starts. Requiring gains over 1% after allowing for cumulative rounding leaves 22.46%. Jets has no such path at the 1% margin. The average of the two gains remains negative in both tasks. The derivation distinguishes a fixed path from an expected cost, two binary menus from unrestricted planning, and the reported sum from a continuum solution. The exploratory analysis creates no new confirmatory votes.
+
+All 512 quadrature training products were generated and the separate 128 neural fits for the feedback study started on worker1. The first of six KS subspace shards closed. Forty-one focused tests passed. The phase release was verified at 83567bb on origin/main.
