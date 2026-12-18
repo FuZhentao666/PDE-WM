@@ -296,6 +296,8 @@ class Rebuild:
                 files = ("diagnostics.csv sensitivity.csv paths.csv" if suite == "substeps" else
                          "risks.csv terms.csv ceiling.csv windows.csv path_contributions.csv")
                 self.rebuild(paths(d, PANEL+" by_run.csv "+files), script, *out, *base, *extra)
+                if suite == "substeps":
+                    self.rebuild((fig/"substep_arithmetic.png",),"plot_wave10_substeps",*base,"--out",fig)
             elif suite == "development":
                 self.rebuild(paths(d, PANEL+" power.csv"), "summarize_wave10_groups", *base, *out, *extra)
                 mde = a/"planning/observer_mde.csv"

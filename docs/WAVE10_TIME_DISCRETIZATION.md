@@ -109,3 +109,58 @@ The assignment for [trace extraction](../scripts/audit_wave10_long_traces.py) is
 3. Keep all 53 registered decisions. Separately ask how many of the planar wins remain when a path with a finite excess is ineligible. Include the active controller only through the cutoff for a withdrawal comparison and its executed open-loop replay through H500. An increased win count is an implementation error. These counts are a robustness diagnostic with no additional rejection claims.
 
 The public file stores one witness per arm and job including trace digests. Full tensors remain on the simulation host. The published summary can be rebuilt from those witness records and the ordinary archive. The independent physical consistency check requires either access to the raw traces or simulation replay. The test may miss local errors, excess dissipation, long-time phase error, or small systematic integration bias.
+
+## Closing the loop over 500 periods
+
+![Numerical validity and physical alarms under changes in arithmetic and step size](../results/wave10_figures/substep_arithmetic.png)
+
+**Question.** Do the Jets overflow and the negative Turb return respond to changing plant arithmetic, to resolving the integration more finely, or to the controller's information? This CPU intervention reuses the reconstructed E4 checkpoints, initial fields, noise, external phases, policies and 500 physical decision times. Each method closes its own feedback loop. The [216 run records](../results/wave10_archive/substeps/by_run.csv) contain the original 36 and 180 new runs. Each of the four task-schedule combinations uses 32 common starts and three pH and GRU training labels (42–44). Linear and untreated controls occur only once per start. A privileged observer uses the true state projection for the label-42 pH policy only. There are 6,912 path-arm records counting all repetitions. This is a time-grid sensitivity study on the reconstructed dataset 42. The original binary Wave 9 training data and checkpoints were unavailable.
+
+**Intervention.** The six-way factorial crosses fixed, adaptive and stricter substeps with float32 or float64 for the plant advance. In every case the controller and the field at decision boundaries remain float32. The float64 condition promotes the simulator's existing buffers and converts the new state back at each decision. Every solver has its own untreated trajectory and denominator. Any invalid gain withholds the ordinary mean. We never select a replacement for a diverged trajectory.
+
+At the start of each period, the adaptive rule uses the pre-action maximum speed and the frozen-advection calculation above. For nominal micro-step $\delta$, cutoff 21 and Reynolds number $\mathrm{Re}$ let $d=\delta\,21^2/\mathrm{Re}$ and $b=\delta\sqrt{2}\,21\,\max |u|$. Divide $\delta$ by the next power of two at least as large as
+
+$$
+\max\left(1,\frac{1}{\eta}\left[\frac{d^2b^2+b^4/4}{4d}\right]^{1/3}\right)
+$$
+
+and multiply the number of substeps by the same amount. Use $\eta=1$ or $1/2$ for the stricter rule and a cap of 64 on the factor. Evaluate the selection arithmetic in float64 for both arms. This is a local, fixed-cost ceiling for one period. It is no guarantee of global accuracy. Each cap exceedance stays in the diagnostics, even for a finite path. For the native fixed grid the earlier E4 arithmetic and batching are retained. The adaptive implementation groups paths by the required number of substeps.
+
+### Which failure persists?
+
+Cells give counts over 96 path-label pairs for pH. Physical alarms use the original large-field threshold and include nonfinite events. The [diagnostic table](../results/wave10_archive/substeps/diagnostics.csv) records the cap and finite-growth witnesses separately. The paired intervals use 20,000 crossed bootstrap resamples of the three labels and 32 starts on this one dataset. They are descriptive, with few independent labels.
+
+| Jets | Plant bits | Jumps invalid | Drift invalid | Jumps physical | Drift physical | Jumps gain (%) | Drift gain (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixed | 32 | 96 | 96 | 96 | 96 | unavailable | unavailable |
+| Fixed | 64 | 95 | 94 | 95 | 94 | unavailable | unavailable |
+| Adaptive | 32 | 0 | 0 | 47 | 36 | −1,404.77 | −1,513.90 |
+| Adaptive | 64 | 0 | 0 | 48 | 43 | −1,245.50 | −1,363.76 |
+| Stricter | 32 | 0 | 0 | 43 | 34 | −1,147.55 | −1,320.82 |
+| Stricter | 64 | 0 | 0 | 50 | 34 | −1,289.47 | −1,236.69 |
+
+Changing the arithmetic on the original grid leaves **189 of 192** Jets outcomes invalid when adding the two schedule counts. All four adaptive arithmetic combinations have **zero** invalid gains and zero finite-growth witnesses in the original pH cells. The four adaptive variants still register between 34 and 50 physical alarms per 96. The regular float64 run never hits the ceiling in Jets. It uses mean step multipliers 8.23 and 7.88 for jumps and drift. Its jump gain is −1,245.50% [−1,561.50, −947.64] with every return negative. Of the drift returns 94 of 96 are negative. Its physical alarm rates are 50.0% [31.3, 68.8] and 44.8% [25.0, 66.7]. Neither cell trips the latent alarm. Finite bad outcomes remain in all costs and tails.
+
+At stricter float64, 7 jump and 3 drift trials request above the 64-fold cap. The paired change from regular to stricter float64 is −43.97 [−423.78, 338.75] percentage points on jumps and +127.07 [−182.78, 519.04] on drift. The large intervals preclude a claim of quantitative convergence. The worst-decile empirical CVaR at regular float64 is −3,621.80% and −4,916.27% respectively.
+
+In Turb the pH means on the four adaptive variants range from −49.94% to −43.43% on jumps and from −53.94% to −51.12% on drift. All these returns are negative without physical or latent alarms. Regular float64 gives −48.79% [−53.90, −43.73] and −52.45% [−57.47, −47.49]. Fixed float64 gives −47.67% and −53.45%. The fixed float32 drift cell has missing gains, so its unconditional mean is withheld. Alarm-free operation can have systematically higher cost than zero.
+
+### Matched controllers on regular float64
+
+| Task | Schedule | Mean $J_0$ | Mean $J_\mathrm{pH}$ | Linear gain | GRU gain | pH gain | Privileged projection gain | Paired projection minus pH-42 (pp) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Jets | Jumps | 1,604.34 | 21,229.64 | −91.71% | −82.25% | −1,245.50% | +60.28% | +1,392.45 [1,085.29, 1,763.56] |
+| Jets | Drift | 1,680.71 | 20,101.05 | −55.36% | −41.26% | −1,363.76% | +83.58% | +1,887.58 [1,330.95, 2,566.21] |
+| Turb | Jumps | 5,175.00 | 7,658.00 | −40.98% | −76.78% | −48.79% | +10.91% | +60.96 [57.12, 64.97] |
+| Turb | Drift | 5,556.37 | 8,413.19 | −42.08% | −74.52% | −52.45% | +8.42% | +60.42 [55.14, 65.93] |
+
+The pH column averages three labels. The rightmost contrast compares the projection with **only the matching pH checkpoint at label 42**, holding the planner fixed. The projection wins on each of the 32 starts of each comparison. It has access to the current field. The intervention identifies sensitivity to the information and state supplied to planning and also changes the subsequent visited states. It does not give the performance of a feasible observer. On Turb, pH exceeds GRU by 27.99 [21.74, 35.56] and 22.06 [15.88, 28.24] points, yet loses to Linear by 7.81 [3.13, 12.34] and 10.37 [5.96, 14.76] points. All three lose to zero. These distinctions matter when evaluating a gain over a weak comparator.
+
+### Reproduction
+
+The [machine-readable archive](../results/wave10_archive/substeps) includes the five new time variants and references the original E4 records. The summary has 600 performance cells, 480 paired effects, 120 alarm summaries and 140 solver contrasts, with 20,000 resamples per statistical calculation. The [individual runs](../results/wave10_archive/substeps/by_run.csv), [path table](../results/wave10_archive/substeps/paths.csv), [paired changes](../results/wave10_archive/substeps/sensitivity.csv) and [model contrasts](../results/wave10_archive/substeps/effects.csv) distinguish absent gains from zeros. Use the release verifier with the substeps suite or run the two scripts below.
+
+~~~bash
+python scripts/summarize_wave10_substeps.py --workers 1
+python scripts/plot_wave10_substeps.py
+~~~
