@@ -40,15 +40,20 @@ def _device(device):
 
 
 @torch.no_grad()
-def run(out, *, env, ds, schedule, n, horizon, device="cuda", protocol=1):
+def run(out, *, env, ds, schedule, n, horizon, device="cuda", protocol=1, phase_oracle=False):
     if protocol != 1:
         raise ValueError(protocol)
     name = _device(device)
     bank = case(env, ds, schedule, "dev", n=n, horizon=horizon)
     pde = environment(bank["meta"])
     proj, h = maps(pde)
+    if phase_oracle:
+        from .forcing import coefficients, geometry, feedback
+        operators, _ = geometry(pde,device)
+        labels = ["zero", "work_025","span_025","orthogonal_025","force_025","force_05","force_1"]
+    else:
+        labels = ["zero", "work_025", "work_05", "work_1", "free_05", "free_1", "gradient"]
     proj, h, pde = proj.to(device), h.to(device), pde.to(device)
-    labels = ["zero", "work_025", "work_05", "work_1", "free_05", "free_1", "gradient"]
     init = bank["initial"].to(device)
     z = init.new_zeros(n, pde.action_dim)
     fp = bank["forcing"]
@@ -66,16 +71,21 @@ def run(out, *, env, ds, schedule, n, horizon, device="cuda", protocol=1):
         if f is not None:
             f = f.repeat(len(labels), 1)
         work = (-u[n:4*n].flatten(1) @ proj).clamp(-1.2, 1.2)
-        ff = None if f is None else f[4*n:6*n]
-        predicted = step(pde, u[4*n:6*n], z.repeat(2, 1), ff, bank["param"])
-        free = (-predicted.flatten(1) @ proj).clamp(-1.2, 1.2)
-        # One exact gradient of true next-state energy, preconditioned at zero action.
-        with torch.enable_grad():
-            act = z.clone().requires_grad_()
-            last = step(pde, u[6*n:], act, None if f is None else f[6*n:], bank["param"])
-            grad = torch.autograd.grad(energy(last).sum(), act)[0]
-        action = torch.cat((z, .25*work[:n], .5*work[n:2*n], work[2*n:],
-                            .5*free[:n], free[n:], (-.5*grad @ inv).clamp(-1.2, 1.2)))
+        if phase_oracle:
+            load = feedback(-coefficients(f[:n]) @ operators["map"],"forcing_span",operators)
+            action = torch.cat((z,.25*work[:n],.25*feedback(work[n:2*n],"forcing_span",operators),
+                                .25*feedback(work[2*n:],"orthogonal",operators),.25*load,.5*load,load))
+        else:
+            ff = None if f is None else f[4*n:6*n]
+            predicted = step(pde, u[4*n:6*n], z.repeat(2, 1), ff, bank["param"])
+            free = (-predicted.flatten(1) @ proj).clamp(-1.2, 1.2)
+            # One exact gradient of true next-state energy, preconditioned at zero action.
+            with torch.enable_grad():
+                act = z.clone().requires_grad_()
+                last = step(pde, u[6*n:], act, None if f is None else f[6*n:], bank["param"])
+                grad = torch.autograd.grad(energy(last).sum(), act)[0]
+            action = torch.cat((z, .25*work[:n], .5*work[n:2*n], work[2*n:],
+                                .5*free[:n], free[n:], (-.5*grad @ inv).clamp(-1.2, 1.2)))
         u1 = step(pde, u, action, f, bank["param"])
         field, fee = energy(u1), effort(action)
         cost = field + fee

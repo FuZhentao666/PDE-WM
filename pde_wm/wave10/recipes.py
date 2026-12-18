@@ -39,7 +39,28 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase in ("panel_cpu","panel_cpu_smoke"):
+        if phase=="force_oracle":
+            if env not in ("jets","turb") or ds not in (42,202709):
+                raise ValueError("Development forcing oracle")
+            yield job("physical","Privileged reference using contemporaneous loads or full field.",
+                      env=env, ds=ds, schedule="multi_jump", n=32, horizon=500,
+                      device="cuda", phase_oracle=True, protocol=1)
+        elif phase in ("force_train","force_screen"):
+            if env not in ("jets","turb") or ds not in (42,202709):
+                raise ValueError("Development phase-forcing experiment")
+            for seed in seeds:
+                if phase=="force_train":
+                    yield job("observer","Predict actuator load from previous actions and sparse observations.",
+                              env=env, ds=ds, seed=seed, objective="direct", coverage="forcing",
+                              sensors="default", updates=800, protocol=1, device="cuda")
+                else:
+                    arms = [["contrast","extended",.25,mode] for mode in
+                            ("history","forcing_span","orthogonal","random_span","matched_norm")]
+                    arms.extend([["direct","forcing",s,"forcing_span"] for s in (.25,.5,1.)])
+                    yield job("panel","Separate forcing direction, magnitude and delayed sensing.",
+                              env=env, ds=ds, schedule="multi_jump", seed=seed, n=32, horizon=500,
+                              arms=arms, device="cuda", protocol=1)
+        elif phase in ("panel_cpu","panel_cpu_smoke"):
             if ds not in (42,202709):
                 raise ValueError("Development data only")
             for seed in ([42] if phase=="panel_cpu_smoke" else [*seeds,42]):

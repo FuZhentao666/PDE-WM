@@ -91,7 +91,7 @@ def labels(env, ds, coverage, sensors="default"):
         work = u.flatten(2) @ proj
         payload = dict(clean=clean, z=z, work=work, action=train["a"], valid=torch.ones_like(z[:, :, 0]).bool())
         gid = ident(pack["info"]["train"])
-    elif coverage in ("extended", "noact"):
+    elif coverage in ("extended", "noact", "forcing"):
         chunks, ids = [], []
         for i in range(8):
             sample = load(file_for(env, ds, i))
@@ -105,6 +105,9 @@ def labels(env, ds, coverage, sensors="default"):
             chunks.append(content)
         payload = {k: torch.cat([c[v] for c in chunks]) for k, v in
                    zip(("clean", "z", "work", "action", "valid"), (field, "z", "work", "action", "valid"))}
+        if coverage=="forcing":
+            from .forcing import targets
+            targets(env, ds, ids, payload)
         gid = ident(ids)
     else:
         raise ValueError(coverage)

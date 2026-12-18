@@ -38,6 +38,14 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     bank = case(env, ds, schedule, cohort, refine, intensity, n, horizon, mask, noise_std, offset)
     pde = environment(bank["meta"], refine)
     proj, _ = maps(pde)
+    from .forcing import PROJECTIONS, coefficients, feedback, geometry
+    operators, geometry_info = None, None
+    if any(a[3] in PROJECTIONS or a[1]=="forcing" for a in arms):
+        operators, geometry_info = geometry(pde,device)
+        if work_audit or env not in ("turb","jets"):
+            raise ValueError("Forcing intervention requires a switched planar task")
+    if any(a[3] not in (*PROJECTIONS,"history","reset","noact") for a in arms):
+        raise ValueError("Unknown action law")
     if work_audit:
         from .work import WorkAudit
         audit = WorkAudit(pde, [a[2] for a in arms for _ in range(n)], device)
@@ -90,10 +98,17 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
             hidden.append(learner.memory[0].abs().amax(dim=1, keepdim=True))
             estimates.append(estimate)
             readings.append(reading)
-            acts.append(-float(arms[i][2])*reading.clamp(-1.2, 1.2))
+            law = arms[i][3]
+            v = feedback(reading, law, operators) if law in PROJECTIONS else reading.clamp(-1.2, 1.2)
+            acts.append(-float(arms[i][2])*v)
         action = torch.cat(acts)
         # Privileged traces are computed only after all actions for this step are fixed.
-        error = (torch.cat(readings)-u[n:].flatten(1) @ proj).norm(dim=-1)
+        actual = u[n:].flatten(1) @ proj
+        if operators is not None:
+            for i,arm in enumerate(arms):
+                if arm[1]=="forcing":
+                    actual[i*n:(i+1)*n] = coefficients(f[:n]) @ operators["map"]
+        error = (torch.cat(readings)-actual).norm(dim=-1)
         delta = []
         for i, estimate in enumerate(estimates):
             if arms[i][0] in ("state", "contrast"):
@@ -163,5 +178,5 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     return dict(device_name=name, evaluation_seed=bank["eval_seed"], rows=rows,
                 max_one_step_zero_difference=float((zero[:, 0]-cpu_zero[:, 0]).abs().max()),
                 zero_id=tensor_id(zero), input_id=bank["input_id"], observer=sources,
-                coordinate_id=tensor_id(sensors_at),
+                coordinate_id=tensor_id(sensors_at), geometry=geometry_info,
                 max_bytes=torch.cuda.max_memory_allocated() if device == "cuda" else 0)

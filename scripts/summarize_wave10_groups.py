@@ -20,18 +20,21 @@ from pde_wm.wave10.study import Book, write_csv
 INTERNAL = ("ks","jets","turb")
 DS = (42,202709)
 # Every tuple of jobs in a block must be present. No score-dependent censoring.
-BLOCKS = ("standard","observer","stress","transfer","physical","action","feedback","withdraw","grid","law")
+BLOCKS = ("standard","observer","stress","transfer","physical","action","feedback","withdraw","grid","law","force")
 PHASES = dict(standard=("development","short"), observer=("panel_dev","panel_short","fir_panel"),
               stress=("stress_base","panel_stress"), transfer=("transfer","panel_transfer","development","panel_dev"),
               physical=("physical",), action=("noact_panel","work_audit"),
               feedback=("feedback_screen",), withdraw=("switch",),
-              grid=("grid_baseline","grid_test"),law=("panel_cpu","matched_law","development"))
+              grid=("grid_baseline","grid_test"),law=("panel_cpu","matched_law","development"),
+              force=("force_screen","force_oracle"))
 CPU_ZERO = ("zero","linear","zero_res","dmdc")
 
 
 def tasks(block):
     for phase in PHASES[block]:
-        if block == "feedback":
+        if block=="force":
+            yield phase, list(recipe(phase,["turb","jets"],DS,[101,102]))
+        elif block == "feedback":
             yield phase, list(recipe(phase,["turb"],[42]))
         elif block=="transfer":
             yield phase,list(recipe(phase,INTERNAL,[202709]))
@@ -68,6 +71,8 @@ def describe(block,phase,c):
     layout = condition(c)
     if block == "transfer":
         layout = "frozen" if c.get("train_ds")==42 else "refit"
+    if block=="force":
+        layout = "oracle" if typ=="physical" else "estimated"
     if block=="action":
         layout = "quarter" if phase=="work_audit" else "half"
     if block=="withdraw":
@@ -126,6 +131,12 @@ def links(block,names):
             for s in ("0.25","0.5"):
                 p = a+"_extended_"+s
                 pairs += [(p,a+"_offline_"+s),(p,a+"_noact_"+s),(p,p+"_noact")]
+    if block=="force":
+        for name in sorted(names-{"zero","work_025","contrast_extended_0.25"}):
+            ref = "work_025" if "work_025" in names else "contrast_extended_0.25"
+            pairs.append((name,ref))
+        pairs += [("contrast_extended_0.25_forcing_span","contrast_extended_0.25_matched_norm"),
+                  ("contrast_extended_0.25_forcing_span","contrast_extended_0.25_random_span")]
     if block=="law":
         for s in ("0.25","0.5"):
             ref = "contrast_extended_"+s
@@ -166,7 +177,9 @@ def register(results, blocks=BLOCKS):
         for arm in sorted(names):
             key = suite+"/"+arm
             fixed = arm in CPU_ZERO or arm.startswith(("fir_","linear_")) or block=="physical"
-            labels = [42] if fixed else [101] if block=="feedback" else TRAIN
+            if block=="force" and layout=="oracle":
+                fixed = True
+            labels = [42] if fixed else [101] if block=="feedback" else [101,102] if block=="force" else TRAIN
             book.align(key,horizons,ds,labels)
         for h in horizons:
             if block == "transfer" and layout=="frozen":
