@@ -62,6 +62,13 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
                     yield job("observer", "Remove the action channel during both supervised learning and control.",
                               env=env, ds=ds, seed=seed, objective=objective, coverage="noact",
                               sensors="default", updates=800, protocol=1, device="cuda")
+        elif phase == "switch":
+            from .switching import CUTS, TARGETS
+            for source in recipe("work_audit", [env], [ds], seeds):
+                for target in TARGETS:
+                    yield job("switch", "Measure downstream effects of a controlled prefix with paired zero tails.",
+                              env=env, ds=ds, seed=source["seed"], n=64, horizon=500, schedule=source["schedule"],
+                              device="cuda", source=source["experiment_id"], target=target, cuts=list(CUTS), protocol=1)
         elif phase == "work_audit":
             if ds not in (42, 202709):
                 raise ValueError("Development only")

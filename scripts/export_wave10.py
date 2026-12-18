@@ -149,7 +149,7 @@ def compress(path, rows):
 def partition(row):
     c = row["configuration"]
     env = c.get("env", "unknown")
-    if c["kind"] in ("eval", "replay", "panel", "physical", "feedback_eval"):
+    if c["kind"] in ("eval", "replay", "panel", "physical", "feedback_eval", "switch"):
         if c.get("ds") in (310017, 310019, 310031):
             return f"confirm_{env}_{c['ds']}"
         if c.get("cohort") == "e4":
