@@ -101,7 +101,7 @@ python scripts/replay_wave10_supplements.py --with-core
 python scripts/replay_wave10_supplements.py --with-core --execute --run-root /scratch/w10-complete --slots 64 --cards 0 1 2 3 4 5 6 7
 ```
 
-Use a new directory and only allocated devices. The second and third commands need the complete published core ledger. The third command replays the principal series, then the following 3,396 jobs on the same machine, for a total of 36,038. It will take substantial time and disk space. It preserves the time grids, development cohorts, separate test banks, preflight checks and supervised training dependencies. It does not depend on downloading trained models. Byte-identical frozen coefficient checks may fail on different training stacks. A fresh numerical run on other hardware needs its own comparison and must retain any such errors.
+Use a new directory and only allocated devices. The second and third commands need the complete published core ledger. The third command replays the principal series, then the following 3,590 jobs on the same machine, for a total of 36,232. It will take substantial time and disk space. It preserves the time grids, development cohorts, separate test banks, preflight checks and supervised training dependencies. It does not depend on downloading trained models. Byte-identical frozen coefficient checks may fail on different training stacks. A fresh numerical run on other hardware needs its own comparison and must retain any such errors.
 
 | Extra ledger | Jobs | Where to look |
 |---|---:|---|
@@ -113,9 +113,10 @@ Use a new directory and only allocated devices. The second and third commands ne
 | Higher-ceiling controller work | 172 | wave10_flux |
 | Independent ControlGym batches | 2,112 | wave10_cg_blocks |
 | Pure-input commands crossed with full dynamics | 136 | wave10_crossflow |
+| KS complementary state interventions and solver response | 194 | wave10_kernel |
 
 The command runs the phase and feedback-direction eligibility checks before dispatch. It checks the independent ControlGym resets after preparation and before any fits. Those jobs use a separate data tree. They never enter the original external study or replace its results. The paired counterfactual uses the original phase paths and triggers only after the corresponding phase jobs close. The additional audit of all H500 records consumes existing simulations and contributes no further jobs. Timing, batch reuse and repeated interventions never change the independent sample size.
 
 To add the supplements to a finished core replay, omit `--with-core` and use the completed run directory. To resume, repeat the same command with `--resume`. After an interruption the dispatcher leaves any active marker for inspection. The supplementary command refuses to certify an active or unfinished job. It cannot certify causality from a hash or eliminate sensitivity of a chaotic trajectory to numerical libraries.
 
-For the publication, `python scripts/index_wave10_release.py` verifies the integrated index and all uncompressed simulation shards. `--partial` inventories currently released shards without writing. The publication-only `--attach` option binds the complete 3,396-job supplement to the core manifest without changing the core readers or statistical populations.
+For the publication, `python scripts/index_wave10_release.py` verifies the integrated index and all uncompressed simulation shards. `--partial` inventories currently released shards without writing. The publication-only `--attach` option binds the complete 3,590-job supplement to the core manifest without changing the core readers or statistical populations.

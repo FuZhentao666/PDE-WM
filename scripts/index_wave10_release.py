@@ -1,4 +1,4 @@
-"""Join the protected core, historical runs and eight auxiliary result ledgers.
+"""Join the protected core, historical runs and nine auxiliary result ledgers.
 
 Every simulation appears exactly once. Additional after-run diagnostics and
 theory tests are validation products, never extra observations.
@@ -21,13 +21,13 @@ from scripts import replay_wave10_supplements as aux
 from scripts.replay_wave10_simulations import BASE,canonical
 
 COMPONENTS={"phase":236,"return":392,"poles":16,"failure":152,"substeps":180,"flux":172,"cg_blocks":2112,
-            "crossflow":136}
+            "crossflow":136,"kernel":194}
 KEYS={"experiment_id","hypothesis","git_commit","configuration","dataset_seed","training_seed",
       "evaluation_seed","environment","device","checkpoint","status","runtime","metrics",
       "failure_reason","artifact_path","node","pid"}
 STUDIES={"alignment":"phase","decoder":"phase","parity":"phase","moments":"phase","phase":"phase",
          "pilot":"return","return":"return","step":"failure","adaptive":"substeps","precision":"substeps",
-         "poles":"poles","flux":"flux","cg_blocks":"cg_blocks","crossflow":"crossflow"}
+         "poles":"poles","flux":"flux","cg_blocks":"cg_blocks","crossflow":"crossflow","kernel":"kernel"}
 
 
 def require(cond,reason):
@@ -48,7 +48,7 @@ def load(path):
 def specifications(a,k,doc):
     if k=="failure":
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
-    if k in ("poles","substeps","crossflow"):
+    if k in ("poles","substeps","crossflow","kernel"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
     if k in ("flux","cg_blocks"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
@@ -131,6 +131,9 @@ def index(results,partial=False):
                         f"Source or assignment differs at {key}")
                 if "source" in c:
                     require(c["source"] in primary,"Unlinked historical controller")
+                if k=="kernel" and c["kind"]=="kernel":
+                    require(len(c["parents"])==2 and all(parent["experiment_id"] in primary
+                            for parent in c["parents"]),"Missing original KS observer run")
                 if k=="crossflow":
                     require(c["parent"] in seen,"Missing original phase cell")
                 devices[r["device"]]+=1
@@ -140,7 +143,7 @@ def index(results,partial=False):
                         manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
                         ids_sha256=hashlib.sha256(canonical(sorted(ids))).hexdigest())
     if not partial:
-        require(len(seen)==36038 and not todo and devices=={"cuda":8899,"cpu":27139},
+        require(len(seen)==36232 and not todo and devices=={"cuda":8899,"cpu":27333},
                 "Incomplete integrated ledger")
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
