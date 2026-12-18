@@ -127,8 +127,13 @@ def read_job(path):
     r.update(previous_attempts=prior, environment=c.get("env"), dataset_seed=c.get("ds"),
              training_seed=c.get("seed"), evaluation_seed=m.get("evaluation_seed", m.get("eval_seed")),
              hypothesis=c.get("hypothesis"), checkpoint=m.get("checkpoint", m.get("path") if c["kind"] in
-                                                            ("observer", "fir", "train") else None),
+                                                            ("observer", "fir", "load_filter", "train") else None),
              log=r["artifact_path"] + "/run.log")
+    if c["kind"]=="train" and m.get("env") and m.get("method"):
+        r["checkpoint"]=str(ROOT/"matched"/f"{c['env']}_d{c['ds']}"/
+                            f"{m['env']}__{m['method']}__seed{m['seed']}"/"checkpoint.pt")
+    if c["kind"]=="panel":
+        r["checkpoint"]={k:ref["path"] for k,ref in m.get("observer",{}).items() if "path" in ref}
     # Keep only relative paths. Task arguments and the concrete device are recorded separately.
     r.pop("launch", None)
     return r
@@ -149,9 +154,11 @@ def compress(path, rows):
 def partition(row):
     c = row["configuration"]
     env = c.get("env", "unknown")
+    if c.get("ds") in (310017, 310019, 310031, 310043, 310049):
+        phase = c["preregistration"]["phase"].removeprefix("internal_")
+        label = phase if c["kind"] in ("eval","panel") else "inputs"
+        return f"confirm_{env}_{c['ds']}_{label}"
     if c["kind"] in ("eval", "replay", "panel", "physical", "feedback_eval", "switch"):
-        if c.get("ds") in (310017, 310019, 310031):
-            return f"confirm_{env}_{c['ds']}"
         if c.get("cohort") == "e4":
             return "e4"
         return "dev_" + env

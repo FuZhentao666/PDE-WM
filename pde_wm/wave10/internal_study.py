@@ -1,0 +1,232 @@
+"""Immutable registry of internal Wave-10 confirmation assays.
+
+No environment, dataset, treatment or training selection depends on any
+outcome. Only the assignment of whole tasks to certified resources varies.
+This module imports no simulator and opens no data files during planning.
+"""
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+from pathlib import Path
+
+from .recipes import FIXED, job, schedules
+
+STUDY = "wave10-internal-v1"
+PROTOCOL = 1
+DATA_SEEDS = (310017,310019,310031,310043,310049)
+SEEDS = (211,223,227,229,233,239,241,251)
+ENVS = ("turb","jets","ks")
+N = 256
+SLICE = 64
+FIXED_SEED = 42
+MAIN = {"ks":.5, "turb":.25, "jets":.25}
+DESIGNS = ("cosine_grid","sine_grid","sufficient_grid")
+NULLS = ("random_span","random2","random3","random4","random5")
+LOCK = "UNSEALED"
+DOC = Path(__file__).resolve().parents[2]/"docs"/"WAVE10_INTERNAL_PREREGISTRATION.md"
+STAGES = ("generate","prepare","banks","train","teach","observer","fir","load",
+          "gpu_main","gpu_ablate","gpu_geometry","gpu_short","gpu_shift",
+          "cpu_main","cpu_panel","cpu_subspace","cpu_short","cpu_shift",
+          "harmonic_stream","harmonic_train","harmonic_fit","harmonic_test","harmonic_cpu")
+PHASES = tuple("internal_"+s for s in STAGES)
+
+
+def signature(path=DOC):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+
+
+def sealed():
+    return DOC.is_file() and LOCK==signature()
+
+
+def validate(task):
+    tag = task.get("preregistration",{})
+    stage = tag.get("phase") if isinstance(tag,dict) else None
+    if stage not in PHASES or not sealed():
+        raise ValueError("Unregistered internal assay or preregistration digest mismatch")
+    for spec in recipes(stage):
+        if spec["experiment_id"]==task["experiment_id"] and spec==task:
+            return
+    raise ValueError("Changed internal trial")
+
+
+def config_digest():
+    # Independent of the local filesystem, data, Git and device assignments.
+    h = hashlib.sha256()
+    for phase in PHASES:
+        for cfg in recipes(phase):
+            h.update(json.dumps(cfg,sort_keys=True,separators=(",",":")).encode()+b"\n")
+    return h.hexdigest()
+
+
+def shifts(env,short=False):
+    if short:
+        for split in ("id","ood"):
+            yield dict(schedule=split,cohort="short",horizon=20 if env=="ks" else 16,refine=1,intensity=1.)
+        return
+    sched=schedules(env)[0]
+    for s,r,f in ([(sched,2,1.)] if env=="ks" else
+                  [(sched,2,1.),("drift",1,1.),("drift",2,1.),("drift",1,2.)]):
+        yield dict(schedule=s,cohort="confirm",horizon=500,refine=r,intensity=f)
+
+
+def main_condition(env):
+    return dict(schedule=schedules(env)[0],cohort="confirm",horizon=500,refine=1,intensity=1.)
+
+
+def law(obj,scale,coverage="extended",history="history"):
+    return [obj,coverage,scale,history]
+
+
+def recipes(phase):
+    if phase not in PHASES:
+        raise ValueError(phase)
+    name = phase.removeprefix("internal_")
+    # Smaller, predeclared secondary panels for retiming, drift, and alternate arrays.
+    small = name in ("cpu_shift","gpu_shift") or name.startswith("harmonic_")
+    datasets = DATA_SEEDS[:3] if small else DATA_SEEDS
+    training = SEEDS[:5] if small else SEEDS
+    for ds,env in itertools.product(datasets,ENVS):
+        if env=="ks" and (name.startswith("harmonic_") or name in ("load","gpu_geometry")):
+            continue
+        def make(kind,hypothesis,**kw):
+            reg=dict(study=STUDY,phase=phase)
+            return job(kind,hypothesis,env=env,ds=ds,preregistration=reg,**kw)
+
+        def panel(cond,t,arms,**kw):
+            return make("panel","Estimate fixed, paired causal feedback effects on independent starts.",
+                        **cond,seed=t,n=N,arms=arms,device="cuda",protocol=1,**kw)
+
+        normal = main_condition(env)
+        scale = MAIN[env]
+        if name=="generate":
+            yield make("generate","Check the independence and contents of the reserved data.",
+                       n=N,protocol=1,device="cpu")
+        elif name=="prepare":
+            yield make("prepare","Cache training-only maps and the historical classical controller.")
+        elif name=="banks":
+            conditions = [normal,*shifts(env,True)]
+            if ds in DATA_SEEDS[:3]:
+                conditions.extend(shifts(env))
+            for condition in conditions:
+                yield make("bank","Cache the shared physical path, noise and zero control.",
+                           **{k:v for k,v in condition.items() if k!="horizon"})
+        elif name=="train":
+            for m in ("ph","free","gru","lowrank","linear","zero_res"):
+                for t in ((42,) if m in FIXED else training):
+                    yield make("train","Compare dynamics with a common training anchor.",
+                               method=m,seed=t,epochs=0 if m in FIXED else 60,device="cpu")
+        elif name in ("teach","harmonic_stream"):
+            for j in range(8):
+                yield make("teach","Generate or verify identical train-only simulator continuations.",
+                           shard=j,n=N,horizon=192,device="cuda",protocol=1,
+                           collect_harmonics=name=="harmonic_stream")
+        elif name=="observer":
+            arms = [(obj,cov) for obj in ("state","contrast","direct") for cov in ("extended","offline")]
+            arms.append(("rank","extended"))
+            if env!="ks":
+                arms.append(("direct","forcing"))
+            for t,(obj,cov) in itertools.product(training,arms):
+                yield make("observer","Match histories and isolate loss, coverage and prediction target.",
+                           seed=t,objective=obj,coverage=cov,sensors="default",updates=800,device="cuda",protocol=1)
+        elif name in ("fir","load","harmonic_fit"):
+            targets = {"fir":[("fir","extended"),("fir","offline")],
+                       "load":[("load_filter","forcing")],
+                       "harmonic_fit":[("fir","extended"),("load_filter","forcing")]}[name]
+            for g,(obj,cov) in itertools.product(DESIGNS if name=="harmonic_fit" else ("default",),targets):
+                yield make(obj,"Fit one deterministic linear reference per measurement design and stream.",
+                           seed=42,objective=obj,coverage=cov,sensors=g,device="cpu",protocol=1)
+        elif name=="harmonic_train":
+            for g,t,(obj,cov) in itertools.product(DESIGNS,training,(
+                    ("contrast","extended"),("state","extended"),("direct","extended"),("direct","forcing"))):
+                yield make("observer","Keep training and test measurement maps identical.",
+                           seed=t,objective=obj,coverage=cov,sensors=g,updates=800,device="cuda",protocol=1)
+        elif name=="gpu_main":
+            for t in (*training,42):
+                arms = [law(a,scale) for a in (("fir",) if t==42 else ("contrast","state","direct"))]
+                yield panel(normal,t,arms,work_audit=True)
+        elif name=="gpu_ablate":
+            other = .25 if scale==.5 else .5
+            for t in (*training,42):
+                obj = ("fir",) if t==42 else ("contrast","state","direct")
+                arms = [law(a,other) for a in obj]+[law(a,scale,"offline") for a in obj]
+                if t!=42:
+                    arms.append(law("rank",scale))
+                yield panel(normal,t,arms)
+        elif name=="gpu_geometry":
+            for t in (*training,42):
+                if t==42:
+                    arms = [law("fir",.25,"extended","forcing_span"),
+                            law("load_filter",.5,"forcing","forcing_span")]
+                else:
+                    arms = [law("contrast",.25,"extended",m) for m in
+                            ("forcing_span","matched_norm","orthogonal",*NULLS)]
+                    arms += [law(a,.25,"extended","forcing_span") for a in ("direct","state")]
+                    arms.append(law("direct",.5,"forcing","forcing_span"))
+                yield panel(normal,t,arms)
+        elif name in ("gpu_shift","gpu_short"):
+            for condition,t in itertools.product(shifts(env,name=="gpu_short"),(*training,42)):
+                arms = [law(a,scale) for a in (("fir",) if t==42 else ("contrast","state","direct"))]
+                if env!="ks":
+                    arms += [law("fir" if t==42 else "contrast",.25,"extended","forcing_span"),
+                             law("load_filter" if t==42 else "direct",.5,"forcing","forcing_span")]
+                yield panel(condition,t,arms)
+        elif name=="harmonic_test":
+            for g,t in itertools.product(DESIGNS,(*training,42)):
+                obj=("fir",) if t==42 else ("contrast","state","direct")
+                arms=[law(a,.25,"extended",m) for a in obj for m in ("history","forcing_span")]
+                arms.append(law("load_filter" if t==42 else "direct",.5,"forcing","forcing_span"))
+                for sched in schedules(env):
+                    yield panel({**normal,"schedule":sched},t,arms,sensors=g)
+        elif name.startswith("cpu_") or name=="harmonic_cpu":
+            yield from cpu_tasks(make,name,env,normal,scale,training)
+        else:
+            raise ValueError("Missing registered phase")
+
+
+def cpu_tasks(make,name,env,normal,scale,training):
+    """Use the same CPU batch extent, inputs, zero trajectory and control period."""
+    def trial(m,t,offset,case,mode="adaptive",policy="original",**kw):
+        return make("eval","Match initial states, training maps, planner and classical references.",
+                    method=m,seed=t,n=SLICE,offset=offset,**case,mode=mode,steps=20,length=6,
+                    policy=policy,detail=False,**kw)
+
+    def rows(methods):
+        for m in methods:
+            for t in ((42,) if m in FIXED else training):
+                yield m,t
+
+    for offset in range(0,N,SLICE):
+        if name=="cpu_main":
+            for m,t in rows(("linear","dmdc","zero_res","free","lowrank","ph","gru")):
+                yield trial(m,t,offset,normal)
+                if m in ("linear","ph","gru","free"):
+                    yield trial(m,t,offset,normal,"fixed")
+                    yield trial(m,t,offset,normal,policy="work",scale=scale)
+        elif name=="cpu_panel":
+            for t in (*training,42):
+                arms=[law(a,scale) for a in (("fir",) if t==42 else ("contrast","state","direct"))]
+                if env!="ks":
+                    arms.append(law("fir" if t==42 else "contrast",.25,"extended","forcing_span"))
+                yield make("panel","Pair the selected causal rules with CPU MPC and the CPU zero path.",
+                           **normal,seed=t,n=SLICE,offset=offset,device="cpu",arms=arms,protocol=1,match_cpu=True)
+        elif name=="cpu_subspace":
+            if env=="ks":
+                for m,t,objective in itertools.product(("linear","free","ph","gru"),training,("state","contrast")):
+                    for mode in ("subspace","observer"):
+                        yield trial(m,42 if m=="linear" else t,offset,normal,mode,objective=objective,
+                                    coverage="extended",observer_seed=t)
+        elif name in ("cpu_short","cpu_shift"):
+            for cond in shifts(env,name=="cpu_short"):
+                for m,t in rows(("linear","dmdc","ph","free","gru","lowrank")):
+                    yield trial(m,t,offset,cond)
+                    if m in ("linear","ph"):
+                        yield trial(m,t,offset,cond,"fixed")
+        elif name=="harmonic_cpu":
+            for g in DESIGNS:
+                for m,t in rows(("linear","dmdc","ph","free","gru")):
+                    yield trial(m,t,offset,normal,sensors=g)
+        else:
+            raise ValueError(name)

@@ -44,6 +44,9 @@ def source():
     paths = [HERE, *sorted((REPO / "pde_wm/wave10").glob("*.py")),
              REPO / "scripts/run_experiment.py", REPO / "scripts/run_wave9_long_closed_loop.py",
              REPO / "pde_wm/models/route_b_ph_wm.py", REPO / "pde_wm/envs/spectral_control_envs.py"]
+    lock = REPO / "docs/WAVE10_INTERNAL_PREREGISTRATION.md"
+    if lock.is_file():
+        paths.extend([lock,REPO/"scripts/generate_datasets.py"])
     h = hashlib.sha256()
     for p in paths:
         h.update(p.relative_to(REPO).as_posix().encode() + b"\0")
@@ -57,7 +60,14 @@ def run_worker(task, out):
     torch.set_num_interop_threads(1)
     cfg = {k: v for k, v in task.items() if k not in ("kind", "hypothesis", "experiment_id")}
     kind = task["kind"]
-    if kind in ("prepare", "train"):
+    if "preregistration" in cfg or cfg.get("ds") in (310017,310019,310031,310043,310049):
+        from pde_wm.wave10.internal_study import validate
+        validate(task)
+        del cfg["preregistration"]
+    if kind == "generate":
+        from pde_wm.wave10.holdout import generate
+        metrics = generate(out, **cfg)
+    elif kind in ("prepare", "train"):
         from pde_wm.wave10 import training
         metrics = getattr(training, kind)(**cfg)
     elif kind == "bank":
@@ -268,6 +278,10 @@ def main():
         os.nice(15 - os.nice(0))
     for phase in args.phase:
         all_tasks = list(recipe(phase, args.env, args.datasets, args.seeds))
+        if phase.startswith("internal_") and not args.plan:
+            from pde_wm.wave10.internal_study import sealed
+            if not sealed():
+                raise ValueError("Unsealed independent study")
         tasks = list({t["experiment_id"]: t for t in all_tasks}.values())[args.shard[0]::args.shard[1]]
         if args.plan:
             print(json.dumps(tasks, indent=2))
