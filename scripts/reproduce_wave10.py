@@ -255,6 +255,11 @@ class Rebuild:
                 self.rebuild(paths(d, names), script, *out)
                 run("check_wave10_cg_signs", *out)
             elif suite == "phase":
+                law = a/"phase_law"
+                self.rebuild(paths(law,"lag.csv verification.json"), "verify_wave10_phase_law",
+                             "--data",law,"--out",law)
+                self.rebuild(paths(law,"frozen.csv frozen.json"), "verify_wave10_frozen_phase",
+                             "--data",law,"--out",law)
                 final = read(d/"manifest.json")["jobs"] == 236
                 require(final or self.partial, "Incomplete phase evaluation")
                 prefixes = ["development"] + (["independent"] if final else [])
