@@ -81,7 +81,9 @@ class Probe:
         genuine = grad(lambda x:true_rollout(pde,field,x,None,None)[0].mean(1))
         stats = dict(diff_action=(plans[0][:,0]-plans[1][:,0]).double().norm(dim=-1))
         for suffix,z in zip(("w","c"),(whole,carry)):
-            stats["rmse_"+suffix] = (model.decode(z).double()-field.double()).flatten(1).square().mean(1).sqrt()
+            # Match the stored float32 residual before accumulating its norm in double precision.
+            residual = (model.decode(z)-field).double().flatten(1)
+            stats["rmse_"+suffix] = residual.norm(dim=1)/np.sqrt(residual.shape[1])
             stats["gradient_"+suffix] = (grad(lambda x:latent_cost(model,z,x)[0])-genuine).square().sum(1)
         for suffix,a,cost in zip(("w","c"),plans,physical):
             stats["first_"+suffix] = cost[:,0]
