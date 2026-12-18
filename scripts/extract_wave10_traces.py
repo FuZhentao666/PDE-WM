@@ -79,6 +79,12 @@ def per_trajectory(t, m):
     result = dict(finite_steps_before_event=stop, prefix_mean=means, prefix_max=extreme,
                   first_courant_above_one=first(t["courant"]>1., np.ones_like(valid)),
                   saturation_streak=running_length((t["saturation"] >= .5) & valid))
+    if "spectrum" in t:
+        power = t["spectrum"][:, -100:].astype(np.float64)
+        # Only meaningful if all of the last 100 states are finite. Retain missing rows.
+        valid_late = (stop == h)[:, None]
+        relative = power/np.maximum(power.sum(-1, keepdims=True), 1e-30)
+        result["late_k0_k1"] = np.where(valid_late, relative[:, :, :2].mean(1), np.nan)
     if "dH_assim" in t:
         # Compare the decomposition at the same timestamp, excluding the first observation.
         d = t["dH_prop"][:, 1:].astype(float)+t["dH_assim"][:, 1:]

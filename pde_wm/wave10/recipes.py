@@ -84,6 +84,28 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
                     yield job("panel", "Check realized long-horizon costs after on-policy calibration.",
                               env=env, ds=ds, seed=seeds[0], schedule=schedules(env)[0],
                               n=32, horizon=500, arms=arms, device="cuda", protocol=1)
+        elif phase in ("panel_stress", "panel_short", "panel_transfer"):
+            if ds not in (42, 202709):
+                raise ValueError("Only development data can screen a feedback intervention")
+            specs = []
+            if phase == "panel_stress":
+                options = [dict(mask="drop50"), dict(mask="blackout"), dict(noise_std=.5),
+                           dict(sensors="shifted"), dict(reset=True)]
+                specs.extend((schedules(env)[0], 500, o) for o in options)
+                if env in ("jets", "turb"):
+                    specs.extend(("drift", 500, dict(intensity=x)) for x in (.5, 1.5, 2.))
+            elif phase == "panel_short":
+                specs.extend((s, 20 if env == "ks" else 16, dict(cohort="short")) for s in ("id", "ood"))
+            elif ds == 202709:
+                specs.extend((s, 500, dict(train_ds=42)) for s in schedules(env))
+            for schedule, h, opts in specs:
+                history = "reset" if opts.pop("reset", False) else "history"
+                arms = [[objective, coverage, scale, history] for coverage in ("offline", "extended")
+                        for objective in ("contrast", "state") for scale in (.25, .5)]
+                for seed in seeds:
+                    yield job("panel", "Test exogenous shift and history without changing the controller.",
+                              env=env, ds=ds, schedule=schedule, seed=seed, n=64, horizon=h,
+                              arms=arms, device="cuda", protocol=1, **opts)
         elif phase == "panel_dev":
             if ds not in (42, 202709):
                 raise ValueError("Development data only")

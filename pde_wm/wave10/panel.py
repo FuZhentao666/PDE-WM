@@ -88,7 +88,7 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         values = torch.cat(hidden)
         bad = ~finite(values) | (values.abs()>100.).any(1)
         bad = bad | torch.cat([~finite(e) | (e.abs()>100.).any(1) for e in estimates])
-        u1 = step(pde, u, action, f)
+        u1 = step(pde, u, action, f, bank["param"])
         if work_audit:
             check = audit.record(pde, u[n:], torch.cat(readings), action[n:], u1[n:],
                                  None if f is None else f[n:], bank["param"])
