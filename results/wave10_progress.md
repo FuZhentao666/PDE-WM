@@ -183,3 +183,7 @@ Both frozen state IDs and all four sets of precomputed matrices agree with their
 ## 2026-12-18 17:58 China Standard Time · Development replay
 
 [Full sweep](wave10_figures/phase_development.png) and [path audit](../docs/WAVE10_PHASE_LAW.md) are now available. All 13,312 development path-arm combinations matched the original input, action and trace digests. The frozen proxy prediction and the realized H500 mean have the same sign in 84 of 84 overlapping cells and 165 of 168 dataset summaries. All three exceptions are disclosed. The actual-action proxy disagrees with the realized sign in six Turb cells. Independent path accounting and the 32 earlier sign tests await the end of the full study. Twelve targeted tests passed.
+
+## 2026-12-18 18:04 China Standard Time · Open-loop action replay in Stokes
+
+The [no-advection analysis](../docs/WAVE10_STOKES.md) keeps all 500 periods, the original actuator profiles, the actual initial fields, the decision clock and the solver's micro-step diffusion. It shows a sign reversal on both aligned Turb layouts. At shift zero the same recorded commands change from −0.177 to +1.090 in absolute saving per step when going from the Stokes replay to the full system. Eight tests passed, including direct integration with nonzero initial conditions. All 13,312 development trajectories now have separate initial-field, forcing, induced-field and fee terms. The missing full-PDE pure-command cell motivates a secondary replay on the same paths, without any new training or hypothesis tests.
