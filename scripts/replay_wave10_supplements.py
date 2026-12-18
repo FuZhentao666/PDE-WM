@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Replay the auxiliary experiments in addition to the principal simulation archive.
+
+The planning step imports the pinned source trees only to reconstruct their
+assigned configurations. It never reads any test outcomes. A full run requires
+the simulator dependencies, assigned accelerators and a full repository clone.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts import replay_wave10_simulations as core
+
+VERSIONS={
+    "alignment":("8841e4e843ec4126927df8a4bb9ab2971586ddc7","75945dac35e8bca4cd174e6a30bb5d94ba811dc3fde0df5e3c621f92492a77b6"),
+    "decoder":("c8ccbe4adec99807a623c84b6441640dd30f523e","0040285c974182e58ea44849e342668ad6df7066bcbf58698482bf989fdc2d83"),
+    "parity":("c1e89172c233db91ec9b04a91746d03d25005658","86e911c26685b76b607b93d945f3c585e42de220d73136d05818549a54caf922"),
+    "moments":("62933f574549c454add74c528e3819128b4f2ecf","848829a0cbfcfd3031c21bbabbdc0dc60c395b7789c1fa420afca7c051866d55"),
+    "phase":("1ed890d59dc8c98c4b16c446d6a4826bce6a84a0","9db1b2c07b09f432a694172812b4d10f3c6edb0991878a8da7460cba429a92a4"),
+    "poles":("3993a49498dadb9f57cd15b417179195788c8e55","99dbbc6874152331422245a3417c60a268b99feb02ff3c5698a6b8b98305f47f"),
+    "pilot":("e981508fba487cd560b239bbaac5745496b517b5","adeedef06cb87096db01cb7f921d90e7be90776cc49900f75dfa9fb5dc111c48"),
+    "return":("9b488ea1d0d63212d2957af8394243f862f8ccf3","0b3d9feb3eeedd2a1d56f0c3620465175b10d0df2e113f9ce7ce3be91f9993bd"),
+    "step":("2842d8641ef244e7fa2a84a2ad2155c88e1d16bc","8d2b5efec84a7e0b4351cc0d9a198000229e732ef1894f46ae4f7957c1bfa201"),
+    "adaptive":("c35b2e59a4ce2237c8a27bb2f272a851c0db4ddb","dc61c68d0d2f6923f724ae751e880338ca5bcec44053ba907db5391a3d0a047d"),
+    "precision":("6fb81adfe267b117ef581fd1eab7a08f97a61072","aaa2e98bc2b43e0c5449506ca480cd0f492d78ce78171d11621e64cb949d03e9"),
+    "flux":("440db8a554f988d59e2992c9d061ab1c4cc4ada0","84cabd7577fc3cb1aa196bcd3de69b9926bf0a9a8e69f85aa680294abc180027"),
+}
+# Each tuple gives the historical CLI parameters, output directory and exact count.
+SERIES={
+    "alignment":("alignment","phase/jobs",[("--phase pilot",8),("--phase development",16)]),
+    "decoder":("decoder","phase/probes",[("--refine 2 4",8)]),
+    "parity":("parity","phase/geometry",[("--phase development",8)]),
+    "moments":("parity","phase/geometry",[("--phase development --kind moments",4)]),
+    "phase":("parity","phase/geometry",[("--phase independent --kind all",192)]),
+    "poles":("poles","poles/jobs",[("--refine 2 4",16)]),
+    "pilot":("return","return/jobs",[("--split pilot --phase fit",2),
+                ("--split pilot --phase stress refine utility",6)]),
+    "return":("return","return/jobs",[("--split independent --phase train",128),
+                ("--split independent --phase fit",64),("--split independent --phase stress refine utility",192)]),
+    "step":("step_audit","step/jobs",[("",152)]),
+    "adaptive":("substeps","substeps/jobs",[("--phase zero",8),("--phase control",64)]),
+    "precision":("substeps","substeps/jobs",[("--phase zero_precision",12),("--phase control_precision",96)]),
+    "flux":("flux","flux/jobs",[("--phase zero",4),("--phase baseline dose gain oracle",168)])
+}
+COUNT=1148
+EXPECTED="d286014140c780025cd43986057b0cb5c1bbb0c8ba849ccef31df99cf03cfa63"
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return")}
+DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN")}
+
+PROBE="""
+import sys,json,importlib
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+k=sys.argv[2]
+name=sys.argv[3]
+m=importlib.import_module("scripts.run_wave10_"+name)
+m.runner.HERE=Path(m.__file__).resolve()
+info=m.source()
+if k=="phase":
+    m.check_pins()
+if k=="return":
+    m.verify_pins()
+def jobs():
+    if k=="alignment":
+        return [list(m.recipe(p)) for p in ("pilot","development")]
+    if k=="decoder":
+        return [[r for p in (2,4) for r in m.recipe(p)]]
+    if k=="parity":
+        return [list(m.recipe("development"))]
+    if k=="moments":
+        return [list(m.recipe("development","moments"))]
+    if k=="phase":
+        return [[r for p in ("parity","moments") for r in m.recipe("independent",p)]]
+    if k=="poles":
+        return [list(m.recipe())]
+    if k in ("pilot","return"):
+        split="pilot" if k=="pilot" else "independent"
+        return ([] if k=="pilot" else [list(m.plan(split,"train"))])+[list(m.plan(split,"fit")),
+                 [r for p in ("stress","refine","utility") for r in m.plan(split,p)]]
+    if k=="step":
+        return [list(m.tasks())]
+    if k=="flux":
+        return [list(m.tasks("zero")),[r for p in ("baseline","dose","gain","oracle") for r in m.tasks(p)]]
+    suffix="_precision" if k=="precision" else ""
+    return [list(m.tasks(p+suffix)) for p in ("zero","control")]
+print(json.dumps([info,jobs()],allow_nan=False,separators=(",",":")))
+"""
+
+
+def require(ok,message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pinned_tree(k):
+    rev,stamp=VERSIONS[k]
+    require(re.fullmatch("[0-9a-f]{40}",rev),"Invalid revision")
+    core.git("merge-base","--is-ancestor",rev,"HEAD")
+    src=core.git("archive","--format=tar",rev,"pde_wm","scripts","docs")
+    files={}
+    with tarfile.open(fileobj=io.BytesIO(src)) as t:
+        for item in t:
+            p=item.name
+            if item.isdir():
+                continue
+            require(item.isfile() and re.fullmatch(r"(?:[\w.-]+/)*[\w.-]+",p) and ".." not in p.split("/"),
+                    "Unexpected entry in historical source")
+            if p in DOCS or p.endswith(".py") and p.startswith(("pde_wm/","scripts/")):
+                files[p]=t.extractfile(item).read()
+    # The receipt naming a commit was necessarily published after that commit.
+    for name in (("phase","return") if k=="return" else ("phase",) if k=="phase" else ()):
+        loc=LOCKS[name]
+        pin=json.loads((ROOT/loc).read_bytes())
+        require((pin["git_commit"],pin["source_sha256"])==VERSIONS[name],"Invalid source receipt")
+        if name==k:
+            require(stamp==pin["source_sha256"],"Unexpected study version")
+        files[loc]=core.canonical(pin)
+    return files
+
+
+def put(root,rev,files):
+    dest=root/"aux_sources"/rev
+    require(dest.resolve()==dest,"Source redirection")
+    if dest.exists():
+        for p in dest.rglob("*"):
+            require(not p.is_symlink() and (p.is_dir() or p.relative_to(dest).as_posix() in files),
+                    "Unexpected auxiliary source")
+    for name,data in files.items():
+        path=dest/name
+        if path.exists():
+            require(path.read_bytes()==data,"Changed replay source")
+        else:
+            path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open("xb") as f:
+                f.write(data)
+    return dest
+
+
+def environment(root,rev):
+    env=core.environment(root,rev)
+    env.pop("ROCR_VISIBLE_DEVICES",None)
+    env.pop("CUDA_VISIBLE_DEVICES",None)
+    env["HIP_VISIBLE_DEVICES"]="-1"
+    return env
+
+
+def check(k,root,files):
+    rev,stamp=VERSIONS[k]
+    runner,folder,cells=SERIES[k]
+    d=put(root,rev,files)
+    result=subprocess.check_output([sys.executable,"-I","-B","-c",PROBE,str(d),k,runner],
+                                   cwd=root,env=environment(root,rev))
+    source,groups=json.loads(result)
+    require(source==dict(git_commit=rev,source_sha256=stamp),f"Source mismatch for {k} {source}")
+    for (params,n),jobs in zip(cells,groups,strict=True):
+        device={c["device"] for c in jobs}
+        require(len(jobs)==n and len(device)==1 and device<={"cpu","cuda"},f"Invalid allocation for {k}")
+        yield dict(series=k,source=source,entry=f"scripts/run_wave10_{runner}.py",args=params.split(),
+                   folder="outputs/wave10_"+folder,device=device.pop(),jobs=jobs)
+
+
+def check_assignment(groups):
+    seen=set()
+    devices=Counter()
+    h=hashlib.sha256()
+    cells=[(k,runner,folder,params,n) for k,(runner,folder,batch) in SERIES.items() for params,n in batch]
+    for group,(k,entry,folder,params,n) in zip(groups,cells,strict=True):
+        require(group["series"]==k and group["entry"]==f"scripts/run_wave10_{entry}.py" and
+                group["folder"]=="outputs/wave10_"+folder and group["args"]==params.split() and
+                len(group["jobs"])==n and {j["device"] for j in group["jobs"]}=={group["device"]},
+                "Changed launch group")
+        for c in group["jobs"]:
+            eid=c["experiment_id"]
+            require(eid not in seen and re.fullmatch("[A-Za-z0-9_.-]+",eid) and eid not in (".",".."),
+                    f"Repeated or invalid experimental identity {eid}")
+            seen.add(eid)
+            devices[c["device"]]+=1
+            h.update(core.canonical([group["series"],group["source"],c]))
+    require(len(seen)==COUNT and devices=={"cpu":578,"cuda":570},"Incomplete assignment")
+    require(h.hexdigest()==EXPECTED,"Changed assignments")
+    return h.hexdigest()
+
+
+def plan():
+    groups=[]
+    sources={}
+    with tempfile.TemporaryDirectory(prefix="w10_recipes_") as temp:
+        for k,(rev,_) in VERSIONS.items():
+            files=sources[rev]=pinned_tree(k)
+            selected=list(check(k,Path(temp).resolve(),files))
+            print(k,rev[:7],sum(len(s["jobs"]) for s in selected),flush=True)
+            groups.extend(selected)
+    fingerprint=check_assignment(groups)
+    print("Assigned",COUNT,fingerprint,flush=True)
+    return groups,sources
+
+
+def serialize(groups):
+    check_assignment(groups)
+    return b"".join(core.canonical(group) for group in groups)
+
+
+def recorded(path):
+    with gzip.open(path,"rb") as f:
+        groups=[json.loads(v) for v in f]
+    check_assignment(groups)
+    return groups
+
+
+def devices(root,cards):
+    for k in (-1,*cards):
+        env=environment(root,core.BASE)
+        env["HIP_VISIBLE_DEVICES"]=str(k)
+        command=("import torch; n=torch.cuda.device_count(); "
+                 f"expected={int(k>=0)}\n"
+                 "if n!=expected: raise ValueError('Check the ROCm allocation')")
+        subprocess.run([sys.executable,"-I","-B","-c",command],cwd=root,env=env,check=True)
+
+
+def verify_jobs(root,group):
+    for c in group["jobs"]:
+        d=root/group["folder"]/c["experiment_id"]
+        require((d/"status.json").is_file() and not (d/"active").exists(),f"Missing job {d.name}")
+        v=json.loads((d/"status.json").read_bytes())
+        require(v["configuration"]==c and v["status"]=="complete" and not v["failure_reason"]
+                and all(v[k]==w for k,w in group["source"].items()),f"Changed or incomplete job {d.name}")
+
+
+def execute(root,groups,sources,slots,cards,resume):
+    require(not root.is_relative_to(ROOT) and (root/"groups.jsonl").is_file(),"Run the main replay first")
+    require(slots>=1 and cards and min(cards)>=0 and len(cards)==len(set(cards)),"Allocate distinct cards")
+    for p in ("groups.jsonl","aux_sources","auxiliary.jsonl","attempts_auxiliary.jsonl",
+              *(group["folder"] for group in groups)):
+        name=root/p
+        require(name.resolve()==name,"Unexpected redirection")
+    cards=cards[:slots]
+    devices(root,cards)
+    with (root/"groups.jsonl").open("rb") as core_log:
+        lock=()
+        if os.name=="posix":
+            import fcntl
+            fcntl.flock(core_log,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            lock=(core_log.fileno(),)
+        log_rows=[json.loads(x) for x in core_log]
+        finished={r["group"]:r for r in log_rows}
+        require(all(r["status"]=="complete" for r in finished.values()) and
+                sum(r["jobs"] for r in finished.values())==32642,"Incomplete primary simulation")
+        payload=serialize(groups)
+        proof=root/"auxiliary.jsonl"
+        if proof.exists():
+            require(resume and proof.read_bytes()==payload,"Use the identical supplementary plan to resume")
+        else:
+            with proof.open("xb") as f:
+                f.write(payload)
+        for rev,files in sources.items():
+            put(root,rev,files)
+        gated=set()
+        with (root/"attempts_auxiliary.jsonl").open("ab") as log:
+            for i,g in enumerate(groups,1):
+                k=g["series"]
+                rev=g["source"]["git_commit"]
+                env=environment(root,rev)
+                cli=[sys.executable,"-I","-B","-u",str(root/"aux_sources"/rev/g["entry"])]
+                if k in ("phase","return") and k not in gated:
+                    subprocess.run([*cli,"--preflight"],cwd=root,env=env,check=True,pass_fds=lock)
+                    gated.add(k)
+                cmd=[*cli,*g["args"],"--stall","14400"]
+                if g["device"]=="cuda":
+                    cmd.extend(["--cards",*map(str,cards)])
+                    if k=="alignment":
+                        cmd.extend(["--slots",str(len(cards))])
+                else:
+                    cmd.extend(["--slots",str(slots)])
+                info=dict(group=i,series=k,jobs=len(g["jobs"]),revision=rev,command=cmd)
+                print("Auxiliary",i,k,len(g["jobs"]),g["args"],flush=True)
+                log.write(core.canonical(dict(info,status="started",utc=core.now())))
+                log.flush()
+                subprocess.run(cmd,cwd=root,env=env,pass_fds=lock,check=True)
+                verify_jobs(root,g)
+                log.write(core.canonical(dict(info,status="complete",utc=core.now())))
+                log.flush()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute",action="store_true")
+    parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-core",action="store_true",help="Plan or replay all 32,642 primary jobs first")
+    parser.add_argument("--run-root",type=Path)
+    parser.add_argument("--results",type=Path,default=ROOT/"results")
+    parser.add_argument("--cards",type=int,nargs="+")
+    parser.add_argument("--slots",type=int,default=8)
+    parser.add_argument("--resume",action="store_true")
+    args=parser.parse_args()
+    if args.execute and (not args.run_root or not args.cards or len(set(args.cards))!=len(args.cards)
+                         or min(args.cards)<0 or args.slots<=0):
+        parser.error("Execution requires --run-root, distinct cards and positive slots")
+    if not args.execute and args.resume:
+        parser.error("Use --execute to resume")
+    groups,sources=plan()
+    if args.write_plan:
+        data=serialize(groups)
+        with args.write_plan.open("xb") as f, gzip.GzipFile(filename="",mode="wb",fileobj=f,mtime=0) as dst:
+            dst.write(data)
+        require(recorded(args.write_plan)==groups,"Plan serialization mismatch")
+    if args.with_core:
+        cli=["--results",str(args.results)]
+        if args.execute:
+            cli.extend(["--execute","--run-root",str(args.run_root),"--slots",str(args.slots),
+                        "--cards",*map(str,args.cards)])
+            if args.resume:
+                cli.append("--resume")
+        core.main(cli)
+    if args.execute:
+        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume)
+
+
+if __name__=="__main__":
+    main()

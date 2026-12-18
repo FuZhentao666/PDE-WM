@@ -1,0 +1,175 @@
+"""Join the protected core, historical runs and six auxiliary result ledgers.
+
+Every simulation appears exactly once. Additional after-run diagnostics and
+theory tests are validation products, never extra observations.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts import replay_wave10_supplements as aux
+from scripts.replay_wave10_simulations import BASE,canonical
+
+COMPONENTS={"phase":236,"return":392,"poles":16,"failure":152,"substeps":180,"flux":172}
+KEYS={"experiment_id","hypothesis","git_commit","configuration","dataset_seed","training_seed",
+      "evaluation_seed","environment","device","checkpoint","status","runtime","metrics",
+      "failure_reason","artifact_path","node","pid"}
+STUDIES={"alignment":"phase","decoder":"phase","parity":"phase","moments":"phase","phase":"phase",
+         "pilot":"return","return":"return","step":"failure","adaptive":"substeps","precision":"substeps",
+         "poles":"poles","flux":"flux"}
+
+
+def require(cond,reason):
+    if not cond:
+        raise ValueError(reason)
+
+
+def unique(items):
+    r=dict(items)
+    require(len(r)==len(items),"Duplicate field")
+    return r
+
+
+def load(path):
+    return json.loads(path.read_bytes(),object_pairs_hook=unique)
+
+
+def specifications(a,k,doc):
+    if k=="failure":
+        return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
+    if k in ("poles","substeps"):
+        return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
+    if k=="flux":
+        return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
+    return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
+            for name,v in doc["files"].items()}
+
+
+def entries(folder,name,check):
+    require(re.fullmatch(r"(?:[\w.-]+/)*[\w.-]+\.jsonl\.gz",name) and ".." not in name.split("/"),"Illegal path")
+    file=folder/name
+    require(file.resolve().is_relative_to(folder.resolve()),"Path outside archive")
+    n,h=0,hashlib.sha256()
+    with gzip.open(file,"rb") as f:
+        for line in f:
+            h.update(line)
+            n+=1
+            yield json.loads(line,object_pairs_hook=unique)
+    require((n,h.hexdigest())==check,f"Changed uncompressed ledger {name}")
+
+
+def add(r,seen,kind,times,attempts):
+    missing=KEYS-set(r)
+    require(not missing,f"Missing metadata {r.get('experiment_id')} {sorted(missing)}")
+    key=r["experiment_id"]
+    c=r["configuration"]
+    require(key and key not in seen and c.get("experiment_id",key)==key,"Duplicate or mislabeled task")
+    require(r["status"]=="complete" and not r["failure_reason"] and r["exit_code"] in (0,None),
+            f"Incomplete task {key}")
+    require(r["device"]==c.get("device","cpu") and r["device"] in ("cpu","cuda"),"Incorrect device")
+    require(r["git_commit"] and r["hypothesis"] and r["artifact_path"] and r["node"],"Missing provenance")
+    seen.add(key)
+    if r["runtime"] is not None:
+        require(math.isfinite(r["runtime"]) and r["runtime"]>=0,"Bad clock")
+        times[r["device"]]+=r["runtime"]
+    else:
+        times["untimed"]+=1
+    old=r["previous_attempts" if kind=="core" else "earlier_attempts"]
+    if old:
+        attempts[key]=len(old)
+
+
+def index(results,partial=False):
+    main=load(results/"wave10_manifest.json")
+    a=results/"wave10_archive"
+    require(main["base"]==BASE and not main["failed"] and main["running_count"]==0,"Unfinished primary series")
+    if not partial:
+        require(main["status"]=="final" and main["jobs"]==32642,"Core publication is pending")
+    seen=set()
+    times,attempts,devices=Counter(),{},Counter()
+    for file,v in main["files"].items():
+        require(file.startswith("wave10_archive/records/"),"Unexpected primary record")
+        for r in entries(results,file,(v["records"],v["uncompressed_sha256"])):
+            if Path(file).name=="protocols.jsonl.gz":
+                continue
+            add(r,seen,"core",times,attempts)
+            devices[r["device"]]+=1
+    require(set(attempts)==set(main["prior_attempts"]) and len(seen)==main["jobs"],"Primary manifest differs")
+    primary=set(seen)
+    cfg="planning/supplements.jsonl.gz"
+    groups=aux.recorded(a/cfg)
+    todo={c["experiment_id"]:(STUDIES[g["series"]],g["source"],c) for g in groups for c in g["jobs"]}
+    details={}
+    for k,n in COMPONENTS.items():
+        m="step_manifest.json" if k=="failure" else "manifest.json"
+        path=a/k/m
+        if partial and not path.is_file():
+            continue
+        doc=load(path)
+        if not partial:
+            require(doc["jobs"]==n,f"Study {k} is incomplete")
+        files=specifications(a,k,doc)
+        ids=[]
+        for name,check in files.items():
+            for r in entries(a/k,name,check):
+                add(r,seen,k,times,attempts)
+                key=r["experiment_id"]
+                require(key in todo,"Unknown auxiliary job")
+                kind,source,c=todo.pop(key)
+                require(k==kind and c==r["configuration"] and all(r[u]==v for u,v in source.items()),
+                        f"Source or assignment differs at {key}")
+                if "source" in c:
+                    require(c["source"] in primary,"Unlinked historical controller")
+                devices[r["device"]]+=1
+                ids.append(key)
+        require(len(ids)==doc["jobs"],"Incorrect job count")
+        details[k]=dict(manifest=path.relative_to(results).as_posix(),jobs=len(ids),shards=len(files),
+                        manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
+                        ids_sha256=hashlib.sha256(canonical(sorted(ids))).hexdigest())
+    if not partial:
+        require(len(seen)==33790 and not todo and devices=={"cuda":8475,"cpu":25315},
+                "Incomplete integrated ledger")
+    return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
+                "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
+                core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),
+                unfinished_supplements=len(todo),by_device=dict(devices),
+                previous_attempts=sum(attempts.values()),jobs_retried=len(attempts),
+                process_hours={k:round(times[k]/3600,4) for k in ("cpu","cuda")},
+                untimed_jobs=times["untimed"],auxiliary_assignment="wave10_archive/"+cfg,
+                auxiliary_sha256=aux.EXPECTED,additional_manifests=details)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results",type=Path,default=ROOT/"results")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--partial",action="store_true",help="Inventory the currently released ledgers without writing")
+    mode.add_argument("--attach",action="store_true",help="Add a completed index to the main manifest")
+    args=parser.parse_args()
+    record=index(args.results,args.partial)
+    path=args.results/"wave10_manifest.json"
+    main=load(path)
+    if args.attach:
+        main["integrated"]=record
+        tmp=path.with_suffix(".json.indexing")
+        with tmp.open("x",encoding="utf-8",newline="\n") as f:
+            json.dump(main,f,indent=2,allow_nan=False)
+            f.write("\n")
+        tmp.replace(path)
+    elif not args.partial:
+        require(main.get("integrated")==record,"Integrated publication index differs")
+    print(json.dumps(record,indent=2,allow_nan=False))
+
+
+if __name__=="__main__":
+    main()

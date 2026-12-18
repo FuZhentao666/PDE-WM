@@ -90,3 +90,30 @@ python "$repo/scripts/summarize_wave10_decision.py" --input outputs/wave10/jobs 
 ```
 
 The archive from a new campaign records its own hosts, timing, source revisions, attempts and hashes. It will differ from the publication. Keep the original archive for verifying the historical replay plan. Numerical agreement across native libraries, hardware and PyTorch releases requires a separate comparison.
+
+## Including every supplemental experiment
+
+The [auxiliary runner](../scripts/replay_wave10_supplements.py) uses 12 additional pinned source trees. Its default plan imports each original recipe in an isolated process, checks the production source hash, verifies both preregistration receipts and checks the consolidated assignment hash. This takes PyTorch and the scientific Python dependencies but no GPU or published outcomes. The [serialized assignments](../results/wave10_archive/planning/supplements.jsonl.gz) contain 19 ordered groups. The runner regenerates all arguments from source for execution.
+
+```bash
+python scripts/replay_wave10_supplements.py
+python scripts/replay_wave10_supplements.py --with-core
+python scripts/replay_wave10_supplements.py --with-core --execute --run-root /scratch/w10-complete --slots 64 --cards 0 1 2 3 4 5 6 7
+```
+
+Use a new directory and only allocated devices. The second and third commands need the complete published core ledger. The third command replays the principal series, then the following 1,148 jobs on the same machine, for a total of 33,790. It will take substantial time and disk space. It preserves the time grids, development cohorts, separate test banks, preflight checks and supervised training dependencies. It does not depend on downloading trained models. Byte-identical frozen coefficient checks may fail on different training stacks. A fresh numerical run on other hardware needs its own comparison and must retain any such errors.
+
+| Extra ledger | Jobs | Where to look |
+|---|---:|---|
+| Translation, frozen readouts, equal-effort and calibration probes | 236 | wave10_phase |
+| Development feedback directions | 16 | wave10_poles |
+| Matched refits and previous-command interventions | 392 | wave10_return |
+| Fixed-state one-period integrations | 152 | wave10_step |
+| Integration arithmetic and adaptive substeps | 180 | wave10_substeps |
+| Higher-ceiling controller work | 172 | wave10_flux |
+
+The phase and feedback-direction independent studies must start from the appropriate preflight. The command runs each preflight before dispatch. The additional audit of all H500 records consumes existing simulations and contributes no further jobs. Timing, batch reuse and repeated interventions never change the independent sample size.
+
+To add the supplements to a finished core replay, omit `--with-core` and use the completed run directory. To resume, repeat the same command with `--resume`. After an interruption the dispatcher leaves any active marker for inspection. The supplementary command refuses to certify an active or unfinished job. It cannot certify causality from a hash or eliminate sensitivity of a chaotic trajectory to numerical libraries.
+
+For the publication, `python scripts/index_wave10_release.py` verifies the integrated index and all uncompressed simulation shards. `--partial` inventories currently released shards without writing. The publication-only `--attach` option binds the complete 1,148-job supplement to the core manifest without changing the core readers or statistical populations.

@@ -1,0 +1,52 @@
+"""Check the split between execution recipes and the evidence files."""
+from collections import Counter
+from copy import deepcopy
+import json
+
+import pytest
+from scripts import replay_wave10_supplements as replay
+
+
+def read():
+    return replay.recorded(replay.ROOT/"results/wave10_archive/planning/supplements.jsonl.gz")
+
+
+def test_plan_and_device_counts():
+    groups=read()
+    assert replay.check_assignment(groups)==replay.EXPECTED
+    assert set(g["series"] for g in groups)==set(replay.VERSIONS)==set(replay.SERIES)
+    count=Counter()
+    for group in groups:
+        source=group["source"]
+        assert (source["git_commit"],source["source_sha256"])==replay.VERSIONS[group["series"]]
+        assert {r["device"] for r in group["jobs"]}=={group["device"]}
+        count[group["folder"].split("/")[1]]+=len(group["jobs"])
+    assert count==dict(wave10_phase=236,wave10_poles=16,wave10_return=392,
+                       wave10_step=152,wave10_substeps=180,wave10_flux=172)
+    with pytest.raises(ValueError):
+        replay.check_assignment(groups[:-1])
+    with pytest.raises(ValueError):
+        replay.check_assignment(groups+groups[:1])
+    damaged=deepcopy(groups)
+    damaged[0]["jobs"][1]["horizon"]=100
+    with pytest.raises(ValueError):
+        replay.check_assignment(damaged)
+
+
+def test_source_change_and_attempt_guard(tmp_path):
+    src={"scripts/example.py":b"x=1\n"}
+    target=replay.put(tmp_path.resolve(),"test",src)
+    (target/"scripts/example.py").write_bytes(b"x=2\n")
+    with pytest.raises(ValueError):
+        replay.put(tmp_path.resolve(),"test",src)
+    g=read()[0]
+    g["jobs"]=g["jobs"][:1]
+    c=g["jobs"][0]
+    folder=tmp_path/g["folder"]/c["experiment_id"]
+    folder.mkdir(parents=True)
+    row=dict(g["source"],configuration=c,status="complete",failure_reason=None)
+    (folder/"status.json").write_text(json.dumps(row))
+    replay.verify_jobs(tmp_path,g)
+    (folder/"active").mkdir()
+    with pytest.raises(ValueError,match="Missing"):
+        replay.verify_jobs(tmp_path,g)
