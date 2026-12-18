@@ -137,8 +137,10 @@ def test_audit_must_match_registry():
     r = dict(configuration=c,experiment_id=c["experiment_id"],git_commit=pub["git_commit"],
              source_sha256=pub["source_sha256"],device="cpu",card=None,runtime=5.,
              status="complete",exit_code=0,failure_reason=None,earlier_attempts=[],
-             validation=dict(steps=128000,plans=1280,readout_residual=0.), gradient=[])
+             validation=dict(steps=128000,plans=1280,readout_residual=0.), gradient=[], directional={})
     check(r,c,pub)
+    with pytest.raises(ValueError,match="evidence missing"):
+        check({k:v for k,v in r.items() if k!="directional"},c,pub)
     for key,val in (("source_sha256","forged"),("status","running"),("card",0)):
         with pytest.raises(ValueError):
             check(dict(r,**{key:val}),c,pub)

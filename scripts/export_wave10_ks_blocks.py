@@ -66,7 +66,24 @@ def physical_gradient(x, basis):
     return torch.autograd.grad(cost.sum(), a)[0].flatten(1)
 
 
-def derivative(r, directory, x):
+def directional(estimate, q, source):
+    """Apply both Jacobians to the actual initial estimation errors in common POD units."""
+    physical = source["physical"]
+    linear = source[str(q)]
+    error = estimate.double() - source["truth"]
+    inside = error @ source["projection"]
+    outside = error-inside
+    values = {}
+    for name,z in (("full",error),("inside",inside),("outside",outside)):
+        actual = torch.bmm(physical,z.unsqueeze(-1)).squeeze(-1)
+        approx = z @ linear.T
+        for k,x in (("state",z),("physical",actual),("linear",approx),("gap",actual-approx)):
+            values[name+"_"+k] = telemetry.list_finite(x.square().sum(-1))
+        values[name+"_dot"] = telemetry.list_finite((actual*approx).sum(-1))
+    return values
+
+
+def derivative(r, directory, x, source=None):
     from scripts.summarize_wave10_kernel import metrics
     from pde_wm.wave10.filters import projections
     from pde_wm.wave10.physical import maps
@@ -88,18 +105,23 @@ def derivative(r, directory, x):
                            6, x["param"], response))
     torch.testing.assert_close(check[:,0], check[:,1], atol=2.e-6, rtol=1.e-4)
     diagnostics = {}
+    if source is not None:
+        source.update(physical=response,projection=p,
+                      truth=x["initial"].flatten(1).double() @ basis.double()/len(basis))
     for q in (-4,-3,1):
         fit = load(ex.fit_path(d,q))["anchor"]
         require(ident(hashes(fit)) == m["fits"][str(q)], "Response uses a different fit")
         mat = projections({k:fit[k].double() for k in ("a_lin","b_lin")})/3.
         same(mat, result[str(q)])
+        if source is not None:
+            source[str(q)] = mat
         stats = metrics(response.numpy(),mat.numpy(),p.numpy())
         diagnostics[str(q)] = {k:np.asarray(v).tolist() for k,v in stats.items()}
     r["mixed"] = dict(checks=check.tolist(), physical_gradient=g.tolist(), sensitivity=diagnostics,
                       sha256=sha(directory/"response.pt"))
 
 
-def replay_eval(r, folder, x):
+def replay_eval(r, folder, x, source=None):
     c,m = r["configuration"],r["metrics"]
     v = tuple(c["arm"])
     method,objective,treatment,q,zfit = v
@@ -201,13 +223,15 @@ def replay_eval(r, folder, x):
     r["validation"] = dict(steps=n*h, plans=len(probes)*n if model is not None else 0,
                            readout_residual=residual, first_post=tensor_id(tr["posterior"][:,0]),
                            trace_sha256=sha(path))
+    if method == "linear" and source is not None:
+        r["directional"] = directional(tr["posterior"][:,0],q,source)
     if method == "linear" and treatment == "whole":
         fit = load(ex.fit_path(d,q))["anchor"]
         g = linear_gradient(fit,tr["posterior"][:,0])
         r["gradient"] = [telemetry.list_finite(v) for v in g]
 
 
-def inputs(r, folder, x):
+def inputs(r, folder, x, source=None):
     c,m = r["configuration"],r["metrics"]
     d,t,stage = c["ds"],c["label"],c["phase"]
     if stage == "draw":
@@ -248,7 +272,7 @@ def inputs(r, folder, x):
         require(summary == m and m["state_id"] == ident(hashes(net.state_dict())), "Corrupt observer")
         r["checkpoint"] = m["path"]
     elif stage == "derivative":
-        derivative(r,folder,x)
+        derivative(r,folder,x,source)
         r["checkpoint"] = str(ex.fit_path(d,-4))
     elif stage == "feedback":
         previous = load(folder/"panel.pt")
@@ -262,7 +286,7 @@ def inputs(r, folder, x):
         r["validation"] = dict(steps=ex.H*ex.N*len(previous["labels"]), plans=0, trace_sha256=sha(folder/"panel.pt"))
         r["checkpoint"] = [s["path"] for s in m["observer"].values()]
     elif stage == "eval":
-        replay_eval(r,folder,x)
+        replay_eval(r,folder,x,source)
         r["checkpoint"] = m["proof"].get("checkpoint",str(ex.fit_path(d,-4)))
     else:
         raise ValueError(stage)
@@ -284,12 +308,13 @@ def check(r, c, pub):
         require(size == r["validation"]["steps"] and num == r["validation"]["plans"],
                 "Incomplete replay or plan checks")
     if c["phase"] == "eval":
-        require(r["validation"]["readout_residual"] <= 5.e-6 and
+        require(("directional" in r)==(c["arm"][0]=="linear") and
+                r["validation"]["readout_residual"] <= 5.e-6 and
                 ("gradient" in r) == (c["arm"][0] == "linear" and c["arm"][2] == "whole"),
                 "Readout or gradient evidence missing")
 
 
-def get(c, pub, x):
+def get(c, pub, x, source=None):
     root = ex.STUDY/"jobs"/c["experiment_id"]
     r,folder = status(root,c,original=True)
     r["earlier_attempts"] = [read(v/"run.json") for v in sorted(root.glob("attempt_*")) if v != folder]
@@ -304,7 +329,7 @@ def get(c, pub, x):
     r.update(hypothesis=c["hypothesis"], dataset_seed=c["ds"], training_seed=seed, environment="ks",
              evaluation_seed=x["eval_seed"] if stage in ("prepare","feedback","derivative","eval") else None,
              checkpoint=None)
-    inputs(r,folder,x)
+    inputs(r,folder,x,source)
     check(r,c,pub)
     return raw(pack(r))
 
@@ -316,10 +341,11 @@ def block(spec):
     x = ex.bank(d)
     digest = hashlib.sha256()
     count = 0
+    source = {}
     dest = folder/f"d{d}.jsonl.gz"
     with open_gzip(dest) as out:
         for c in schedule()[d]:
-            line = get(c,pub,x)
+            line = get(c,pub,x,source)
             out.write(line)
             digest.update(line)
             count += 1
