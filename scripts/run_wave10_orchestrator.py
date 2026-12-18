@@ -78,6 +78,9 @@ def run_worker(task, out):
     elif kind == "physical":
         from pde_wm.wave10.physical import run
         metrics = run(out, **cfg)
+    elif kind == "external_candidate":
+        from pde_wm.wave10.external_candidate import run
+        metrics = run(out, **cfg)
     elif kind == "external":
         from pde_wm.wave10.external import run
         metrics = run(out, **cfg)

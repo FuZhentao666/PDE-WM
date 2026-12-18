@@ -66,6 +66,9 @@ class Causal:
 
 
 def labels(env, ds, coverage, sensors="default"):
+    if env.startswith("cg_"):
+        from .external_candidate import labels as cg_labels
+        return cg_labels(env, ds, coverage, sensors)
     pack = load(base(env, ds) / "anchor.pt")
     basis = pack["anchor"]["pod_basis"]
     meta = pack["info"]["meta"]

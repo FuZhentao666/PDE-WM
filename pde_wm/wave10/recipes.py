@@ -22,6 +22,10 @@ def schedules(env):
 
 
 def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
+    if phase.startswith("external_candidate_"):
+        from .external_candidate import recipes
+        yield from recipes(phase)
+        return
     if phase.startswith("external_"):
         from .external import recipes
         yield from recipes(phase)
