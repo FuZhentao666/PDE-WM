@@ -43,6 +43,7 @@ VERSIONS["cg_blocks"]=("38026b554d2a25ddaf2b73759d5a387a5077b7d5","f15aed2bcb6ce
 VERSIONS["crossflow"]=("6f71fa0c31818a5c8385e069b25b840a671249c1","5d853701da345bc0234702c690bd4bf0bff825ed8adb6dac4846938b77b8dca3")
 VERSIONS["kernel"]=("a7719f85263b0206ab97a09812881391d39228ea","f8f0c8e601d0bc7cbde5564584a5ddfa01af0beda3d6d4effe6372a669ed7f64")
 VERSIONS["ridge"]=("42cffed64ee9a60a8f0a040f0e147d139140eeeb","c8ef03ef28fe78272d872bb79c356c93ad140421a08a1509d6d3d92b86c5290b")
+VERSIONS["ks_blocks"]=("f5b89644d59c02c0e9dd9a086603e469496ad0d0","50165b280647c0317320d523f70082160f61fbde357f0cdb66d6f501ee729d36")
 # Each tuple gives the historical CLI parameters, output directory and exact count.
 SERIES={
     "alignment":("alignment","phase/jobs",[("--phase pilot",8),("--phase development",16)]),
@@ -65,10 +66,14 @@ SERIES["cg_blocks"]=("cg_blocks","cg_blocks/jobs",[("--phase prepare",96),("--ph
 SERIES["crossflow"]=("crossflow","crossflow/jobs",[("--phase development",8),("--phase independent",128)])
 SERIES["kernel"]=("kernel","kernel/jobs",[("--phase sensitivity",2),("--phase zero reflect shadow oracle",192)])
 SERIES["ridge"]=("ridge","ridge/jobs",[("--phase calibration",2),("--phase planning joint",196)])
-COUNT=3788
-EXPECTED="6431d4547ab1bab0a533d0de92f76e653d2a693f73633396f3006f78c9b7016c"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks")}
-DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS")}
+SERIES["ks_blocks"]=("ks_blocks","ks_blocks/jobs",[
+    ("--phase draw",32),("--phase prepare",32),("--phase train",288),("--phase teach",256),
+    ("--phase observer",96),("--phase fir",32),("--phase derivative",32),
+    ("--phase feedback",32),("--phase eval",2496)])
+COUNT=7084
+EXPECTED="09cd26b66cd55bf482b022f21be38e9125c23c9b6bc1749abdafa7e656a05681"
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks")}
+DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS")}
 
 PROBE="""
 import sys,json,importlib
@@ -81,11 +86,13 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k=="return":
+if k in ("return","ks_blocks"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
+    if k=="ks_blocks":
+        return [list(m.tasks(phase)) for phase in m.PHASES]
     if k=="cg_blocks":
         from pde_wm import wave10_cg_blocks as blocks
         return [list(blocks.recipes(stage)) for stage in blocks.STAGES]
@@ -211,7 +218,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":2794,"cuda":994},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":5738,"cuda":1346},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 
@@ -296,7 +303,8 @@ def execute(root,groups,sources,slots,cards,resume):
                 rev=g["source"]["git_commit"]
                 env=environment(root,rev)
                 cli=[sys.executable,"-I","-B","-u",str(root/"aux_sources"/rev/g["entry"])]
-                if k in LOCKS and k not in gated and g["args"]!=["--phase","prepare"]:
+                before_gate = {"cg_blocks":["--phase","prepare"],"ks_blocks":["--phase","draw"]}
+                if k in LOCKS and k not in gated and g["args"]!=before_gate.get(k):
                     subprocess.run([*cli,"--preflight"],cwd=root,env=env,check=True,pass_fds=lock)
                     gated.add(k)
                 cmd=[*cli,*g["args"],"--stall","14400"]
