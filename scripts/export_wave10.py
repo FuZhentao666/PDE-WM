@@ -170,7 +170,7 @@ def partition(row):
         phase = c["preregistration"]["phase"].removeprefix("internal_")
         label = phase if c["kind"] in ("eval","panel") else "inputs"
         return f"confirm_{env}_{c['ds']}_{label}"
-    if c["kind"] in ("eval", "replay", "panel", "physical", "feedback_eval", "switch"):
+    if c["kind"] in ("eval","replay","panel","physical","feedback_eval","switch","transport"):
         if c.get("cohort") == "e4":
             return "e4"
         return "dev_" + env

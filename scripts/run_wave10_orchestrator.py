@@ -83,6 +83,9 @@ def run_worker(task, out):
     elif kind == "panel":
         from pde_wm.wave10.panel import run
         metrics = run(out, **cfg)
+    elif kind == "transport":
+        from pde_wm.wave10.transport import run
+        metrics = run(out,**cfg)
     elif kind == "switch":
         from pde_wm.wave10.switching import run
         metrics = run(out, **cfg)
