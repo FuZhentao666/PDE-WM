@@ -1,0 +1,19 @@
+{
+  "git_commit": "f5b89644d59c02c0e9dd9a086603e469496ad0d0",
+  "source_sha256": "50165b280647c0317320d523f70082160f61fbde357f0cdb66d6f501ee729d36",
+  "protocol_sha256": "6859ccf5158b26fd9bcacc6dfa93ed4b544b318d1449cd9d7bbd6c4cee3fe6a7",
+  "config_sha256": "517b38f3658c1ef662dd6bc27d26f3e74a3218bb927ffa2646447879d8179881",
+  "jobs": 3296,
+  "phases": {
+    "draw": 32,
+    "prepare": 32,
+    "train": 288,
+    "teach": 256,
+    "observer": 96,
+    "fir": 32,
+    "derivative": 32,
+    "feedback": 32,
+    "eval": 2496
+  },
+  "streams": 65928
+}
