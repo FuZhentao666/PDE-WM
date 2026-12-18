@@ -26,10 +26,11 @@ Entries are mean differences in project gain, in percentage points (pp). Positiv
 
 ## Paired risk and failed cells
 
-Each comparison uses 768 distinct test resets per task. Reusing each reset across training labels gives 3,840 paired observations. Treating these observations as independent would overstate precision. All primary pairs were finite with no ties. A loss against another controller can still represent a gain against zero control.
+The panel contains 99,072 controlled H100 rollouts and 2,304 zero references. Each comparison uses 768 distinct test resets per task. Reusing each reset across training labels gives 3,840 paired observations. Treating these observations as independent would overstate precision. All primary pairs were finite with no ties. A loss against another controller can still represent a gain against zero control. The secondary adverse-rate comparisons below count negative or invalid gains relative to zero control.
 
 - On Burgers, Contrast and State fell below zero control on 4 and 183 observations respectively. The paired adverse-rate difference was −4.66 pp. On Allen–Cahn, all four half-action arms improved over zero in every observed cell.
-- On KS, Direct fell below zero in 1,437 of 3,840 observations (37.42%). Its mean gain was negative in 5 of 15 dataset-by-training rows. Its mean lower-tail CVaR10 was −2.922%. Direct and adaptive Linear both lost to zero in 1,000 paired observations. Only Direct lost in 437 and only Linear lost in 1,635, giving a paired adverse-rate difference of −31.20 pp. That risk comparison is secondary.
+- On KS, Direct fell below zero in 1,437 of 3,840 observations (37.42%). Its mean gain was negative in 5 of 15 dataset-by-training rows. Its mean lower-tail CVaR10 was −2.922%. Direct and adaptive Linear both lost to zero in 1,000 paired observations. Only Direct lost in 437 and only Linear lost in 1,635, giving a paired adverse-rate difference of −31.20 pp.
+- On KS, Contrast and State lost to zero in 2,908 and 3,106 observations respectively. The paired adverse-rate difference was −5.16 pp with a pointwise 95% interval of [−35.21, 29.90] pp. Both controllers had negative mean gains against zero.
 - On KS, Free and Low-rank Free had 10 and 12 nonfinite predictions at H100. All occurred among the 1,342 and 1,381 latent-threshold flags respectively. Free also had five finite physical-threshold crossings, all flagged in latent space. These overlapping counts must not be added. Both arms retain all 3,840 observations in adverse rates. Their unconditional gains, costs and gain tails remain unavailable. Direct has no latent field and recorded zero task-output flags. Zero observed events cannot establish zero population risk.
 
 ## Reproduction checks

@@ -164,3 +164,144 @@ def test_failed_trajectory_kept_in_ledger(data):
     assert row["by_horizon"]["4"]["mean_gain"] is None
     assert row["by_horizon"]["4"]["n_nonfinite"]==1
     json.dumps(rows,allow_nan=False)
+
+
+def test_factorial_effects_use_signed_differences():
+    import numpy as np
+    from scripts import summarize_wave10_transport as s
+    v={}
+    g=np.random.default_rng(132)
+    common=g.standard_normal((2,1,64))
+    for c in s.CELLS:
+        r,a,f=(float(c[j]==i) for j,i in enumerate((1000,1.,1)))
+        v[c]=dict(net=common+2*r+3*a+4*f+5*r*a+6*r*a*f)
+    out=s.factorial(v)
+    for k,expected in (("Re",6.),("strength",7.),("frequency",5.5),
+                        ("Re_x_strength",8.),("strength_x_frequency",3.),
+                        ("Re_x_strength_x_frequency",6.),("Re_at_sd3_dt0.05",13.)):
+        np.testing.assert_allclose(out[k]["net"],expected)
+    del v[s.CELLS[0]]
+    with pytest.raises(ValueError):
+        s.factorial(v)
+
+
+def test_paired_means_with_missingness():
+    import numpy as np
+    from scripts import summarize_wave10_transport as s
+    g=np.random.default_rng(9876)
+    a=g.standard_normal((2,1,64))
+    bad=a.copy()
+    bad[0,0,2]=np.nan
+    r=s.means(dict(a=a,b=-a,bad=bad),B=1000)
+    np.testing.assert_allclose(r["a"]["ci95"],-np.array(r["b"]["ci95"])[::-1])
+    assert r["bad"]["estimate"] is None and r["bad"]["ci95"] is None
+    assert r["bad"]["by_dataset"][0] is None and r["bad"]["by_dataset"][1] is not None
+    assert r["bad"]["invalid"]==1
+
+
+def test_local_contrast_reconstructs_projection_effect():
+    import numpy as np
+    from scripts import summarize_wave10_transport as s
+    from pde_wm.wave10.records import Panel
+    def constant(v):
+        return np.full((2,1,64),v,dtype=float)
+    def panel(v):
+        f=constant(0).astype(bool)
+        return Panel((42,202709),(0,),("a","b"),constant(v),constant(20.),f,None,f,constant(0),constant(v))
+    p={arm:panel(v) for arm,v in (("full",12.),("span",10.),("norm",11.))}
+    x={a:dict(tick_saving=constant(1),macro_saving=constant(.5),
+              **{"band_"+k:obj.J/5 for k in tr.BANDS}) for a,obj in p.items()}
+    x["full"].update(at_full_norm=constant(.5),at_full_span=constant(-1.))
+    d=s.decomposition(p,x,"span","full")
+    np.testing.assert_allclose(d["net_pp"],10.)
+    np.testing.assert_allclose(d["local_at_full_pp"],-5.)
+    np.testing.assert_allclose(d["history_pp"],15.)
+    np.testing.assert_allclose(d["parseval_residual_pp"],0.,atol=1.e-12)
+    v=s.decomposition(p,x,"span","norm")
+    np.testing.assert_allclose(v["local_at_full_pp"],-7.5)
+    np.testing.assert_allclose(v["history_pp"],12.5)
+    p["norm"].J0[1,0,1]=.1
+    with pytest.raises(ValueError):
+        s.decomposition(p,x,"span","norm")
+
+
+def analytic_ledger():
+    """Minimal in-memory ledger exercising every layout and all 500-tick endpoints."""
+    from scripts import summarize_wave10_transport as s
+    rows={}
+    for cell in s.CELLS:
+        re,scale,hold=cell
+        for d in tr.DATASETS:
+            init=f"start-{d}-1.0"
+            forcing=f"force-{d}"
+            bank=f"bank-{d}"
+            start=f"start-{d}-{scale}"
+            geom=s.digest(dict(controller="map",tick=.05,dt=.0025,n=64,duration=25.))
+            root=s.digest(dict(input=bank,start=init,forcing=forcing,geometry=geom))
+            pair=s.digest(dict(base=root,re=re,initial=start,zero="zero",hold=hold))
+            scores={}
+            for arm in tr.ARMS:
+                value={"zero":10.,"full":8.,"span":6.,"norm":7.,"load":9.}[arm]
+                tables={}
+                for h in s.TIMES:
+                    tables[str(h)]=dict(n=64,raw_cost=[value*h/500]*64,state_cost=[value*h/500]*64,
+                                        zero_cost=[10.*h/500]*64,gain=[100.-10*value]*64,action_cost=[0.]*64)
+                aux=dict(tick_saving=[.3]*64,macro_saving=[.4]*64,first_tick_branch_bad=[-1]*64,
+                         first_macro_branch_bad=[-1]*64,**{"band_"+k:[value/5]*64 for k in tr.BANDS})
+                for tag,z in (("tick",.3),("macro",.4)):
+                    aux.update({f"{tag}_change_{k}":[z/5]*64 for k in tr.BANDS})
+                if arm=="full":
+                    aux.update(at_full_span=[-1.]*64,at_full_norm=[-.5]*64,first_at_full_span_bad=[-1]*64,
+                               first_at_full_norm_bad=[-1]*64)
+                scores[arm]=dict(n=64,offset=0,horizon=500,period=.05,pde_dt=.0025,pde_substeps=20,
+                                 input_id=bank,pair_id=pair,evaluation_seed=740000+d,first_module=[0]*64,
+                                 first_latent=None,first_physical=[-1]*64,first_nonfinite=[-1]*64,
+                                 by_horizon=tables,integrals=aux,action_sha256=arm,action_norm=0.,
+                                 action_change=0.,saturation=0.)
+            m=dict(duration=25.,score_period=.05,updates=500//hold,evaluation_seed=740000+d,input_id=bank,
+                   controller_id="map",geometry_id=geom,unscaled_id=init,forcing_id=forcing,initial_id=start,
+                   pair_id=pair,zero_id="zero",base_id=root,rows=scores,device_name="test")
+            rows[cell,d]=dict(metrics=m,git_commit="synthetic",source_sha256="synthetic",experiment_id=str((cell,d)),
+                              card=hold,node="test",runtime=.1)
+    return rows
+
+
+def test_full_reconstruction_and_tamper_detection(tmp_path):
+    from scripts import summarize_wave10_transport as s
+    rows=analytic_ledger()
+    info,table=s.compute(rows,B=8)
+    assert len(table)==80
+    assert info["checks"]["matched_frequency_controls"]==16
+    assert info["factorial"]["span_vs_full"]["balanced"]["net_pp"]["estimate"]==20.
+    assert info["factorial"]["span_vs_full"]["Re"]["net_pp"]["estimate"]==0.
+    assert info["factorial"]["span_vs_full"]["frequency"]["net_pp"]["estimate"]==0.
+    s.save(tmp_path,info,table)
+    assert (tmp_path/"transport.png").stat().st_size>10000
+    r=rows[s.CELLS[0],42]["metrics"]
+    r["rows"]["load"]["action_sha256"]="changed"
+    with pytest.raises(ValueError,match="invariant"):
+        s.validate(rows)
+    r["rows"]["load"]["action_sha256"]="load"
+    r["duration"]=20.
+    with pytest.raises(ValueError,match="time"):
+        s.validate(rows)
+
+
+def test_sign_and_untreated_audit():
+    from scripts import summarize_wave10_transport as s
+    rows=analytic_ledger()
+    audit=s.validate(rows)
+    assert len(audit["audit_pairs"])==8
+    assert sum(audit["invalid_branch_trajectories"].values())==0
+    m=rows[s.CELLS[0],42]["metrics"]["rows"]
+    g=m["span"]["by_horizon"]["200"]["gain"]
+    g[0]*=-1
+    with pytest.raises(ValueError,match="sign"):
+        s.validate(rows)
+    g[0]*=-1
+    m["zero"]["action_norm"]=1.
+    with pytest.raises(ValueError,match="untreated"):
+        s.validate(rows)
+    m["span"]["integrals"]["macro_saving"][0]*=-1
+    with pytest.raises(ValueError,match="local"):
+        s.panel(rows,s.CELLS[0],"span")
