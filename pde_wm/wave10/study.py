@@ -12,11 +12,12 @@ import hashlib
 import json
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-from .records import Group, Panel, finite, read_records
+from .records import Group, Panel, finite, read_records, same
 from .statistics import DEFAULT_SEED, _replicates, _tail
 
 
@@ -118,6 +119,7 @@ class Book:
         self.details = {}
         self.sizes = {}
         self.pairs = {}
+        self.design_pairs = {}
 
     def checked(self, key, value):
         if not value or self.hashes.setdefault(key, value) != value:
@@ -183,6 +185,50 @@ class Book:
         if self.pairs.setdefault(name,(a,b,family)) != (a,b,family):
             raise ValueError(f"Multiple testing plan differs for {name}")
 
+    def pair_design(self, a, b, family=0):
+        """Pair changes of measurement geometry only, rebuilding a coordinate-free stratum.
+
+        Raw pair IDs include coordinates. Do not remove these checks from ordinary
+        effects. The controlled factor in THIS comparison is the sensor layout and
+        its own model refit. Audit all other external inputs and the zero path.
+        """
+        x,y = self.inputs[a],self.inputs[b]
+        if x.ids!=y.ids or x.seeds!=y.seeds or not same(x.J0,y.J0):
+            raise ValueError("Unequal reference paths or training labels across designs")
+
+        def collect(full):
+            ids,sites={},{}
+            for eid,arm in self.refs[self.details[full]]:
+                r=self.raw[eid]
+                c,m=r["configuration"],r["metrics"]
+                v = m if arm is None else m["rows"][arm]
+                if c["kind"]!="panel" or arm=="zero" or c.get("mask","all")!="all" or c.get("noise_std") is not None:
+                    raise ValueError("Only complete causal panels with the native noise are eligible")
+                obs=m["observer"][arm]
+                if not m.get("coordinate_id") or not m.get("zero_id") or not obs.get("stream_id"):
+                    raise ValueError("Missing paired design metadata")
+                key=(c["ds"],obs["seed"],c.get("offset",0))
+                protocol=(c["env"],arm,c["schedule"],c["n"],c["horizon"],c["device"],
+                          c.get("cohort","dev"),c.get("refine",1),c.get("intensity",1.),
+                          c.get("train_ds",c["ds"]),v["evaluation_seed"],v["input_id"],m["zero_id"],
+                          v["pde_dt"],v["pde_substeps"],v["period"],obs["anchor_id"],obs["stream_id"],
+                          obs["objective"],obs["coverage"],obs.get("updates"),c["protocol"])
+                if ids.setdefault(key,protocol)!=protocol:
+                    raise ValueError("Duplicate identification with different conditions")
+                site=(c.get("sensors","default"),m["coordinate_id"])
+                if sites.setdefault(key,site)!=site or obs["sensors"]!=site[0]:
+                    raise ValueError("Mismatched sensor provenance")
+            return ids,sites
+        xi,xs=collect(a)
+        yi,ys=collect(b)
+        if a.rsplit("/",1)[1]!=b.rsplit("/",1)[1] or not xi or xi!=yi:
+            raise ValueError("Measurement intervention mixes other protocol changes")
+        if any(xs[k][0]==ys[k][0] or xs[k][1]==ys[k][1] for k in xs):
+            raise ValueError("Sensor placement did not differ")
+        name=f"{a} vs {b}"
+        self.pair(a,b,family)
+        self.design_pairs[name]=digest(sorted(xi.items()))
+
     def diagnostics(self, key):
         rows = list(self.provenance[key].values())
         return {metric: finite(np.asarray([row[metric] for row in rows],float).mean())
@@ -190,10 +236,14 @@ class Book:
 
     def compute(self, workers=1, B=20000):
         tasks = [(k,a,None,B,0) for k,a in self.inputs.items()]
-        tasks.extend((k,self.inputs[a],self.inputs[b],B,family)
-                     for k,(a,b,family) in self.pairs.items())
+        for k,(a,b,family) in self.pairs.items():
+            x,y = self.inputs[a],self.inputs[b]
+            if k in self.design_pairs:
+                ids=(self.design_pairs[k],)
+                x,y=replace(x,pairs=ids),replace(y,pairs=ids)
+            tasks.append((k,x,y,B,family))
         result = dict(B=B, seed=DEFAULT_SEED, jobs=len(self.raw), summaries={}, contrasts={},
-                      sources={k:sorted(v) for k,v in self.refs.items()},
+                      sources={k:sorted(v) for k,v in self.refs.items()},design_comparisons=self.design_pairs,
                       diagnostics={k:self.diagnostics(k) for k in self.groups})
         print("Verified", len(self.raw), "jobs",len(self.inputs),"groups",len(self.pairs),"comparisons",flush=True)
         def collect(iterator):
@@ -222,7 +272,8 @@ class Book:
                 items = dict(key=key, n=row["n"])
                 for metric in ("mean_gain_pct","mean_cost","mean_zero_cost","negative_rate",
                                "negative_or_nonfinite_rate","nonfinite_rate","physical_failure_rate",
-                               "latent_failure_rate","worst10_pct","cvar10_pct","delta_gain_pp",
+                               "latent_failure_rate","numerical_failure_rate","observed_failure_rate",
+                               "worst10_pct","cvar10_pct","delta_gain_pp",
                                "absolute_cost_saving","win_rate","tie_rate","delta_negative_or_nonfinite_rate",
                                "delta_nonfinite_rate","delta_physical_failure_rate","delta_latent_failure_rate"):
                     if metric in row:

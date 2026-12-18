@@ -76,45 +76,107 @@ def move_new(source, target):
     os.link(source,target)
 
 
+def inspect_bank(env,ds,n,raw):
+    """A payload checksum always refers to the final serialized file."""
+    dest=dataset(env,ds)
+    info=fingerprint(env,load(raw),n)
+    seen=set()
+    for development in (42,202709):
+        previous = load(dataset(env,development))
+        for k in info["sizes"]:
+            seen.update(tensor_id(t) for t in previous[k]["u"][:,0])
+    if seen.intersection(t for values in info["starts"].values() for t in values):
+        raise ValueError("An independent start was seen during development")
+    info.update(checked_development_starts=len(seen),ds=ds,path=str(dest),
+                generator=generator_args(env,ds,n,dest.parent),actual_sha256=sha(raw),
+                generator_lf_sha256=hashlib.sha256((SOURCE/"scripts"/"generate_datasets.py")
+                                                 .read_bytes().replace(b"\r\n",b"\n")).hexdigest())
+    return info
+
+
+def publish(source,target):
+    if target.exists():
+        if not source.samefile(target):
+            raise ValueError("A different file already occupies the reserved path")
+    else:
+        move_new(source,target)
+
+
 def generate(out, *, env, ds, n, protocol, device="cpu"):
-    from .internal_study import DATA_SEEDS, N, PROTOCOL, sealed
-    if not sealed() or protocol!=PROTOCOL or ds not in DATA_SEEDS or n!=N or device!="cpu":
+    from .internal_study import RESERVED,N,PROTOCOL,sealed
+    if not sealed() or protocol!=PROTOCOL or ds not in RESERVED or n!=N or device!="cpu":
         raise ValueError("Internal holdout not sealed")
     dest = dataset(env,ds)
     dest.parent.mkdir(exist_ok=True,parents=True)
     evidence = base(env,ds)/"generated.json"
-    recipe = generator_args(env,ds,n,dest.parent)
-    if not dest.is_file():
-        if evidence.exists():
-            raise ValueError("Existing bank is missing its data")
-        # Stage in the data directory to preserve atomic publication across mounts.
+    pending = base(env,ds)/"publish.json"
+    if not pending.exists():
+        if dest.exists() or evidence.exists():
+            raise ValueError("Refusing to adopt an unregistered bank")
+        # Write the checksum and original staging location BEFORE publishing.
+        # A retry may complete the two exclusive hard links, never replace them.
         work = dest.parent/(".generation_"+env+"_"+Path(out).name)
         work.mkdir(exist_ok=False)
         script = SOURCE/"scripts"/"generate_datasets.py"
         subprocess.run([sys.executable,"-u",str(script),*generator_args(env,ds,n,work)],
                        cwd=Path.cwd(),check=True)
         raw = work/dest.name
-        data = load(raw)
-        fingerprint(env,data,n)
-        meta = raw.with_name(ENVS[env]+"_meta.json")
-        move_new(raw,dest)
-        move_new(meta,dest.with_name(meta.name))
-    info = fingerprint(env,load(dest),n)
-    seen = []
-    for development in (42,202709):
-        if dataset(env,development).exists():
-            previous = load(dataset(env,development))
-            for k in info["sizes"]:
-                seen.extend(tensor_id(t) for t in previous[k]["u"][:,0])
-    if len(set(seen).intersection(t for values in info["starts"].values() for t in values)):
-        raise ValueError("An independent start was seen during development")
-    info["checked_development_starts"] = len(seen)
-    info.update(ds=ds, path=str(dest), generator=recipe, actual_sha256=sha(dest),
-                generator_lf_sha256=hashlib.sha256((SOURCE/"scripts"/"generate_datasets.py")
-                                                 .read_bytes().replace(b"\r\n",b"\n")).hexdigest())
+        info=inspect_bank(env,ds,n,raw)
+        atomic(pending,dict(staging=work.name,info=info))
+    record=json.loads(pending.read_text())
+    stage=record["staging"]
+    if Path(stage).name!=stage or not stage.startswith(".generation_"+env+"_attempt_"):
+        raise ValueError("Invalid dataset staging path")
+    raw=dest.parent/stage/dest.name
+    info=inspect_bank(env,ds,n,raw)
+    if record["info"]!=info:
+        raise ValueError("Reserved input or generation procedure changed")
+    meta=raw.with_name(ENVS[env]+"_meta.json")
+    publish(raw,dest)
+    publish(meta,dest.with_name(meta.name))
     if evidence.exists():
         if json.loads(evidence.read_text())!=info:
-            raise ValueError("Independent bank or source changed")
+            raise ValueError("Mismatched verification record")
     else:
         atomic(evidence,info)
     return info
+
+
+def preflight(phase,source):
+    """Verify the complete split before fitting. All later stages check its identity."""
+    from .common import ROOT
+    from .internal_study import recipes, DATA_SEEDS, ENVS as tasks, LOCK
+    prefix=phase.split("_")[0]
+    report=ROOT/"certificates"/f"{prefix}.json"
+    summaries=[]
+    files={}
+    if prefix=="replica":
+        # Include the earlier independent seeds in the cross-collision check.
+        for d in DATA_SEEDS:
+            for e in tasks:
+                summaries.append(json.loads((base(e,d)/"generated.json").read_text()))
+    for job in recipes(prefix+"_generate"):
+        e,d=job["env"],job["ds"]
+        run=json.loads((ROOT/"jobs"/job["experiment_id"]/"status.json").read_text())
+        info=json.loads((base(e,d)/"generated.json").read_text())
+        if (run["status"]!="complete" or run["configuration"]!=job or run["metrics"]!=info
+                or info["ds"]!=d or info["dataset_env"]!=ENVS[e]
+                or any(run[k]!=v for k,v in source.items())):
+            raise ValueError("A generation job differs from the frozen recipe")
+        raw=dataset(e,d)
+        if phase.endswith("_prepare") and sha(raw)!=info["actual_sha256"]:
+            raise ValueError("A reserved dataset changed before preparation")
+        st=raw.stat()
+        files[raw.as_posix()]=[st.st_size,st.st_mtime_ns,ident(info)]
+        summaries.append(info)
+    counts=verify_independence(summaries)
+    receipt=dict(registration=LOCK,source=source,counts=counts,files=files)
+    if report.exists():
+        if json.loads(report.read_text())!=receipt:
+            raise ValueError("Input identity changed after the split audit")
+    elif phase.endswith("_prepare"):
+        atomic(report,receipt)
+    else:
+        raise ValueError("Complete the preparation gate first")
+    print("Reserved input identities checked",prefix,counts,flush=True)
+    return receipt

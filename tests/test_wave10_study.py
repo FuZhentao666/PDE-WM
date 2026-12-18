@@ -81,3 +81,46 @@ def test_cpu_solver_keeps_identical_per_controller_batch_shapes(env):
     assert torch.equal(torch.cat(original), advance(physics,state,action,force,None,32))
     with pytest.raises(ValueError):
         advance(physics,state,action,force,None,19)
+
+
+def test_design_comparison_excludes_noise_and_training_mismatch(monkeypatch):
+    requests,records=[],[]
+    arm="direct_extended_0.25_history"
+    for g in ("a","b"):
+        cfg=job("panel","test",env="jets",ds=42,n=2,seed=101,device="cuda",protocol=1,
+                horizon=20,schedule="multi_jump",sensors=g)
+        table=dict(raw_cost=[1.,2.],zero_cost=[2.,2.],gain=[50.,0.],state_cost=[1.,2.],action_cost=[0.,0.])
+        m=dict(n=2,horizon=20,input_id="paired",pair_id="paired-"+g,first_nonfinite=[-1,-1],
+               first_latent=[-1,-1],first_physical=[-1,-1],period=.05,pde_substeps=5,pde_dt=.01,
+               evaluation_seed=12,by_horizon={"20":table})
+        o=dict(env="jets",ds=42,seed=101,sensors=g,anchor_id="same",state_id="refit-"+g,
+               objective="direct",coverage="extended",stream_id="input")
+        top=dict(rows={arm:m},observer={arm:o},zero_id="zz",coordinate_id=g,input_id=m["input_id"])
+        records.append(dict(configuration=cfg,experiment_id=cfg["experiment_id"],status="complete",metrics=top))
+        requests.append(cfg)
+    monkeypatch.setattr(study,"read_records",lambda *_: records)
+    b=study.Book("",[],requests)
+    for cfg in requests:
+        b.add(cfg["sensors"],cfg,arm=arm)
+        b.align(cfg["sensors"],[20],[42],[101])
+    with pytest.raises(ValueError):
+        b.inputs["a/h20"].compare(b.inputs["b/h20"],8)
+    b.pair_design("a/h20","b/h20",2)
+    assert b.compute(1,B=20)["contrasts"]["a/h20 vs b/h20"]["gain_bonferroni"]==[0.,0.]
+    for key,v in (("noise_std",.5),("refine",2),("mask","blackout")):
+        requests[-1][key]=v
+        with pytest.raises(ValueError):
+            b.pair_design("a/h20","b/h20",2)
+        del requests[-1][key]
+    top["observer"][arm]["stream_id"]="changed"
+    with pytest.raises(ValueError):
+        b.pair_design("a/h20","b/h20",2)
+
+
+def test_numerical_event_is_retained_with_finite_costs(monkeypatch):
+    b=cohort(monkeypatch)
+    p=b.inputs["ph/h20"]
+    p.numerical[...] = True
+    r=p.summarize(50)
+    assert r["observed_failure_rate"]["estimate"]==r["numerical_failure_rate"]["estimate"]==1.
+    assert r["nonfinite_rate"]["estimate"]==0. and r["mean_gain_pct"]["estimate"]==75.

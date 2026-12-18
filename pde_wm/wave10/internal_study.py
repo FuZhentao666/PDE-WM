@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from .recipes import FIXED, job, schedules
+from . import replication
 
 STUDY = "wave10-internal-v1"
 PROTOCOL = 1
@@ -32,6 +33,8 @@ STAGES = ("generate","prepare","banks","train","teach","observer","fir","load","
           "harmonic_stream","harmonic_train","harmonic_fit","harmonic_test","harmonic_cpu",
           "task_design","task_stream","task_train","task_fir","task_test","task_cpu")
 PHASES = tuple("internal_"+s for s in STAGES)
+ALL_PHASES = (*PHASES,*replication.PHASES)
+RESERVED = (*DATA_SEEDS,*replication.REPLICA_DATA)
 
 
 def signature(path=DOC):
@@ -45,7 +48,7 @@ def sealed():
 def validate(task):
     tag = task.get("preregistration",{})
     stage = tag.get("phase") if isinstance(tag,dict) else None
-    if stage not in PHASES or not sealed():
+    if stage not in ALL_PHASES or not sealed():
         raise ValueError("Unregistered internal assay or preregistration digest mismatch")
     for spec in recipes(stage):
         if spec["experiment_id"]==task["experiment_id"] and spec==task:
@@ -56,7 +59,7 @@ def validate(task):
 def config_digest():
     # Independent of the local filesystem, data, Git and device assignments.
     h = hashlib.sha256()
-    for phase in PHASES:
+    for phase in ALL_PHASES:
         for cfg in recipes(phase):
             h.update(json.dumps(cfg,sort_keys=True,separators=(",",":")).encode()+b"\n")
     return h.hexdigest()
@@ -82,6 +85,9 @@ def law(obj,scale,coverage="extended",history="history"):
 
 
 def recipes(phase):
+    if phase in replication.PHASES:
+        yield from replication.recipes(phase)
+        return
     if phase not in PHASES:
         raise ValueError(phase)
     name = phase.removeprefix("internal_")

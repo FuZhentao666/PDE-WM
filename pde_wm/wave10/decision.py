@@ -512,7 +512,8 @@ def run(out, env, ds, seed, schedule, n=16, cohort="dev", offset=0, reference="z
     from .filters import projections
     if protocol != PROTOCOL or reference not in {"zero", "dmdc"} or cohort not in {"dev", "short", "val"}:
         raise ValueError("Invalid diagnostic protocol, reference or split")
-    if ds in (310017, 310019, 310031):
+    from .internal_study import RESERVED
+    if ds in RESERVED:
         raise ValueError("Reserved confirmation data are outside this diagnostic")
     if iterations < 1 or random_count < 1 or local_count < 0:
         raise ValueError("Need positive optimization budget, random pool and nonnegative local count")

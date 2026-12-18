@@ -18,6 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from pde_wm.wave10.recipes import ENV, TRAIN, recipe
+from pde_wm.wave10.internal_study import ALL_PHASES, RESERVED, sealed
 
 ROOT = Path(os.getenv("WAVE10_OUTPUT", "outputs/wave10"))
 JOBS = ROOT / "jobs"
@@ -60,7 +61,7 @@ def run_worker(task, out):
     torch.set_num_interop_threads(1)
     cfg = {k: v for k, v in task.items() if k not in ("kind", "hypothesis", "experiment_id")}
     kind = task["kind"]
-    if "preregistration" in cfg or cfg.get("ds") in (310017,310019,310031,310043,310049):
+    if "preregistration" in cfg or cfg.get("ds") in RESERVED or cfg.get("train_ds") in RESERVED:
         from pde_wm.wave10.internal_study import validate
         validate(task)
         del cfg["preregistration"]
@@ -209,6 +210,10 @@ def dispatch(tasks, args):
             if (folder / "status.json").is_file() and read(folder / "status.json")["status"] == "complete":
                 if read(folder / "config.json") != task:
                     raise ValueError(f"ID collision {eid}")
+                if "preregistration" in task:
+                    original = read(folder / "status.json")
+                    if original.get("configuration")!=task or any(original.get(k)!=v for k,v in rev.items()):
+                        raise ValueError(f"Independent trial previously used different code {eid}")
                 continue
             try:
                 (folder / "active").mkdir()
@@ -281,10 +286,12 @@ def main():
         os.nice(15 - os.nice(0))
     for phase in args.phase:
         all_tasks = list(recipe(phase, args.env, args.datasets, args.seeds))
-        if phase.startswith("internal_") and not args.plan:
-            from pde_wm.wave10.internal_study import sealed
+        if phase in ALL_PHASES and not args.plan:
             if not sealed():
                 raise ValueError("Unsealed independent study")
+            if not phase.endswith("_generate"):
+                from pde_wm.wave10.holdout import preflight
+                preflight(phase,source())
         tasks = list({t["experiment_id"]: t for t in all_tasks}.values())[args.shard[0]::args.shard[1]]
         if args.plan:
             print(json.dumps(tasks, indent=2))

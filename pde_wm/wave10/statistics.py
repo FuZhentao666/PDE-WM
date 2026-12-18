@@ -166,11 +166,14 @@ def _estimates(linear, shape, B, seed, tails=()):
     return result
 
 
-def _group(g, cost, zero, physical_failure, latent_failure, B, seed):
+def _group(g, cost, zero, physical_failure, latent_failure, B, seed, numerical_failure=None):
     p = _flags(physical_failure, g.shape, "physical_failure")
     l = _flags(latent_failure, g.shape, "latent_failure")
     bad = ~np.isfinite(g)
     observed = bad.copy()
+    numerical = _flags(numerical_failure,g.shape,"numerical_failure")
+    if numerical is not None:
+        observed |= numerical
     if p is not None:
         observed |= p
     if l is not None:
@@ -186,7 +189,9 @@ def _group(g, cost, zero, physical_failure, latent_failure, B, seed):
         "latent_failure_rate": l,
         "observed_failure_rate": observed,
     }
-    result = _estimates(linear, g.shape, B, seed, tails=[("", g)])
+    if numerical is not None:
+        linear["numerical_failure_rate"]=numerical
+    result = _estimates(linear,g.shape,B,seed,tails=[("",g)])
     result.update(n=int(g.size), n_nonfinite=int(bad.sum()), n_observed_failure=int(observed.sum()))
     if bad.any():
         valid = g[~bad]
@@ -199,7 +204,8 @@ def _group(g, cost, zero, physical_failure, latent_failure, B, seed):
 
 
 def group_summary(
-    cost, zero, *, physical_failure=None, latent_failure=None, B=DEFAULT_B, seed=DEFAULT_SEED
+    cost, zero, *, physical_failure=None, latent_failure=None, numerical_failure=None,
+    B=DEFAULT_B, seed=DEFAULT_SEED
 ):
     """Summarize a method. Rates are fractions. Gains and tails are percentages.
 
@@ -211,7 +217,7 @@ def group_summary(
     """
     cost = _panel(cost, "cost")
     zero = _zero(zero, cost.shape)
-    return _group(_gain(cost, zero), cost, zero, physical_failure, latent_failure, B, seed)
+    return _group(_gain(cost, zero), cost, zero, physical_failure, latent_failure, B, seed, numerical_failure)
 
 
 def group_gain_summary(

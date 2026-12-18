@@ -112,7 +112,8 @@ class Panel:
             return np.where(np.isfinite(self.J0) & (self.J0>0), (self.J0-self.J)/self.J0*100., np.nan)
 
     def summarize(self, B=20000):
-        info = group_summary(self.J, self.J0, physical_failure=self.physical, latent_failure=self.latent, B=B)
+        info = group_summary(self.J,self.J0,physical_failure=self.physical,latent_failure=self.latent,
+                             numerical_failure=self.numerical,B=B)
         info.update(dataset_seeds=self.ids, training_labels=self.seeds,
                     nonfinite_control_cost=int((~np.isfinite(self.J)).sum()),
                     invalid_zero_denominators=int(((~np.isfinite(self.J0)) | (self.J0 <= 0)).sum()),

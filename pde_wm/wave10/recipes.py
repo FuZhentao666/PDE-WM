@@ -22,7 +22,7 @@ def schedules(env):
 
 
 def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
-    if phase.startswith("internal_"):
+    if phase.startswith(("internal_","replica_")):
         from .internal_study import recipes
         yield from recipes(phase)
         return

@@ -21,13 +21,15 @@ INTERNAL = ("ks","jets","turb")
 DS = (42,202709)
 # Every tuple of jobs in a block must be present. No score-dependent censoring.
 BLOCKS = ("standard","observer","stress","transfer","physical","action","feedback","withdraw","grid","law","force",
-          "projection","loads")
+          "projection","loads","harmonic","continuation","harmonicpilot","kfpilot")
 PHASES = dict(standard=("development","short"), observer=("panel_dev","panel_short","fir_panel"),
               stress=("stress_base","panel_stress","panel_dev"), transfer=("transfer","panel_transfer","development","panel_dev"),
               physical=("physical",), action=("noact_panel","work_audit"),
               feedback=("feedback_screen",), withdraw=("switch",),
               grid=("grid_baseline","grid_test"),law=("panel_cpu","matched_law","development"),
-              force=("force_screen","force_oracle"),projection=("force_cross",),loads=("load_test",))
+              force=("force_screen","force_oracle"),projection=("force_cross",),loads=("load_test",),
+              harmonic=("harmonic_baseline","harmonic_test"),continuation=("continuation_test","fir_panel","panel_dev"),
+              harmonicpilot=("harmonic_pilot",),kfpilot=("continuation_pilot",))
 CPU_ZERO = ("zero","linear","zero_res","dmdc")
 
 
@@ -35,7 +37,7 @@ def tasks(block):
     for phase in PHASES[block]:
         if block=="force":
             yield phase, list(recipe(phase,["turb","jets"],DS,[101,102]))
-        elif block in ("projection","loads"):
+        elif block in ("projection","loads","harmonic","harmonicpilot"):
             yield phase,list(recipe(phase,["jets","turb"],DS))
         elif block == "feedback":
             yield phase, list(recipe(phase,["turb"],[42]))
@@ -45,6 +47,8 @@ def tasks(block):
             yield phase,list(recipe(phase,INTERNAL,DS))
         else:
             rows = list(recipe(phase, INTERNAL, DS))
+            if block=="continuation" and phase=="fir_panel":
+                rows=[c for c in rows if c["horizon"]==500]
             if block=="stress" and phase=="panel_dev":
                 rows = [c for c in rows if c["schedule"]=="drift"]
             if block in ("standard","observer"):
@@ -120,7 +124,7 @@ def add(book,block,phase,c,panels):
 
 def links(block,names):
     pairs = []
-    if block in ("standard","stress","grid"):
+    if block in ("standard","stress","grid","harmonic"):
         pairs += [("ph","linear"),("ph","free"),("ph","gru"),("ph","lowrank"),("ph","zero_res"),
                   ("ph","dmdc"),("free","linear"),("linear","dmdc"),("gru","linear")]
         pairs += [(m+"_fixed",m) for m in ("ph","linear","free","gru")]
@@ -152,7 +156,23 @@ def links(block,names):
             for obj in ("state","direct","fir"):
                 pairs.append((f"contrast_extended_{s}_forcing_span",f"{obj}_extended_{s}_forcing_span"))
             pairs.append((f"direct_forcing_{s}_forcing_span",f"direct_extended_{s}_forcing_span"))
-    if block=="loads":
+    if block in ("continuation","kfpilot"):
+        for cov,s in itertools.product(("extended","offline"),("0.25","0.5")):
+            k=f"kf_joint_{cov}_{s}"
+            for obj in ("kf_state","direct","fir","state","contrast"):
+                pairs.append((k,f"{obj}_{cov}_{s}"))
+            pairs.append((k,"zero"))
+            if cov=="extended":
+                for m in ("kf_state","kf_joint"):
+                    pairs.append((f"{m}_extended_{s}",f"{m}_offline_{s}"))
+    if block in ("harmonic","harmonicpilot"):
+        for m in ("state","contrast","direct","fir"):
+            n = m+"_extended_0.25"
+            pairs += [(n+"_forcing_span",n),(n,"zero"),(n+"_forcing_span","zero")]
+        for x in ("","_forcing_span"):
+            for a in ("direct","state","fir"):
+                pairs.append(("contrast_extended_0.25"+x,a+"_extended_0.25"+x))
+    if block in ("loads","harmonic","harmonicpilot"):
         for s in ("0.25","0.5","1.0"):
             a,b,c = f"load_filter_forcing_{s}_forcing_span",f"direct_forcing_{s}_forcing_span",f"contrast_extended_{s}_forcing_span"
             pairs += [(a,b),(b,c),(a,c),(a,"zero"),(b,"zero")]
@@ -196,10 +216,10 @@ def register(results, blocks=BLOCKS):
             horizons = [20,500] if block in ("grid","physical","feedback") else [500]
         for arm in sorted(names):
             key = suite+"/"+arm
-            fixed = arm in CPU_ZERO or arm.startswith(("fir_","linear_","load_filter_")) or block=="physical"
+            fixed = arm in CPU_ZERO or arm.startswith(("fir_","linear_","load_filter_","kf_")) or block=="physical"
             if block=="force" and layout=="oracle":
                 fixed = True
-            labels = [42] if fixed else [101] if block=="feedback" else [101,102] if block=="force" else TRAIN
+            labels = [42] if fixed else [101] if block in ("feedback","harmonicpilot") else [101,102] if block=="force" else TRAIN
             book.align(key,horizons,ds,labels)
         for h in horizons:
             if block == "transfer" and layout=="frozen":
@@ -209,6 +229,22 @@ def register(results, blocks=BLOCKS):
             elif block!="transfer":
                 for a,b in links(block,names):
                     book.pair(f"{suite}/{a}/h{h}",f"{suite}/{b}/h{h}")
+    for suite,names in sorted(panels.items()):
+        block,env,sch,device,layout=suite.split("/")
+        if device!="bw":
+            continue
+        if block=="grid" and layout=="task_grid":
+            alternatives=("state_grid","random_grid")
+        elif block in ("harmonic","harmonicpilot") and layout in ("cosine_grid","sufficient_grid"):
+            alternatives=("sine_grid",) if layout=="cosine_grid" else ("sine_grid","cosine_grid")
+        elif block=="loads" and layout=="task_grid":
+            alternatives=("default",)
+        else:
+            continue
+        for other in alternatives:
+            ref=suite.rsplit("/",1)[0]+"/"+other
+            for name in sorted((names & panels[ref])-{"zero"}):
+                book.pair_design(f"{suite}/{name}/h500",f"{ref}/{name}/h500")
     return book
 
 

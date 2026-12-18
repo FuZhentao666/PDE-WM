@@ -39,3 +39,17 @@ def test_consistent_but_nonstandard_input_stays_explicit():
     assert unpack(pack(record))==record
     with pytest.raises(ValueError):
         pack(dict(metrics=dict(by_horizon={"1":dict(a,n=4)})))
+
+
+def test_export_handles_passive_protocol_metadata(tmp_path):
+    import gzip
+    from scripts.export_wave10 import compress,partition
+    from pde_wm.wave10 import replication as rep
+    meta=dict(env="turb",anchor="anchor")
+    data=dict(configuration=dict(kind="eval",ds=rep.BLOCKS[0][0],env="turb",preregistration={}),
+              metrics=dict(by_horizon={"500":group()}))
+    assert partition(data)=="replica_turb_0"
+    out=tmp_path/"protocol.jsonl.gz"
+    assert compress(out,[meta,data])["records"]==2
+    with gzip.open(out) as f:
+        assert [unpack(json.loads(line)) for line in f]==[meta,data]

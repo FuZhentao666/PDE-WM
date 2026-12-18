@@ -17,6 +17,9 @@ from pathlib import Path
 
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from pde_wm.wave10.internal_study import RESERVED
+from pde_wm.wave10.replication import REPLICA_DATA
+PROTECTED_IDS = frozenset(map(str,RESERVED))
 ROOT = Path(os.getenv("WAVE10_OUTPUT", "outputs/wave10"))
 BASE = "27ae684fb0f7dcd098eb767501f75c7b51cc9fff"
 
@@ -146,7 +149,8 @@ def compress(path, rows):
     n = 0
     with path.open("wb") as f, gzip.GzipFile(filename="", fileobj=f, mode="wb", mtime=0, compresslevel=6) as z:
         for row in rows:
-            if row["configuration"]["kind"] in ("panel","eval") and "preregistration" in row["configuration"]:
+            c = row.get("configuration",{})
+            if c.get("kind") in ("panel","eval") and "preregistration" in c:
                 from pde_wm.wave10.public_arrays import pack
                 row=pack(row)
             b = jsonline(row)
@@ -159,7 +163,10 @@ def compress(path, rows):
 def partition(row):
     c = row["configuration"]
     env = c.get("env", "unknown")
-    if c.get("ds") in (310017, 310019, 310031, 310043, 310049):
+    if c.get("ds") in REPLICA_DATA:
+        block = REPLICA_DATA.index(c["ds"])//4
+        return f"replica_{env}_{block}"
+    if c.get("ds") in RESERVED:
         phase = c["preregistration"]["phase"].removeprefix("internal_")
         label = phase if c["kind"] in ("eval","panel") else "inputs"
         return f"confirm_{env}_{c['ds']}_{label}"
@@ -180,7 +187,7 @@ def main():
         raise ValueError("A development-only ledger cannot be final")
     def admissible(d):
         return not args.development or (not d.parent.name.startswith("external_confirm_")
-                 and not set(d.parent.name.split("_")).intersection({"310017","310019","310031","310043","310049"}))
+                 and not set(d.parent.name.split("_")).intersection(PROTECTED_IDS))
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
     directory = out/"wave10_archive"/"records"
