@@ -203,6 +203,13 @@ def run(kind, out, *, env, ds, schedule, method, seed, cohort="dev", refine=1, i
         if method == "dmdc" or policy == "fallback":
             dmdc = load(base(env, fit_ds) / "anchor.pt")["dmdc"]
             extra["classical_id"] = ident(hashes(dmdc))
+    if sensors != "default" or noise_std is not None:
+        if legacy or mode in ("gate_state", "gate_task"):
+            raise ValueError("Use matched models and an explicitly adapted filter with modified sensors")
+        from .sensing import configure
+        extra["measurement_model"] = configure(bank, fit_ds, model, dmdc, sensors, noise_std)
+        if model is not None:
+            extra.update(filter_id=ident(hashes(model.belief_filter.state_dict())))
     calibrated = observer = None
     if mode in ("gate_task", "gate_state"):
         from .calibration import fit

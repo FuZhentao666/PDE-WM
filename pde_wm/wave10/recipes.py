@@ -180,6 +180,21 @@ def evaluation(phase, env, ds, seeds):
                 yield control(m, policy=policy)
             for x in (.25, .5, .75):
                 yield control(m, scale=x)
+    elif phase in ("stress_pilot", "stress_base"):
+        configs = [dict(mask="drop50"), dict(mask="blackout"), dict(noise_std=.5),
+                   dict(sensors="shifted"), dict(mode="no_history")]
+        for opt in configs:
+            for m in ("linear", "dmdc", "ph", "free", "gru"):
+                if m == "dmdc" and opt.get("mode") == "no_history":
+                    continue
+                for t in ([42] if m in FIXED else seeds[:1] if phase == "stress_pilot" else seeds):
+                    yield control(m, t, n=16 if phase == "stress_pilot" else 64, horizon=500, **opt)
+        if env in ("turb", "jets"):
+            for x in (.5, 1., 1.5, 2.):
+                for m in ("linear", "dmdc", "ph", "free", "gru"):
+                    for t in ([42] if m in FIXED else seeds[:1] if phase == "stress_pilot" else seeds):
+                        yield control(m, t, "drift", n=16 if phase == "stress_pilot" else 64,
+                                      horizon=500, intensity=x)
     elif phase == "mechanism":
         # Deliberately use the first schedule on both datasets for each of the four controllers.
         for m in ("linear", "free", "ph", "gru"):
