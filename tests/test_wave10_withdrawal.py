@@ -1,7 +1,9 @@
-"""Unit tests only. No fabricated withdrawal data are persisted or included in the study."""
+"""Check the withdrawal accounting, failure treatment and published summaries."""
 from __future__ import annotations
 
 from copy import deepcopy
+import csv
+import json
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -16,14 +18,14 @@ def telemetry(seed=42, stop=500, rate=.5, pair_id="paired"):
     zero, fee = 4., .01
     m = dict(n=n, offset=0, horizon=w.H, pair_id=pair_id, input_id="input-"+pair_id,
              evaluation_seed=740000+seed, period=.1, pde_dt=.01, pde_substeps=10,
-             first_physical=[-1]*n, first_nonfinite=[-1]*n, first_latent=None, by_horizon={})
+             first_physical=[-1]*n, first_nonfinite=[-1]*n, first_module=[0]*n,first_latent=None, by_horizon={})
     for h in w.CHECKS:
         j0 = h*zero
         controlled = min(h,stop)
         j,action = j0-controlled*rate, controlled*fee
         m["by_horizon"][str(h)] = dict(n=n, zero_cost=[j0]*n, raw_cost=[j]*n,
                                        gain=[100*(j0-j)/j0]*n, state_cost=[j-action]*n,
-                                       action_cost=[action]*n, physical_failures=0)
+                                       action_cost=[action]*n, physical_failures=0,n_nonfinite=0)
     return m
 
 
@@ -233,3 +235,111 @@ class StudyChecks(TestCase):
         with patch("pde_wm.wave10.study.read_records",return_value=records):
             with self.assertRaisesRegex(ValueError,"Wrong checkpoint"):
                 w.register(".")
+
+    def test_missing_tail_has_no_unconditional_estimate(self):
+        records = registered()
+        replay = next(x for x in records if x["configuration"]["kind"]=="switch"
+                      and x["configuration"]["env"]=="turb"
+                      and x["configuration"]["target"]==w.ARMS["Contrast"])
+        m = replay["metrics"]["rows"]["100"]
+        m["first_physical"][23]=375
+        m["first_nonfinite"][23]=376
+        m["first_module"][23]=7
+        h = m["by_horizon"]["500"]
+        h.update(physical_failures=1,n_nonfinite=1)
+        for k in ("gain","raw_cost","state_cost"):
+            h[k][23]=None
+        with patch("pde_wm.wave10.study.read_records",return_value=records):
+            s,rows=w.build(".",B=111)
+        full=s["tasks"]["turb"]
+        c=full["Contrast"]
+        for k in ("50-100","100-250"):
+            self.assertIsNone(c[k]["net_pp"]["estimate"])
+            self.assertIsNone(c[k]["continuation_pp"]["estimate"])
+            self.assertIsNone(full["Contrast-State"][k]["net_pp"]["estimate"])
+            self.assertEqual(c[k]["unidentified"]["estimate"],1./384)
+            self.assertIsNotNone(c[k]["local_pp"]["estimate"])
+            self.assertIsNotNone(full["State"][k]["net_pp"]["estimate"])
+        self.assertEqual(c["50-100"]["numerical_rate"]["estimate"],1./384)
+        self.assertEqual(c["100-250"]["numerical_rate"]["estimate"],0.)
+        self.assertIsNone(c["stop100"]["prefix_gain_pct"]["estimate"])
+        self.assertEqual(c["stop100"]["prefix_gain_short_pct"]["estimate"],3.125)
+        self.assertEqual(c["bridge50-250"]["net_pp"]["estimate"],1.25)
+        self.assertEqual(c["all"]["gain_pct"]["estimate"],3.125)
+        paired=s["sensitivity"]["turb"]
+        self.assertEqual(paired["Offline"]["all"]["gain_pct"]["n"],383)
+        self.assertAlmostEqual(paired["Contrast"]["50-100"]["net_pp"]["estimate"],.3125)
+        np.testing.assert_allclose(paired["Contrast-State"]["100-250"]["net_pp"]["ci95"],[-.9375]*2)
+        bound=s["events"][0]["fixed_prefix_bound"]
+        self.assertEqual(bound["last_checkpoint"],200)
+        self.assertAlmostEqual(bound["max_mean_gain_pct"],.625+60./384)
+        self.assertAlmostEqual(bound["max_preceding_net_pp"],.3125+60./384)
+        self.assertAlmostEqual(bound["min_following_net_pp"],.9375-60./384)
+        self.assertIn("383",w.report(s,rows))
+        self.assertEqual(sum(x["net_pp"] is None for x in rows),2)
+
+    def test_unreported_missing_value_blocks_analysis(self):
+        records=registered()
+        row=records[-1]["metrics"]["rows"]["250"]["by_horizon"]["500"]
+        row["raw_cost"][2]=None
+        with patch("pde_wm.wave10.study.read_records",return_value=records):
+            with self.assertRaisesRegex(ValueError,"failure flags"):
+                w.register(".")
+
+
+class ArchiveChecks(TestCase):
+    root=w.ROOT/"results"/"wave10_archive"/"withdrawal"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data=json.loads((cls.root/"summary.json").read_text(encoding="utf-8"))
+
+    def test_original_work_endpoints_and_sources(self):
+        work=json.loads((self.root.parent/"work"/"summary.json").read_text(encoding="utf-8"))
+        w.check_work(self.data,work)
+        self.assertEqual(self.data["design"]["B"],20000)
+        self.assertEqual(len(self.data["sources"]),54)
+        self.assertEqual(len({x["source"] for x in self.data["sources"]}),18)
+        self.assertEqual(sum(x["validated_prefix_steps"] for x in self.data["sources"]),54*64*sum(w.CUTS))
+        self.assertEqual(len(self.data["events"]),1)
+        event=self.data["events"][0]
+        self.assertEqual((event["dataset"],event["training"],event["index"],event["first_nonfinite"]),
+                         (42,103,23,376))
+        self.assertTrue(event["fixed_prefix_bound"]["max_preceding_net_pp"] < 0)
+
+    def test_output_tables_keep_missing_estimates_blank(self):
+        for pop,name in (("tasks","intervals.csv"),("sensitivity","finite_pairs.csv")):
+            expected={(env,label,period,k):v for env,task in self.data[pop].items()
+                      for label,p in task.items() for period,stats in p.items() for k,v in stats.items()}
+            with (self.root/name).open(encoding="utf-8",newline="") as file:
+                for row in csv.DictReader(file):
+                    score=expected.pop(tuple(row[k] for k in ("env","label","period","metric")))
+                    self.assertEqual(int(row["n"]),384 if pop=="tasks" else 383)
+                    for k,x in zip(("estimate","lo95","hi95"),[score["estimate"],*score["ci95"]]):
+                        if x is None:
+                            self.assertEqual(row[k],"")
+                            self.assertEqual(row["identified"],"False")
+                        else:
+                            self.assertEqual(float(row[k]),x)
+                            self.assertEqual(row["identified"],"True")
+            self.assertFalse(expected)
+        with (self.root/"per_seed.csv").open(encoding="utf-8",newline="") as file:
+            rows=list(csv.DictReader(file))
+        self.assertEqual(len(rows),270)
+        self.assertEqual([(x["start"],x["stop"]) for x in rows if not x["net_pp"]],[("50","100"),("100","250")])
+
+    def test_finite_and_full_telescoping(self):
+        for pop in ("tasks","sensitivity"):
+            for env,task in self.data[pop].items():
+                for arm,p in task.items():
+                    full=p["all"]["gain_pct"]["estimate"]
+                    coarse=("0-10","10-50","bridge50-250","250-500")
+                    self.assertAlmostEqual(sum(p[k]["net_pp"]["estimate"] for k in coarse),full)
+                    five=[q["net_pp"]["estimate"] for q in w.blocks(task,arm)]
+                    undefined=pop=="tasks" and env=="turb" and arm.startswith("Contrast")
+                    self.assertEqual(five.count(None),2 if undefined else 0)
+                    if not undefined:
+                        self.assertAlmostEqual(sum(five),full)
+                    for term in ("net","local","continuation"):
+                        self.assertAlmostEqual(sum(p[k][term]["estimate"] for k in coarse),
+                                               p["all"][term]["estimate"],places=8)

@@ -42,10 +42,13 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def vector(x, label):
+def vector(x, label, missing=None):
     v = np.asarray(x, dtype=float)
     require(v.shape == (N,), f"Wrong number of paired trajectories for {label}")
-    require(np.isfinite(v).all(), f"{label} has an undefined value. The unconditional contrast is unavailable.")
+    if missing is None:
+        require(np.isfinite(v).all(), f"{label} has an unexpected undefined value")
+    else:
+        require(np.array_equal(~np.isfinite(v),missing), f"{label} disagrees with the numerical failure flags")
     return v
 
 
@@ -75,21 +78,27 @@ def check_replay(cfg, metrics, source):
         require(m["input_id"] == metrics["input_id"] and m["evaluation_seed"] == metrics["evaluation_seed"],
                 "Wrong input ID or evaluation seed")
         final_effort = vector(m["by_horizon"][str(H)]["action_cost"], "total effort")
+        timing = vector(m["first_nonfinite"],"numerical event time")
         if c == 0:
             require(not final_effort.any(), "Withdrawal before the first action incurred effort")
         for h in CHECKS:
             e, z, ref = (p["by_horizon"][str(h)] for p in (m, zero, full))
-            j, j0 = vector(e["raw_cost"], "cost"), vector(e["zero_cost"], "zero cost")
+            missing = (timing>0)&(timing<=h)
+            require(int(missing.sum()) == e["n_nonfinite"], "Wrong numerical failure count")
+            require(not missing.any() or 0 < c < h, "Missing replayed prefix or endpoint")
+            j, j0 = vector(e["raw_cost"], "cost",missing), vector(e["zero_cost"], "zero cost")
             require(e["n"] == N and (j0 > 0).all() and np.array_equal(j0,z["raw_cost"])
                     and np.array_equal(j0,ref["zero_cost"]), "Zero cost or denominator changed")
-            require(np.allclose(100.*(j0-j)/j0, vector(e["gain"],"gain"), rtol=1.e-5, atol=1.e-5),
+            require(np.allclose(100.*(j0-j)/j0, vector(e["gain"],"gain",missing), rtol=1.e-5, atol=1.e-5,
+                                equal_nan=True),
                     "Inconsistent gain against the stored denominator")
             if not c or h <= c:
                 expected = ref if c else z
                 require(all(np.array_equal(e[k],expected[k]) for k in ("raw_cost","action_cost","state_cost")),
                         f"Replay differs from its source at cut {c}, step {h}")
-            state, effort = vector(e["state_cost"],"field"), vector(e["action_cost"],"effort")
-            require(np.allclose(j,state+effort,rtol=1.e-5,atol=1.e-6), "Inconsistent accumulated cost")
+            state, effort = vector(e["state_cost"],"field",missing), vector(e["action_cost"],"effort")
+            require(np.allclose(j,state+effort,rtol=1.e-5,atol=1.e-6,equal_nan=True),
+                    "Inconsistent accumulated cost")
             if h >= c:
                 require(np.allclose(e["action_cost"], final_effort, rtol=1.e-5, atol=1.e-8),
                         "Recorded effort kept changing after withdrawal")
@@ -120,7 +129,7 @@ def register(results):
         for label, target in ARMS.items():
             book.add((spec["env"],label,"source"), spec, arm=target)
     tags = {v:k for k,v in ARMS.items()}
-    segments, provenance = {}, []
+    segments, provenance, events = {}, [], []
     for spec in switches:
         env, ds, seed = spec["env"],spec["ds"],spec["seed"]
         label = tags[spec["target"]]
@@ -142,6 +151,16 @@ def register(results):
         segments[segment_id] = immediate
         for c in CUTS:
             book.add((env,label,c),spec,arm=str(c))
+            row = m["rows"][str(c)]
+            for i,(phys,num) in enumerate(zip(row["first_physical"],row["first_nonfinite"])):
+                if phys>0 or num>0:
+                    events.append(dict(env=env,arm=label,dataset=ds,training=seed,cut=c,index=i,
+                                       schedule=spec["schedule"],experiment_id=spec["experiment_id"],
+                                       first_physical=phys,first_nonfinite=num,first_module=row["first_module"][i],
+                                       pde_dt=row["pde_dt"],pde_substeps=row["pde_substeps"],
+                                       costs={str(h):row["by_horizon"][str(h)]["raw_cost"][i] for h in CHECKS},
+                                       endpoints={str(t):m["rows"][str(t)]["by_horizon"][str(H)]["raw_cost"][i]
+                                                  for t in CUTS}))
         for k in ("input_id","zero_id","evaluation_seed"):
             book.checked((k,env,ds),m[k])
         book.checked(("pair_id",env,ds),m["rows"]["0"]["pair_id"])
@@ -161,15 +180,17 @@ def register(results):
         book.align(group,[H,*MATCH],DATA,SEEDS)
         for h in [H,*MATCH]:
             p = book.inputs[f"{group}/h{h}"]
-            require(np.isfinite(p.J).all() and (p.J0>0).all(), "Unconditional estimate undefined")
+            require(np.array_equal(~np.isfinite(p.J),p.numerical) and (p.J0>0).all(), "Unexpected missing cost")
             panels[group+(h,)] = p
-    return panels,segments,provenance
+    return panels,segments,provenance,events
 
 
-def decompose(j, immediate, zero):
+def decompose(j, immediate, zero, failures=None):
     """Rows indexed by cut for J, or by (a,b] for immediate. Last three axes are D,S,N."""
     require(j.shape[0] == len(CUTS) and immediate.shape == j[1:].shape, "Wrong interval shape")
-    require(np.isfinite(j).all() and np.isfinite(immediate).all(), "Nonfinite interval")
+    missing = np.zeros_like(j,dtype=bool) if failures is None else failures
+    require(np.array_equal(~np.isfinite(j),missing) and np.isfinite(immediate).all()
+            and not missing[[0,-1]].any(), "Nonfinite interval")
     require(np.array_equal(j[0],np.broadcast_to(zero,j[0].shape)) and (zero>0).all(),
             "Zero path does not match the no-control arm")
     lengths = np.diff(CUTS).reshape((-1,)+(1,)*(j.ndim-1))
@@ -182,11 +203,15 @@ def decompose(j, immediate, zero):
         result[name+"_per_action"] = x/lengths
         result[name+"_per_horizon_step"] = x/H
         result[name+"_pp"] = 100*x/zero
+    def indicator(x):
+        return np.where(np.isfinite(net), x.astype(float), np.nan)
     result.update(prefix_cost=j[1:], prefix_gain_pct=100*prefix/zero, prefix=prefix,
-                  marginal_win=(net>0).astype(float), reversal=((immediate>0)&(net<0)).astype(float),
-                  marginal_loss=(net<0).astype(float))
-    require(np.allclose(net.cumsum(0),prefix,atol=1.e-10,rtol=1.e-11), "Broken telescoping")
-    require(np.allclose((immediate+after).sum(0),j[0]-j[-1],atol=1.e-10,rtol=1.e-11),
+                  marginal_win=indicator(net>0), reversal=indicator((immediate>0)&(net<0)),
+                  marginal_loss=indicator(net<0), unidentified=(~np.isfinite(net)).astype(float))
+    complete = ~missing.any(0)
+    require(np.allclose(net.cumsum(0)[:,complete],prefix[:,complete],atol=1.e-10,rtol=1.e-11),
+            "Broken telescoping")
+    require(np.allclose((immediate+after).sum(0)[complete],(j[0]-j[-1])[complete],atol=1.e-10,rtol=1.e-11),
             "Continuation accounting failed")
     return result
 
@@ -202,14 +227,15 @@ def assemble(panels,segments,env,label):
     require(np.array_equal(j[-1],src.J), "500-step path changed")
     immediate = np.stack([[segments[env,label,d,s] for s in SEEDS] for d in DATA]).transpose(2,0,1,3)
     z = src.J0
-    data = decompose(j,immediate,z)
+    failures = np.stack([get(c).numerical for c in CUTS])
+    data = decompose(j,immediate,z,failures)
     effort = np.stack([get(c).action for c in CUTS])
     require((np.diff(effort,axis=0)>=-1.e-8).all(), "Negative additional effort")
     data["added_effort"] = np.diff(effort,axis=0)
     data["field_saving"] = -np.diff(np.stack([get(c).field for c in CUTS]),axis=0)
     split = data["field_saving"]-data["added_effort"]
     data["abs_split_error"] = np.abs(data["net"]-split)
-    data["split_sign_change"] = ((split<0) != (data["net"]<0)).astype(float)
+    data["split_sign_change"] = np.where(np.isfinite(split), ((split<0) != (data["net"]<0)).astype(float), np.nan)
     data["physical_rate"] = np.stack([get(c).physical for c in CUTS[1:]]).astype(float)
     data["numerical_rate"] = np.stack([get(c).numerical for c in CUTS[1:]]).astype(float)
     result = {f"{a}-{b}":{k:x[i] for k,x in data.items()} for i,(a,b) in enumerate(BLOCKS)}
@@ -221,22 +247,52 @@ def assemble(panels,segments,env,label):
         result[f"stop{h}"] = dict(prefix_gain_short_pct=prefix.gain, prefix_gain_pct=100.*(before+after)/z,
                                    before_stop=before, after_stop=after, before_pp=100.*before/z,
                                    after_pp=100.*after/z)
-    result["all"] = dict(net=j[0]-j[-1], local=immediate.sum(0), continuation=data["continuation"].sum(0),
+    # Post-hoc bridge over the unavailable 100-stop. It uses only the two
+    # observed endpoints and the intact same-state trajectory, on ALL cases.
+    left,right = CUTS.index(50),CUTS.index(250)
+    combined = j[left]-j[right]
+    direct = immediate[left:right].sum(0)
+    rest = combined-direct
+    result["bridge50-250"] = dict(net=combined, local=direct, continuation=rest,
+                                  net_pp=100*combined/z, local_pp=100*direct/z, continuation_pp=100*rest/z)
+    coarse = np.stack((data["net"][0],data["net"][1],combined,data["net"][-1]))
+    require(np.allclose(coarse.sum(0),j[0]-j[-1],atol=1.e-10,rtol=1.e-11),
+            "Merged intervals must telescope on all trajectories")
+    continuation = (j[0]-j[-1])-immediate.sum(0)
+    result["all"] = dict(net=j[0]-j[-1], local=immediate.sum(0), continuation=continuation,
                          net_per_horizon_step=(j[0]-j[-1])/H, local_per_horizon_step=immediate.sum(0)/H,
-                         continuation_per_horizon_step=data["continuation"].sum(0)/H, gain_pct=src.gain,
+                         continuation_per_horizon_step=continuation/H, gain_pct=src.gain,
                          zero_cost=np.broadcast_to(z,src.J.shape), baseline_physical=get(0).physical.astype(float))
     return result
 
 
-def infer(arms, B=DEFAULT_B, seed=DEFAULT_SEED):
+def infer(arms, B=DEFAULT_B, seed=DEFAULT_SEED, *, incomplete=False, paired_mask=None):
     """Every column uses the same crossed dataset, training and within-bank draws."""
     require(B > 0, "Positive number of draws required")
     cols = {(arm,period,k):v for arm,p in arms.items() for period,stats in p.items()
             for k,v in stats.items()}
     matrix = np.stack(list(cols.values()),axis=-1).astype(float)
-    require(np.isfinite(matrix).all(), "Unconditional inference requires a complete panel")
-    draws = _replicates(matrix, (), B, seed)
-    values = dict(zip(cols, np.vstack([matrix.mean((0,1,2)), draws]).T))
+    if paired_mask is None:
+        ok = np.isfinite(matrix).all((0,1,2))
+        require(incomplete or ok.all(), "Unconditional inference requires a complete panel")
+        # Exclude whole *columns*, never offending rows. Undefined quantities
+        # remain unavailable for all draws, even if a draw misses the failure.
+        kept = matrix[...,ok]
+        scores = np.full((B+1,len(cols)),np.nan)
+        scores[0,ok] = kept.mean((0,1,2))
+        scores[1:,ok] = _replicates(kept, (), B, seed)
+        n = int(np.prod(matrix.shape[:3]))
+    else:
+        require(paired_mask.shape == matrix.shape[:3] and paired_mask.dtype == bool
+                and paired_mask.any() and np.isfinite(matrix[paired_mask]).all(), "Invalid common mask")
+        # Sensitivity only. Estimand is the ratio sum(w*x)/sum(w), with w a
+        # common complete-case indicator resampled together with each row.
+        kept = np.concatenate((np.where(paired_mask[...,None],matrix,0.),paired_mask[...,None]),axis=-1)
+        full = np.vstack([kept.mean((0,1,2)), _replicates(kept, (), B, seed)])
+        require(np.all(full[:,-1]>0), "A draw has no jointly observed rows")
+        scores = full[:,:-1]/full[:,[-1]]
+        n = int(paired_mask.sum())
+    values = dict(zip(cols,scores.T))
     # Subtract only matched draws. Each pair shares all three resampling levels.
     for ref in ("State","Offline"):
         for period,stats in arms["Contrast"].items():
@@ -244,8 +300,10 @@ def infer(arms, B=DEFAULT_B, seed=DEFAULT_SEED):
                 values["Contrast-"+ref,period,k] = values["Contrast",period,k] - values[ref,period,k]
     result = {}
     for (label,period,k),x in values.items():
-        score = dict(estimate=float(x[0]), ci95=np.quantile(x[1:], [.025,.975]).tolist())
-        if k == "net_pp":
+        score = dict(estimate=None, ci95=[None,None],n=n)
+        if np.isfinite(x).all():
+            score.update(estimate=float(x[0]), ci95=np.quantile(x[1:], [.025,.975]).tolist())
+        if k == "net_pp" and score["estimate"] is not None:
             tail = .025/len(BLOCKS)
             score["bonferroni5"] = np.quantile(x[1:],[tail,1-tail]).tolist()
         result.setdefault(label,{}).setdefault(period,{})[k] = score
@@ -261,12 +319,44 @@ def by_seed(arms, env):
                 for a,b in BLOCKS:
                     stats = p[f"{a}-{b}"]
                     rows.append(dict(env=env, arm=label, dataset=d, training=s, start=a, stop=b,
-                                     n=N, **{k:float(x[i,j].mean()) for k,x in stats.items()}))
+                                     n=N, **{k:float(x[i,j].mean()) if np.isfinite(x[i,j]).all() else None
+                                             for k,x in stats.items()}))
     return rows
 
 
+def completion_bound(event, panels):
+    """One-sided finite-sample bounds under a fixed-prefix assumption.
+
+    This does not restore the missing outcome. It applies to arithmetic
+    completions keeping the last recorded finite cost and nonnegative fees.
+    Reintegrating the PDE can change the prefix and is outside the bound.
+    """
+    c = event["cut"]
+    idx = CUTS.index(c)
+    def costs(stop):
+        return panels[event["env"],event["arm"],stop,H].J
+    z, observed = costs(0), costs(c)
+    i = DATA.index(event["dataset"]),SEEDS.index(event["training"]),event["index"]
+    require(np.isnan(observed[i]), "Completion bounds require an actual missing endpoint")
+    if np.count_nonzero(~np.isfinite(observed)) != 1:
+        return None
+    h = max(t for t in CHECKS if t<event["first_nonfinite"] and event["costs"][str(t)] is not None)
+    partial = event["costs"][str(h)]
+    ok = np.isfinite(observed)
+    upper = 100.*(1.-partial/z[i])
+    bound = (np.sum(100.*(z[ok]-observed[ok])/z[ok])+upper)/observed.size
+    out = dict(last_checkpoint=h,partial_cost=partial,max_single_gain_pct=float(upper),
+               max_mean_gain_pct=float(bound))
+    for position,key in ((idx-1,"max_preceding_net_pp"),(idx+1,"min_following_net_pp")):
+        other = costs(CUTS[position])
+        if np.isfinite(other).all():
+            gain = np.mean(100.*(z-other)/z)
+            out[key] = float(bound-gain if position<idx else gain-bound)
+    return out
+
+
 def build(results, B=DEFAULT_B, seed=DEFAULT_SEED):
-    panels,segments,sources = register(results)
+    panels,segments,sources,events = register(results)
     schedules = {s["env"]:s["schedule"] for s in sources}
     require(schedules == {"ks":"stationary","jets":"multi_jump","turb":"multi_jump"},
             "Unexpected development condition")
@@ -279,16 +369,28 @@ def build(results, B=DEFAULT_B, seed=DEFAULT_SEED):
                                           pp="100 times contribution / each trajectory's J(0)",
                                           per_action="divide by (b-a)", per_horizon_step="divide by 500"),
                                uncertainty="crossed resampling, pointwise percentile intervals",
-                               family="bonferroni5 is restricted to net_pp across five blocks per env and label"),
-                   sources=sources, tasks={})
+                               family="bonferroni5 is restricted to net_pp across five blocks per env and label",
+                               missing="A failed endpoint leaves every dependent full-sample estimate undefined",
+                               sensitivity="Ratio estimator restricted to pairs finite for all arms and cuts"),
+                   sources=sources, tasks={}, events=events, sensitivity={}, checks={})
     rows = []
+    for event in events:
+        if event["first_nonfinite"]>0:
+            event["fixed_prefix_bound"] = completion_bound(event,panels)
     for env in ENVS:
         arms = {label:assemble(panels,segments,env,label) for label in ARMS}
         for label in ARMS:
             p,q = panels[env,label,0,H], panels[env,"Contrast",0,H]
             require(p.pairs == q.pairs and np.array_equal(p.J,q.J), "Arms have different evaluation paths")
             require(np.array_equal(p.physical,q.physical), "Arm-specific baseline flag")
-        summary["tasks"][env] = infer(arms,B,seed)
+        complete = np.logical_and.reduce([np.isfinite(panels[env,label,c,H].J) for label in ARMS for c in CUTS])
+        summary["tasks"][env] = infer(arms,B,seed,incomplete=not complete.all())
+        if not complete.all():
+            summary["sensitivity"][env] = infer(arms,B,seed,paired_mask=complete)
+        signs = np.stack([arms[k][f"{a}-{b}"]["split_sign_change"] for k in ARMS for a,b in BLOCKS])
+        summary["checks"][env] = dict(complete=int(complete.sum()), pairs=complete.size,
+                                      finite_segments=int(np.isfinite(signs).sum()),
+                                      split_sign_change=int((signs==1).sum()))
         rows.extend(by_seed(arms,env))
     return summary,rows
 
@@ -319,24 +421,30 @@ def check_work(summary, work):
 def write_tables(out, summary, rows):
     out.mkdir(parents=True,exist_ok=True)
     (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n",encoding="utf-8")
-    scores = []
-    for env,task in summary["tasks"].items():
-        for label,periods in task.items():
-            for period,metrics in periods.items():
-                for k,v in metrics.items():
-                    lo,hi = v.get("bonferroni5",(None,None))
-                    scores.append(dict(env=env,label=label,period=period,metric=k,estimate=v["estimate"],
-                                       lo95=v["ci95"][0],hi95=v["ci95"][1],lo5=lo,hi5=hi))
-    write_csv(out/"intervals.csv",scores)
+    for pop,filename in (("tasks","intervals.csv"),("sensitivity","finite_pairs.csv")):
+        scores = []
+        for env,task in summary[pop].items():
+            for label,periods in task.items():
+                for period,metrics in periods.items():
+                    for k,v in metrics.items():
+                        lo,hi = v.get("bonferroni5",(None,None))
+                        scores.append(dict(env=env,label=label,period=period,metric=k,n=v["n"],
+                                           identified=v["estimate"] is not None,estimate=v["estimate"],
+                                           lo95=v["ci95"][0],hi95=v["ci95"][1],lo5=lo,hi5=hi))
+        write_csv(out/filename,scores)
     write_csv(out/"per_seed.csv",rows)
     write_csv(out/"provenance.csv",summary["sources"])
 
 
 def value(score, digits=2):
+    if score["estimate"] is None:
+        return "NA"
     return f"{score['estimate']:+.{digits}f}"
 
 
 def ci(score, digits=2):
+    if score["estimate"] is None:
+        return "NA"
     lo,hi = score["ci95"]
     return f"{value(score,digits)} [{lo:+.{digits}f}, {hi:+.{digits}f}]"
 
@@ -374,12 +482,16 @@ def figure(out, summary):
             ax = axes[row,col]
             for i,arm in enumerate(ARMS):
                 scores = [v[k] for v in blocks(task,arm)]
-                y = np.array([v["estimate"] for v in scores])
-                lo,hi = np.array([v["ci95"] for v in scores]).T
+                y = np.array([v["estimate"] for v in scores],dtype=float)
+                lo,hi = np.array([v["ci95"] for v in scores],dtype=float).T
                 x = idx+.21*(i-1)
                 ax.vlines(x,lo,hi,color=colors[arm],lw=1.5)
                 ax.scatter(x,y,marker=["o","s","^"][i],color=colors[arm],s=29,
                            edgecolors="white",linewidths=.5,zorder=3,label=arm)
+                for pos in x[~np.isfinite(y)]:
+                    ax.text(pos,.035,"NA",color=colors[arm],fontsize=8,weight="bold",ha="center",
+                            transform=ax.get_xaxis_transform(),
+                            bbox=dict(facecolor="white",edgecolor="none",pad=.5))
     for row,label in enumerate(("Gain at H = 500 (%)","Net contribution (pp)","Same-state contribution (pp)")):
         axes[row,0].set_ylabel(label,fontsize=10,labelpad=7)
     fig.align_ylabels(axes[:,0])
@@ -391,8 +503,96 @@ def figure(out, summary):
                ncol=3,frameon=False,handletextpad=.2,columnspacing=1.2)
     fig.text(.06,.037,"Mean and pointwise 95% crossed bootstrap interval. Each trajectory uses its own zero-control "
              "cost at H = 500. Interval widths vary.",fontsize=9,color="#394F66")
+    if summary["events"]:
+        fig.text(.06,.015,"NA marks a missing full-panel estimate. One Turb replay failed after withdrawal "
+                 "at step 100.",fontsize=9,color=colors["Contrast"])
     fig.savefig(out/"withdrawal.png",facecolor="white")
     plt.close(fig)
+
+
+def highlights(tasks):
+    stop = tasks["turb"]["Contrast"]["stop50"]
+    return [
+        "## 前 50 步的收益能否保持到第 500 步？","",
+        f"Turb 的 Contrast 在只评估前 50 步时，平均增益为 {ci(stop['prefix_gain_short_pct'])}%。"
+        f"将这 50 步的节省折算为全时域贡献，只有 {ci(stop['before_pp'],3)} 个百分点。"
+        f"停用后 450 步的平均贡献为 {ci(stop['after_pp'],3)} 个百分点，"
+        f"两者合计的全程增益为 {ci(stop['prefix_gain_pct'],3)}%。"
+        "分母统一后，前段和尾段才可相加。各项独立四舍五入。", "",
+        "两种计量方式下，尾段平均节省都为负。逐轨迹除以各自的无控制代价时，尾段贡献的逐项区间低于零。"
+        f"保留原始代价单位时，尾段平均节省为 {ci(stop['after_stop'])}，区间包含零。"
+        "两种统计量对高代价样本的相对权重不同。", "",
+        "| 任务 | 前 50 步贡献 pp | 此后全部零动作的尾段贡献 pp | 总增益 % |",
+        "|---|---:|---:|---:|"]
+
+
+def missing_note(summary):
+    events = [e for e in summary["events"] if e["first_nonfinite"]>0]
+    if not events:
+        return []
+    require(len(events)==1 and (events[0]["env"],events[0]["arm"],events[0]["cut"]) ==
+            ("turb","Contrast",100), "Review any change in the failure pattern before publishing")
+    event = events[0]
+    task = summary["tasks"]["turb"]
+    matched = summary["sensitivity"]["turb"]
+    size = summary["checks"]["turb"]
+    q = task["Contrast"]["50-100"]["numerical_rate"]
+    bound = event["fixed_prefix_bound"]
+    n,complete = size["pairs"],size["complete"]
+    lines = ["", "## 第 100 步停用后的求解器失败", "",
+        f"Turb 只有一条 Contrast 路径在第 100 步停用后发散。数据种子 {event['dataset']}，"
+        f"训练标签 {event['training']}，场景索引 {event['index']}（从 0 开始）。"
+        f"物理阈值在第 {event['first_physical']} 步首次触发，求解器在第 "
+        f"{event['first_nonfinite']} 步首次返回非有限量。原始积分步长 {event['pde_dt']}，"
+        f"每个控制周期 {event['pde_substeps']} 个子步。"
+        f"本组数值失败率为 1/{n}（{q['estimate']*100:.3f}%，"
+        f"逐项区间 {100*q['ci95'][0]:.3f}% 至 {100*q['ci95'][1]:.3f}%）。"
+        "同一场景其余五个停用点都完成了 500 步。单次异常无法区分物理解的行为与数值离散误差。", "",
+        "全样本表用 NA 表示所有依赖该终点的统计量，包括第 100 步停用的全程增益、"
+        "50–100 和 100–250 两段的净贡献与延续项，以及涉及它们的配对差。"
+        "实际控制路径上的同状态节省、前 100 步的代价、其他停用点、"
+        "完整控制与零控制的全程端点都可以计算。", "",
+        "### 全样本的 50–250 合并段", "",
+        r"发现缺失后增加这项描述性复核。直接计算 $J^{(50)}-J^{(250)}$，"
+        f"保留全部 {n} 个配对。下面统一用全程增益的百分点，"
+        "合并段没有纳入原五段的多重比较校正。", "",
+        "| 控制器或配对差 | 同状态 pp | 延续 pp | 净贡献 pp |",
+        "|---|---:|---:|---:|"]
+    for label,stats in task.items():
+        z = stats["bridge50-250"]
+        lines.append(f"| {label} | {ci(z['local_pp'],3)} | {ci(z['continuation_pp'],3)} | "
+                     f"{ci(z['net_pp'],3)} |")
+    full = task["Contrast"]
+    parts = [full[k]["net_pp"] for k in ("0-10","10-50","bridge50-250","250-500")]
+    lo,hi = parts[-1]["bonferroni5"]
+    lines.extend(["",
+        f"Contrast 的四个完整区间依次贡献 {'、'.join(value(z,3) for z in parts)} 个百分点，"
+        f"全程增益 {ci(full['all']['gain_pct'],3)}%。"
+        "四段在每条轨迹上均能还原总节省。"
+        f"即使不使用合并段，最后 250 步的边际贡献仍可在全部样本上独立估计。"
+        f"原五段 Bonferroni 校正后，该段区间为 [{lo:+.3f}, {hi:+.3f}] 个百分点。"
+        "另两个任务的 Contrast 在每一段的同类校正区间都高于零。", "",
+        "### 对缺失终点的算术界", "",
+        f"如果固定最后一个可用检查点，即第 {bound['last_checkpoint']} 步的累计成本 "
+        f"{bound['partial_cost']:.3f}，并要求后续每步成本非负，"
+        f"那么任何满足这些条件的有限补全都使该行增益至多为 {bound['max_single_gain_pct']:+.3f}%。"
+        f"由此得到本批 {n} 行在第 100 步停用的平均增益上界 "
+        f"{bound['max_mean_gain_pct']:+.3f}%。"
+        f"50–100 段的平均净贡献至多 {bound['max_preceding_net_pp']:+.3f} 个百分点，"
+        f"100–250 段至少 {bound['min_following_net_pp']:+.3f} 个百分点。"
+        "这些是对固定记录的单侧算术约束，无法提供总体置信区间。"
+        "重新积分若改变此前轨迹，原界就不再适用。未向主表填入任何假设成本。", "",
+        f"### 三臂各停用点均有效的 {complete} 对样本", "",
+        "为评估缺失的影响，所有策略和停用点共同去掉这一个数据种子、训练标签与场景的组合。"
+        "每次重采样同步携带完整性标记，以保留行之和除以保留行数，所有配对差共享分母。"
+        "筛选依赖观测到的结果，以下统计只适用于该条件子集。"
+        "完整五段和其他指标见 [有限配对敏感性](finite_pairs.csv)。", "",
+        "| 控制器或配对差 | 50–100 净贡献 pp | 100–250 净贡献 pp | 在 100 停用的全程增益或差 |",
+        "|---|---:|---:|---:|"])
+    for label,z in matched.items():
+        lines.append(f"| {label} | {ci(z['50-100']['net_pp'],3)} | {ci(z['100-250']['net_pp'],3)} | "
+                     f"{ci(z['stop100']['prefix_gain_pct'],3)} |")
+    return lines
 
 
 def report(summary, rows):
@@ -405,17 +605,22 @@ def report(summary, rows):
     text = [
         "# 停用反馈后，先前动作的影响持续了多久？", "",
         "KS 使用平稳条件，Jets 和 Turb 使用多次跳变外力。三个开发任务共享停用点 "
-        "0、10、50、100、250 和 500。每条轨迹都积分到第 500 步。"
+        "0、10、50、100、250 和 500。全程评估时域统一为 500 步。"
         "在同一条初态和外力路径上执行控制器前 $b$ 个动作，随后把每个动作置零。"
         "三个控制器使用相同的动作比例 0.25。Contrast 和 State 都在扩展数据上训练，"
-        "Offline 用原始离线数据训练同一 Contrast 目标。", "",
+        "Offline 用原始离线数据训练同一 Contrast 目标。"
+        "图表中 NA 表示有关的停用路径发生了数值失败，无法估计全样本均值。", "",
         "![各任务停止时间、边际净贡献和同状态贡献](withdrawal.png)", "",
-        "## Turb 的前缀与零动作尾段", "",
+        *highlights(tasks)]
+    for env,title in ENVS.items():
+        z = tasks[env]["Contrast"]["stop50"]
+        text.append(f"| {title} | {ci(z['before_pp'],3)} | {ci(z['after_pp'],3)} | {ci(z['prefix_gain_pct'],3)} |")
+    text.extend(["", "## Turb 的前缀与零动作尾段", "",
         "下表使用每条样本自身的无控制代价。第一列增益只评估到停用时刻，"
         "分母是该短时域的无控制代价。其余三列的分母都是 500 步无控制代价。"
         "前段与尾段的贡献相加，得到整条停用路径对无控制的增益。", "",
         "| 模型 | 停用步 | 截至停用时增益 % | 停用前贡献 pp | 停用后贡献 pp | 第 500 步增益 % |",
-        "|---|---:|---:|---:|---:|---:|"]
+        "|---|---:|---:|---:|---:|---:|"])
     for arm in ARMS:
         for h in MATCH:
             z = tasks["turb"][arm][f"stop{h}"]
@@ -443,9 +648,12 @@ def report(summary, rows):
         for arm in ARMS:
             for (a,b),z in zip(BLOCKS,blocks(tasks[env],arm)):
                 cells = [r for r in rows if (r["env"],r["arm"],r["start"]) == (env,arm,a)]
-                pos = sum(r["net_pp"]>0 for r in cells)
+                pos = sum(r["net_pp"]>0 for r in cells if r["net_pp"] is not None)
+                valid = sum(r["net_pp"] is not None for r in cells)
+                cell_count = f"{pos}/{valid}" + (f"（另 {len(cells)-valid} 组 NA）" if valid<len(cells) else "")
                 text.append(f"| {title} | {arm} | {a}–{b} | {ci(z['local_pp'],4)} | {ci(z['continuation_pp'],3)} | "
-                            f"{ci(z['net_pp'],3)} | {pos}/{len(cells)} | {value(z['prefix_gain_pct'])} |")
+                            f"{ci(z['net_pp'],3)} | {cell_count} | {value(z['prefix_gain_pct'])} |")
+    text.extend(missing_note(summary))
     text.extend(["","## 配对比较", "",
         "比较同一时段内延长反馈的净贡献。正值表示 Contrast 在该段的边际节省相对更大。"
         "两种策略的初态与外力一致，先前动作和进入该段时的状态可以不同。"
@@ -470,7 +678,9 @@ def report(summary, rows):
                         f"{ci(x['gain_pct'])} |")
     max_error = max(s["max_sum_error"] for s in src)
     flags = {k:sum(round(x[k]["estimate"]*n) for task in tasks.values() for arm in ARMS
-                   for x in blocks(task,arm)) for k in ("physical_rate","numerical_rate","split_sign_change")}
+                   for x in blocks(task,arm)) for k in ("physical_rate","numerical_rate")}
+    tested = sum(x["finite_segments"] for x in summary["checks"].values())
+    sign_changes = sum(x["split_sign_change"] for x in summary["checks"].values())
     text.extend(["", "## 复核与限制", "",
         f"- 读取 {count} 个停用任务及 {len({s['source'] for s in src})} 个配套的一步审计任务。"
         f"每个任务环境和控制器有 2 个数据种子 × 3 个训练标签 × {N} 个场景，共 {n} 行。"
@@ -482,11 +692,11 @@ def report(summary, rows):
         "公开记录仅含汇总，无法单靠这些记录重建完整动作字节。",
         f"- 本地逐轨迹复核配对、所有可用前缀检查点、零动作尾段的累计动作代价、"
         f"一步审计五项恒等式及分段加和。区间即时总和与原始一步审计差的最大绝对值为 {max_error:.3g}。"
-        f"原始累计成本采用 FP32。独立求和场与动作代价后，{flags['split_sign_change']} 个边际净贡献"
+        f"原始累计成本采用 FP32。独立求和场与动作代价后，{tested:,} 个可计算量中有 {sign_changes} 个边际净贡献"
         "改变负值判定。延续项包含两种累加方式的数值差。",
         f"- 所有非空停用点合计 {count*N*len(BLOCKS):,} 条回放中，"
         f"物理阈值报警 {flags['physical_rate']} 次，数值报警 {flags['numerical_rate']} 次。"
-        "同一前缀上的事件可被多次计入。没有按是否成功剔除样本。",
+        "同一前缀上的事件可被多次计入。主分析保留所有样本并标记无法计算的估计量。",
         f"- 方括号为逐项 95% 百分位区间。使用 {design['B']:,} 次交叉自助重采样，"
         f"随机种子 {design['seed']}。数据与训练标签分别有放回抽样。每次抽到某数据种子时，"
         "其 64 个场景独立重采样一次，所有训练标签、策略与停用点共享这批索引。"
