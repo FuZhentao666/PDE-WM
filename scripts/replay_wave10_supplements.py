@@ -45,6 +45,7 @@ VERSIONS["kernel"]=("a7719f85263b0206ab97a09812881391d39228ea","f8f0c8e601d0bc7c
 VERSIONS["ridge"]=("42cffed64ee9a60a8f0a040f0e147d139140eeeb","c8ef03ef28fe78272d872bb79c356c93ad140421a08a1509d6d3d92b86c5290b")
 VERSIONS["ks_blocks"]=("f5b89644d59c02c0e9dd9a086603e469496ad0d0","50165b280647c0317320d523f70082160f61fbde357f0cdb66d6f501ee729d36")
 VERSIONS["ks_analytic"]=("266821b437860b39783685cce9e8ca1136939a90","83c33920643c56bdf54fc405cce8d4f015ecf2cdb5d7f8f526a0bb1a5a96443d")
+VERSIONS["signed_replay"]=("239bac68adcbfb5ca7ad10fdb415a57a4416437f","f2b2fec8523a27d1312889f0966be2160d9af1f096aeac4b0e0f4b63f4951d34")
 # Each tuple gives the historical CLI parameters, output directory and exact count.
 SERIES={
     "alignment":("alignment","phase/jobs",[("--phase pilot",8),("--phase development",16)]),
@@ -72,10 +73,11 @@ SERIES["ks_blocks"]=("ks_blocks","ks_blocks/jobs",[
     ("--phase observer",96),("--phase fir",32),("--phase derivative",32),
     ("--phase feedback",32),("--phase eval",2496)])
 SERIES["ks_analytic"]=("ks_analytic","ks_analytic/jobs",[("--phase development",2),("--phase independent",32)])
-COUNT=7118
-EXPECTED="69c83d736fccdb785df77ca5dd4618a4cd622d3e89fae2dfb1573ce423518b26"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks")}
-DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS")}
+SERIES["signed_replay"]=("signed_replay","signed_replay/jobs",[("",64)])
+COUNT=7182
+EXPECTED="63a802e81fa7b2b7632d79f82832a938bd44e86fcb39429e7b84f84b160b4978"
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay")}
+DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
 
 PROBE="""
 import sys,json,importlib
@@ -88,11 +90,13 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks"):
+if k in ("return","ks_blocks","signed_replay"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
+    if k=="signed_replay":
+        return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
     if k=="cg_blocks":
@@ -151,7 +155,7 @@ def pinned_tree(k):
             if p in DOCS or p.endswith(".py") and p.startswith(("pde_wm/","scripts/")):
                 files[p]=t.extractfile(item).read()
     # The receipt naming a commit was necessarily published after that commit.
-    required = {"return":("phase","return"),"crossflow":("phase",)}
+    required = {"return":("phase","return"),"crossflow":("phase",),"signed_replay":("return","signed_replay")}
     for name in required.get(k,(k,) if k in LOCKS else ()):
         loc=LOCKS[name]
         pin=json.loads((ROOT/loc).read_bytes())
@@ -220,7 +224,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1346},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1410},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 

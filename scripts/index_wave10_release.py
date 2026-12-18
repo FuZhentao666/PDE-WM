@@ -1,4 +1,4 @@
-"""Join the protected core, historical runs and twelve auxiliary result ledgers.
+"""Join the protected core, historical runs and thirteen auxiliary result ledgers.
 
 Every simulation appears exactly once. Additional after-run diagnostics and
 theory tests are validation products, never extra observations.
@@ -21,14 +21,14 @@ from scripts import replay_wave10_supplements as aux
 from scripts.replay_wave10_simulations import BASE,canonical
 
 COMPONENTS={"phase":236,"return":392,"poles":16,"failure":152,"substeps":180,"flux":172,"cg_blocks":2112,
-            "crossflow":136,"kernel":194,"ridge":198,"ks_blocks":3296,"ks_analytic":34}
+            "crossflow":136,"kernel":194,"ridge":198,"ks_blocks":3296,"ks_analytic":34,"signed_replay":64}
 KEYS={"experiment_id","hypothesis","git_commit","configuration","dataset_seed","training_seed",
       "evaluation_seed","environment","device","checkpoint","status","runtime","metrics",
       "failure_reason","artifact_path","node","pid"}
 STUDIES={"alignment":"phase","decoder":"phase","parity":"phase","moments":"phase","phase":"phase",
          "pilot":"return","return":"return","step":"failure","adaptive":"substeps","precision":"substeps",
          "poles":"poles","flux":"flux","cg_blocks":"cg_blocks","crossflow":"crossflow","kernel":"kernel","ridge":"ridge","ks_blocks":"ks_blocks",
-         "ks_analytic":"ks_analytic"}
+         "ks_analytic":"ks_analytic","signed_replay":"signed_replay"}
 
 
 def require(cond,reason):
@@ -49,7 +49,7 @@ def load(path):
 def specifications(a,k,doc):
     if k=="failure":
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
-    if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic"):
+    if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
     if k in ("flux","cg_blocks","ks_blocks"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
@@ -147,7 +147,7 @@ def index(results,partial=False):
                         manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
                         ids_sha256=hashlib.sha256(canonical(sorted(ids))).hexdigest())
     if not partial:
-        require(len(seen)==39760 and not todo and devices=={"cuda":9251,"cpu":30509},
+        require(len(seen)==39824 and not todo and devices=={"cuda":9315,"cpu":30509},
                 "Incomplete integrated ledger")
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",

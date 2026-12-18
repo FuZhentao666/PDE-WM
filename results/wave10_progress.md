@@ -284,3 +284,7 @@ All 512 quadrature training products were generated and the separate 128 neural 
 ## 2026-12-18 20:04 China Standard Time · New signed replay protocol
 
 The [new protocol](../docs/WAVE10_SIGNED_REPLAY_PREREGISTRATION.md) schedules 64 fresh blocks across both flows using half and quarter integration steps. Preserve the same command sequence at both time steps. Exchange commands by a cyclic permutation to distinguish the response to an independent history from the effect of the generator's own feedback. Four new, separate tests count paths where both signs save over 1% at both steps in that very same case. Neither the discovery sample nor this check changes a paper endpoint. All 11 signed-cost and replay tests passed on synthetic inputs before publication.
+
+## 2026-12-18 20:08 China Standard Time · Signed replay sampler and assignment chain
+
+The protocol in 239bac6 and receipt in 9e6a925 were pushed before the input sampler ran. Eligibility f7034a25… checked 8,192 new starts in each flow against 63,280 earlier Turb and 56,416 earlier Jets identities. Five workers began dispatch at 20:05 on the same node. Only input and technical status were inspected. A separate source reconstruction reproduced all 7,182 auxiliary configurations in 42 launch groups with SHA-256 63a802e81fa7b2b7632d79f82832a938bd44e86fcb39429e7b84f84b160b4978. The 7,118 earlier assignments retain the previous digest. Total planned jobs now number 39,824, comprising 30,509 CPU and 9,315 accelerator assignments. No inference count uses these execution numbers.
