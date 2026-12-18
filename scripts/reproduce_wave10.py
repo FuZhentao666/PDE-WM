@@ -1,0 +1,360 @@
+"""Verify Wave 10 ledgers, rebuild estimates from public inputs, or replay simulations.
+
+Examples from the repository root
+    python scripts/reproduce_wave10.py
+    python scripts/reproduce_wave10.py --statistics --workers 8
+    python scripts/reproduce_wave10.py --statistics --only phase replication
+    python scripts/reproduce_wave10.py --simulate --run-root /scratch/run --cards 0 1 --workers 24
+
+Without --simulate this never submits training or PDE control jobs. --partial is
+only for reviewing a release in progress. It does not certify a final release.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from dataclasses import dataclass
+import gzip
+import hashlib
+from itertools import zip_longest
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
+          "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
+          "phase", "return", "substeps", "flux", "development", "internal", "replication",
+          "integration")
+CG = ("external", "external/candidate", "external_confirm")
+PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
+ATOL, RTOL = 1.e-10, 2.e-8
+NUMBER = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\Z")
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def unique(pairs):
+    d = dict(pairs)
+    require(len(d) == len(pairs), "Duplicate JSON field")
+    return d
+
+
+def reject(token):
+    raise ValueError("Nonfinite JSON literal "+token)
+
+
+def real(token):
+    number = float(token)
+    require(math.isfinite(number), "JSON float out of range")
+    return number
+
+
+def read(path):
+    with (gzip.open if path.suffix == ".gz" else open)(path, "rt", encoding="utf-8-sig") as f:
+        return json.load(f, object_pairs_hook=unique, parse_constant=reject, parse_float=real)
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as src:
+        for b in iter(lambda: src.read(1024*1024), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def check_cg(root):
+    for rel in CG:
+        folder = root/"wave10_archive"/rel
+        files = read(folder/"manifest.json")["files"]
+        expected = {"audit.json", "records.jsonl.gz", "seed_metrics.csv", "statistics.json", "summary.md"}
+        if rel == "external":
+            expected.add("horizon_diagnostics.json")
+        if rel == "external_confirm":
+            expected.update(("protocol.json", "preregistration.md"))
+        require(files.keys() == expected, f"Missing external artifacts for {rel}")
+        for name, h in files.items():
+            require(digest(folder/name) == h, f"Changed {rel}/{name}")
+    print("Verified three ControlGym file manifests.", flush=True)
+
+
+def values(a, b, tag, *, csv_cell=False):
+    if type(a) is type(b) and type(a) not in (dict, list) and a == b:
+        return
+    if type(a) is dict and type(b) is dict:
+        if a.keys() != b.keys():
+            raise ValueError(f"{tag} different fields {sorted(a.keys() ^ b.keys())[:5]}")
+        for key in a:
+            values(a[key], b[key], tag+"/"+key)
+        return
+    if type(a) is list and type(b) is list:
+        require(len(a) == len(b), f"{tag} different lengths")
+        for i, (x, y) in enumerate(zip(a, b)):
+            values(x, y, tag+"/"+str(i))
+        return
+    if csv_cell and NUMBER.fullmatch(a) and NUMBER.fullmatch(b):
+        if any(k in a+b for k in ".Ee"):
+            a, b = float(a), float(b)
+    if type(a) is type(b) is float:
+        if math.isfinite(a) and math.isfinite(b) and math.isclose(a, b, abs_tol=ATOL, rel_tol=RTOL):
+            return
+    raise ValueError(f"{tag} published {str(a)[:100]!r} rebuilt {str(b)[:100]!r}")
+
+
+def compare(reference, fresh):
+    """Exact discrete outcomes and keys. Tolerance for comparisons of floating-point statistics only."""
+    require(reference.is_file() and fresh.is_file(), f"Missing {reference} or its reconstruction")
+    require(fresh.stat().st_size > 0, f"Empty reconstruction for {reference}")
+    tag = str(reference)
+    if fresh.suffix == ".png":
+        with fresh.open("rb") as f:
+            require(f.read(8) == b"\x89PNG\r\n\x1a\n", f"Bad image {tag}")
+        return
+    if fresh.suffix == ".svg":
+        require(ET.parse(fresh).getroot().tag.endswith("}svg"), f"Bad SVG {tag}")
+        return
+    if fresh.suffix == ".csv":
+        with reference.open(encoding="utf-8-sig", newline="") as x, fresh.open(encoding="utf-8-sig", newline="") as y:
+            left, right = csv.reader(x), csv.reader(y)
+            keys = next(left)
+            require(next(right) == keys and len(set(keys)) == len(keys), f"{tag} column mismatch")
+            for i, (a, b) in enumerate(zip_longest(left, right), 2):
+                require(a is not None and b is not None and len(a) == len(b) == len(keys), f"{tag} row {i}")
+                if a != b:
+                    for k, value, rebuilt in zip(keys, a, b):
+                        if value != rebuilt:
+                            values(value, rebuilt, f"{tag} row {i} {k}", csv_cell=True)
+        return
+    if fresh.name.endswith((".json", ".json.gz")):
+        a, b = read(reference), read(fresh)
+        if fresh.name == "verification.json":
+            for key in ("torch", "torch_version"):
+                if key in a and key in b and a[key] != b[key]:
+                    print("Runtime version changed", key, a.pop(key), "to", b.pop(key), flush=True)
+        values(a, b, tag)
+        return
+    require(reference.read_text(encoding="utf-8-sig") == fresh.read_text(encoding="utf-8-sig"), tag+" differs")
+
+
+def run(program, *argv):
+    cmd = [sys.executable, str(ROOT/"scripts"/(program+".py")), *map(str, argv)]
+    env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONUTF8="1", MKL_NUM_THREADS="1",
+               OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", MPLBACKEND="Agg")
+    print("\nRunning", program, *argv, flush=True)
+    subprocess.run(cmd, check=True, cwd=ROOT, env=env)
+
+
+def paths(folder, names):
+    return tuple(folder/p for p in names.split())
+
+
+@dataclass
+class Rebuild:
+    source: Path
+    tmp: Path
+    workers: int
+    partial: bool
+    verified: int = 0
+
+    def prepare(self):
+        r = self.tmp/"results"
+        r.mkdir()
+        shutil.copyfile(self.source/"wave10_manifest.json", r/"wave10_manifest.json")
+        # Every command that may emit a file beside an input sees a private tree.
+        shutil.copytree(self.source/"wave10_archive", r/"wave10_archive")
+        (r/"wave10_figures").mkdir()
+        return r
+
+    def rebuild(self, files, program, *argv):
+        out = self.tmp/"results"
+        pairs = [(self.source/f.relative_to(out), f) for f in files]
+        # Removing the named scratch copies prevents an unchanged output from passing.
+        for src, fresh in pairs:
+            require(src.is_file() and fresh.resolve().is_relative_to(out.resolve()),
+                    f"Missing published file or invalid destination {fresh}")
+            fresh.unlink(missing_ok=True)
+        run(program, *argv)
+        for src, fresh in pairs:
+            compare(src, fresh)
+        self.verified += len(pairs)
+        print("Rechecked", len(pairs), "products for", program, flush=True)
+
+    def execute(self, selected):
+        r = self.prepare()
+        a, fig = r/"wave10_archive", r/"wave10_figures"
+        extra = ("--workers", self.workers)
+        base = ("--results", r)
+        for suite in selected:
+            d = a/suite
+            script = "summarize_wave10_"+suite
+            out = ("--out", d)
+            if suite == "wave9":
+                names = "wave9_corrected_analysis_report.md wave9_protocol_audit.md wave9_statistical_audit.json"
+                self.rebuild(paths(r, names), "audit_wave9_corrected", "--out-dir", r)
+            elif suite == "failure":
+                self.rebuild((d/"summary.json", fig/"e4_examples.png", fig/"e4_survival.png"),
+                             "build_wave10_failure", *base, "--docs", self.tmp/"docs")
+                self.rebuild(paths(d, "growth_bounds.json growth_by_run.csv growth_paths.csv"),
+                             "audit_wave10_enstrophy", *out, *base)
+                self.rebuild(paths(d, "step_intervals.csv step_summary.csv corner_paths.csv corner_summary.csv"),
+                             "summarize_wave10_step", *out)
+                self.rebuild((fig/"step_intervention.png",), "plot_wave10_step", *base, "--out", fig)
+            elif suite == "theory":
+                self.rebuild(paths(d, "verification.json synthetic_checks.png"), "verify_wave10_theory",
+                             "--output", d/"verification.json", "--figure", d/"synthetic_checks.png")
+                for name, picture in (("actuator", "indistinguishable.png"), ("geometry", "geometry.png")):
+                    self.rebuild(paths(a/name, "verification.json "+picture), "verify_wave10_"+name,
+                                 "--out", a/name, "--figure")
+            elif suite == "poles":
+                self.rebuild(paths(d, "algebra.json poles.csv"), "verify_wave10_poles",
+                             "--input", d/"coefficients.json", *out)
+                run("export_wave10_poles", *out, "--verify")
+                self.rebuild(paths(d, "development.csv contrasts.csv timing.csv validation.json"),
+                             script, "--root", d)
+                self.rebuild((fig/"feedback_development.png",), "plot_wave10_feedback", *base, "--out", fig)
+            elif suite == "decision":
+                run(script, *out, "--verify")
+            elif suite == "planners":
+                run(script, *base, *out, "--verify")
+                self.rebuild(paths(d, "arms.csv jobs.csv prefixes.csv budget_paths.csv pairs.csv interactions.csv "
+                                     "mechanism_runs.csv budgets.svg mechanisms.svg screens.md"), script, *base, *out)
+                run(script, *base, *out, "--verify")
+            elif suite in ("work", "withdrawal", "withdrawal_refine", "transport"):
+                names = {
+                    "work": "intervals.csv per_seed.csv summary.json turb_contrast.csv turb.png",
+                    "withdrawal": "finite_pairs.csv intervals.csv per_seed.csv provenance.csv summary.json withdrawal.png",
+                    "withdrawal_refine": "budget.csv events.csv finite_pairs.csv focus.csv intervals.csv "
+                                         "per_seed.csv provenance.csv summary.json withdrawal_refine.png",
+                    "transport": "arms.csv by_dataset.csv diagnostics.csv effects.csv factorial.csv hardware_pairs.csv "
+                                 "summary.json.gz timeline.csv timeline_effects.csv timing.png transport.png",
+                }[suite]
+                work = ("--work", a/"work/summary.json") if suite == "withdrawal" else ()
+                self.rebuild(paths(d, names), script, *base, *out, *work)
+            elif suite in ("external", "external_confirm"):
+                for sub in ([d, d/"candidate"] if suite == "external" else [d]):
+                    params = ("--candidate",) if sub != d else ()
+                    files = read(sub/"manifest.json")["files"]
+                    generated = tuple(sub/k for k in files if k != "records.jsonl.gz")
+                    self.rebuild(generated, script, "--archive", sub/"records.jsonl.gz", *out, *params)
+                check_cg(r)
+            elif suite == "phase":
+                final = read(d/"manifest.json")["jobs"] == 236
+                require(final or self.partial, "Incomplete phase evaluation")
+                prefixes = ["development"] + (["independent"] if final else [])
+                names = [f"{s}_{k}{b}.csv" for s in prefixes for k in ("policy", "paired") for b in ("", "_blocks")]
+                names += ["bridge.csv", "validation.json"]
+                if final:
+                    names += ["batch_events.csv", "sign_tests.csv", "event_margins.csv"]
+                self.rebuild(tuple(d/f for f in names), script, "--root", d,
+                             *([] if final else ["--development-only"]))
+                if final:
+                    run("check_wave10_phase_signs", *base)
+            elif suite == "return":
+                final = read(d/"manifest.json")["jobs"] == 392
+                require(final or self.partial, "Incomplete return path evaluation")
+                names = "by_block.csv paired_by_block.csv poles.csv validation.csv groups.csv effects.csv summary.json.gz"
+                if final:
+                    names += " events.csv tests.csv"
+                self.rebuild(paths(d, names), script, *out, *(["--final"] if final else []))
+                run("check_wave10_return_signs", *out, *([] if final else ["--pilot"]))
+            elif suite in ("substeps", "flux"):
+                files = ("diagnostics.csv sensitivity.csv paths.csv" if suite == "substeps" else
+                         "risks.csv terms.csv ceiling.csv windows.csv path_contributions.csv")
+                self.rebuild(paths(d, PANEL+" by_run.csv "+files), script, *out, *base, *extra)
+            elif suite == "development":
+                self.rebuild(paths(d, PANEL+" power.csv"), "summarize_wave10_groups", *base, *out, *extra)
+                mde = a/"planning/observer_mde.csv"
+                self.rebuild((mde,), "plan_wave10_power", "--input", d/"power.csv", "--output", mde)
+            elif suite == "internal":
+                self.rebuild(paths(d, PANEL+" primary.csv by_dataset.csv withdrawal.csv withdrawal_per_seed.csv"),
+                             script, *base, *out, *extra)
+            elif suite == "replication":
+                self.rebuild(paths(d, "batch_events.csv sign_tests.csv per_arm.csv audit.json.gz policy_blocks.csv "
+                                     "policy_effects.csv comparison_blocks.csv comparison_effects.csv "
+                                     "withdrawal_blocks.csv withdrawal_effects.csv event_effects.csv"), script, *base, *out)
+                self.rebuild((d/"independent_checks.json",), "check_wave10_signs", *base)
+            elif suite == "integration":
+                self.rebuild(paths(d, "exposure.csv replication_sensitivity.csv events.csv"),
+                             "audit_wave10_long_traces", *out, *base)
+            else:
+                raise ValueError(suite)
+
+
+def suites(root, partial, only):
+    if only:
+        return tuple(s for s in SUITES if s in only)
+    if not partial:
+        return SUITES
+    a = root/"wave10_archive"
+    deferred = {"internal", "replication", "integration", "substeps", "flux"}
+    return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
+
+
+def audit(root, tmp, partial):
+    run("index_wave10_release", "--results", root, *(["--partial"] if partial else []))
+    check_cg(root)
+    a = root/"wave10_archive"
+    if not partial or (a/"replication/independent_checks.json").is_file():
+        run("check_wave10_certificates", "--results", root, "--with-generators", "--out", tmp/"receipts")
+        compare(a/"planning/cfs_checks.csv", tmp/"receipts/cfs_checks.csv")
+        run("check_wave10_signs", "--results", root, "--out", tmp/"independent_checks.json")
+        compare(a/"replication/independent_checks.json", tmp/"independent_checks.json")
+    if not partial or read(a/"phase/manifest.json")["jobs"] == 236:
+        run("check_wave10_phase_signs", "--results", root)
+    pilot = partial and read(a/"return/manifest.json")["jobs"] == 8
+    run("check_wave10_return_signs", "--out", a/"return", *(["--pilot"] if pilot else []))
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--results", type=Path, default=ROOT/"results")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--statistics", action="store_true", help="Rebuild and compare derived statistics")
+    modes.add_argument("--simulate", action="store_true", help="Run every historical and locked simulation on Linux")
+    p.add_argument("--workers", type=int, default=1)
+    p.add_argument("--only", choices=SUITES, nargs="+", help="Restrict --statistics to named suites")
+    p.add_argument("--partial", action="store_true", help="Permit pending studies during development")
+    p.add_argument("--run-root", type=Path, help="Separate Linux scratch area for --simulate")
+    p.add_argument("--cards", type=int, nargs="+")
+    p.add_argument("--resume", action="store_true")
+    args = p.parse_args(argv)
+    if args.workers < 1 or (args.only and not args.statistics):
+        p.error("Use positive workers and request --statistics when choosing suites")
+    if not args.simulate and (args.cards or args.run_root or args.resume):
+        p.error("--cards, --run-root and --resume require --simulate")
+    root = args.results.resolve()
+    if args.simulate:
+        if args.partial or not args.run_root or not args.cards or min(args.cards) < 0 or len(set(args.cards)) != len(args.cards):
+            p.error("Full simulation requires a separate run root, a final archive and distinct nonnegative card IDs")
+        run("replay_wave10_supplements", "--results", root, "--with-core", "--execute",
+            "--run-root", args.run_root.resolve(), "--slots", args.workers, "--cards", *args.cards,
+            *(["--resume"] if args.resume else []))
+        return
+    start = time.monotonic()
+    with TemporaryDirectory(prefix="wave10-") as temp:
+        tmp = Path(temp)
+        audit(root, tmp, args.partial)
+        n = 0
+        if args.statistics:
+            todo = suites(root, args.partial, args.only)
+            check = Rebuild(root, tmp, args.workers, args.partial)
+            check.execute(todo)
+            n = check.verified
+            print("Rebuilt", n, "products plus suite-specific audits across", " ".join(todo))
+    print("Partial review" if args.partial else "Release verification", "passed in",
+          round(time.monotonic()-start, 1), "seconds.")
+
+
+if __name__ == "__main__":
+    main()

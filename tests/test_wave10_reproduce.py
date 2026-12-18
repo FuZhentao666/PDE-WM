@@ -1,0 +1,81 @@
+"""Public review should fail closed and leave the checkout untouched."""
+import gzip
+import json
+
+import pytest
+
+from scripts import reproduce_wave10 as check
+
+
+def test_numeric_tolerance_preserves_discrete_outcomes():
+    check.values({"x": [1., None, False]}, {"x": [1.+1.e-9, None, False]}, "ok")
+    for old, new in [(False, 0), ("1.0", 1.), (10**15, 10**15+1), (10**15, float(10**15)),
+                     (1., 1.0001), ([0], [0, 0]), ({"defined": None}, {}),
+                     ({"x": None}, {"x": 0.}), ([True], [1])]:
+        with pytest.raises(ValueError):
+            check.values(old, new, "bad")
+
+
+@pytest.mark.parametrize("line", ['{"a":1,"a":1}', "[NaN]", "[Infinity]", "[1e500]"])
+def test_no_duplicate_or_invalid_aggregate(tmp_path, line):
+    path = tmp_path/"data.json.gz"
+    with gzip.open(path, "wt") as f:
+        f.write(line)
+    with pytest.raises(ValueError):
+        check.read(path)
+
+
+def test_csv_missingness_and_structure(tmp_path):
+    a, b = tmp_path/"a.csv", tmp_path/"b.csv"
+    a.write_bytes(b"arm,p,missing\r\nA,0.5,\r\n")
+    b.write_text("arm,p,missing\nA,0.5000000001,\n")
+    check.compare(a, b)
+    for incorrect in ["arm,p,missing\nA,0.5,0\n", "arm,p,missing\nA,0.5\n", "arm,p,missing\n",
+                      "arm,p,p\nA,0.5,\n", "arm,p,missing\nB,0.5,\n"]:
+        b.write_text(incorrect)
+        with pytest.raises(ValueError):
+            check.compare(a, b)
+
+
+def test_stale_file_cannot_pass(tmp_path, monkeypatch):
+    src, tmp = tmp_path/"src", tmp_path/"tmp"
+    d = src/"wave10_archive"
+    d.mkdir(parents=True)
+    tmp.mkdir()
+    (src/"wave10_manifest.json").write_text("{}")
+    (d/"example.json").write_text('{"n":4}')
+    review = check.Rebuild(src, tmp, 1, False)
+    out = review.prepare()/"wave10_archive/example.json"
+    monkeypatch.setattr(check, "run", lambda *args: None)
+    with pytest.raises(ValueError, match="Missing"):
+        review.rebuild((out,), "absent")
+    assert not out.exists()
+    with pytest.raises(ValueError, match="destination"):
+        review.rebuild((tmp/"results/../../src/wave10_archive/example.json",), "escape")
+    assert check.read(d/"example.json") == {"n": 4}
+    monkeypatch.setattr(check, "run", lambda *args: out.write_text(json.dumps({"n": 4})))
+    review.rebuild((out,), "actual")
+    assert review.verified == 1
+
+
+def test_partial_and_simulation_flags_never_mix(monkeypatch):
+    actions = []
+    monkeypatch.setattr(check, "run", lambda *args: actions.append(args))
+    for args in [["--only", "phase"], ["--simulate"], ["--cards", "5"],
+                 ["--simulate", "--run-root", "a", "--cards", "0", "0"],
+                 ["--simulate", "--run-root", "a", "--cards", "0", "--partial"]]:
+        with pytest.raises(SystemExit):
+            check.main(args)
+    assert not actions
+    check.main(["--simulate", "--run-root", "a", "--cards", "4", "5", "--workers", "10"])
+    job, = actions
+    assert job[0] == "replay_wave10_supplements"
+    assert "--execute" in job and "--with-core" in job
+    assert job[-5:] == ("--slots", 10, "--cards", 4, 5)
+
+
+def test_suite_scope(tmp_path):
+    assert check.suites(tmp_path, False, None) == check.SUITES
+    assert "internal" not in check.suites(tmp_path, True, None)
+    assert check.suites(tmp_path, True, ["phase", "phase", "failure"]) == ("failure", "phase")
+    assert check.suites(tmp_path, True, ["internal"]) == ("internal",)
