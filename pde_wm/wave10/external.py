@@ -23,7 +23,7 @@ from .common import (ENVS, METHODS, atomic, attach, base, dataset, hashes,
 from .filters import FrozenFilter
 from .planning import optimize, shifted
 from .recipes import job
-from .telemetry import list_finite, describe
+from .telemetry import MODULES, list_finite, describe, event_codes, signed_first
 
 ENV_IDS = dict(cg_burgers="burgers", cg_ac="allen_cahn", cg_ks="kuramoto_sivashinsky")
 VERSION = "controlgym_1.0.0_official_reset_v1"
@@ -151,12 +151,12 @@ def _fields(x):
     return torch.stack((x.square().mean(-1), (x.roll(-1, -1)-x).square().mean(-1), x.abs().amax(-1)), -1)
 
 
-def _split(env, ds, split, n, horizon):
+def _split(env, ds, split, n, horizon, *, reference=False):
     ids, act_seed, obs_seed = _seeds(env, ds, split, n)
     raws, u = _initial(env, ids)
     start = u.clone()
     mat = torch.from_numpy(raws[0].C.copy())
-    zero = split == "test"
+    zero = reference or split == "test"
     controls = torch.zeros(n, horizon, 8)
     if not zero:
         controls.uniform_(-1.1, 1.1, generator=torch.Generator().manual_seed(act_seed))
@@ -285,3 +285,229 @@ def run(out, *, stage, env, ds, method, seed, protocol, device="cpu", **cfg):
     atomic(path, record)
     return dict(summary=record["summary"], pair_id=record["pair_id"],
                 anchor_id=record["anchor_id"], state_id=record["state_id"], sha256=sha(path))
+
+
+@torch.no_grad()
+def _restrict(net, anc, rows):
+    """Use the exact marginal observation model, including correlated POD error."""
+    f = net.belief_filter
+    rows = list(rows)
+    if len(set(rows)) != len(rows) or not rows:
+        raise ValueError("A nonempty subset of distinct sensor rows is required")
+    sub = dict(anc, c_site=anc["c_site"][rows], r_obs_cov=anc["r_obs_cov"][rows][:, rows],
+               r_obs_var=anc["r_obs_var"][rows])
+    if rows != list(range(len(anc["c_site"]))):
+        f.obs_dim = len(rows)
+        for name in ("c_site", "r_obs_cov", "r_obs_var"):
+            setattr(f, name, sub[name].clone())
+        f.k_fixed = sub["c_site"].T.new_zeros(f.latent_dim, len(rows))
+        f.set_linear_anchor(sub)  # DARE gain must use the reduced C and R as well
+    verify_anchor(net, sub)
+    return ident(hashes(dict(C=f.c_site, R=f.r_obs_cov, K=f.k_fixed)))
+
+
+def _controller(env, ds, method, seed, pack, meta, rows):
+    classical = method == "dmdc16"
+    anc = pack["classical" if classical else "anchor"]
+    if hashes(anc) != pack["info"]["classical" if classical else "anchor"]:
+        raise ValueError("Anchor does not match the prepared protocol")
+    if classical:
+        torch.manual_seed(42)
+        net = build_method(METHODS["linear"], meta, torch.device("cpu"), latent_dim=16)
+        attach(net, anc)
+        net.eval().requires_grad_(False)
+        state_id = ident(hashes(anc))
+    else:
+        base_method = "linear" if method == "lqr32" else method
+        net, ckpt, _ = restore(env, ds, base_method, seed)
+        if ckpt["split_id"] != ident(pack["info"]["train"]) or ckpt["dataset_seed"] != ds:
+            raise ValueError("Checkpoint trained on another dataset")
+        state_id = ckpt["state_id"]
+        if ident(hashes(net.state_dict())) != state_id:
+            raise ValueError("Checkpoint tensor hash mismatch")
+    measurement_id = _restrict(net, anc, rows)
+    return net, dict(state_id=state_id, anchor_id=ident(hashes(anc)),
+                     measurement_id=measurement_id, latent_dim=net.belief_filter.latent_dim)
+
+
+@torch.no_grad()
+def _affine_lqr(a, b, f, length):
+    """First affine feedback for sum(||z_next||^2 + .01 mean(a^2))."""
+    if length < 1:
+        raise ValueError(length)
+    a, b, f = a.double(), b.double(), f.double()
+    d, m = b.shape
+    q, r = torch.eye(d, dtype=a.dtype), .01 / m * torch.eye(m, dtype=a.dtype)
+    p, v = torch.zeros_like(a), torch.zeros_like(f)
+    for _ in range(length):
+        w = q + p
+        t = v + w @ f
+        h = r + b.T @ w @ b
+        gain = torch.linalg.solve(h, b.T @ w @ a)
+        bias = torch.linalg.solve(h, b.T @ t)
+        closed = a - b @ gain
+        p, v = a.T @ w @ closed, closed.T @ t
+        p = .5 * (p + p.T)
+    return gain, bias
+
+
+def _mask(layout, n, horizon):
+    mask = torch.ones(n, horizon, len(KEEP[layout]))
+    if layout == "unobserved":
+        mask.zero_()
+    elif layout == "blackout":
+        # The first block is inside H20. H100 includes two further blocks and recovery.
+        for start in (10, 40, 70):
+            mask[:, start:start+10] = 0.
+    return mask
+
+
+@torch.no_grad()
+def _observe(filt, k, previous, field, mat, noise, mask):
+    """Take a pre-action measurement. The prior-only arm never reads field."""
+    if filt.mode == "prior_only":
+        if k:
+            post = filt.net.dynamics.forward_step(filt.z, previous, return_aux=False)[0]
+        else:
+            post = filt.f.mu0_prior.expand(len(previous), -1)
+        filt.z = post
+        aux = dict(prior=post, posterior=post, covariance_finite=torch.ones(len(post), dtype=torch.bool))
+        return None, post, aux
+    y = ((field.float() @ mat.T) + noise) * mask
+    post, aux = filt.update(k, y, mask, previous)
+    return y, post, aux
+
+
+def _prefix(rows, ref, h):
+    def part(key):
+        return torch.stack([row[key] for row in rows[:h]], dim=1)
+
+    def zero(key):
+        return ref[key][:len(rows[0]["field"]), :h]
+
+    j = part("cost").sum(1)
+    j0 = zero("zero").sum(1)
+    native_j = part("native").sum(1)
+    native_j0 = zero("zero_native").sum(1)
+    valid = torch.isfinite(j0) & (j0 > 0) & torch.isfinite(j)
+    gain = torch.where(valid, 100. * (j0-j) / j0, torch.nan)
+    fail = ~torch.isfinite(gain)
+    module = part("module")
+    first = signed_first(module != 0)
+    cause = module[torch.arange(len(first)), (first - 1).clamp(min=0)]
+    phys, lat = part("physical").any(1), part("latent").any(1)
+    data = dict(raw_cost=list_finite(j), zero_cost=list_finite(j0),
+                native_cost=list_finite(native_j), zero_native=list_finite(native_j0),
+                field_cost=list_finite(part("field").sum(1)), effort_cost=list_finite(part("effort").sum(1)),
+                saturation=list_finite(part("saturated").mean(1)),
+                relative_l2=list_finite(part("relative_l2").mean(1)),
+                gain_pct=list_finite(gain), first_invalid=first.tolist(),
+                first_module=[MODULES[c] for c in cause.tolist()],
+                first_physical=signed_first(part("physical")).tolist(),
+                first_latent=signed_first(part("latent")).tolist(),
+                physical_failure=phys.tolist(), latent_failure=lat.tolist(),
+                terminated=part("done").any(1).tolist(), truncated=part("trunc").any(1).tolist(),
+                zero_failure=zero("zero_failure").any(1).tolist(),
+                zero_terminated=zero("zero_done").any(1).tolist(),
+                zero_truncated=zero("zero_truncated").any(1).tolist())
+    totals = dict(mean_gain_pct=describe(gain), mean_cost=describe(j), mean_zero_cost=describe(j0),
+                  n=len(gain), nonfinite=int(fail.sum()), latent=int(lat.sum()), physical=int(phys.sum()),
+                  negative_or_nonfinite=int(((gain < 0) | fail).sum()), terminated=sum(data["terminated"]),
+                  truncated=sum(data["truncated"]), modules=dict(Counter(data["first_module"])))
+    return data, totals
+
+
+def _evaluate(*, env, ds, method, seed, mode, stage, layout, n, horizon, length, steps, protocol):
+    t0 = time.monotonic()
+    pilot = stage == "pilot"
+    if method not in (*BASELINES, *LEARNED) or (mode == "prior_only") != (layout == "unobserved"):
+        raise ValueError("Unknown method or inconsistent sensing")
+    task = dict(stage=stage, protocol=protocol, env=env, ds=ds, method=method, seed=seed, mode=mode,
+                layout=layout, n=n, horizon=horizon, length=length, steps=steps)
+    pack = load(base(env, ds) / "anchor.pt")
+    info = pack["info"]
+    data = load(dataset(env, ds))
+    s = data["val_id" if pilot else "test_id"]
+    if (info["version"] != protocol or data["meta"] != info["meta"] or
+            hashes(s) != info["validation" if pilot else "test"]):
+        raise ValueError("Evaluation bank differs from the frozen protocol")
+    if not (0 < n <= len(s["initial"]) and 0 < horizon < s["noise"].shape[1]):
+        raise ValueError("Evaluation exceeds prepared bank")
+    ref = _split(env, ds, "val", n, horizon, reference=True) if pilot else s
+    ids = s["reset_seeds"][:n]
+    episodes, x = _initial(env, ids)
+    if (not torch.equal(x, s["initial"][:n]) or not torch.equal(x, ref["initial"][:n])
+            or not torch.equal(torch.from_numpy(episodes[0].C), s["C"])):
+        raise ValueError("Native reset or sensors differ across paired arms")
+    if horizon > episodes[0].n_steps:
+        raise ValueError("Cannot evaluate beyond the native episode")
+    keep = KEEP[layout]
+    full_noise = s["noise"][:n, :horizon]
+    noise, mat = full_noise[:, :, keep], s["C"].float()[keep]
+    mask = _mask(layout, n, horizon)
+    pairing = hashes(dict(initial=x, reset_seeds=ids, C=s["C"], noise=full_noise,
+                          zero=ref["zero"][:n, :horizon], zero_native=ref["zero_native"][:n, :horizon]))
+    sensor = hashes(dict(mask=mask, C=mat, noise=noise))
+    net, identity = _controller(env, ds, method, seed, pack, data["meta"], keep)
+    filt = FrozenFilter(net, mode)
+    lqr = method in ("dmdc16", "lqr32")
+    if lqr:
+        f = filt.f
+        gain, bias = _affine_lqr(f.a_lin, f.b_lin, f.f_lin, length)
+    alive = torch.ones(n, dtype=torch.bool)
+    prev = torch.zeros(n, 8)
+    warm = None
+    threshold = 100. * x.square().mean(-1).clamp_min(1.)
+    trace, planning_s = [], 0.
+    for k in range(horizon):
+        y, post, aux = _observe(filt, k, prev, x, mat, noise[:, k], mask[:, k])
+        start = time.monotonic()
+        if lqr:
+            action = (-(post.double() @ gain.T + bias)).clamp(-1.2, 1.2).float()
+            planner = None
+        else:
+            plan, planner, _ = optimize(net, post, prev, warm, steps, length, covariance=filt.p)
+            action = plan[:, 0]
+            warm = shifted(plan)
+        planning_s += time.monotonic()-start
+        # Exclude invalid planner rows before stepping. Keep them in every denominator.
+        code = event_codes(y, aux, planner, action, x, x.new_zeros(n))
+        execute = alive & (code == 0)
+        x1, native_cost, done, trunc, bad = _advance(episodes, x, action, execute, k+1)
+        if done.any() and k+1 != horizon:
+            raise ValueError("Unexpected native early termination")
+        field = x1.square().mean(-1)
+        effort = .01 * action.double().square().mean(-1)
+        cost = field + effort
+        code = event_codes(y, aux, planner, action, x1, cost)
+        code[~alive] = 0  # Only the original failure contributes an event.
+        physical = bad | (execute & (~torch.isfinite(cost) | (field > threshold)))
+        latent = alive & (~torch.isfinite(post).all(-1) | (post.abs() > 100.).any(-1))
+        reconstructed = post @ net.pod_basis.T  # post hoc only, never passed to a controller
+        error = (reconstructed.double()-x).norm(dim=-1) / x.norm(dim=-1).clamp_min(1.e-12)
+        saturation = (action.abs() >= 1.199999).float().mean(-1)
+        trace.append(dict(field=field, effort=effort.masked_fill(~execute, torch.nan),
+                          cost=cost, native=native_cost, done=done, trunc=trunc, module=code,
+                          physical=physical, latent=latent, saturated=saturation.masked_fill(~execute, torch.nan),
+                          relative_l2=error.masked_fill(~execute, torch.nan),
+                          action=action.masked_fill(~execute[:, None], torch.nan)))
+        alive &= (code == 0)
+        prev = action.masked_fill(~alive[:, None], 0.)
+        x = x1.masked_fill(~alive[:, None], 0.)
+        filt.z = post.masked_fill(~alive[:, None], 0.)
+        if warm is not None:
+            warm = warm.masked_fill(~alive[:, None, None], 0.)
+        if (k+1) % 10 == 0:
+            print(env, method, mode, layout, k+1, "alive", int(alive.sum()), flush=True)
+
+    by_horizon, summary = {}, {}
+    for h in sorted({min(20, horizon), horizon}):
+        by_horizon[str(h)], summary[str(h)] = _prefix(trace, ref, h)
+    return dict(task=task, **identity, pair_id=ident(pairing), pairing=pairing, sensor_id=ident(sensor),
+                sensor=sensor, sensors=[info["meta"]["sensor_idx"][i] for i in keep],
+                evaluation_seed=s["obs_seed"], reset_seeds=ids.tolist(),
+                initial_ids=[tensor_id(u) for u in s["initial"][:n]], dataset_sha256=info["dataset_sha256"],
+                action_sha256=tensor_id(torch.stack([r["action"] for r in trace], 1)),
+                native_limit=episodes[0].n_steps, audit=info["audit"], noise_std=NOISE_STD,
+                planner="affine_lqr_clipped" if lqr else "projected_adam",
+                planning_s=planning_s, elapsed_s=time.monotonic()-t0, summary=summary, by_horizon=by_horizon)
