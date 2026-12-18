@@ -31,7 +31,19 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase in ("observer_pilot", "observer_train", "observer_layout"):
+        if phase == "panel_pilot":
+            if ds not in (42, 202709):
+                raise ValueError("Pilot requires development data")
+            for coverage in ("offline", "extended"):
+                # Compare the same transfer gains across all observers, no privileged inputs.
+                arms = [[objective, coverage, scale, "history"]
+                        for objective in ("state", "contrast", "direct", "rank")
+                        for scale in (.25, .5, .75, 1.)]
+                for s in schedules(env):
+                    yield job("panel", "Test how actuator-direction supervision transfers to physical control.",
+                              env=env, ds=ds, schedule=s, seed=seeds[0], n=16, horizon=500,
+                              arms=arms, device="cuda", protocol=1)
+        elif phase in ("observer_pilot", "observer_train", "observer_layout"):
             if ds not in (42, 202709):
                 raise ValueError("Reserved datasets require a locked observer matrix")
             for seed in (seeds[:1] if phase == "observer_pilot" else seeds):
