@@ -46,8 +46,15 @@ def validate(traces, source, stops, n):
 
 
 @torch.no_grad()
-def run(out, *, env, ds, seed, schedule, source, target, n, horizon, cuts, device="cuda", protocol=1):
-    if tuple(cuts) != CUTS or protocol != 1 or target not in TARGETS or horizon != 500:
+def run(out, *, env, ds, seed, schedule, source, target, n, horizon, cuts, device="cuda", protocol=1,cohort="dev"):
+    if cohort=="confirm":
+        allowed=("contrast_extended_0.25_history","contrast_extended_0.5_history")
+        stops=(0,10,20,50,100,200,250,500)
+    elif cohort=="dev":
+        allowed,stops=TARGETS,CUTS
+    else:
+        raise ValueError("Unregistered cohort")
+    if tuple(cuts) != stops or protocol != 1 or target not in allowed or horizon != 500:
         raise ValueError("Unregistered withdrawal")
     name = _device(device)
     status = json.loads((ROOT/"jobs"/source/"status.json").read_text())
@@ -57,12 +64,13 @@ def run(out, *, env, ds, seed, schedule, source, target, n, horizon, cuts, devic
     if status["status"] != "complete" or any(cfg[k] != v for k,v in check.items()):
         raise ValueError("Missing or mismatched source")
     pack = load(Path(status["artifact_path"])/"panel.pt")
-    if len(pack["labels"]) != len(cuts) or pack["labels"][0] != "zero":
-        raise ValueError("Replay uses the original batch size")
+    block = len(pack["labels"])
+    if len(cuts)%block or pack["labels"][0]!="zero" or cfg.get("cohort","dev")!=cohort:
+        raise ValueError("Replay uses whole copies of the original controller batch")
     reference = {}
     for label, i in (("zero", 0), ("target", pack["labels"].index(target))):
         reference[label] = {k: v[i*n:(i+1)*n] for k,v in pack["trace"].items()}
-    bank = case(env, ds, schedule, n=n, horizon=horizon)
+    bank = case(env, ds, schedule, cohort=cohort, n=n, horizon=horizon)
     b = len(cuts)
     pde = environment(bank["meta"]).to(device)
     u = bank["initial"].to(device).repeat((b,)+(1,)*(bank["initial"].ndim-1))
@@ -78,7 +86,11 @@ def run(out, *, env, ds, seed, schedule, source, target, n, horizon, cuts, devic
     for k in range(horizon):
         f = f_at(fp, k)
         a = steps[:, k].contiguous()
-        u = step(pde, u, a, None if f is None else f.repeat(b, 1), bank["param"])
+        if block==b:
+            u = step(pde, u, a, None if f is None else f.repeat(b, 1), bank["param"])
+        else:
+            from .panel import advance
+            u = advance(pde,u,a,None if f is None else f.repeat(b,1),bank["param"],n*block)
         field, fee = energy(u), effort(a)
         cost = field + fee
         cumulative = cumulative + cost

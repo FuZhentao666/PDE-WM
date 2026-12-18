@@ -98,9 +98,9 @@ def test_no_crossed_labels_in_secondary_replicates():
     assert len(rep.BLOCKS)==len(set(d for d,t in rep.BLOCKS))==len(set(t for d,t in rep.BLOCKS))==32
     assert not set(study.DATA_SEEDS).intersection(rep.REPLICA_DATA)
     assert not set(study.SEEDS).intersection(t for d,t in rep.BLOCKS)
-    assert sum(len(rep.endpoints(e)) for e in study.ENVS)==rep.FAMILY==31
-    assert rep.binom_tail(24,32)*rep.FAMILY>.05>rep.binom_tail(25,32)*rep.FAMILY
-    assert rep.lower_bound(24,32)<.5<rep.lower_bound(25,32)
+    assert sum(len(rep.endpoints(e)) for e in study.ENVS)==rep.FAMILY==53
+    assert rep.binom_tail(25,32)*rep.FAMILY>.05>rep.binom_tail(26,32)*rep.FAMILY
+    assert rep.lower_bound(25,32)<.5<rep.lower_bound(26,32)
     assert rep.lower_bound(0,32)==0.
     assert rep.lower_bound(32,32)==pytest.approx((.05/rep.FAMILY)**(1./32))
     roots=rep.seed_audit((42,202709,*study.RESERVED),(101,102,103,*study.SEEDS,*(t for d,t in rep.BLOCKS)))

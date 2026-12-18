@@ -14,10 +14,11 @@ from .recipes import job, schedules
 # choose a stride larger than the built-in +17 shift of the forcing generator.
 BLOCKS=tuple((511013+137*j,601+2*j) for j in range(32))
 REPLICA_DATA=tuple(d for d,t in BLOCKS)
-STAGES=("generate","prepare","banks","design","teach","stream","observer","fir","main","geometry","layout")
+STAGES=("generate","prepare","banks","design","teach","stream","quadrature","observer","fir",
+        "main","geometry","layout","withdraw")
 PHASES=tuple("replica_"+s for s in STAGES)
 ALPHA=.05
-FAMILY=31
+FAMILY=53
 
 
 def endpoints(env):
@@ -25,7 +26,9 @@ def endpoints(env):
     if env!="ks":
         tests += [("projected",q) for q in ("zero","contrast","norm","random_mean","direct_projected","fir_projected")]
         tests += [("task_half",q) for q in ("zero","direct_half")]
-    tests += [("reversal","majority")]
+        tests += [("task_load",q) for q in ("zero","default_load","task_half","task_recurrent")]
+        tests += [("cos_load",q) for q in ("zero","sin_load","default_load","task_load")]
+    tests += [("reversal","majority"),("withdrawal","early"),("withdrawal","middle")]
     return tests
 
 
@@ -53,9 +56,13 @@ def recipes(phase):
     if phase not in PHASES:
         raise ValueError(phase)
     name=phase.removeprefix("replica_")
+    if name=="withdraw":
+        from .internal_study import withdrawal_tasks
+        yield from withdrawal_tasks(phase)
+        return
     for d,t in BLOCKS:
         for e in ENVS:
-            if e=="ks" and name in ("design","stream","geometry","layout"):
+            if e=="ks" and name in ("design","stream","quadrature","geometry","layout"):
                 continue
             def make(kind,**kw):
                 return job(kind,"Test the frequency of reliable wins over independent training and data draws.",
@@ -74,6 +81,9 @@ def recipes(phase):
             elif name in ("teach","stream"):
                 for j in range(8):
                     yield make("teach",shard=j,n=N,horizon=192,device="cuda",protocol=1,collect_grid=name=="stream")
+            elif name=="quadrature":
+                for j in range(8):
+                    yield make("teach",shard=j,n=N,horizon=192,device="cuda",protocol=1,collect_harmonics=True)
             elif name=="observer":
                 targets=[(a,"default") for a in ("contrast","state","direct")]
                 if e!="ks":
@@ -81,21 +91,31 @@ def recipes(phase):
                 for a,g in targets:
                     yield make("observer",seed=t,objective=a,coverage="extended",sensors=g,
                                updates=800,device="cuda",protocol=1)
+                if e!="ks":
+                    yield make("observer",seed=t,objective="direct",coverage="forcing",sensors="task_grid",
+                               updates=800,device="cuda",protocol=1)
             elif name=="fir":
                 yield make("fir",seed=42,objective="fir",coverage="extended",
                            sensors="default",device="cpu",protocol=1)
+                if e!="ks":
+                    for g in ("default","task_grid","cosine_grid","sine_grid"):
+                        yield make("load_filter",seed=42,objective="load_filter",coverage="forcing",sensors=g,
+                                   device="cpu",protocol=1)
             elif name=="main":
                 yield panel(t,[law(a,s) for a in ("contrast","state","direct")],work_audit=True)
                 arms=[law("fir",s)]
                 if e!="ks":
                     arms.append(law("fir",s,"extended","forcing_span"))
+                    arms.append(law("load_filter",1.,"forcing","forcing_span"))
                 yield panel(42,arms)
             elif name=="geometry":
                 arms=[law("contrast",s,"extended",m) for m in ("forcing_span","matched_norm",*NULLS)]
                 arms.extend([law("direct",s,"extended","forcing_span"),law("direct",.5)])
                 yield panel(t,arms)
             elif name=="layout":
-                yield panel(t,[law("direct",.5)],sensors="task_grid")
+                yield panel(t,[law("direct",.5),law("direct",.5,"forcing","forcing_span")],sensors="task_grid")
+                for g in ("task_grid","cosine_grid","sine_grid"):
+                    yield panel(42,[law("load_filter",1.,"forcing","forcing_span")],sensors=g)
             else:
                 raise ValueError(name)
 

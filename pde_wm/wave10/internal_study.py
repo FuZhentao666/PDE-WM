@@ -25,13 +25,14 @@ FIXED_SEED = 42
 MAIN = {"ks":.5, "turb":.25, "jets":.25}
 DESIGNS = ("cosine_grid","sine_grid","sufficient_grid")
 NULLS = ("random_span","random2","random3","random4","random5")
-LOCK = "UNSEALED"
+LOCK = "17d51641161de7e1bc1775c57de0d9bd52f5726656e2bfc124db6aba7ca34011"
 DOC = Path(__file__).resolve().parents[2]/"docs"/"WAVE10_INTERNAL_PREREGISTRATION.md"
 STAGES = ("generate","prepare","banks","train","teach","observer","fir","load","continuation",
           "gpu_main","gpu_ablate","gpu_geometry","gpu_short","gpu_shift","gpu_refine","gpu_drift",
           "cpu_main","cpu_panel","cpu_subspace","cpu_short","cpu_shift",
           "harmonic_stream","harmonic_train","harmonic_fit","harmonic_test","harmonic_cpu",
-          "task_design","task_stream","task_train","task_fir","task_test","task_cpu")
+          "task_design","task_stream","task_train","task_fir","task_test","task_refine","task_cpu",
+          "withdraw")
 PHASES = tuple("internal_"+s for s in STAGES)
 ALL_PHASES = (*PHASES,*replication.PHASES)
 RESERVED = (*DATA_SEEDS,*replication.REPLICA_DATA)
@@ -92,9 +93,12 @@ def recipes(phase):
         raise ValueError(phase)
     name = phase.removeprefix("internal_")
     # Smaller, predeclared secondary panels for retiming, drift, and alternate arrays.
-    small = name in ("cpu_shift","gpu_shift","task_cpu") or name.startswith("harmonic_")
+    small = name in ("cpu_shift","gpu_shift","task_cpu","task_refine") or name.startswith("harmonic_")
     datasets = DATA_SEEDS[:3] if small else DATA_SEEDS
     training = SEEDS[:5] if small else SEEDS
+    if name=="withdraw":
+        yield from withdrawal_tasks(phase)
+        return
     for ds,env in itertools.product(datasets,ENVS):
         if env=="ks" and (name.startswith(("harmonic_","task_")) or name in ("load","gpu_geometry","gpu_drift")):
             continue
@@ -140,18 +144,26 @@ def recipes(phase):
                 yield make("observer","Use identical sensors and simulator-assisted coverage for matched heads.",
                            seed=t,objective=obj,coverage="extended",sensors="task_grid",updates=800,
                            device="cuda",protocol=1)
+            for t in training:
+                yield make("observer","Estimate current load on the fixed task-selected sites.",
+                           seed=t,objective="direct",coverage="forcing",sensors="task_grid",updates=800,
+                           device="cuda",protocol=1)
         elif name=="task_fir":
+            yield make("load_filter","Fit the same corrected-increment filter on task-selected sites.",
+                       seed=42,objective="load_filter",coverage="forcing",sensors="task_grid",device="cpu",protocol=1)
             yield make("fir","Fit the same ridge control at task-selected sites.",
                        seed=42,objective="fir",coverage="extended",sensors="task_grid",device="cpu",protocol=1)
             for a in ("kf_state","kf_joint"):
                 yield make("continuation","Refit the same linear filter on the alternative sensor history.",
                            seed=42,objective=a,coverage="extended",sensors="task_grid",device="cpu",protocol=1)
-        elif name=="task_test":
+        elif name in ("task_test","task_refine"):
             for t in (*training,42):
                 obj=("fir","kf_state","kf_joint") if t==42 else ("contrast","state","direct")
                 arms=[law(a,q) for a in obj for q in (.25,.5)]
+                arms.extend(law("load_filter" if t==42 else "direct",q,"forcing","forcing_span") for q in (.5,1.))
                 for sched in schedules(env):
-                    yield panel({**normal,"schedule":sched},t,arms,sensors="task_grid")
+                    yield panel({**normal,"schedule":sched,"refine":2 if name=="task_refine" else 1},
+                                t,arms,sensors="task_grid")
         elif name in ("teach","harmonic_stream"):
             for j in range(8):
                 yield make("teach","Generate or verify identical train-only simulator continuations.",
@@ -197,12 +209,13 @@ def recipes(phase):
             for t in (*training,42):
                 if t==42:
                     arms = [law("fir",.25,"extended","forcing_span"),
-                            law("load_filter",.5,"forcing","forcing_span")]
+                            law("load_filter",.5,"forcing","forcing_span"),
+                            law("load_filter",1.,"forcing","forcing_span")]
                 else:
                     arms = [law("contrast",.25,"extended",m) for m in
                             ("forcing_span","matched_norm","orthogonal",*NULLS)]
                     arms += [law(a,.25,"extended","forcing_span") for a in ("direct","state")]
-                    arms.append(law("direct",.5,"forcing","forcing_span"))
+                    arms.extend(law("direct",q,"forcing","forcing_span") for q in (.5,1.))
                 yield panel(normal,t,arms)
         elif name in ("gpu_shift","gpu_short","gpu_refine","gpu_drift"):
             if name=="gpu_refine":
@@ -218,13 +231,14 @@ def recipes(phase):
                 arms = [law(a,scale) for a in (("fir","kf_state","kf_joint") if t==42 else ("contrast","state","direct"))]
                 if env!="ks":
                     arms += [law("fir" if t==42 else "contrast",.25,"extended","forcing_span"),
-                             law("load_filter" if t==42 else "direct",.5,"forcing","forcing_span")]
+                             law("load_filter" if t==42 else "direct",.5,"forcing","forcing_span"),
+                             law("load_filter" if t==42 else "direct",1.,"forcing","forcing_span")]
                 yield panel(condition,t,arms)
         elif name=="harmonic_test":
             for g,t in itertools.product(DESIGNS,(*training,42)):
                 obj=("fir",) if t==42 else ("contrast","state","direct")
                 arms=[law(a,.25,"extended",m) for a in obj for m in ("history","forcing_span")]
-                arms.append(law("load_filter" if t==42 else "direct",.5,"forcing","forcing_span"))
+                arms.extend(law("load_filter" if t==42 else "direct",q,"forcing","forcing_span") for q in (.5,1.))
                 for sched in schedules(env):
                     yield panel({**normal,"schedule":sched},t,arms,sensors=g)
         elif name.startswith("cpu_") or name in ("harmonic_cpu","task_cpu"):
@@ -277,3 +291,17 @@ def cpu_tasks(make,name,env,normal,scale,training):
                     yield trial(m,t,offset,normal,sensors=g)
         else:
             raise ValueError(name)
+
+
+def withdrawal_tasks(phase):
+    base_phase="internal_gpu_main" if phase=="internal_withdraw" else "replica_main"
+    for c in recipes(base_phase):
+        if c["seed"]==42:
+            continue
+        a=c["arms"][0]
+        if a[:2]!=["contrast","extended"] or len(c["arms"])!=3 or not c["work_audit"]:
+            raise ValueError("Wrong source for withdrawal")
+        yield job("switch","Check the downstream costs of covered prefixes at fixed physical horizon.",
+                  env=c["env"],ds=c["ds"],seed=c["seed"],n=N,horizon=500,schedule=c["schedule"],
+                  device="cuda",source=c["experiment_id"],target="_".join(map(str,a)),cohort="confirm",
+                  cuts=[0,10,20,50,100,200,250,500],protocol=1,preregistration=dict(study=STUDY,phase=phase))

@@ -45,8 +45,10 @@ def fingerprint(env,data,n):
     all_ids = [item for values in starts.values() for item in values]
     if len(set(all_ids))!=len(all_ids):
         raise ValueError("Repeated initial state across independent splits")
-    return dict(sizes=sizes, dataset_env=desired["env"], starts=starts, hashes=protocols,
-                n_distinct=len(all_ids), protocol=desired)
+    return dict(sizes=sizes,dataset_env=desired["env"],starts=starts,hashes=protocols,
+                initial_id={k:tensor_id(data[k]["u"][:,0]) for k in sizes},
+                test_inputs={k:hashes(data[k]) for k in sizes if k.startswith("test_")},
+                n_distinct=len(all_ids),protocol=desired)
 
 
 def verify_independence(summaries):
