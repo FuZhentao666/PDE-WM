@@ -1,0 +1,22 @@
+{
+  "status": "pilot",
+  "jobs": 8,
+  "publication": {
+    "git_commit": "9b488ea1d0d63212d2957af8394243f862f8ccf3",
+    "source_sha256": "0b3d9feb3eeedd2a1d56f0c3620465175b10d0df2e113f9ce7ce3be91f9993bd",
+    "jobs": 384,
+    "config_sha256": "e3eda524c4a4c06a2b0f820c67ee78d9c8c2b654625dc0562fda9b7002a53f66",
+    "protocol_sha256": "d0500fad67c1a8802832e0a6f60b8e68975c923da7778efe20661ebcc323fc8c"
+  },
+  "files": {
+    "pilot.jsonl.gz": {
+      "rows": 8,
+      "uncompressed_sha256": "ac83907a7a9e73a576e06c1aec85491d9f7401914fef4a659cca74f02c816e83"
+    }
+  },
+  "certificate": null,
+  "pilot": [
+    "e981508fba487cd560b239bbaac5745496b517b5",
+    "adeedef06cb87096db01cb7f921d90e7be90776cc49900f75dfa9fb5dc111c48"
+  ]
+}
