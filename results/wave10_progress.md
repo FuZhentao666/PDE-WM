@@ -252,3 +252,9 @@ ControlGym completed 576 dynamics and history fits. Neural observers remain in t
 ## 2026-12-18 19:30 China Standard Time · KS inference before access
 
 All 32 physical derivative jobs finished. Efficacy remains sealed. The KS analysis now checks all 103 assignments per block, five horizons, alarm times, untreated pairing, 372 descriptive comparisons and the 32 frozen conjunctions. A separate standard-library reader reconstructs float32 costs from byte planes and checks votes, margins and bounds. The 187-event sensitivity preserves the 155-event publication. The independent exporter also applies the physical and linear mixed derivatives to the actual initial estimation errors in the two orthogonal subspaces. A stale mock lacking the new directional evidence failed its check and was updated to test both presence and omission. All 34 focused tests then passed on synthetic and development inputs.
+
+## 2026-12-18 19:36 China Standard Time · Testing the need for learned feedback
+
+The [training-free KS comparison](../docs/WAVE10_KS_ANALYTIC.md) was fixed in 266821b before the first baseline simulations. It uses identical physical clocks, zero controls and noise, with a 0.6 component bound. Two development panels finished. Independent panels use the same fixed code and share inputs with the KS block study. Keep both independent outputs sealed until both sets of simulations finish. The additional panels do not change the 187-event sensitivity.
+
+The replay command reconstructed 7,118 supplemental jobs from 18 pinned source entries in 41 launch groups and five focused tests passed. The complete simulation assignment now has 39,760 jobs, 30,509 on CPU and 9,251 on accelerators. Completed jobs will be counted from validated manifests only.

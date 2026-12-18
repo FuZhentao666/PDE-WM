@@ -44,6 +44,7 @@ VERSIONS["crossflow"]=("6f71fa0c31818a5c8385e069b25b840a671249c1","5d853701da345
 VERSIONS["kernel"]=("a7719f85263b0206ab97a09812881391d39228ea","f8f0c8e601d0bc7cbde5564584a5ddfa01af0beda3d6d4effe6372a669ed7f64")
 VERSIONS["ridge"]=("42cffed64ee9a60a8f0a040f0e147d139140eeeb","c8ef03ef28fe78272d872bb79c356c93ad140421a08a1509d6d3d92b86c5290b")
 VERSIONS["ks_blocks"]=("f5b89644d59c02c0e9dd9a086603e469496ad0d0","50165b280647c0317320d523f70082160f61fbde357f0cdb66d6f501ee729d36")
+VERSIONS["ks_analytic"]=("266821b437860b39783685cce9e8ca1136939a90","83c33920643c56bdf54fc405cce8d4f015ecf2cdb5d7f8f526a0bb1a5a96443d")
 # Each tuple gives the historical CLI parameters, output directory and exact count.
 SERIES={
     "alignment":("alignment","phase/jobs",[("--phase pilot",8),("--phase development",16)]),
@@ -70,8 +71,9 @@ SERIES["ks_blocks"]=("ks_blocks","ks_blocks/jobs",[
     ("--phase draw",32),("--phase prepare",32),("--phase train",288),("--phase teach",256),
     ("--phase observer",96),("--phase fir",32),("--phase derivative",32),
     ("--phase feedback",32),("--phase eval",2496)])
-COUNT=7084
-EXPECTED="09cd26b66cd55bf482b022f21be38e9125c23c9b6bc1749abdafa7e656a05681"
+SERIES["ks_analytic"]=("ks_analytic","ks_analytic/jobs",[("--phase development",2),("--phase independent",32)])
+COUNT=7118
+EXPECTED="69c83d736fccdb785df77ca5dd4618a4cd622d3e89fae2dfb1573ce423518b26"
 LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS")}
 
@@ -91,7 +93,7 @@ if k in ("return","ks_blocks"):
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k=="ks_blocks":
+    if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
     if k=="cg_blocks":
         from pde_wm import wave10_cg_blocks as blocks
@@ -218,7 +220,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":5738,"cuda":1346},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1346},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 

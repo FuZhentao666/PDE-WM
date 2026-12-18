@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","families","joint_family")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","families","joint_family")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -327,6 +327,12 @@ class Rebuild:
                                      "policy_effects.csv comparison_blocks.csv comparison_effects.csv "
                                      "withdrawal_blocks.csv withdrawal_effects.csv event_effects.csv"), script, *base, *out)
                 self.rebuild((d/"independent_checks.json",), "check_wave10_signs", *base)
+            elif suite == "ks_analytic":
+                final = read(d/"manifest.json")["jobs"]==34
+                require(final or self.partial, "Independent analytic panels incomplete")
+                files = "policy_blocks.csv policy.csv paired_blocks.csv paired.csv density_blocks.csv density.csv "
+                files += "by_fit.csv validation.json"
+                self.rebuild(paths(d,files),script,*base,"--folder",d,*out,*([] if final else ["--development-only"]))
             elif suite == "ks_blocks":
                 files = "policy_blocks.csv policy.csv paired_blocks.csv paired.csv fits_blocks.csv fits.csv "
                 files += "response_blocks.csv response.csv directional_blocks.csv directional.csv "
@@ -350,7 +356,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "families", "joint_family"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "families", "joint_family"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 
