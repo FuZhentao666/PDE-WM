@@ -43,7 +43,22 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase.startswith("harmonic_"):
+        if phase in ("continuation_fit","continuation_pilot","continuation_test"):
+            if ds not in (42,202709) or env not in ("turb","jets","ks"):
+                raise ValueError("The continuation pilot is for development only")
+            arms=[]
+            for obj,cov in itertools.product(("kf_state","kf_joint"),("offline","extended")):
+                if phase=="continuation_fit":
+                    yield job("continuation","Refit linear dynamics and measurement maps on the same coverage.",
+                              env=env,ds=ds,seed=42,objective=obj,coverage=cov,sensors="default",device="cpu",protocol=1)
+                arms.extend([[obj,cov,scale,"history"] for scale in (.25,.5)])
+            if phase!="continuation_fit":
+                pilot=phase=="continuation_pilot"
+                for sched in (schedules(env)[:1] if pilot else schedules(env)):
+                    yield job("panel","Separate linear identification from history length and access to continuations.",
+                              env=env,ds=ds,seed=42,schedule=sched,arms=arms,n=32 if pilot else 64,
+                              horizon=500,device="cuda",protocol=1)
+        elif phase.startswith("harmonic_"):
             from .harmonics import NAMES
             if env not in ("turb","jets") or ds not in (42,202709):
                 raise ValueError("Development-only observation study")

@@ -85,6 +85,9 @@ def run_worker(task, out):
     elif kind == "switch":
         from pde_wm.wave10.switching import run
         metrics = run(out, **cfg)
+    elif kind == "continuation":
+        from pde_wm.wave10.continuation_filter import train
+        metrics = train(out, **cfg)
     elif kind == "load_filter":
         from pde_wm.wave10.load_filter import train
         metrics = train(out, **cfg)

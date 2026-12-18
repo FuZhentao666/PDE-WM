@@ -61,6 +61,11 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         if objective == "fir":
             from .fir import restore_observer as restore_fir
             read = restore_fir
+        elif objective in ("kf_state","kf_joint"):
+            from .continuation_filter import restore_observer as restore_kf, LIMIT
+            if mask!="all" or history in ("reset","noact") or horizon>LIMIT or noise_std is not None:
+                raise ValueError("The precomputed Kalman gains require the registered complete observations")
+            read = restore_kf
         elif objective == "load_filter":
             from .load_filter import restore_observer as restore_load
             read = restore_load

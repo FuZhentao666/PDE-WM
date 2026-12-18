@@ -39,13 +39,13 @@ def test_full_matrix_dependencies():
             if k in ("eval","panel"):
                 controls.add((e,d,c["schedule"],c["cohort"],c["refine"],c["intensity"]))
                 assert c["n"]==(study.N if c.get("device")=="cuda" else study.SLICE)
-            if k in ("fir","observer","load_filter"):
+            if k in ("fir","observer","load_filter","continuation"):
                 name=(e,d,c["objective"],c["coverage"],c["sensors"],t)
                 assert name not in fits
                 fits.add(name)
             if k=="panel":
                 for obj,cov,scale,mode in c["arms"]:
-                    assert (obj in ("fir","load_filter"))==(t==42)
+                    assert (obj in ("fir","load_filter","kf_state","kf_joint"))==(t==42)
                     requests.add((e,d,obj,cov,c.get("sensors","default"),t))
                 if phase=="internal_gpu_main":
                     labels.add((e,d,t))

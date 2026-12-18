@@ -27,6 +27,9 @@ def read_records(results, stems=None):
             for line in f:
                 h.update(line)
                 row = json.loads(line)
+                if "trajectory_storage" in row:
+                    from .public_arrays import unpack
+                    unpack(row)
                 if row["experiment_id"] in seen:
                     raise ValueError("Duplicate experiment ID")
                 seen.add(row["experiment_id"])

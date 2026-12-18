@@ -26,8 +26,8 @@ DESIGNS = ("cosine_grid","sine_grid","sufficient_grid")
 NULLS = ("random_span","random2","random3","random4","random5")
 LOCK = "UNSEALED"
 DOC = Path(__file__).resolve().parents[2]/"docs"/"WAVE10_INTERNAL_PREREGISTRATION.md"
-STAGES = ("generate","prepare","banks","train","teach","observer","fir","load",
-          "gpu_main","gpu_ablate","gpu_geometry","gpu_short","gpu_shift","gpu_refine",
+STAGES = ("generate","prepare","banks","train","teach","observer","fir","load","continuation",
+          "gpu_main","gpu_ablate","gpu_geometry","gpu_short","gpu_shift","gpu_refine","gpu_drift",
           "cpu_main","cpu_panel","cpu_subspace","cpu_short","cpu_shift",
           "harmonic_stream","harmonic_train","harmonic_fit","harmonic_test","harmonic_cpu",
           "task_design","task_stream","task_train","task_fir","task_test","task_cpu")
@@ -90,7 +90,7 @@ def recipes(phase):
     datasets = DATA_SEEDS[:3] if small else DATA_SEEDS
     training = SEEDS[:5] if small else SEEDS
     for ds,env in itertools.product(datasets,ENVS):
-        if env=="ks" and (name.startswith(("harmonic_","task_")) or name in ("load","gpu_geometry")):
+        if env=="ks" and (name.startswith(("harmonic_","task_")) or name in ("load","gpu_geometry","gpu_drift")):
             continue
         def make(kind,hypothesis,**kw):
             reg=dict(study=STUDY,phase=phase)
@@ -109,8 +109,11 @@ def recipes(phase):
             yield make("prepare","Cache training-only maps and the historical classical controller.")
         elif name=="banks":
             conditions = [normal,*shifts(env,True),{**normal,"refine":2}]
+            if env!="ks":
+                conditions.append({**normal,"schedule":"drift"})
             if ds in DATA_SEEDS[:3]:
-                conditions.extend(c for c in shifts(env) if c["schedule"]=="drift")
+                conditions.extend(c for c in shifts(env) if c["schedule"]=="drift" and
+                                  (c["refine"]!=1 or c["intensity"]!=1.))
             for condition in conditions:
                 yield make("bank","Cache the shared physical path, noise and zero control.",
                            **{k:v for k,v in condition.items() if k!="horizon"})
@@ -134,9 +137,12 @@ def recipes(phase):
         elif name=="task_fir":
             yield make("fir","Fit the same ridge control at task-selected sites.",
                        seed=42,objective="fir",coverage="extended",sensors="task_grid",device="cpu",protocol=1)
+            for a in ("kf_state","kf_joint"):
+                yield make("continuation","Refit the same linear filter on the alternative sensor history.",
+                           seed=42,objective=a,coverage="extended",sensors="task_grid",device="cpu",protocol=1)
         elif name=="task_test":
             for t in (*training,42):
-                obj=("fir",) if t==42 else ("contrast","state","direct")
+                obj=("fir","kf_state","kf_joint") if t==42 else ("contrast","state","direct")
                 arms=[law(a,q) for a in obj for q in (.25,.5)]
                 for sched in schedules(env):
                     yield panel({**normal,"schedule":sched},t,arms,sensors="task_grid")
@@ -153,6 +159,10 @@ def recipes(phase):
             for t,(obj,cov) in itertools.product(training,arms):
                 yield make("observer","Match histories and isolate loss, coverage and prediction target.",
                            seed=t,objective=obj,coverage=cov,sensors="default",updates=800,device="cuda",protocol=1)
+        elif name=="continuation":
+            for a,cov in itertools.product(("kf_state","kf_joint"),("offline","extended")):
+                yield make("continuation","Match the continuation data with a deterministic Kalman filter.",
+                           seed=42,objective=a,coverage=cov,sensors="default",device="cpu",protocol=1)
         elif name in ("fir","load","harmonic_fit"):
             targets = {"fir":[("fir","extended"),("fir","offline")],
                        "load":[("load_filter","forcing")],
@@ -167,12 +177,12 @@ def recipes(phase):
                            seed=t,objective=obj,coverage=cov,sensors=g,updates=800,device="cuda",protocol=1)
         elif name=="gpu_main":
             for t in (*training,42):
-                arms = [law(a,scale) for a in (("fir",) if t==42 else ("contrast","state","direct"))]
+                arms = [law(a,scale) for a in (("fir","kf_state","kf_joint") if t==42 else ("contrast","state","direct"))]
                 yield panel(normal,t,arms,work_audit=True)
         elif name=="gpu_ablate":
             other = .25 if scale==.5 else .5
             for t in (*training,42):
-                obj = ("fir",) if t==42 else ("contrast","state","direct")
+                obj = ("fir","kf_state","kf_joint") if t==42 else ("contrast","state","direct")
                 arms = [law(a,other) for a in obj]+[law(a,scale,"offline") for a in obj]
                 if t!=42:
                     arms.append(law("rank",scale))
@@ -188,15 +198,18 @@ def recipes(phase):
                     arms += [law(a,.25,"extended","forcing_span") for a in ("direct","state")]
                     arms.append(law("direct",.5,"forcing","forcing_span"))
                 yield panel(normal,t,arms)
-        elif name in ("gpu_shift","gpu_short","gpu_refine"):
+        elif name in ("gpu_shift","gpu_short","gpu_refine","gpu_drift"):
             if name=="gpu_refine":
                 conditions = [{**normal,"refine":2}]
             elif name=="gpu_short":
                 conditions = list(shifts(env,True))
+            elif name=="gpu_drift":
+                conditions = [{**normal,"schedule":"drift"}]
             else:
-                conditions = [c for c in shifts(env) if c["schedule"]=="drift"]
+                conditions = [c for c in shifts(env) if c["schedule"]=="drift" and
+                              (c["refine"]!=1 or c["intensity"]!=1.)]
             for condition,t in itertools.product(conditions,(*training,42)):
-                arms = [law(a,scale) for a in (("fir",) if t==42 else ("contrast","state","direct"))]
+                arms = [law(a,scale) for a in (("fir","kf_state","kf_joint") if t==42 else ("contrast","state","direct"))]
                 if env!="ks":
                     arms += [law("fir" if t==42 else "contrast",.25,"extended","forcing_span"),
                              law("load_filter" if t==42 else "direct",.5,"forcing","forcing_span")]

@@ -11,10 +11,12 @@ import json
 import math
 import os
 import shlex
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 ROOT = Path(os.getenv("WAVE10_OUTPUT", "outputs/wave10"))
 BASE = "27ae684fb0f7dcd098eb767501f75c7b51cc9fff"
 
@@ -127,7 +129,7 @@ def read_job(path):
     r.update(previous_attempts=prior, environment=c.get("env"), dataset_seed=c.get("ds"),
              training_seed=c.get("seed"), evaluation_seed=m.get("evaluation_seed", m.get("eval_seed")),
              hypothesis=c.get("hypothesis"), checkpoint=m.get("checkpoint", m.get("path") if c["kind"] in
-                                                            ("observer", "fir", "load_filter", "train") else None),
+                                                            ("observer","fir","load_filter","continuation","train") else None),
              log=r["artifact_path"] + "/run.log")
     if c["kind"]=="train" and m.get("env") and m.get("method"):
         r["checkpoint"]=str(ROOT/"matched"/f"{c['env']}_d{c['ds']}"/
@@ -144,6 +146,9 @@ def compress(path, rows):
     n = 0
     with path.open("wb") as f, gzip.GzipFile(filename="", fileobj=f, mode="wb", mtime=0, compresslevel=6) as z:
         for row in rows:
+            if row["configuration"]["kind"] in ("panel","eval") and "preregistration" in row["configuration"]:
+                from pde_wm.wave10.public_arrays import pack
+                row=pack(row)
             b = jsonline(row)
             h.update(b)
             z.write(b)
@@ -221,6 +226,7 @@ def main():
                    interpretation="One JSON object per job in compressed shards, with original configuration, "
                                   "source revision, device, runtime, hashes, attempt evidence, and metrics. "
                                   "Counts include shared inputs and deterministic checks. They are not sample sizes.",
+                   reader="pde_wm.wave10.records.read_records restores losslessly packed arrays in confirmation jobs.",
                    paths="Paths within shards are relative to the production checkout. "
                          "Raw traces, logs, weights and serialized datasets stay outside Git.",
                    files=files)
