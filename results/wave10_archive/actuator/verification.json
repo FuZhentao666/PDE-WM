@@ -10,9 +10,9 @@
   "files": {
     "scripts/verify_wave10_actuator.py": "3c19d38943047101ffe9f0e352d5da9e8cc6b98afc86a92d6de281eb73ba9a8c",
     "pde_wm/envs/spectral_control_envs.py": "b64401e0e4ede5aa45295e1b186cd241f75538b464995f5c2912984479fb4b3d",
-    "pde_wm/wave10/physical.py": "a6b9e521d82cc63a78711a7840e928c4e11749672382e5c383a4f5f9ed5fb5da",
+    "pde_wm/wave10/physical.py": "407947d1f7599a338dd2b95158d97dd1955574b61a65ffcc008f8697f69167ff",
     "pde_wm/wave10/bank.py": "0d136903e1cb6562f21f07e10a2f589a2ee4ca8808a23f1959257ead0c8abeeb",
-    "pde_wm/wave10/teaching.py": "2e68674a5b374a310d487e367fdf3cbbbc712906258014415cbc2e2ce9bc2c47"
+    "pde_wm/wave10/teaching.py": "92188bf89dcfe49afcc11bd1856b99a97a79038c1041917585794669c8c1b3cb"
   },
   "algebra": {
     "box_gap": 0.32000000000000006,
