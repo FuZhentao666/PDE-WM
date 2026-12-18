@@ -1,4 +1,4 @@
-"""Join the protected core, historical runs and six auxiliary result ledgers.
+"""Join the protected core, historical runs and seven auxiliary result ledgers.
 
 Every simulation appears exactly once. Additional after-run diagnostics and
 theory tests are validation products, never extra observations.
@@ -20,13 +20,13 @@ sys.path.insert(0,str(ROOT))
 from scripts import replay_wave10_supplements as aux
 from scripts.replay_wave10_simulations import BASE,canonical
 
-COMPONENTS={"phase":236,"return":392,"poles":16,"failure":152,"substeps":180,"flux":172}
+COMPONENTS={"phase":236,"return":392,"poles":16,"failure":152,"substeps":180,"flux":172,"cg_blocks":2112}
 KEYS={"experiment_id","hypothesis","git_commit","configuration","dataset_seed","training_seed",
       "evaluation_seed","environment","device","checkpoint","status","runtime","metrics",
       "failure_reason","artifact_path","node","pid"}
 STUDIES={"alignment":"phase","decoder":"phase","parity":"phase","moments":"phase","phase":"phase",
          "pilot":"return","return":"return","step":"failure","adaptive":"substeps","precision":"substeps",
-         "poles":"poles","flux":"flux"}
+         "poles":"poles","flux":"flux","cg_blocks":"cg_blocks"}
 
 
 def require(cond,reason):
@@ -49,7 +49,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k=="flux":
+    if k in ("flux","cg_blocks"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -137,7 +137,7 @@ def index(results,partial=False):
                         manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
                         ids_sha256=hashlib.sha256(canonical(sorted(ids))).hexdigest())
     if not partial:
-        require(len(seen)==33790 and not todo and devices=={"cuda":8475,"cpu":25315},
+        require(len(seen)==35902 and not todo and devices=={"cuda":8763,"cpu":27139},
                 "Incomplete integrated ledger")
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",

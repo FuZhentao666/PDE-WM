@@ -32,7 +32,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
-          "phase", "return", "substeps", "flux", "development", "internal", "replication",
+          "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
           "integration")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
@@ -248,6 +248,10 @@ class Rebuild:
                     generated = tuple(sub/k for k in files if k != "records.jsonl.gz")
                     self.rebuild(generated, script, "--archive", sub/"records.jsonl.gz", *out, *params)
                 check_cg(r)
+            elif suite == "cg_blocks":
+                names = "policy_blocks.csv paired_blocks.csv policy.csv paired.csv events.csv sign_tests.csv summary.json.gz"
+                self.rebuild(paths(d, names), script, *out)
+                run("check_wave10_cg_signs", *out)
             elif suite == "phase":
                 final = read(d/"manifest.json")["jobs"] == 236
                 require(final or self.partial, "Incomplete phase evaluation")
@@ -297,7 +301,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 
@@ -312,6 +316,8 @@ def audit(root, tmp, partial):
         compare(a/"replication/independent_checks.json", tmp/"independent_checks.json")
     if not partial or read(a/"phase/manifest.json")["jobs"] == 236:
         run("check_wave10_phase_signs", "--results", root)
+    if not partial or (a/"cg_blocks/manifest.json").is_file():
+        run("check_wave10_cg_signs", "--out", a/"cg_blocks")
     pilot = partial and read(a/"return/manifest.json")["jobs"] == 8
     run("check_wave10_return_signs", "--out", a/"return", *(["--pilot"] if pilot else []))
 

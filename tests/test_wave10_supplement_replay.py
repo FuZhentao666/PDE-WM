@@ -22,7 +22,7 @@ def test_plan_and_device_counts():
         assert {r["device"] for r in group["jobs"]}=={group["device"]}
         count[group["folder"].split("/")[1]]+=len(group["jobs"])
     assert count==dict(wave10_phase=236,wave10_poles=16,wave10_return=392,
-                       wave10_step=152,wave10_substeps=180,wave10_flux=172)
+                       wave10_step=152,wave10_substeps=180,wave10_flux=172,wave10_cg_blocks=2112)
     with pytest.raises(ValueError):
         replay.check_assignment(groups[:-1])
     with pytest.raises(ValueError):

@@ -10,7 +10,6 @@ from pde_wm import wave10_cg_blocks as ex
 from pde_wm.wave10 import common
 
 
-
 def test_grid_and_critical_value():
     rows = [c for stage in ex.STAGES for c in ex.recipes(stage)]
     assert len({r["experiment_id"] for r in rows}) == len(rows) == 2112
