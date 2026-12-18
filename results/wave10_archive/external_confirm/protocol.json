@@ -1,0 +1,102 @@
+{
+  "arms": {
+    "dmdc16": [
+      "dmdc16",
+      "adaptive"
+    ],
+    "free": [
+      "free",
+      "adaptive"
+    ],
+    "gru": [
+      "gru",
+      "adaptive"
+    ],
+    "half.adaptive_linear": [
+      "linear",
+      "adaptive"
+    ],
+    "half.contrast": [
+      "observer",
+      "contrast"
+    ],
+    "half.direct": [
+      "observer",
+      "direct"
+    ],
+    "half.state": [
+      "observer",
+      "state"
+    ],
+    "linear": [
+      "linear",
+      "adaptive"
+    ],
+    "lowrank": [
+      "lowrank",
+      "adaptive"
+    ],
+    "ph": [
+      "ph",
+      "adaptive"
+    ],
+    "ph.fixed": [
+      "ph",
+      "fixed"
+    ]
+  },
+  "bootstrap_B": 20000,
+  "bootstrap_seed": 20261217,
+  "coverage": "offline",
+  "datasets": [
+    412213,
+    412229,
+    412241
+  ],
+  "envs": {
+    "cg_ac": "allen_cahn",
+    "cg_burgers": "burgers",
+    "cg_ks": "kuramoto_sivashinsky"
+  },
+  "epochs": 60,
+  "fixed_seed": 42,
+  "horizon": 100,
+  "layout": "all",
+  "model_seeds": [
+    211,
+    223,
+    227,
+    229,
+    233
+  ],
+  "mpc_length": 6,
+  "mpc_steps": 20,
+  "native": "controlgym_1.0.0_official_reset_v1",
+  "noise_std": 0.5,
+  "observer": "cg_offline_dmdc_v1",
+  "prereg_sha256": "480e9f241ea885adcc6bbbde49de2f28fa20641e10151afa888699c99b3cffeb",
+  "primary": [
+    [
+      "half.direct",
+      "half.adaptive_linear"
+    ],
+    [
+      "half.contrast",
+      "half.state"
+    ],
+    [
+      "half.direct",
+      "zero"
+    ]
+  ],
+  "primary_family_size": 9,
+  "primary_h": 100,
+  "protocol": "cg_independent_confirm_v1",
+  "secondary_h": 20,
+  "sensor_model": "cg_dmdc_v1",
+  "test_n": 256,
+  "train_n": 160,
+  "train_steps": 20,
+  "updates": 800,
+  "validation_n": 32
+}

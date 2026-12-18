@@ -1,0 +1,16 @@
+{
+  "execution_id": "661ceab015ef8a14ffb5db4eb6bed3ff7685d097891da94672b0ec26ab8132af",
+  "files": {
+    "audit.json": "81b7934e8bc6624c355f862ff4d69e76f7f70947f783f8e4b91c264040c4fc4c",
+    "preregistration.md": "480e9f241ea885adcc6bbbde49de2f28fa20641e10151afa888699c99b3cffeb",
+    "protocol.json": "a4c928fcfbc1730d849baca2efce0b37f8d44fb9646f487cb1c2eeceb99b4e2a",
+    "records.jsonl.gz": "236666afe2a94a5137422fb2d09b4ff07f19075b0791c153167846b74471bf38",
+    "seed_metrics.csv": "d94b8250ad183cb244c6bc3118827eb03487f4aa34a78b2dde17ac62c13105c9",
+    "statistics.json": "fb37232fc56e2aef91bcc066e09ccde4135633824a25fde44190e91ae8af4487",
+    "summary.md": "d882843863de046f75bf5d4cbe12486e0fca988c6542d2072b97ba85ffed591f"
+  },
+  "manifest_id": "2bf15aab8196cffc18b0e80c95765e29c36e8f7ebc08abf104f2ffd5097c0360",
+  "plan_id": "1930e747894b41f74ecc8e4bed9d93090973ff7c4cc32ad1c5652cea45f01039",
+  "prereg_sha256": "480e9f241ea885adcc6bbbde49de2f28fa20641e10151afa888699c99b3cffeb",
+  "protocol": "cg_independent_confirm_v1"
+}
