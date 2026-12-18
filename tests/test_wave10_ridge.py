@@ -53,3 +53,36 @@ def test_features_and_sensor_guard():
     r.common(a, dict(a, a_lin=torch.ones(2)))
     with pytest.raises(ValueError):
         r.common(a, dict(a, c_site=torch.ones(1)))
+
+
+def test_balanced_statistics_and_missing_failures():
+    from itertools import product
+    import numpy as np
+    from scripts import summarize_wave10_ridge as analysis
+    design = {}
+    for q, m, ds in product(plan.POWERS, analysis.METHODS, plan.DATA):
+        for s in analysis.labels(m):
+            offset = q+4.
+            x = .1*np.arange(64)+(5.-.02*offset)
+            z = np.full(64, 10.)
+            cost = dict(raw_cost=x.tolist(), zero_cost=z.tolist(), state_cost=(x-.2).tolist(), action_cost=[.2]*64,
+                        n_nonfinite=0, physical_failures=0, latent_failures=0)
+            stats = {"by_horizon": {"500": cost}, **{k: 1. for k in (
+                "rel_l2", "action_norm", "saturation", "predicted", "gradient_first", "gradient_last")}}
+            stats.update(first_physical=[-1]*64, first_nonfinite=[-1]*64, first_latent=[-1]*64)
+            design[q, m, ds, s] = stats
+    omitted = design[3, "whole_contrast", 42, 102]
+    omitted["by_horizon"]["500"]["n_nonfinite"] = 1
+    omitted["by_horizon"]["500"]["raw_cost"][0] = None
+    seeds, arms, pairs = analysis.summarize(design, 80)
+    assert (len(seeds), len(arms), len(pairs)) == (224, 48, 95)
+    for r0 in arms:
+        assert r0["n_fits"] == (6 if r0["method"] in analysis.LEARNED else 2)
+    assert sum(v["shared"] for v in seeds) == 2
+    missing, = [v for v in arms if v["n_invalid"]]
+    assert missing["n_failure"] == 1 and missing["gain_pct"] is None and missing["cvar10_pct"] is None
+    for u in pairs:
+        if u["delta_gain_pp"] is None:
+            continue
+        target = 0.2*(u["power"]+4) if u["contrast"] == "regularization" else 0.
+        assert u["delta_gain_pp"] == pytest.approx(target)
