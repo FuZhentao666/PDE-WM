@@ -331,8 +331,11 @@ class Rebuild:
                 final = read(d/"manifest.json")["jobs"]==34
                 require(final or self.partial, "Independent analytic panels incomplete")
                 files = "policy_blocks.csv policy.csv paired_blocks.csv paired.csv density_blocks.csv density.csv "
-                files += "by_fit.csv validation.json"
+                files += "by_fit.csv windows.csv windows_blocks.csv validation.json"
                 self.rebuild(paths(d,files),script,*base,"--folder",d,*out,*([] if final else ["--development-only"]))
+                names = ["ks_analytic_development.png"] + (["ks_analytic_independent.png"] if final else [])
+                self.rebuild(tuple(fig/x for x in names),"plot_wave10_ks_analytic",*base,"--out",fig,
+                             *([] if final else ["--development-only"]))
             elif suite == "ks_blocks":
                 files = "policy_blocks.csv policy.csv paired_blocks.csv paired.csv fits_blocks.csv fits.csv "
                 files += "response_blocks.csv response.csv directional_blocks.csv directional.csv "

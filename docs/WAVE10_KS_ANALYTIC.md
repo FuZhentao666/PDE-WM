@@ -21,3 +21,31 @@ For mode rate $\lambda$, substep $\delta$ and $s$ substeps, the retained homogen
 Before releasing results, regenerate each feedback trajectory, check the stored costs, alarms, every action and the exact cyclic permutation. Retain matched identity, actuator and Fourier matrices, trajectory and field fingerprints and per-start cost vectors. Measure nearest Euclidean field distance to other test starts within the same block, training starts, validation starts and all training snapshots after the controller outputs are fixed. Normalize each distance by that test field's norm. Report centered covariance participation ratio $(\sum_i \sigma_i^2)^2/\sum_i \sigma_i^4$ of the test starts and each field's energy share in modes 0–3. No circular realignment. Exact distinctness cannot rule out nearby fields or recurring phases.
 
 Compare each arm to zero, static cancellation and the matched FIR, D, S and C feedback in the independent panels. Contrast interpolation with Fourier, Fourier with its shuffled control and the two model-based analytic policies, and tracking with plain LQR. Report all five horizons, with mean gain, absolute savings, negative-or-undefined rate, worst 10%, fractional lower CVaR, physical and nonfinite alarms and paired intervals. The memoryless controllers have no recurrent latent variable. Development uses a paired resample of entire datasets only, supplemented by each dataset mean. With two clusters its interval endpoints are just the two observed means. Independent summaries use 20,000 paired resamples of whole blocks with seed 20261217. No independent controller selection, new p-value, or extrapolation to unknown forcing or other equations.
+
+## Development results
+
+[Figure](../results/wave10_figures/ks_analytic_development.png) · [controller means](../results/wave10_archive/ks_analytic/policy.csv) · [paired effects](../results/wave10_archive/ks_analytic/paired.csv) · [starting-field checks](../results/wave10_archive/ks_analytic/density_blocks.csv)
+
+There are 128 unique test starts. The average participation ratio over the two centered test matrices is 2.32, although the field has 128 coordinates. The first four real-frequency bins capture 77.84% of mean pathwise initial energy fraction. The nearest training start has a mean relative distance of 0.1335. Including later training snapshots reduces this to 0.1173 with a minimum of 0.0469. One can have genuinely distinct draws from a concentrated distribution. This limits the case for generalization beyond the particular stationary experiment.
+
+| Policy | H500 cost | Gain (%) | Worst10 (%) | Cost per period in the final 300 |
+|---|---:|---:|---:|---:|
+| Zero | 1,097.36 | 0 | 0 | 2.16905 |
+| Static | 723.58 | 34.07 | 28.3 | 1.42471 |
+| Shuffled | 752.69 | 31.41 | 24.3 | 1.47500 |
+| Interpolate | 43.85 | 96.01 | 94.7 | 0.03498 |
+| Fourier | 34.81 | 96.83 | 96.4 | 0.01551 |
+| LQR | 30.35 | 97.23 | 96.7 | 0.00320 |
+| Tracking | 28.69 | 97.39 | 96.85 | 0.00110 |
+| FIR | 36.37 | 96.69 | 95.7 | 0.02617 |
+| State | 30.16 | 97.25 | 96.4 | 0.01531 |
+| Contrast | 30.20 | 97.25 | 96.5 | 0.01539 |
+| Direct | 30.17 | 97.25 | 96.50 | 0.01526 |
+
+No invalid, negative or alarmed H500 paths were observed here. Static cancellation leaves 31.86% of the forcing norm. Shuffling the Fourier control exactly preserves every column's empirical action distribution by a fixed cyclic permutation of starts, and changes the mean gain by −65.42 points. Correct feedback pairing matters. Direct improves on the instantaneous Fourier law by 0.425 points but simple interpolation already delivers 96.01% gain. The sensor sampling matrix of the seven real modes has condition number 1.50. These sparse measurements are quite informative about the retained subspace.
+
+### The ranking depends on duration
+
+A post-hoc calculation differences adjacent prefix costs without re-running the controller. At H20 tracking costs 3.462 more than Direct and loses by 8.289 percentage points. At H200 it still costs 2.770 more. Over the subsequent 300 periods, its per-step cost is about one fourteenth as large. At H500 it costs 1.478 less, a 4.90% reduction of Direct's remaining cost. This amounts to only 0.133 [0.118, 0.148] percentage points of mean gain relative to zero. The H500 per-start win fraction is 65.9%, averaging within each paired label and dataset. Tracking's CVaR10 advantage is 0.359 points. Plain LQR still costs 0.184 more than Direct at H500.
+
+The known stationary forcing is valuable for a late equilibrium. The affine centering term is a structural advantage over a controller that must learn its equivalent from data. These results leave open how the same approach performs when that prior is wrong. All brackets here span only the two dataset means. The direct and other neural rows average the three fixed shared training labels. The within-dataset statistic is computed before averaging, including tails and paired wins.

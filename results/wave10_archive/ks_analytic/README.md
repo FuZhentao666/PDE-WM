@@ -1,0 +1,9 @@
+# Fixed stationary KS controllers
+
+See [protocol and observations](../../../docs/WAVE10_KS_ANALYTIC.md) and the [development figure](../../wave10_figures/ks_analytic_development.png). The development release contains two complete analytic panels, 448,000 verified control periods. The 11-way report also uses the existing CPU feedback panels in the core KS ledger.
+
+`records.jsonl.gz` contains per-start vectors for seven laws, including the exact untreated reference. The input, controller matrices, action and trace hashes, window statistics and field diversity audit are attached to the assignment. `manifest.json` counts panels and authenticates their uncompressed byte sequence. The separate numerical and physical event indicators use −1 for right censoring. The analytical controllers have no persistent latent monitor.
+
+`by_fit.csv` keeps each individual fit. A blank fit denotes a controller with no parameter learning. `policy_blocks.csv` and `paired_blocks.csv` contain the full per-dataset statistics. Development neural controller labels are averaged after calculating each statistic and pairing the trajectories. `density_blocks.csv` compares the test starts with the other fields. `windows_blocks.csv` differences consecutive cumulative cost measurements to obtain physical cost per period in each disjoint window. State and effort costs are separately accumulated in the simulation, so float32 sums can have small differences from the cumulative total.
+
+The matching files without the blocks suffix contain the corresponding estimates. Columns with inapplicable metrics remain blank. A positive savings value favors the first policy. No directional tests were added by this diagnostic. Verify the publicly available subset with `python scripts/reproduce_wave10.py --partial --statistics --only ks_analytic`.

@@ -99,6 +99,26 @@ def density(d,m,n):
     return result
 
 
+def windows(policies):
+    """Equal-weight per-step costs within disjoint intervals of the original trajectory."""
+    groups = defaultdict(dict)
+    for row in policies:
+        k = row["split"],row["dataset"],row["arm"]
+        require(row["horizon"] not in groups[k],"Overlapping prefix")
+        groups[k][row["horizon"]] = row
+    for (split,d,a),table in groups.items():
+        require(sorted(table)==list(HORIZONS),"Missing prefix")
+        last = dict(cost=0.,state=0.,effort=0.)
+        start = 0
+        for h in HORIZONS:
+            def rate(key):
+                u,v = table[h][key],last[key]
+                return None if u is None or v is None else (u-v)/(h-start)
+            yield dict(split=split,dataset=d,arm=a,start=start,stop=h,
+                       cost=rate("cost"),state=rate("state"),effort=rate("effort"))
+            last,start = table[h],h
+
+
 def run(results,folder,out,dev):
     trials = {r["dataset_seed"]:r for r in release.records(folder,dev)}
     out.mkdir(exist_ok=True,parents=True)
@@ -107,7 +127,7 @@ def run(results,folder,out,dev):
         regimes.append(("independent",independent(results/"wave10_archive/ks_blocks")))
     summary = {}
     aggregates = defaultdict(list)
-    policies,changes,starts,by_fit = [],[],[],[]
+    policies,changes,starts,by_fit,segments = [],[],[],[],[]
     for split,iterator in regimes:
         assigned = [c["ds"] for c in release.run.tasks(split)]
         for d,learned,prior in iterator:
@@ -137,17 +157,18 @@ def run(results,folder,out,dev):
                     require(x in FIXED or y in FIXED,"Crossed fit pairing required")
                     effect = [paired_metrics(u,v) for (_,u),(_,v) in product(cells[x],cells[y])]
                     changes.append(dict(**tag,first=x,second=y,**compose(effect)))
+        segments.extend(windows([r for r in policies if r["split"]==split]))
         summary[split] = dict(datasets=len(assigned),starts=sum(
             c["n"] for c in release.run.tasks(split)),arms=len(ALL),comparisons=len(list(comparisons())))
         for key,rows,factors in (("policy",policies,("horizon","arm")),("paired",changes,("horizon","first","second")),
-                                 ("density",starts,())):
+                                 ("density",starts,()),("windows",segments,("arm","start","stop"))):
             selected = [v for v in rows if v["split"]==split]
             names = list(selected[0])[2+len(factors):]
             aggregates[key].extend(aggregate(selected,["split",*factors],assigned,names))
     require(not trials,"Unexpected analytical block")
     for name,rows in aggregates.items():
         write_csv(out/(name+".csv"),rows)
-    for name,values in (("policy_blocks",policies),("paired_blocks",changes),("density_blocks",starts),("by_fit",by_fit)):
+    for name,values in (("policy_blocks",policies),("paired_blocks",changes),("density_blocks",starts),("by_fit",by_fit),("windows_blocks",segments)):
         write_csv(out/(name+".csv"),values)
     (out/"validation.json").write_bytes(raw(dict(**summary,B=BOOTSTRAP,seed=DEFAULT_SEED)))
     print(summary)
