@@ -39,7 +39,12 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     basis = pack["anchor"]["pod_basis"].to(device)
     idx = 0
     for objective, coverage, scale, history in arms:
-        obs, state = restore_observer(env, fit_ds, seed, objective, coverage, sensors, device)
+        if objective == "fir":
+            from .fir import restore_observer as restore_fir
+            read = restore_fir
+        else:
+            read = restore_observer
+        obs, state = read(env, fit_ds, seed, objective, coverage, sensors, device)
         if state["anchor_id"] != pack["id"]:
             raise ValueError("Wrong training representation")
         sources[labels[idx+1]] = state
@@ -71,7 +76,7 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         for i, learner in enumerate(controller):
             block = slice(i*n, (i+1)*n)
             estimate, reading = learner.update(k, y[block], m[block], prev[n:][block])
-            hidden.append(learner.memory[0])
+            hidden.append(learner.memory[0].abs().amax(dim=1, keepdim=True))
             estimates.append(estimate)
             readings.append(reading)
             acts.append(-float(arms[i][2])*reading.clamp(-1.2, 1.2))

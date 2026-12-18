@@ -39,7 +39,22 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase == "noact":
+        if phase in ("fir_fit", "fir_panel"):
+            if ds not in (42, 202709):
+                raise ValueError("Development FIR only")
+            for coverage in ("offline", "extended", "noact"):
+                if phase == "fir_fit":
+                    yield job("fir", "Integrate training corruption in a fixed eight-tap ridge estimator.",
+                              env=env, ds=ds, seed=42, objective="fir", coverage=coverage, sensors="default",
+                              device="cpu", protocol=1)
+            if phase == "fir_panel":
+                arms = [["fir", c, s, "history"] for c in ("offline", "extended", "noact") for s in (.25, .5)]
+                for sched in (*schedules(env), "id", "ood"):
+                    h = (20 if env == "ks" else 16) if sched in ("id","ood") else 500
+                    yield job("panel", "Compare fixed finite-memory and recurrent observers under identical control.",
+                              env=env, ds=ds, seed=42, schedule=sched, n=64, horizon=h,
+                              arms=arms, cohort="short" if h<500 else "dev", device="cuda", protocol=1)
+        elif phase == "noact":
             if ds not in (42, 202709):
                 raise ValueError("Development only")
             for seed in seeds:
@@ -320,6 +335,12 @@ def evaluation(phase, env, ds, seeds):
                 for seed in ([42] if m in FIXED else seeds):
                     for mode in (["adaptive", "fixed"] if m in ("ph", "free", "linear", "gru") else ["adaptive"]):
                         yield control(m, seed, s, "short", n=64, horizon=None, mode=mode, steps=20)
+    elif phase == "transfer" and ds == 202709:
+        for s in schedules(env):
+            for m in ("linear", "dmdc", "ph", "gru", "free", "lowrank"):
+                for seed in ([42] if m in FIXED else seeds):
+                    for mode in (["adaptive", "fixed"] if m == "ph" else ["adaptive"]):
+                        yield control(m, seed, s, n=64, horizon=500, steps=20, mode=mode, train_ds=42)
     elif phase == "development":
         for s in schedules(env):
             for m in ("zero", "linear", "dmdc", "ph", "gru", "free", "lowrank", "zero_res"):

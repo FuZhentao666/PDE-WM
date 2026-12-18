@@ -127,7 +127,7 @@ def read_job(path):
     r.update(previous_attempts=prior, environment=c.get("env"), dataset_seed=c.get("ds"),
              training_seed=c.get("seed"), evaluation_seed=m.get("evaluation_seed", m.get("eval_seed")),
              hypothesis=c.get("hypothesis"), checkpoint=m.get("checkpoint", m.get("path") if c["kind"] in
-                                                            ("observer", "train") else None),
+                                                            ("observer", "fir", "train") else None),
              log=r["artifact_path"] + "/run.log")
     # Keep only relative paths. Task arguments and the concrete device are recorded separately.
     r.pop("launch", None)

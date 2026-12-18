@@ -72,6 +72,9 @@ def run_worker(task, out):
     elif kind == "panel":
         from pde_wm.wave10.panel import run
         metrics = run(out, **cfg)
+    elif kind == "fir":
+        from pde_wm.wave10.fir import train
+        metrics = train(out, **cfg)
     elif kind == "observer":
         from pde_wm.wave10.observer import train
         metrics = train(out, **cfg)
