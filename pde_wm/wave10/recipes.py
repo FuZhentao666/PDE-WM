@@ -31,7 +31,13 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase == "physical":
+        if phase in ("teach", "confirm_teach"):
+            if phase == "teach" and ds not in (42, 202709):
+                raise ValueError("Training coverage is reserved until lock")
+            for shard in range(8):
+                yield job("teach", "Use training-only continuations for paired observer supervision.",
+                          env=env, ds=ds, shard=shard, n=256, horizon=192, device="cuda", protocol=1)
+        elif phase == "physical":
             if ds not in (42, 202709):
                 raise ValueError("This diagnostic is for development only")
             for s in schedules(env):

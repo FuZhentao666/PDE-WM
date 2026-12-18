@@ -66,6 +66,9 @@ def run_worker(task, out):
     elif kind in ("eval", "replay"):
         from pde_wm.wave10.experiment import run
         metrics = run(kind, out, **cfg)
+    elif kind == "teach":
+        from pde_wm.wave10.teaching import run
+        metrics = run(out, **cfg)
     elif kind == "physical":
         from pde_wm.wave10.physical import run
         metrics = run(out, **cfg)
