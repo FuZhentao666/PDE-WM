@@ -938,7 +938,9 @@ def _plot(crossed, output, B, *, preview=False):
                  "Cost scales vary by environment.", color=secondary, fontsize=9.4)
         fig.text(.025, .018, "A nonfinite cost leaves the full estimate undefined. Short-horizon solver "
                  "costs do not measure closed-loop policy gains.", color=secondary, fontsize=9.4)
-        fig.savefig(output/"optimizer_paths.svg", metadata={"Date": None})
+        path = output/"optimizer_paths.svg"
+        fig.savefig(path, metadata={"Date": None})
+        path.write_bytes(b"\n".join(x.rstrip() for x in path.read_bytes().splitlines()) + b"\n")
         if preview:
             fig.savefig(output/"optimizer_paths.png", dpi=105)
         plt.close(fig)

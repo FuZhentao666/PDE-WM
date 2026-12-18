@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -26,7 +27,8 @@ from pde_wm.wave10.filters import projections
 from pde_wm.wave10.planning import latent_cost, true_rollout
 from pde_wm.wave10.statistics import group_gain_summary, paired_gain_summary
 from scripts.summarize_wave10_decision import (
-    GROUP, MAIN, _array_path, _bootstrap, _candidate_source, _crossed, _files, _restricted, _rounded,
+    DEFAULT_SEED, GROUP, MAIN, PROTOCOL, _array_path, _bootstrap, _candidate_source, _crossed,
+    _files, _path_extrema, _restricted, _rounded, _verify,
 )
 
 
@@ -253,6 +255,38 @@ class AggregationTests(unittest.TestCase):
         reports[0]["audit"]["fixed_inputs"]["input_id"] = "202709"
         with self.assertRaisesRegex(ValueError, "share input_id"):
             _crossed(reports, panels, 17)
+
+    def test_extreme_finite_predictions_are_indexed(self):
+        v = np.zeros((3, 4, len(MAIN), 2))
+        v[1, 2, 2, 1] = 1.e26
+        v[2, 2, 2, 1] = np.nan
+        report = _path_extrema(dict(pred=v, true=v*0, gradient_norm=v), [101, 102, 103])
+        self.assertEqual(report["pred"]["n_finite"], v.size-1)
+        self.assertEqual(report["pred"]["max_finite"], 1.e26)
+        self.assertEqual(report["pred"]["bundle_seed"], 102)
+        self.assertEqual(report["pred"]["phase"], "late")
+
+    def test_archived_interval_reproduction_and_digest_failure(self):
+        cfg = {k: 1 for k in GROUP}
+        x = np.array([[.2, .4, .8, .5, .1, .3]])
+        delta = {"contrast": x}
+        tail = {"regret": x}
+        record = dict(configuration=cfg, train_labels=[101], trajectory_ids=list(range(6)),
+                      contrasts=delta, tails=tail)
+        raw = gzip.compress(json.dumps(_rounded([record], full=True)).encode())
+        summary = dict(protocol=PROTOCOL, seed=DEFAULT_SEED, resamples=67,
+                       paired_sha256=hashlib.sha256(raw).hexdigest(), cross_dataset=[],
+                       groups=[dict(configuration=cfg, audit=dict(train_labels=[101]),
+                                    contrasts=_bootstrap(delta, 67, tail))])
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder/"summary.json").write_text(json.dumps(_rounded(summary)), encoding="utf-8")
+            paired = folder/"paired.json.gz"
+            paired.write_bytes(raw)
+            _verify(folder)
+            paired.write_bytes(raw+b"!")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                _verify(folder)
 
     def test_ignore_unsuccessful_attempts(self):
         with tempfile.TemporaryDirectory() as td:
