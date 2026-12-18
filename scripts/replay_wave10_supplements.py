@@ -42,6 +42,7 @@ VERSIONS={
 VERSIONS["cg_blocks"]=("38026b554d2a25ddaf2b73759d5a387a5077b7d5","f15aed2bcb6ceebd66a57000950f2a18fd895c14945c217b4cd08c683925d009")
 VERSIONS["crossflow"]=("6f71fa0c31818a5c8385e069b25b840a671249c1","5d853701da345bc0234702c690bd4bf0bff825ed8adb6dac4846938b77b8dca3")
 VERSIONS["kernel"]=("a7719f85263b0206ab97a09812881391d39228ea","f8f0c8e601d0bc7cbde5564584a5ddfa01af0beda3d6d4effe6372a669ed7f64")
+VERSIONS["ridge"]=("42cffed64ee9a60a8f0a040f0e147d139140eeeb","c8ef03ef28fe78272d872bb79c356c93ad140421a08a1509d6d3d92b86c5290b")
 # Each tuple gives the historical CLI parameters, output directory and exact count.
 SERIES={
     "alignment":("alignment","phase/jobs",[("--phase pilot",8),("--phase development",16)]),
@@ -63,8 +64,9 @@ SERIES["cg_blocks"]=("cg_blocks","cg_blocks/jobs",[("--phase prepare",96),("--ph
                          ("--phase fir",96),("--phase observer",288),("--phase eval",1152)])
 SERIES["crossflow"]=("crossflow","crossflow/jobs",[("--phase development",8),("--phase independent",128)])
 SERIES["kernel"]=("kernel","kernel/jobs",[("--phase sensitivity",2),("--phase zero reflect shadow oracle",192)])
-COUNT=3590
-EXPECTED="0dd674ec31d7f599fb3576489e7c5ce2adb71e524eed56825bafac92b010fbf2"
+SERIES["ridge"]=("ridge","ridge/jobs",[("--phase calibration",2),("--phase planning joint",196)])
+COUNT=3788
+EXPECTED="6431d4547ab1bab0a533d0de92f76e653d2a693f73633396f3006f78c9b7016c"
 LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS")}
 
@@ -87,6 +89,8 @@ def jobs():
     if k=="cg_blocks":
         from pde_wm import wave10_cg_blocks as blocks
         return [list(blocks.recipes(stage)) for stage in blocks.STAGES]
+    if k=="ridge":
+        return [list(m.tasks("calibration")),[r for p in m.PHASES[1:] for r in m.tasks(p)]]
     if k=="kernel":
         return [list(m.tasks("sensitivity")),[r for p in m.PHASES[1:] for r in m.tasks(p)]]
     if k=="crossflow":
@@ -207,7 +211,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":2596,"cuda":994},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":2794,"cuda":994},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 
