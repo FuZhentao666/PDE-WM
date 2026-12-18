@@ -31,7 +31,19 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase in ("teach", "confirm_teach"):
+        if phase in ("observer_pilot", "observer_train", "observer_layout"):
+            if ds not in (42, 202709):
+                raise ValueError("Reserved datasets require a locked observer matrix")
+            for seed in (seeds[:1] if phase == "observer_pilot" else seeds):
+                for coverage in ("extended", "offline"):
+                    for objective in ("state", "contrast", "direct", "rank"):
+                        if phase == "observer_layout" and objective in ("direct", "rank"):
+                            continue
+                        yield job("observer", "Compare state and decision losses on matched histories.",
+                                  env=env, ds=ds, seed=seed, objective=objective, coverage=coverage,
+                                  sensors="shifted" if phase == "observer_layout" else "default",
+                                  updates=800, protocol=1, device="cuda")
+        elif phase in ("teach", "confirm_teach"):
             if phase == "teach" and ds not in (42, 202709):
                 raise ValueError("Training coverage is reserved until lock")
             for shard in range(8):
