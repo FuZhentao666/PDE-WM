@@ -1,27 +1,32 @@
 {
   "status": "in_progress",
-  "snapshot_utc": "2026-12-18T05:21:24+00:00",
+  "snapshot_utc": "2026-12-18T07:01:01+00:00",
   "base": "27ae684fb0f7dcd098eb767501f75c7b51cc9fff",
-  "jobs": 3411,
+  "jobs": 6215,
   "counts": {
-    "bank.complete": 46,
+    "bank.complete": 52,
+    "continuation.complete": 24,
     "decision.complete": 312,
+    "design.complete": 6,
     "e4_original.complete": 48,
-    "eval.complete": 1887,
-    "eval.running": 153,
+    "eval.complete": 3351,
     "external.complete": 321,
     "external_candidate.complete": 141,
-    "feedback.complete": 1,
-    "feedback.running": 7,
+    "feedback.complete": 8,
+    "fir.complete": 51,
     "generation.complete": 7,
     "legacy.complete": 21,
-    "observer.complete": 144,
-    "panel.complete": 70,
-    "physical.complete": 10,
+    "load_filter.complete": 20,
+    "observer.complete": 624,
+    "panel.complete": 730,
+    "physical.complete": 14,
     "prepare.complete": 7,
     "replay.complete": 90,
-    "teach.complete": 48,
-    "train.complete": 98
+    "switch.complete": 54,
+    "teach.complete": 136,
+    "train.complete": 98,
+    "transport.complete": 16,
+    "withdrawal_refine.complete": 84
   },
   "prior_attempts": [
     "e4_ns2d_jets_switch_drift_res_ph_cayley_42",
@@ -78,29 +83,30 @@
     "train_legacy_42_ph_103_57ae1d0f722a7100"
   ],
   "failed": [],
-  "running_count": 160,
+  "running_count": 0,
   "interpretation": "One JSON object per job in compressed shards, with original configuration, source revision, device, runtime, hashes, attempt evidence, and metrics. Counts include shared inputs and deterministic checks. They are not sample sizes.",
+  "reader": "pde_wm.wave10.records.read_records restores losslessly packed arrays in confirmation jobs.",
   "paths": "Paths within shards are relative to the production checkout. Raw traces, logs, weights and serialized datasets stay outside Git.",
   "files": {
     "wave10_archive/records/dev_jets.jsonl.gz": {
-      "records": 727,
-      "bytes": 7659880,
-      "uncompressed_sha256": "1881641bc0c1a03b5642e125a4853ad9cf405fb02a98cdce28f24cafaffdc87c"
+      "records": 1446,
+      "bytes": 37718366,
+      "uncompressed_sha256": "ec0fc7b1b06a2f45230215a7b49496c7a0bd5f86cc8b6d6c7731c3000f25ef37"
     },
     "wave10_archive/records/dev_ks.jsonl.gz": {
-      "records": 504,
-      "bytes": 3528485,
-      "uncompressed_sha256": "b95c1b987c3a2494f279a70cd851b6f2eacc7c942abe536893201e83364b51b7"
+      "records": 1056,
+      "bytes": 19971375,
+      "uncompressed_sha256": "e17ca730e1bf74d1577c44915176e31e9179985e1b1cbf145fb3a56c85182132"
     },
     "wave10_archive/records/dev_legacy.jsonl.gz": {
-      "records": 78,
-      "bytes": 369913,
-      "uncompressed_sha256": "b6c55af86996add4cca425fc0ade8df8e9d3a4a836334f9422b5c277ae85f368"
+      "records": 93,
+      "bytes": 1088827,
+      "uncompressed_sha256": "c3c2d2f08851916f8d2cdec5125ac2ade521503e8a05535f5981348933b493fd"
     },
     "wave10_archive/records/dev_turb.jsonl.gz": {
-      "records": 711,
-      "bytes": 6469499,
-      "uncompressed_sha256": "d9fc87c75b6f187dc7fcd5a87e982093cbd7c7f93813e4cbf00db35a512533f9"
+      "records": 1554,
+      "bytes": 41150697,
+      "uncompressed_sha256": "8c899ad1dd119d5087315ae3a2ea1bc0c5ffc778e54764c52608b0269c6cdd3b"
     },
     "wave10_archive/records/e4.jsonl.gz": {
       "records": 190,
@@ -108,9 +114,9 @@
       "uncompressed_sha256": "7772e003f0bda6ddfaa2b62a7885afd7b6d9df99785240e73340aef4dc4a2e44"
     },
     "wave10_archive/records/procedures.jsonl.gz": {
-      "records": 1201,
-      "bytes": 3065731,
-      "uncompressed_sha256": "466a407f41aa0672910b04c19ee5106cdd29d8793307ee8c534905e1074066d2"
+      "records": 1876,
+      "bytes": 3212424,
+      "uncompressed_sha256": "181b5428724181f092f3a5430ed74b593d253010d745aede9e192aa3e611883c"
     },
     "wave10_archive/records/protocols.jsonl.gz": {
       "records": 10,
