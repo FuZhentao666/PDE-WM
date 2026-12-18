@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow")
+          "integration","crossflow","families")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -310,6 +310,8 @@ class Rebuild:
                                      "policy_effects.csv comparison_blocks.csv comparison_effects.csv "
                                      "withdrawal_blocks.csv withdrawal_effects.csv event_effects.csv"), script, *base, *out)
                 self.rebuild((d/"independent_checks.json",), "check_wave10_signs", *base)
+            elif suite == "families":
+                self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
             elif suite == "integration":
                 self.rebuild(paths(d, "exposure.csv replication_sensitivity.csv events.csv"),
                              "audit_wave10_long_traces", *out, *base)
@@ -323,7 +325,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "families"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 
