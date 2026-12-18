@@ -91,3 +91,58 @@ def test_sign_cutoffs():
     for size, lim in [(32,25), (187,27)]:
         assert replication.binom_tail(lim,32)*size < .05
         assert replication.binom_tail(lim-1,32)*size > .05
+
+
+def test_affine_gradient_adjoint():
+    from scripts.export_wave10_ks_blocks import linear_gradient
+    g = torch.Generator().manual_seed(711)
+    a = torch.randn(4,4, generator=g,dtype=torch.double)*.3
+    b = torch.randn(4,3, generator=g,dtype=torch.double)
+    f = torch.randn(4,generator=g,dtype=torch.double)
+    x = torch.randn(11,4,generator=g,dtype=torch.double)
+    controls = torch.zeros(11,6,3,dtype=torch.double,requires_grad=True)
+    cost = 0.
+    z = x
+    for u in controls.unbind(1):
+        z = z @ a.T + u @ b.T + f
+        cost = cost + (z.square().sum() + .01*u.square().sum()/3.)/6
+    truth, = torch.autograd.grad(cost,controls)
+    actual = linear_gradient(dict(a_lin=a,b_lin=b,f_lin=f),x)
+    torch.testing.assert_close(truth.flatten(1),actual,atol=1.e-12,rtol=1.e-12)
+
+
+def test_physical_gradient_ks():
+    from scripts.export_wave10_ks_blocks import physical_gradient
+    from pde_wm.wave10_kernel import plan_cost
+    meta = dict(env=common.ENVS["ks"],spatial_dim=1)
+    pde = common.environment(meta).double()
+    g = torch.Generator().manual_seed(715)
+    u = torch.randn(3,1,pde.n_grid,generator=g,dtype=torch.double)*.005
+    direction = torch.randn(3,6,8,generator=g,dtype=torch.double)
+    basis = torch.ones(pde.n_grid,2,dtype=torch.double)
+    estimate = physical_gradient(dict(initial=u,meta=meta,param=None),basis)
+    predicted = (estimate*direction.flatten(1)).sum(1)
+    def value(eps):
+        return plan_cost(pde,u,basis,u.new_zeros(3,2),eps*direction,None)
+    eps = 1.e-5
+    observed = (value(eps)-value(-eps))/(2*eps)
+    torch.testing.assert_close(predicted,observed,atol=1.e-9,rtol=1.e-6)
+
+
+def test_audit_must_match_registry():
+    from scripts.export_wave10_ks_blocks import schedule,check,read
+    pub = read(run.LOCK)
+    assert len(schedule()) == 32 and all(len(group)==103 for group in schedule().values())
+    c = next(run.tasks("eval"))
+    r = dict(configuration=c,experiment_id=c["experiment_id"],git_commit=pub["git_commit"],
+             source_sha256=pub["source_sha256"],device="cpu",card=None,runtime=5.,
+             status="complete",exit_code=0,failure_reason=None,earlier_attempts=[],
+             validation=dict(steps=128000,plans=1280,readout_residual=0.), gradient=[])
+    check(r,c,pub)
+    for key,val in (("source_sha256","forged"),("status","running"),("card",0)):
+        with pytest.raises(ValueError):
+            check(dict(r,**{key:val}),c,pub)
+    wrong = deepcopy(r)
+    wrong["validation"]["plans"] = 1279
+    with pytest.raises(ValueError):
+        check(wrong,c,pub)
