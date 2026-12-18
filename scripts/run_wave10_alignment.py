@@ -14,7 +14,7 @@ from scripts import run_wave10_orchestrator as runner
 
 LOCK=ROOT/"docs/WAVE10_PHASE_PREREGISTRATION.md"
 STUDY=Path(os.getenv("WAVE10_PHASE_OUTPUT","outputs/wave10_phase"))
-SPLITS=("pilot","development","independent")
+SPLITS=("pilot","development")
 CORE=runner.source
 BASE_SCRIPT=runner.HERE
 
@@ -37,15 +37,13 @@ def source():
 
 
 def recipe(split):
-    from pde_wm.wave10_phase import ACTUATORS,BLOCKS,H,TASKS
+    from pde_wm.wave10_phase import ACTUATORS,H,TASKS
     from pde_wm.wave10.common import ident
     if split not in SPLITS:
         raise ValueError("Bad split")
-    if split=="independent" and not LOCK.is_file():
-        raise ValueError("Independent runs require published design")
-    dataset=BLOCKS if split=="independent" else (42,202709)
-    n={"pilot":16,"development":64,"independent":256}[split]
-    resolution={"pilot":(1,),"development":(1,2),"independent":(2,)}[split]
+    dataset=(42,202709)
+    n={"pilot":16,"development":64}[split]
+    resolution={"pilot":(1,),"development":(1,2)}[split]
     for r in resolution:
         for ds in dataset:
             for jet in ACTUATORS:
@@ -53,8 +51,6 @@ def recipe(split):
                     c=dict(kind="alignment",env=env,ds=ds,jet=jet,n=n,horizon=H,split=split,refine=r,
                            device="cpu" if split=="pilot" else "cuda",
                            hypothesis="H500, equal budget, translating actuators reverses the preferred sensor array")
-                    if split=="independent":
-                        c["preregistration"]=digest(LOCK)
                     c["experiment_id"]=f"phase_{split}_{env}_{ds}_j{jet}_r{r}_"+ident(c)[:16]
                     yield c
 
