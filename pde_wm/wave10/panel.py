@@ -12,6 +12,17 @@ from .design import NAMES, positions
 from .telemetry import event_codes, summarize
 
 
+def advance(pde, u, action, f, param, chunk=None):
+    """Bound host FFT working sets. There are no couplings between paths."""
+    if chunk is None:
+        return step(pde,u,action,f,param)
+    if chunk<=0 or len(u)%chunk:
+        raise ValueError("A batched CPU evaluation needs complete controller blocks")
+    return torch.cat([step(pde,u[j:j+chunk],action[j:j+chunk],
+                           None if f is None else f[j:j+chunk],param)
+                      for j in range(0,len(u),chunk)])
+
+
 def arm_id(arm):
     return "_".join(str(x) for x in arm)
 
@@ -93,7 +104,8 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
         values = torch.cat(hidden)
         bad = ~finite(values) | (values.abs()>100.).any(1)
         bad = bad | torch.cat([~finite(e) | (e.abs()>100.).any(1) for e in estimates])
-        u1 = step(pde, u, action, f, bank["param"])
+        # One call per controller on CPU uses the same batch length as the matched MPC.
+        u1 = advance(pde, u, action, f, bank["param"], n if match_cpu else None)
         if work_audit:
             check = audit.record(pde, u[n:], torch.cat(readings), action[n:], u1[n:],
                                  None if f is None else f[n:], bank["param"])
