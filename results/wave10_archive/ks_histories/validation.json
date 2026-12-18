@@ -1,0 +1,1 @@
+{"pairs":48,"policies":96,"periods":3072000,"estimator_updates":6144000,"groups":40,"seed_rows":240,"B":20000,"windows":[[0,1],[1,20],[20,100],[100,500],[0,500]]}
