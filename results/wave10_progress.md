@@ -266,3 +266,11 @@ The [development analytic comparison](../docs/WAVE10_KS_ANALYTIC.md) verified 44
 ## 2026-12-18 19:44 China Standard Time · Phase panel complete, verification in progress
 
 All five dispatchers closed the 192-job independent phase panel successfully. The additional 128 command interventions began only after this gate. Both KS analytic cohorts have completed their numerical runs. Hold the independent panels for their registered counterparts. The history replay implementation now spans 512 independent pairs across the two matched ridge fits, counts any missing probes and checks its links to the registered trace hashes. The accompanying tests include a deliberately corrupted first observation. All 15 focused replay and history tests passed.
+
+## 2026-12-18 19:53 China Standard Time · Geometry and effort on independent paths
+
+The [registered phase analysis](../docs/WAVE10_PHASE_RESULTS.md) is complete. Regenerating the public statistics from the compressed records reproduced 25 products. The independent sign checker recovered all 1,024 votes on 16,384 distinct task-specific starts, with 18/32 tests passing, all 18 at 32/32 blocks. There were no prior attempts or invalid matched actions. Alignment lifts both flows relative to crossing or negating the recorded actions. The predicted two-to-three-cell boundary fails for the causal Turb rule. A 2.863-point Wiener advantage in Turb becomes −0.665 under instantaneous effort matching. The latter comparison is privileged. The aligned Turb mean of 8.84% coexists with 19.95% adverse paths. All of this is conditional on calibration 42.
+
+The [linear replay](../docs/WAVE10_STOKES.md) covers 186,880,000 arm decisions. Under the same aligned Turb commands Stokes loses 0.122 units per period and the full PDE saves 1.029 at the unshifted hardware position. These quantities compare each controller to its own untreated run. The full-system command substitutions remain sealed until all assigned runs finish.
+
+All six CPU shards reported 850 completed main comparisons apiece with zero command failures. The remaining main, baseline, shift, refit and independent series are still closed to interpretation during execution. The current public inventory covers 7,209 jobs. Worker progress is not used for final sample counts.

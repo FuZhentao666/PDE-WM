@@ -100,4 +100,23 @@ At 500 steps with unshifted actuators the fixed filter's continuous positive bou
 
 At alignment the Turb commands lose on the no-advection trajectory and win on the original one. This also occurs at $j=4$ (−.084 and +1.063). At $j=0$ the initial-field contribution is −.087 and the forcing cross term is +.076. The control-induced field cost alone is .166. Under these interventions even retaining the entire linear history does not explain the original performance. All 84 filter cells and 20 lag cells, including repeats, are represented in the [per-block data](../results/wave10_archive/phase_replay/by_block.csv). The two development seeds share the frozen weights and the two flows share random labels.
 
-A fourth counterfactual will apply the pure-input commands to the full simulator with the same initial states, forcing and physical clock. This is a secondary mechanism diagnostic. It will use the original paths and cannot add independent replicates or new registered successes. The [three-term contribution table](../results/wave10_archive/phase_replay/summary.csv) already includes both Stokes calculations. The action, field and fee components of the original run are in the [phase records](../results/wave10_archive/phase/records).
+A [fourth counterfactual](WAVE10_CROSSFLOW.md) applies the pure-input commands to the full simulator with the same initial states, forcing and physical clock. This is a secondary mechanism diagnostic. It uses the original paths and cannot add independent replicates or new registered successes. The [three-term contribution table](../results/wave10_archive/phase_replay/summary.csv) already includes both Stokes calculations. The action, field and fee components of the original run are in the [phase records](../results/wave10_archive/phase/records).
+
+## 7. Independent physical starts
+
+After the [phase panel](WAVE10_PHASE_RESULTS.md) closed we extracted the same two linear responses and rechecked both sets of paths. The [replay ledger](../results/wave10_archive/phase_replay/validation.json) covers all 136 original parity jobs, including eight development jobs. It contains 373,760 arm paths or 186,880,000 decisions for the arrays and lag controls. The maximum absolute discrepancy in the two recorded consistency checks was below $8.2\times10^{-8}$. These rows do not add independent physical starts.
+
+The following are absolute stage savings against each plant's own zero command. As before $u$ denotes the pure-input command history and $v$ the recorded one. The last column is a *paired* change for the same commands, with a pointwise 95% whole-block interval from the 32 independent blocks of each flow. The [full table](../results/wave10_archive/phase_replay/summary.csv) contains the remaining shifts and all individual terms.
+
+| Flow, $j$, $d$ | Stokes, $u$ | Stokes, $v$ | Full PDE, $v$ | Full minus Stokes, $v$ |
+|---|---:|---:|---:|---:|
+| Jets, 0, 0 | .602 | .098 | .929 | .831 [.824, .837] |
+| Jets, 4, 0 | .594 | .097 | .932 | .835 [.827, .842] |
+| Jets, 0, 3 | .007 | −.039 | −.204 | −.165 [−.173, −.157] |
+| Jets, 4, 3 | .006 | −.039 | −.207 | −.168 [−.177, −.159] |
+| Turb, 0, 0 | 5.115 | −.122 | 1.029 | 1.150 [1.112, 1.190] |
+| Turb, 4, 0 | 5.051 | −.122 | 1.031 | 1.153 [1.111, 1.194] |
+| Turb, 0, 3 | .913 | −.111 | .220 | .332 [.296, .369] |
+| Turb, 4, 3 | .945 | −.104 | .208 | .311 [.281, .341] |
+
+In Turb at the original aligned position, the initial-field cross term is −.077, the forcing cross term +.119 and the charge from the induced field .163, before subtracting the small action fee. With the recorded commands the linear plant loses .122 [.090, .153] while the full PDE saves 1.029 [1.003, 1.054]. The same reversal occurs at the other actuator position. It does **not** characterize all successful arrays. With $d=16$, the pure forcing is periodic, yet recorded histories in Stokes give small positive savings at both locations, .034 [.008, .058] and .027 [.006, .048]. These comparisons show why neither a universal sign boundary nor a single fixed correction to a linear response fits every observed gain. They remain descriptive.

@@ -92,9 +92,61 @@ def draw(results,out):
     save(fig,out,"phase_independent")
 
 
+def dose(results,out):
+    """All effort controls are paired within the moments panel."""
+    style()
+    path = results/"wave10_archive/phase"
+    effects = {(r["environment"],r["left"],r["right"]):r for r in rows(path/"independent_paired.csv")
+               if r["kind"]=="moments" and r["metric"]=="gain_pp" and r["horizon"]=="500"}
+    effort = {(r["environment"],r["arm"]):float(r["mean"]) for r in rows(path/"independent_policy.csv")
+              if r["kind"]=="moments" and r["metric"]=="effort" and r["horizon"]=="500"}
+    pairs = (("nominal","supervised"),("nominal","match_supervised"),("match_nominal","supervised"),
+             ("nominal","threehalf_supervised"),("yoke_nominal","yoke_supervised"))
+    names = ("Original filters","Rescale supervised","Rescale Wiener","1.5 × supervised","Match each step")
+    fig,axes = plt.subplots(1,2,figsize=(11.85,5.9),gridspec_kw={"width_ratios":[1.23,1.]})
+    fig.subplots_adjust(top=.731,bottom=.256,left=.177,right=.962,wspace=.34)
+    fig.text(.038,.921,"How much of the gain comes from action magnitude?",size=16.3,weight="bold")
+    fig.text(.039,.856,"Independent physical inputs    /    32 paired blocks per flow    /    500 decisions    /    Wiener and supervised load filters",size=10.2,color=GRAY)
+    a,b = axes
+    for i,(ax,title,xlabel,base) in enumerate(zip(axes,
+            ("A    Gain difference","B    Cumulative action cost"),
+            ("Wiener minus supervised (percentage points)","Wiener / supervised (ratio)"),(0.,1.))):
+        ax.set_title(title,loc="left",pad=14)
+        ax.set_xlabel(xlabel,labelpad=8)
+        ax.set_ylim(4.57,-.57)
+        ax.set_yticks(range(5),names if i==0 else [""]*5)
+        ax.tick_params(axis="y",length=0,pad=8)
+        ax.spines["left"].set_visible(False)
+        ax.axvline(base,color=INK,lw=.9,zorder=2)
+        ax.axhspan(3.54,4.53,color="#EBF2F6",zorder=-1,lw=0)
+        ax.grid(axis="x",lw=.6)
+    for e,name,color,dy,mark in zip(COLUMNS,TITLES,(BLUE,OCHRE),(-.145,.145),("o","s")):
+        for j,(w,s) in enumerate(pairs):
+            pos = j+dy
+            rec = effects[e,w,s]
+            v,lo,hi = [float(rec[k]) for k in ("mean","ci_low","ci_high")]
+            ratio = effort[e,w]/effort[e,s]
+            if j==4 and abs(ratio-1.)>1.e-5:
+                raise ValueError("Different effort in the coupled comparison")
+            a.plot([lo,hi],[pos,pos],color=color,lw=2.3,solid_capstyle="round")
+            a.scatter(v,pos,color=color,marker=mark,s=27,lw=.55,ec="white",zorder=4)
+            a.text(hi+.145 if v>=0 else lo-.145,pos,f"{v:+.2f}",va="center",ha="left" if v>=0 else "right",color=color,fontsize=8)
+            b.plot([1.,ratio],[pos,pos],lw=2.2,alpha=.6,color=color)
+            b.scatter(ratio,pos,color=color,marker=mark,s=27,lw=.55,ec="white",zorder=4)
+            b.text(ratio+.038 if ratio>=.995 else ratio-.038,pos,f"{ratio:.2f}",va="center",ha="left" if ratio>=.995 else "right",color=color,fontsize=8)
+    a.set_xlim(-5.25,4.3)
+    b.set_xlim(.20,2.27)
+    handles = [Line2D([],[],color=c,marker=m,lw=0,label=k) for k,c,m in zip(TITLES,(BLUE,OCHRE),("o","s"))]
+    fig.legend(handles=handles,frameon=False,ncol=2,loc="upper right",bbox_to_anchor=(.566,.803),fontsize=9.2)
+    fig.text(.039,.091,"A shows pointwise 95% intervals over whole blocks. B compares mean realized action costs. Rescaling matches training RMS before clipping.",color=GRAY,size=8.9)
+    fig.text(.039,.045,"The shaded comparison reduces both commands to the smaller norm at every decision. It uses both trajectories and is a privileged diagnostic.",color=GRAY,size=8.9)
+    save(fig,out,"phase_effort")
+
+
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--results",type=Path,default=ROOT/"results")
     p.add_argument("--out",type=Path,default=ROOT/"results/wave10_figures")
     args = p.parse_args()
     draw(args.results,args.out)
+    dose(args.results,args.out)

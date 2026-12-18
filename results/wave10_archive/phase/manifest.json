@@ -1,7 +1,12 @@
 {
-  "status": "development",
-  "jobs": 44,
-  "pins": null,
+  "status": "complete",
+  "jobs": 236,
+  "pins": {
+    "git_commit": "1ed890d59dc8c98c4b16c446d6a4826bce6a84a0",
+    "source_sha256": "9db1b2c07b09f432a694172812b4d10f3c6edb0991878a8da7460cba429a92a4",
+    "config_sha256": "4a91b70ca64ba5ba09cc43ee457277b8237c148b1f77be25c9a6934be735a358",
+    "protocol_sha256": "4104ee76869a45eec96aa85343464914731ce10e9446c02142b790e714d16671"
+  },
   "files": {
     "records/alignment_development_jets.jsonl.gz": {
       "records": 8,
@@ -43,6 +48,46 @@
       "uncompressed_sha256": "01ab976cd70cbc90e283d14ecde74eb1a78a5390a3d0d2a62038e73fe10862de",
       "bytes": 167438
     },
+    "records/moments_independent_jets_0.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "a2cd0f55ce2698bfbbb64a84355a26d22396844c5ac5628bf2e4ac2532b24a5b",
+      "bytes": 1486307
+    },
+    "records/moments_independent_jets_1.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "a97c445f6773717738e40eedc6eea57be7abb267a3c6a36b99807062265a001f",
+      "bytes": 1486292
+    },
+    "records/moments_independent_jets_2.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "e84218de1094015d7e7bf39637818d3bd5d6f8e218d0447129c81cc10502aef4",
+      "bytes": 1486574
+    },
+    "records/moments_independent_jets_3.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "0c9503ec9477c6e2f09152489430ce605e29486930e22a642e896692c67b132c",
+      "bytes": 1485732
+    },
+    "records/moments_independent_turb_0.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "546bf5f1d73bb0eb0227216a38eaded0fa449700cba472b9fce04def37d13d3c",
+      "bytes": 1437795
+    },
+    "records/moments_independent_turb_1.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "3c3f956c72b456a3769f9bffe90bb87efeccdcf090958f1026dff196f518b646",
+      "bytes": 1438853
+    },
+    "records/moments_independent_turb_2.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "4cf2c9ca35af847859ab9c7bae6e8986f67a9532b6c9787ea2d166c1663209be",
+      "bytes": 1438011
+    },
+    "records/moments_independent_turb_3.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "05f6d65e506e59fcdaa36242f823915ecf680c647d3ca08d7415624bbf2cc807",
+      "bytes": 1437530
+    },
     "records/parity_development_jets.jsonl.gz": {
       "records": 4,
       "uncompressed_sha256": "0fd7c75538fe13596a68db449a29682bcd218df1a567c3a4a154bd0dd44717d8",
@@ -52,6 +97,47 @@
       "records": 4,
       "uncompressed_sha256": "4a616d828635b44eac481d47c8901a4db09b2ede749c206359ef8d1c5251d8ef",
       "bytes": 726631
+    },
+    "records/parity_independent_jets_0.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "1c69af0d55708faf8e7a1a0e3726015c6d59a5ab740f78e34d695de1cd42118a",
+      "bytes": 5652284
+    },
+    "records/parity_independent_jets_1.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "994832b70961dafada5aa7efdc557cea54c839ef903cb7c03e06461e3b056f08",
+      "bytes": 5652555
+    },
+    "records/parity_independent_jets_2.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "d1e8914251caf6540b5eaf7992893560a2f36d2cfa497e381c62017f5e987df7",
+      "bytes": 5653508
+    },
+    "records/parity_independent_jets_3.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "dc1ee5b2ef2a756e5f942119d235d90564c854894cb567a66fe40ef4f48f37aa",
+      "bytes": 5652245
+    },
+    "records/parity_independent_turb_0.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "4cf7962398bd59661ce975b854966c9d93b3bca8e2f36749dc3850353684cdf2",
+      "bytes": 5649312
+    },
+    "records/parity_independent_turb_1.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "641644007533a6ce516768f2b3d7c11886c31fce38ba5a58fb12ac0e49a3f217",
+      "bytes": 5649386
+    },
+    "records/parity_independent_turb_2.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "709005c4ff3e60ab5afafff43ddbe203a1a0e997dd05700715b8efbcc829b587",
+      "bytes": 5647076
+    },
+    "records/parity_independent_turb_3.jsonl.gz": {
+      "records": 16,
+      "uncompressed_sha256": "154006e6f745f87495e74989882c19140d8d57aa4f46a6b862f71fab3196afc0",
+      "bytes": 5646622
     }
-  }
+  },
+  "input_certificate": "d5a71db3279217b1b9cc9945b1bd69f8d61a38e93015c3772ce4ff63be309e6d"
 }

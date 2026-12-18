@@ -4,12 +4,14 @@
     "pilot_alignment": 8,
     "development_decoder": 8,
     "development_moments": 4,
-    "development_parity": 8
+    "independent_moments": 64,
+    "development_parity": 8,
+    "independent_parity": 128
   },
   "trace": {
-    "steps": 22720000,
-    "reverse": 256000,
-    "coupled": 128000,
+    "steps": 407744000,
+    "reverse": 16640000,
+    "coupled": 8320000,
     "coupled_invalid": 0,
     "earlier_attempts": 0
   },
@@ -236,5 +238,9 @@
       },
       "id": "17a5cf8307eaf9e018490c5c099097203dfb01820fe69325c86dee01bc69c1c5"
     }
-  }
+  },
+  "test_family": 32,
+  "events_sha256": "43fab5cd737c9e6a923fe6e670b4f75ee9fb857aab62a7205477950338c7de37",
+  "B": 20000,
+  "bootstrap_seed": 20261217
 }

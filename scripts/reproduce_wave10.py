@@ -273,7 +273,7 @@ class Rebuild:
                              *([] if final else ["--development-only"]))
                 if final:
                     run("check_wave10_phase_signs", *base)
-                    self.rebuild((fig/"phase_independent.png",), "plot_wave10_phase_results", *base, "--out", fig)
+                    self.rebuild((fig/"phase_independent.png",fig/"phase_effort.png"), "plot_wave10_phase_results", *base, "--out", fig)
                 replay = a/"phase_replay"
                 self.rebuild(paths(replay,"by_block.csv summary.csv validation.json"),
                              "decompose_wave10_phase","--out",replay,"--phase",d,"--law",law,
