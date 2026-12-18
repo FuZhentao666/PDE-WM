@@ -142,7 +142,7 @@ def run(out, *, env, ds, seed, objective, coverage, chunks=256, n=32, span=8,
         else:
             loss = physical
         loss.backward()
-        grad = nn.utils.clip_grad_norm_(net.parameters(), .5)
+        grad = torch.nn.utils.clip_grad_norm_(net.parameters(), .5)
         opt.param_groups[0]["lr"] = .001*(.1+.45*(1.+math.cos(math.pi*index/chunks)))
         if not torch.isfinite(loss*0. + grad + physical):
             # Never let failed training states silently disappear from this objective.
