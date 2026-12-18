@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","families")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","families")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -293,6 +293,10 @@ class Rebuild:
                 self.rebuild(paths(d, "by_seed.csv groups.csv validation.json"), "audit_wave10_ks_histories",
                              "--folder", d, "--kernel", a/"kernel", *out)
                 self.rebuild((fig/"ks_histories.png",), "plot_wave10_ks_histories", *base, "--out", fig)
+            elif suite == "ks_actions":
+                self.rebuild(paths(d, "by_seed.csv groups.csv validation.json"), "audit_wave10_ks_actions",
+                             "--folder", d, "--kernel", a/"kernel", "--refs", a/"ks_histories", *out)
+                self.rebuild((fig/"ks_actions.png",), "plot_wave10_ks_actions", *base, "--out", fig)
             elif suite == "ridge":
                 self.rebuild(paths(d, "arms.csv pairs.csv by_seed.csv sensitivity.csv validation.json"), script,
                              *base, "--kernel", a/"kernel", "--folder", d, *out)
@@ -338,7 +342,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "families"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "families"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 

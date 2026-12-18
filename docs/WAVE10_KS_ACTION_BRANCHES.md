@@ -24,3 +24,28 @@ Use the same pair under the true projected state $z^*$ and write $M=\hat D_{z^*}
 Report the initial frame, the three probe times in periods 1–19, the four in periods 20–99, the five from 100 onward, and the equally weighted 12 non-initial probe times. These are sampled checkpoints, not an integral over all steps. Keep each behavior history separately and average their two paired outcomes. Development summaries use crossed resampling on two datasets, three shared labels and 64 starts. No new sample size is credited. The source for each path is an existing controller trace and does not require another training or closed-loop execution.
 
 As a secondary diagnostic once the [independent study](WAVE10_KS_BLOCKS_PREREGISTRATION.md) is complete, apply the same history and branch comparisons to whole and carry with both matched identifications, 0.0001 and 0.001, on all four models and both losses. Keep independent block means and intervals separate from development. This follow-up was specified before access to the independent outcomes. It adds no formal tests, cannot replace the first-frame requirement, and supplies no evidence about intervening on a trajectory after the single decision.
+
+## Development observations
+
+[Figure](../results/wave10_figures/ks_actions.png) · [all 120 comparisons](../results/wave10_archive/ks_actions/groups.csv) · [by dataset and label](../results/wave10_archive/ks_actions/by_seed.csv)
+
+All 79,872 probes passed their behavior checks, including the duplicated initial probes. Each non-initial model and loss comparison averages 9,216 paired decisions on 128 distinct starting fields. Counts refer to matched probes and give no additional independent training draws. Intervals are pointwise 95% crossed percentiles with 20,000 resamples. Two datasets offer little information about between-dataset variability.
+
+For pH and C, carry reduces spatial RMS error at the common initial frame by 0.1399 [0.1189, 0.1608]. The sign changes after the initial frame. Averaged over both histories at the 12 later probes, its RMS error rises by 0.0638 [0.0265, 0.0975]. At these same probes the first-period saving is 0.0122 [0.0071, 0.0172] and the mean saving per period over the six-step plan is 0.0798 [0.0416, 0.1201]. Using only the whole history yields six-step savings of 0.1013 [0.0638, 0.1384] and using only the carry history gives 0.0583 [0.0176, 0.1058]. These are differences in physical cost units.
+
+Carry selects the cheaper six-period plan 82.83% of the time [61.30%, 95.88%]. A larger field error and a cheaper plan co-occur on 71.07% [37.71%, 89.71%] of all these probes. Average regret within the pair falls from 0.08648 to 0.00667. The two predicted contrasts favor their respective generators in 99.80% of cases. That near-disagreement is expected from optimizing separate objectives. The physical comparison is essential.
+
+For the same comparison the mean squared contrast error falls from 0.05053 to 0.00887. The change of −0.04166 decomposes into −0.04193 [−0.07450, −0.02546] in the squared estimation term and +0.00027 [−0.01752, 0.01986] in the interaction with model error. Squared action-gradient error at the common warm start also drops by 0.00318 [0.00225, 0.00455]. A precise cancellation with model bias has little support here.
+
+| Dynamics | Observer loss | Change in RMS | First-period saving | Six-period saving, per period | Carry cheaper |
+|---|---|---:|---:|---:|---:|
+| Linear | State | +0.0630 | +0.0088 | +0.0566 [0.0289, 0.0913] | 75.91% |
+| Linear | Contrast | +0.0602 | +0.0065 | +0.0786 [0.0449, 0.1130] | 81.78% |
+| Free | State | +0.0657 | +0.0076 | +0.0554 [0.0227, 0.0894] | 76.16% |
+| Free | Contrast | +0.0646 | +0.0085 | +0.0819 [0.0472, 0.1152] | 83.53% |
+| pH | State | +0.0653 | +0.0105 | +0.0530 [0.0156, 0.0800] | 74.63% |
+| pH | Contrast | +0.0638 | +0.0122 | +0.0798 [0.0416, 0.1201] | 82.83% |
+| GRU | State | +0.1195 | +0.0014 | −0.0305 [−0.0749, −0.0015] | 35.11% |
+| GRU | Contrast | +0.1014 | +0.0070 | −0.0087 [−0.0494, 0.0317] | 42.43% |
+
+With GRU and C, the gradient error decreases by 0.0252 [0.0013, 0.0588] yet the estimated six-period saving is negative with an interval spanning zero. With GRU and S the mean squared contrast error increases by 0.0281 [0.0034, 0.0746]. The state observer alone does not determine the sign of the local intervention. The initial warm-start gradient measures one derivative, while the plans result from six finite updates. Future re-planning can change these local comparisons again. The common-history evidence cannot substitute for the joint first-frame and on-policy test of the independent study.
