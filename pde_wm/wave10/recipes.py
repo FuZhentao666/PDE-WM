@@ -128,6 +128,28 @@ def evaluation(phase, env, ds, seeds):
                 yield control(m, policy=policy)
             for x in (.25, .5, .75):
                 yield control(m, scale=x)
+    elif phase == "long_pilot":
+        # H100 screening exposed saturation and large negative effects even when
+        # the single-step objective improved. Test each intervention at H500.
+        for m in ("linear", "free", "ph", "gru"):
+            for budget in (1, 2, 5, 6, 10, 20, 40):
+                yield control(m, horizon=500, steps=budget)
+            for policy in ("action", "smooth", "trust", "uncertainty", "anchor", "fallback"):
+                yield control(m, horizon=500, policy=policy)
+            for x in (.1, .25, .5, .75):
+                yield control(m, horizon=500, scale=x)
+            for mode in ("fixed", "alternate", "clip"):
+                yield control(m, horizon=500, mode=mode)
+        for mode in ("no_history", "no_update", "projection", "mix0.25", "mix0.5", "mix0.75"):
+            yield control(mode=mode, horizon=500)
+    elif phase == "filter_cross":
+        # Complete the requested B1 matrix once its central interventions are verified.
+        for m in ("linear", "free", "ph"):
+            for mode in ("adaptive", "fixed", "no_history", "no_update", "clip", "mix0.5"):
+                for budget in (2, 6, 20):
+                    yield control(m, steps=budget, mode=mode)
+            for mode in ("mix0.25", "mix0.75", "fixed0", "adaptive0"):
+                yield control(m, mode=mode)
     elif phase == "short":
         for s in ("id", "ood"):
             for m in ("ph", "free", "gru", "linear", "lowrank", "zero_res", "dmdc", "zero"):
