@@ -68,3 +68,34 @@ def test_higher_ceiling_and_telescoping():
         assert max(result["relative_error"])<1.e-14
         expected=sum(torch.tensor(result[k],dtype=torch.double) for k in (*work.BUDGET,"initial","effort","accumulation"))
         torch.testing.assert_close(expected,charge[:,h-1].double(),atol=1.e-10,rtol=1.e-12)
+
+
+def test_factor_recovery_and_both_ceiling_bits():
+    from scripts.export_wave10_flux import levels,schedule
+    p=dict(level=torch.ones(32,500,dtype=torch.int64),cap=torch.zeros(32,500,dtype=torch.bool),
+           previous_cap=torch.zeros(32,500,dtype=torch.bool))
+    p["level"][0,3]=128
+    p["level"][0,9]=1024
+    p["previous_cap"][0,3]=p["previous_cap"][0,9]=p["cap"][0,9]=True
+    m=dict(hashes=work.hashes(p),steps=p["level"].sum(1).tolist(),max_level=p["level"].amax(1).tolist(),
+           first_limit=[10]+[-1]*31,first_previous_limit=[4]+[-1]*31)
+    for val,key in zip(levels(schedule(p),m),("level","previous_cap","cap")):
+        assert torch.equal(p[key],torch.from_numpy(val))
+    with pytest.raises(ValueError):
+        levels(schedule(p),dict(m,first_limit=[1]*32))
+
+
+def test_work_splits_match_paired_gain_and_exclude_no_failure():
+    from scripts.summarize_wave10_flux import contribution,TERMS
+    def arm(x):
+        b={k:[0.,0.] for k in (*TERMS,*work.PARTS)}
+        b.update(input=[x,0.],estimated=[x-1,0.],error=[2.,0.],motion=[-1.,0.])
+        return dict(m=dict(pair_id="case",initial=[2.,1.],balance={"1":b},
+                           by_horizon={"1":dict(raw_cost=[2+x,None],zero_cost=[2.,1.])}))
+    t=contribution(arm(1.),arm(0.),1)
+    assert t["gain"][0]==-50. and t["input"][0]==-50.
+    assert not torch.isfinite(torch.tensor(t["gain"][1]))
+    a,b=arm(1.),arm(0.)
+    a["m"]["balance"]["1"]["motion"][0]=-2.
+    with pytest.raises(ValueError):
+        contribution(a,b,1)
