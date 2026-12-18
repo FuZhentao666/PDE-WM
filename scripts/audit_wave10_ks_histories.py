@@ -73,7 +73,7 @@ def reduce_paths(values):
     return rows
 
 
-def on_history(model, net, x, trace, behavior):
+def on_history(model, net, x, trace, behavior, probe=None):
     """Hold the actual executed action fixed for all causal estimators on this tape."""
     import torch
     from pde_wm.wave10 import bank, common, experiment
@@ -96,6 +96,8 @@ def on_history(model, net, x, trace, behavior):
         carry = b + (readout-b @ w) @ inverse
         base.z = carry
         same((z,carry)[behavior],trace["posterior"][:,k])
+        if probe is not None:
+            probe(k, pde, model, field, z, carry, previous, trace, behavior)
         errors = [model.decode(v)-field for v in (z,carry)]
         same(experiment._l2(model.decode((z,carry)[behavior]),field),trace["rel_l2"][:,k])
         num = torch.stack([a.double().flatten(1).norm(dim=1) for a in errors])
