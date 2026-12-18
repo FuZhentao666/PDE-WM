@@ -19,7 +19,7 @@ def arm_id(arm):
 @torch.no_grad()
 def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device="cuda", protocol=1,
         mask="all", noise_std=None, sensors="default", refine=1, intensity=1., offset=0, train_ds=None,
-        work_audit=False):
+        work_audit=False, match_cpu=False):
     if protocol != 1 or len(set(map(arm_id, arms))) != len(arms):
         raise ValueError("Ambiguous panel")
     name = _device(device)
@@ -120,8 +120,15 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
     tracks = {key: torch.stack(seq, 1).cpu() for key, seq in track.items()}
     cpu_zero = bank["zero"][:, :horizon]
     zero = tracks["field"][:n]
+    if match_cpu:
+        # Use the native CPU evaluation identity only if the entire untreated
+        # trajectory agrees exactly with the cached comparator, including failures.
+        if device != "cpu" or sensors != "default" or not torch.all(
+                (cpu_zero==zero) | (cpu_zero.isnan() & zero.isnan())):
+            raise ValueError("CPU zero trajectory or observation design changed")
+    else:
+        bank["pair_id"] = ident(dict(parent=bank["pair_id"], zero=tensor_id(zero), backend=device, sensors=sensors))
     bank["zero"] = zero
-    bank["pair_id"] = ident(dict(parent=bank["pair_id"], zero=tensor_id(zero), backend=device, sensors=sensors))
     if sensors in NAMES:
         bank["pair_id"] = ident(dict(parent=bank["pair_id"], coordinates=tensor_id(sensors_at)))
     rows = {}
@@ -131,6 +138,7 @@ def run(out, *, env, ds, schedule, seed, n, horizon, arms, cohort="dev", device=
             for key in ("latent_flag", "rel_l2", "control_error"):
                 del t[key]
         rows[label] = summarize(t, bank)
+        rows[label]["action_sha256"] = tensor_id(t["action"])
     if work_audit:
         from .telemetry import describe, list_finite
         terms = {k: torch.stack(v, 1).cpu() for k, v in decomposition.items()}

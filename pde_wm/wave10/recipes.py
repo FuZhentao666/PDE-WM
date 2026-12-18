@@ -39,7 +39,18 @@ def recipe(phase, envs=("ks", "jets", "turb"), datasets=(42,), seeds=TRAIN):
         yield from recipes(phase, envs, datasets, seeds)
         return
     for env, ds in itertools.product(envs, datasets):
-        if phase.startswith("grid_"):
+        if phase in ("panel_cpu","panel_cpu_smoke"):
+            if ds not in (42,202709):
+                raise ValueError("Development data only")
+            for seed in ([42] if phase=="panel_cpu_smoke" else [*seeds,42]):
+                objs = ("fir",) if seed==42 else ("contrast","state","direct")
+                arms = [[obj,coverage,s,"history"] for coverage in ("extended","offline")
+                        for obj in objs for s in (.25,.5)]
+                yield job("panel","Pair sensor-only controllers with the original CPU control matrix.",
+                          env=env,ds=ds,schedule=schedules(env)[0],seed=seed,n=64,
+                          horizon=500 if phase=="panel_cpu" else 20,arms=arms,
+                          device="cpu",match_cpu=True,protocol=1)
+        elif phase.startswith("grid_"):
             from .design import NAMES
             if ds not in (42,202709):
                 raise ValueError("Layout selection is development-only")
@@ -328,6 +339,11 @@ def evaluation(phase, env, ds, seeds):
                     for t in ([42] if m in FIXED else seeds[:1] if phase == "stress_pilot" else seeds):
                         yield control(m, t, "drift", n=16 if phase == "stress_pilot" else 64,
                                       horizon=500, intensity=x)
+    elif phase == "matched_law":
+        for m in ("linear","ph","gru","free"):
+            for t in ([42] if m in FIXED else seeds):
+                for scale,mode in itertools.product((.25,.5),("adaptive","fixed")):
+                    yield control(m,t,n=64,horizon=500,policy="work",scale=scale,mode=mode,detail=False)
     elif phase == "subspace_state":
         if env != "ks":
             raise ValueError("The expanded subspace study uses KS")
