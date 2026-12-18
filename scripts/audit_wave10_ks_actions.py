@@ -155,3 +155,82 @@ def extract(out,workers):
     require(j==48,"Incomplete sample")
     (out/"manifest.json").write_bytes(raw(dict(jobs=0,pairs=j,sha256=digest.hexdigest(),
                                               times=TIMES,states=j*2*64*len(TIMES))))
+
+
+def collect(folder, refs):
+    from scripts.summarize_wave10_kernel import SHAPE
+    expected = read(folder/"manifest.json")
+    require(expected["jobs"]==0 and expected["pairs"]==48 and expected["states"]==79872
+            and tuple(expected["times"])==TIMES,"Changed count")
+    digest = hashlib.sha256()
+    data = {}
+    with gzip.open(folder/"branches.jsonl.gz","rb") as f, gzip.open(refs/"histories.jsonl.gz","rb") as h:
+        for c,line,parent in zip(plan.tasks("zero"),f,h,strict=True):
+            digest.update(line)
+            v,source = json.loads(line),json.loads(parent)
+            require(v["links"] == source["links"] and v["histories"] == source["paths"] and
+                    all(v[k]==source[k] for k in ("pair_id","checkpoint","observer")) and
+                    tuple(v["times"])==TIMES, "Different behavioral record")
+            a = {k:np.asarray(x,dtype=float) for k,x in v["probes"].items()}
+            for x in a.values():
+                require(x.shape==(2,len(TIMES),SHAPE[-1]) and np.isfinite(x).all() and
+                        np.array_equal(x[0,0],x[1,0]),"Incomplete probes")
+            key = (c["method"],c["objective"],c["ds"],c["observer_seed"])
+            require(key not in data,"Duplicate path")
+            data[key] = paired(a)
+    require(digest.hexdigest()==expected["sha256"],"Changed probe digest")
+    return data
+
+
+def reduce(values,segment,hist):
+    times = [TIMES.index(t) for t in segment]
+    sl = slice(None) if hist=="both" else slice(BEHAVIOR.index(hist), BEHAVIOR.index(hist)+1)
+    return {k:v[sl][:,times].mean((0,1)) for k,v in values.items()}
+
+
+def run(folder,refs,kernel,out,B):
+    from scripts.summarize_wave10_kernel import write,Intervals,MODELS,LOSSES,DATA,SEEDS,SHAPE
+    histories.collect(refs,kernel)
+    data = collect(folder,refs)
+    ci = Intervals(B)
+    arms,by_seed = [],[]
+    fields = ("save_one","save_six","delta_rmse","prefer_c","worse_better","change_in_gradient_sq",
+              "delta_error","delta_assimilation","delta_cross","agreement_delta")
+    for model,loss,hist,(segment,times) in product(MODELS,LOSSES,(*BEHAVIOR,"both"),SEGMENTS.items()):
+        label = dict(model=model,loss=loss,history=hist,segment=segment)
+        pieces = []
+        for d,t in product(DATA,SEEDS):
+            stats = reduce(data[model,loss,d,t],times,hist)
+            pieces.append(stats)
+            by_seed.append(dict(**label,dataset=d,seed=t,**{k:float(v.mean()) for k,v in stats.items()}))
+        row = dict(label)
+        arrays = {k:np.stack([cell[k] for cell in pieces]).reshape(SHAPE) for k in pieces[0]}
+        for name,array in arrays.items():
+            row[name] = float(array.mean())
+        ci.add(row,{k:arrays[k] for k in fields})
+        arms.append(row)
+    ci.finish()
+    out.mkdir(parents=True,exist_ok=True)
+    write(out/"groups.csv",arms)
+    write(out/"by_seed.csv",by_seed)
+    info = dict(groups=len(arms),by_seed=len(by_seed),histories=96,probes=79872,plans=159744,
+                periods=958464,initial_pairs=3072,B=B)
+    (out/"validation.json").write_bytes(raw(info))
+    print(info)
+
+
+if __name__=="__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--extract",action="store_true")
+    p.add_argument("--folder",type=Path,default=DEST)
+    p.add_argument("--out",type=Path,default=DEST)
+    p.add_argument("--refs",type=Path,default=histories.DEST)
+    p.add_argument("--kernel",type=Path,default=ex.DEST)
+    p.add_argument("--workers",type=int,default=6)
+    p.add_argument("--bootstrap",type=int,default=20000)
+    args = p.parse_args()
+    if args.extract:
+        extract(args.out,args.workers)
+        require((args.out/"manifest.json").is_file(),"Missing branch manifest")
+    else:
+        run(args.folder,args.refs,args.kernel,args.out,args.bootstrap)
