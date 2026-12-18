@@ -180,6 +180,22 @@ def evaluation(phase, env, ds, seeds):
                 yield control(m, policy=policy)
             for x in (.25, .5, .75):
                 yield control(m, scale=x)
+    elif phase == "mechanism":
+        # Deliberately use the first schedule on both datasets for each of the four controllers.
+        for m in ("linear", "free", "ph", "gru"):
+            for t in ([42] if m in FIXED else seeds):
+                for scale in (1., .25, .5):
+                    params = {} if scale == 1. else dict(scale=scale)
+                    yield control(m, t, horizon=500, n=64, **params)
+                for mode in ("fixed", "gate_task", "gate_state"):
+                    yield control(m, t, horizon=500, n=64, mode=mode)
+            for t in seeds:
+                for loss in ("state", "contrast"):
+                    yield control(m, t, n=64, horizon=500, mode="observer", objective=loss,
+                                  coverage="extended", observer_seed=t)
+                if env == "ks":
+                    yield control(m, t, n=64, horizon=500, mode="subspace", objective="contrast",
+                                  coverage="extended", observer_seed=t)
     elif phase == "gate_pilot":
         for m in ("linear", "free", "ph", "gru"):
             for mode in ("gate_task", "gate_state"):
