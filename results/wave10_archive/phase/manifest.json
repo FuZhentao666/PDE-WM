@@ -1,0 +1,57 @@
+{
+  "status": "development",
+  "jobs": 44,
+  "pins": null,
+  "files": {
+    "records/alignment_development_jets.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "e0e34872d92c33876cabb7e4346c1637a9b2ea4214e7c73e246c9098a0d8fdca",
+      "bytes": 447165
+    },
+    "records/alignment_development_turb.jsonl.gz": {
+      "records": 8,
+      "uncompressed_sha256": "a796a6635bcdc1989e4a5c1f03ab3e974b6a894e0908c02f95803f313305e530",
+      "bytes": 441038
+    },
+    "records/alignment_pilot_jets.jsonl.gz": {
+      "records": 4,
+      "uncompressed_sha256": "977c29f4a8d133ea8b8affb259217001a7356794e78669223b48bea055f5de3a",
+      "bytes": 79914
+    },
+    "records/alignment_pilot_turb.jsonl.gz": {
+      "records": 4,
+      "uncompressed_sha256": "5d1946bb351dfec906fc7868516d901de3b736d665949326662ddd706500cada",
+      "bytes": 77877
+    },
+    "records/decoder_development_jets.jsonl.gz": {
+      "records": 4,
+      "uncompressed_sha256": "fe78b689d6b1ca85d1926a2bb34b7cbe9752e51c00f7b038ac5826248d443410",
+      "bytes": 447949
+    },
+    "records/decoder_development_turb.jsonl.gz": {
+      "records": 4,
+      "uncompressed_sha256": "6dcbd1188ae267874066a62fa00e2980a57bf9563cf64e4edae6a8c793740966",
+      "bytes": 455690
+    },
+    "records/moments_development_jets.jsonl.gz": {
+      "records": 2,
+      "uncompressed_sha256": "d9f5ab3433f0748974424859f2cac00e4a8c2fa063914de0c9f9048731204819",
+      "bytes": 168483
+    },
+    "records/moments_development_turb.jsonl.gz": {
+      "records": 2,
+      "uncompressed_sha256": "01ab976cd70cbc90e283d14ecde74eb1a78a5390a3d0d2a62038e73fe10862de",
+      "bytes": 167438
+    },
+    "records/parity_development_jets.jsonl.gz": {
+      "records": 4,
+      "uncompressed_sha256": "0fd7c75538fe13596a68db449a29682bcd218df1a567c3a4a154bd0dd44717d8",
+      "bytes": 730709
+    },
+    "records/parity_development_turb.jsonl.gz": {
+      "records": 4,
+      "uncompressed_sha256": "4a616d828635b44eac481d47c8901a4db09b2ede749c206359ef8d1c5251d8ef",
+      "bytes": 726631
+    }
+  }
+}
