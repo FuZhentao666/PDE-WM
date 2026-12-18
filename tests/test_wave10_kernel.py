@@ -78,3 +78,51 @@ def test_mixed_linear_plan_derivative():
 
     resp = torch.autograd.functional.hessian(cost, (z, u))[1][0].reshape(18, 7)
     torch.testing.assert_close(resp, (2./6)*projections(dict(a_lin=a, b_lin=b)))
+
+
+def test_public_response_geometry():
+    import numpy as np
+    from scripts import summarize_wave10_kernel as s
+    rng = np.random.default_rng(42)
+    p = np.diag([1.]*8 + [0.]*24)
+    d = {"projection": p}
+    for h in (1, 6):
+        m = rng.normal(size=(h*8, 32))
+        d["linear"+str(h)] = m
+        d["physical"+str(h)] = np.broadcast_to(m, (64, h*8, 32))
+        d["checks"+str(h)] = [[1., 1.]]*64
+    rows = list(s.check_response(d))
+    assert len(rows) == 64*3
+    assert all(v["alignment"] == pytest.approx(1.) and not v["gap"] for v in rows)
+    d["checks6"][0] = [1., .9]
+    with pytest.raises(ValueError, match="derivative"):
+        list(s.check_response(d))
+    d["projection"] = np.eye(32)
+    with pytest.raises(ValueError, match="projection"):
+        list(s.check_response(d))
+
+
+def test_complete_numerators_and_invalid_denominators():
+    import numpy as np
+    from scripts import summarize_wave10_kernel as s
+    a = np.full(64, 2.)
+    a[0] = np.nan
+    f = dict(raw_cost=a, zero_cost=[4.]*64, action_cost=[.01]*64, n_nonfinite=1, physical_failures=1,
+             latent_failures=0)
+    m = dict(by_horizon={"500": f}, first_physical=[3]+[-1]*63, first_nonfinite=[4]+[-1]*63,
+             first_latent=[-1]*64)
+    path = {x: [0.]*64 for x in ("projected_power", "complementary_power", "twice_cross", "power",
+            "initial_model_component", "initial_filter_component", "initial_gradient_cross",
+            "initial_gradient_total", "readout_residual", "norm_residual")}
+    r = dict(paths=path, treatment="reflect", metrics=m)
+    obs = s.outcome(r)
+    assert np.isnan(obs["gain_pct"][0]) and np.isnan(obs["negative_rate"][0])
+    assert obs["observed_failure_rate"].sum() == 1
+    assert obs["adverse_rate"].sum() == 1
+    path["norm_residual"][0] = .5
+    with pytest.raises(ValueError, match="norm"):
+        s.outcome(r)
+    path["norm_residual"][0] = 0.
+    path["power"][0] = .5
+    with pytest.raises(ValueError, match="decomposition"):
+        s.outcome(r)
