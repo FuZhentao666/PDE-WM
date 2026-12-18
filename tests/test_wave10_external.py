@@ -17,6 +17,24 @@ from scripts import summarize_wave10_external as report
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_horizon_interaction_is_paired_within_trajectory(self):
+        rows = []
+        for env in cg.ENV_IDS:
+            for m, seeds in (("linear", [42]), ("dmdc16", [42]), ("ph", [101, 102, 103])):
+                for seed in seeds:
+                    item = dict(task=dict(env=env, layout="all", mode="adaptive", method=m, seed=seed),
+                                by_horizon={})
+                    for horizon, zero, ratio in ((20, [4., 8.], .75), (100, [12., 16.], 1.25)):
+                        cost = [j * (ratio if m == "ph" else 1.) for j in zero]
+                        item["by_horizon"][str(horizon)] = dict(raw_cost=cost, field_cost=cost, zero_cost=zero,
+                                                               effort_cost=[0., 0.])
+                    rows.append(item)
+        r = report.horizon_effects(rows, 15)["results"]["cg_ks"]
+        contrast = next(d for d in r["interactions"] if d["method"] == "ph" and d["reference"] == "linear")
+        self.assertEqual(contrast["change_pp"], dict(estimate=-50., ci95=[-50., -50.]))
+        self.assertEqual(r["mean_cost_steps_21_100"]["ph"]["excess_field"], 5.)
+        self.assertIn("e-", report._number(-.00006))
+
     def test_observer_proxy_and_clipping_order(self):
         gen = torch.Generator().manual_seed(17)
         b = torch.randn(32, 8, generator=gen) * .04

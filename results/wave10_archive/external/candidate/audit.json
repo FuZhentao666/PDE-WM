@@ -1,0 +1,13 @@
+{
+  "protocol": "cg_offline_dmdc_v1",
+  "data_seed": 361027,
+  "training_jobs": 27,
+  "eval_jobs": 114,
+  "reference_manifest_id": "84db08d44d3fe8b227e8e800f72f2fd2fee77fbccf381dc083f293cf0b4afd7e",
+  "map_ids": {
+    "cg_burgers": "53786221cdd0d34c983727f94a7a6af21dde98a035a1615583e75a2b84596df8",
+    "cg_ac": "62fd9e10256dff5a2af086f704af9099cb4f4d697a5daed31328636ad5d787c1",
+    "cg_ks": "611d0c83b2e419cfe6214d73c9419d503795f79ead5a5bf72a860aa99b694150"
+  },
+  "manifest_id": "0c86745f1f9cf69d2d8d3ec8c063f3281b7b488160a0c8c01701d8595e85102e"
+}

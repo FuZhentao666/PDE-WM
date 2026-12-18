@@ -1,0 +1,11 @@
+{
+  "manifest_id": "0c86745f1f9cf69d2d8d3ec8c063f3281b7b488160a0c8c01701d8595e85102e",
+  "jobs": 141,
+  "files": {
+    "records.jsonl.gz": "ba8d657d6b2757ef3eff8cf968272db3ac0a1b259222465212e4206672b0abf8",
+    "audit.json": "3aa0a76e6114404b003b3fb47332f3ed856f5dd3d34ad87b132e1d25048deb56",
+    "seed_metrics.csv": "04ae59bf5d8da414d44a609985c2a656fac594896fc1f9b20b9c8bec74c259fc",
+    "statistics.json": "5cbe06debee6b3f0e56e986a6705488b6f13ce2b923b546521bd7146af58c432",
+    "summary.md": "62cbd5dbcb6f7fc3af56e4a3a48d6c956a53ceb256cfb84e58938522e3709e38"
+  }
+}

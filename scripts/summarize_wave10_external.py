@@ -338,7 +338,11 @@ def _seed_rows(records):
 
 
 def _number(x, digits=3):
-    return "NA" if x is None else f"{x:.{digits}f}"
+    if x is None:
+        return "NA"
+    if x and round(x, digits) == 0.:
+        return f"{x:.2e}"
+    return f"{x:.{digits}f}"
 
 
 def _interval(metric):
@@ -399,6 +403,51 @@ def markdown(results, b):
                   "The [seed table](seed_metrics.csv) separates the validation pilot from development evaluations.",
                   ""])
     return "\n".join(lines)
+
+
+def horizon_effects(rows, b):
+    """Exploratory within-trajectory interactions and cost accounting for the native sensor layout."""
+    from pde_wm.wave10.statistics import paired_gain_summary
+
+    results = {}
+    for env in ENV_IDS:
+        selected = [r for r in rows if r["task"]["env"] == env and r["task"]["layout"] == "all"
+                    and r["task"]["mode"] == "adaptive"]
+        selected.sort(key=lambda r: r["task"]["seed"])
+        costs = {}
+        for method in ("ph", "linear", "dmdc16"):
+            records = [r for r in selected if r["task"]["method"] == method]
+            check([r["task"]["seed"] for r in records] == (list(MODEL_SEEDS) if method == "ph" else [42]),
+                  "Missing horizon comparison rows")
+            costs[method] = {
+                h: {k: np.asarray([r["by_horizon"][str(h)][k] for r in records], dtype=np.float64)
+                    for k in ("raw_cost", "field_cost", "effort_cost", "zero_cost")}
+                for h in HORIZONS}
+        zero = {h: costs["linear"][h]["zero_cost"] for h in HORIZONS}
+        original = {m: {h: group[h]["raw_cost"] for h in HORIZONS} for m, group in costs.items()}
+        original["zero"] = zero
+        pairs, suffix = [], {}
+        for method, ref in (("ph", "zero"), ("linear", "zero"), ("dmdc16", "zero"),
+                            ("ph", "linear"), ("ph", "dmdc16")):
+            difference = {}
+            for h in HORIZONS:
+                with np.errstate(invalid="ignore", divide="ignore", over="ignore"):
+                    difference[h] = np.where(zero[h] > 0,
+                                             100*(original[ref][h]-original[method][h])/zero[h], np.nan)
+            effect = paired_gain_summary(difference[100], difference[20], B=b)
+            pairs.append(dict(method=method, reference=ref, design=effect["design"],
+                              short_pp=_mean(difference[20]), long_pp=_mean(difference[100]),
+                              change_pp=effect["delta_gain_pp"], n_nonfinite=effect["n_nonfinite_pairs"]))
+        for method, c in costs.items():
+            segment = {k: c[100][k]-c[20][k] for k in c[20]}
+            suffix[method] = {k: _mean(v) for k, v in segment.items()}
+            suffix[method]["excess_field"] = _mean(segment["field_cost"]-segment["zero_cost"])
+            suffix[method]["excess_total"] = _mean(segment["raw_cost"]-segment["zero_cost"])
+        results[env] = dict(interactions=pairs, mean_cost_steps_21_100=suffix)
+    return dict(status="exploratory_after_development", layout="all", B=b, bootstrap_seed=DEFAULT_SEED,
+                estimand="H100 minus H20 change in paired project gain difference (percentage points)",
+                results=results)
+
 
 
 def _candidate_expected():
@@ -615,6 +664,14 @@ def main():
         render = candidate_markdown if args.candidate else markdown
         (out / "summary.md").write_text(render(results, args.B), encoding="utf-8")
         artifacts += ["statistics.json", "summary.md"]
+        if not args.candidate:
+            atomic(out / "horizon_diagnostics.json", horizon_effects(rows, args.B))
+            artifacts.append("horizon_diagnostics.json")
+    # The public data and their hashes must survive checkout on Windows and Linux.
+    for name in artifacts:
+        if name.endswith((".md", ".csv", ".json")):
+            p = out / name
+            p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))
     atomic(out / "manifest.json", dict(manifest_id=verified["manifest_id"], jobs=len(records),
                                        files={name: sha(out / name) for name in artifacts}))
 

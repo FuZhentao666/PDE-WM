@@ -1,0 +1,7 @@
+# Public Wave 10 artifacts with cross-platform content hashes
+results/wave10_archive/**/*.json text eol=lf
+results/wave10_archive/**/*.csv text eol=lf
+results/wave10_archive/**/*.md text eol=lf
+results/wave10_archive/**/*.svg text eol=lf
+results/wave10_archive/**/*.gz binary
+results/wave10_archive/**/*.png binary

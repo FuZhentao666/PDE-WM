@@ -1,0 +1,444 @@
+{
+  "status": "exploratory_after_development",
+  "layout": "all",
+  "B": 20000,
+  "bootstrap_seed": 20261217,
+  "estimand": "H100 minus H20 change in paired project gain difference (percentage points)",
+  "results": {
+    "cg_burgers": {
+      "interactions": [
+        {
+          "method": "ph",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 63.867321497828605,
+          "long_pp": -55.23796732148069,
+          "change_pp": {
+            "estimate": -119.1052888193093,
+            "ci95": [
+              -126.88835652987761,
+              -111.37490522164617
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "linear",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 1,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 1,
+            "reference_rows": 1
+          },
+          "short_pp": 63.713704485574866,
+          "long_pp": -52.90907366154612,
+          "change_pp": {
+            "estimate": -116.62277814712098,
+            "ci95": [
+              -124.16933642463295,
+              -109.11663897501072
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "dmdc16",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 1,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 1,
+            "reference_rows": 1
+          },
+          "short_pp": 62.73079201539039,
+          "long_pp": -49.40543852430949,
+          "change_pp": {
+            "estimate": -112.13623053969988,
+            "ci95": [
+              -118.97926524632786,
+              -105.35394104504462
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "ph",
+          "reference": "linear",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 0.15361701225373414,
+          "long_pp": -2.328893659934563,
+          "change_pp": {
+            "estimate": -2.482510672188297,
+            "ci95": [
+              -3.6485718606249047,
+              -0.7898872493611043
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "ph",
+          "reference": "dmdc16",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 1.1365294824382004,
+          "long_pp": -5.832528797171194,
+          "change_pp": {
+            "estimate": -6.969058279609395,
+            "ci95": [
+              -8.6709056608011,
+              -5.1843035984013595
+            ]
+          },
+          "n_nonfinite": 0
+        }
+      ],
+      "mean_cost_steps_21_100": {
+        "ph": {
+          "raw_cost": 5.425612116959681,
+          "field_cost": 5.290963254428509,
+          "effort_cost": 0.13464886253117203,
+          "zero_cost": 2.6071652546463326,
+          "excess_field": 2.683797999782177,
+          "excess_total": 2.818446862313348
+        },
+        "linear": {
+          "raw_cost": 5.3345270805758105,
+          "field_cost": 5.205433026973068,
+          "effort_cost": 0.12909405360274362,
+          "zero_cost": 2.6071652546463326,
+          "excess_field": 2.598267772326736,
+          "excess_total": 2.727361825929479
+        },
+        "dmdc16": {
+          "raw_cost": 5.202996235516457,
+          "field_cost": 5.134332623978713,
+          "effort_cost": 0.06866361153774334,
+          "zero_cost": 2.6071652546463326,
+          "excess_field": 2.527167369332381,
+          "excess_total": 2.5958309808701245
+        }
+      }
+    },
+    "cg_ac": {
+      "interactions": [
+        {
+          "method": "ph",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 17.274420871399883,
+          "long_pp": 31.361499883067978,
+          "change_pp": {
+            "estimate": 14.087079011668095,
+            "ci95": [
+              13.032965416367935,
+              15.078919403270886
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "linear",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 1,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 1,
+            "reference_rows": 1
+          },
+          "short_pp": 17.275462433977005,
+          "long_pp": 31.358285796915343,
+          "change_pp": {
+            "estimate": 14.082823362938338,
+            "ci95": [
+              13.028959233317806,
+              15.07415397441102
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "dmdc16",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 1,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 1,
+            "reference_rows": 1
+          },
+          "short_pp": 17.24119155338228,
+          "long_pp": 31.407234273658105,
+          "change_pp": {
+            "estimate": 14.166042720275827,
+            "ci95": [
+              13.116973351659286,
+              15.155343981526276
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "ph",
+          "reference": "linear",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": -0.0010415625771199907,
+          "long_pp": 0.003214086152637991,
+          "change_pp": {
+            "estimate": 0.004255648729757981,
+            "ci95": [
+              0.0008683827804681496,
+              0.007533189684163242
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "ph",
+          "reference": "dmdc16",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 0.03322931801760451,
+          "long_pp": -0.04573439059012661,
+          "change_pp": {
+            "estimate": -0.07896370860773112,
+            "ci95": [
+              -0.11278362092906748,
+              -0.04658050252591811
+            ]
+          },
+          "n_nonfinite": 0
+        }
+      ],
+      "mean_cost_steps_21_100": {
+        "ph": {
+          "raw_cost": 35.32548850512783,
+          "field_cost": 34.656963477529125,
+          "effort_cost": 0.6685250275987148,
+          "zero_cost": 52.68356953360319,
+          "excess_field": -18.026606056074066,
+          "excess_total": -17.358081028475354
+        },
+        "linear": {
+          "raw_cost": 35.32740961817215,
+          "field_cost": 34.657180659129075,
+          "effort_cost": 0.6702289590430771,
+          "zero_cost": 52.68356953360319,
+          "excess_field": -18.026388874474115,
+          "excess_total": -17.356159915431043
+        },
+        "dmdc16": {
+          "raw_cost": 35.29762939011235,
+          "field_cost": 34.626730634627634,
+          "effort_cost": 0.6708987554847121,
+          "zero_cost": 52.68356953360319,
+          "excess_field": -18.05683889897555,
+          "excess_total": -17.38594014349084
+        }
+      }
+    },
+    "cg_ks": {
+      "interactions": [
+        {
+          "method": "ph",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 14.264576303906216,
+          "long_pp": -52.27269419627987,
+          "change_pp": {
+            "estimate": -66.5372705001861,
+            "ci95": [
+              -79.40947447605951,
+              -57.374712625469925
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "linear",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 1,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 1,
+            "reference_rows": 1
+          },
+          "short_pp": 10.052721025182542,
+          "long_pp": -23.501131338981608,
+          "change_pp": {
+            "estimate": -33.55385236416414,
+            "ci95": [
+              -38.97010219151689,
+              -28.800938561284465
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "dmdc16",
+          "reference": "zero",
+          "design": {
+            "datasets": 1,
+            "training": 1,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 1,
+            "reference_rows": 1
+          },
+          "short_pp": 12.65251506292128,
+          "long_pp": -5.6693355417579365,
+          "change_pp": {
+            "estimate": -18.32185060467922,
+            "ci95": [
+              -19.55510199790839,
+              -17.07284908117059
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "ph",
+          "reference": "linear",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 4.211855278723675,
+          "long_pp": -28.771562857298267,
+          "change_pp": {
+            "estimate": -32.983418136021946,
+            "ci95": [
+              -46.498315750704464,
+              -22.15011704752832
+            ]
+          },
+          "n_nonfinite": 0
+        },
+        {
+          "method": "ph",
+          "reference": "dmdc16",
+          "design": {
+            "datasets": 1,
+            "training": 3,
+            "trajectories_per_dataset": 64,
+            "B": 20000,
+            "seed": 20261217,
+            "method_rows": 3,
+            "reference_rows": 3
+          },
+          "short_pp": 1.6120612409849349,
+          "long_pp": -46.603358654521934,
+          "change_pp": {
+            "estimate": -48.21541989550687,
+            "ci95": [
+              -61.10635539290871,
+              -38.95390392806094
+            ]
+          },
+          "n_nonfinite": 0
+        }
+      ],
+      "mean_cost_steps_21_100": {
+        "ph": {
+          "raw_cost": 218.48397142217462,
+          "field_cost": 218.2247018047699,
+          "effort_cost": 0.25926961740472615,
+          "zero_cost": 137.95064036860256,
+          "excess_field": 80.27406143616734,
+          "excess_total": 80.53333105357207
+        },
+        "linear": {
+          "raw_cost": 174.46143388956511,
+          "field_cost": 174.4169904585553,
+          "effort_cost": 0.04444343100980364,
+          "zero_cost": 137.95064036860254,
+          "excess_field": 36.46635008995274,
+          "excess_total": 36.51079352096254
+        },
+        "dmdc16": {
+          "raw_cost": 148.07919019832624,
+          "field_cost": 148.06313578758056,
+          "effort_cost": 0.01605441074571287,
+          "zero_cost": 137.95064036860254,
+          "excess_field": 10.112495418977986,
+          "excess_total": 10.128549829723699
+        }
+      }
+    }
+  }
+}
