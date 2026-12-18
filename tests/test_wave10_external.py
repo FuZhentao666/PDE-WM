@@ -11,12 +11,51 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from pde_wm.wave10 import common, external as cg
+from pde_wm.wave10 import common, external as cg, external_candidate as candidate
 from pde_wm.wave10.filters import FrozenFilter
 from scripts import summarize_wave10_external as report
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_observer_proxy_and_clipping_order(self):
+        gen = torch.Generator().manual_seed(17)
+        b = torch.randn(32, 8, generator=gen) * .04
+        b[:, -1].copy_(b[:, 0])  # The effort term regularizes an ambiguous input.
+        w, hess = candidate.maps(b)
+        z = torch.randn(5, 32, generator=gen)
+        act = -(z @ w)
+        normal = (z + act @ b.T) @ b + (.01/8) * act
+        torch.testing.assert_close(normal, torch.zeros_like(normal), atol=2.e-6, rtol=0.)
+        torch.testing.assert_close(hess, b.T @ b + (.01/8)*torch.eye(8))
+        torch.testing.assert_close(candidate.half_action(torch.tensor([-3., -.2, .6, 2.])),
+                                   torch.tensor([.6, .1, -.3, -.6]))
+
+    def test_observer_comparison_grid(self):
+        training = list(candidate.recipes("external_candidate_train"))
+        evaluation = list(candidate.recipes("external_candidate_eval"))
+        self.assertEqual((len(training), len(evaluation)), (27, 114))
+        tasks = training + evaluation
+        self.assertEqual(len(set(x["experiment_id"] for x in tasks)), len(tasks))
+        self.assertTrue(all(t["updates"] == 800 and t["coverage"] == "offline" for t in tasks))
+        rows = []
+        for t in evaluation + list(cg.recipes("external_eval")):
+            if t["env"] != "cg_ac":
+                continue
+            row = dict(task=t, by_horizon={"20": dict(raw_cost=[3., 2.], native_cost=[5., 6.],
+                       physical_failure=[False]*2, latent_failure=[False]*2, zero_cost=[2., 3.],
+                       zero_native=[6., 7.], zero_failure=[False]*2)})
+            if "objective" in t or report._reference_subset([row]):
+                rows.append(row)
+        arms = report._arms(rows, 20)
+        self.assertEqual(len(arms), 25)
+        self.assertEqual(arms["all", "linear", "state"]["seeds"], [101, 102, 103])
+        self.assertEqual(arms["all", "half", "adaptive_linear"]["seeds"], [42])
+        self.assertIsNone(arms["all", "half", "direct"]["latent_failure"])
+        pairs = list(report._candidate_contrasts(arms))
+        self.assertEqual(len(set((a, b) for _, a, b in pairs)), len(pairs))
+        self.assertIn(("observer_loss", ("blackout", "half", "contrast"), ("blackout", "half", "state")), pairs)
+        self.assertIn(("mpc_dynamics", ("all", "ph", "contrast"), ("all", "linear", "contrast")), pairs)
+
     def test_matrix_and_seed_blocks(self):
         phases = [list(cg.recipes(p)) for p in report.PHASES]
         self.assertEqual(list(map(len, phases)), [3, 39, 15, 201, 63])
@@ -241,6 +280,24 @@ class OfficialPackageTests(unittest.TestCase):
                 self.assertEqual(len(ids), 1)
                 self.assertEqual(data[0]["measurement_id"], data[1]["measurement_id"])
                 self.assertNotEqual(data[1]["measurement_id"], data[2]["measurement_id"])
+                candidate_cfg = dict(env="cg_ac", ds=cg.DATA_SEED, protocol=candidate.VERSION,
+                                     sensors=candidate.SENSORS, updates=2, coverage="offline", device="cpu")
+                for objective, method, controller in (("contrast", "linear", "mpc"), ("direct", "observer", "half"),
+                                                      ("adaptive", "ph", "half")):
+                    if objective != "adaptive":
+                        candidate.run(folder, stage="train", seed=101, method=objective, objective=objective,
+                                      **candidate_cfg)
+                    res = candidate.run(folder, stage="eval", objective=objective, method=method, controller=controller,
+                                        seed=101, layout="all", n=2, horizon=3, steps=2, length=3, **candidate_cfg)
+                    self.assertIn(res["pair_id"], ids)
+                    result = report._read(folder / "external_candidate.json")
+                    report._prefix_audit(result, 3)
+                    if objective == "direct":
+                        self.assertEqual(result["by_horizon"]["3"]["relative_l2"], [None, None])
+                        self.assertEqual(result["output_space"], "p")
+                    if objective == "adaptive":
+                        self.assertEqual(result["dynamics_id"], data[1]["state_id"])
+                        self.assertIsNone(result["observer_id"])
                 archive = folder / "records.jsonl.gz"
                 records = {str(i): dict(data=r) for i, r in enumerate(data)}
                 report._dump_archive(archive, records)
