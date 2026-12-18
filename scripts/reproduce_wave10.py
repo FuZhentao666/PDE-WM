@@ -288,9 +288,11 @@ class Rebuild:
             elif suite == "kernel":
                 self.rebuild(paths(d, "arms.csv pairs.csv by_seed.csv response.csv validation.json"), script,
                              *base, "--folder", d, *out)
+                self.rebuild((fig/"ks_complement.png",), "plot_wave10_ks", *base, "--only", "kernel", "--out", fig)
             elif suite == "ridge":
                 self.rebuild(paths(d, "arms.csv pairs.csv by_seed.csv sensitivity.csv validation.json"), script,
                              *base, "--kernel", a/"kernel", "--folder", d, *out)
+                self.rebuild((fig/"ks_regularization.png",), "plot_wave10_ks", *base, "--only", "ridge", "--out", fig)
             elif suite == "return":
                 final = read(d/"manifest.json")["jobs"] == 392
                 require(final or self.partial, "Incomplete return path evaluation")
