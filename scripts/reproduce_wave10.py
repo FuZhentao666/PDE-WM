@@ -217,6 +217,7 @@ class Rebuild:
                 self.rebuild(paths(d, "verification.json synthetic_checks.png"), "verify_wave10_theory",
                              "--output", d/"verification.json", "--figure", d/"synthetic_checks.png")
                 self.rebuild((d/"threshold.json",), "verify_wave10_threshold", "--output", d/"threshold.json")
+                self.rebuild((d/"stage_bound.json",fig/"stage_bound.png"), "check_wave10_stage_bound", *base)
                 for name, picture in (("actuator", "indistinguishable.png"), ("geometry", "geometry.png")):
                     self.rebuild(paths(a/name, "verification.json "+picture), "verify_wave10_"+name,
                                  "--out", a/name, "--figure")
