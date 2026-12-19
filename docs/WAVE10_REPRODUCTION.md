@@ -35,13 +35,14 @@ The packets are an audit of endpoint-level arithmetic. They omit simulator outpu
 ## Analytic examples
 
 ```bash
+python scripts/check_wave10_forced.py
 python scripts/check_wave10_greedy.py
 python scripts/check_wave10_stage_bound.py
 python scripts/verify_wave10_threshold.py --output .tmp/threshold.json
-python -m pytest -q tests/test_wave10_greedy.py tests/test_wave10_stage_bound.py
+python -m pytest -q tests/test_wave10_forced.py tests/test_wave10_greedy.py tests/test_wave10_stage_bound.py
 ```
 
-The first two commands regenerate their public JSON and figures. To leave the checkout untouched, supply `--results` and a scratch directory to each. [One-step minimization](WAVE10_GREEDY.md), [arbitrary local improvement](WAVE10_STAGE_BOUND.md) and the [latent two-mode transition](WAVE10_THRESHOLD.md) answer different questions. No synthetic example contributes extra statistical power.
+The first three commands regenerate their public JSON and figures. To leave the checkout untouched, supply `--results` and a scratch directory to each. [Forcing and action bounds](WAVE10_FORCED.md), [one-step minimization](WAVE10_GREEDY.md), [arbitrary local improvement](WAVE10_STAGE_BOUND.md) and the [latent two-mode transition](WAVE10_THRESHOLD.md) answer different questions. No synthetic example contributes extra statistical power.
 
 ## Full simulations
 

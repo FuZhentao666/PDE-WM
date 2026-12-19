@@ -164,3 +164,9 @@
 ## 2026-12-19 补核｜单步反馈和评测时域
 
 [Hinze，SIAM J. Control Optim. 44，564–583，2005](https://doi.org/10.1137/S036301290241246X)已研究非定常 Navier–Stokes 的瞬时闭环控制及其稳定化作用。[Köhler、Zeilinger 和 Grüne，IEEE TAC 68(10)，2023](https://arxiv.org/abs/2110.11021)在可检测和指数可镇定等条件下分析较长预测时域带来的稳定与相对无限时域最优代价的性能保证。[本项目的计算](WAVE10_GREEDY.md)始终使用一步预测。改变的是同一策略运行后的计分期限。对照为不施加控制，且无外力的自由演化本来就严格收缩。瞬时控制、完成平方、热半群与 Lyapunov 级数均是已有工具，不能用作首创主张。
+
+## 2026-12-19 补核｜约束、可行性和比较基线
+
+[Gilbert 与 Kolmanovsky，Automatica 38，2002](https://www2.et.byu.edu/~beard/papers/library/gilbertKolmanovsky02.pdf)研究带状态和控制约束的非线性跟踪参考调节器。[Wabersich 与 Zeilinger，Automatica，2021](https://www.sciencedirect.com/science/article/pii/S0005109821001175)的[开放版本](https://arxiv.org/abs/1812.05506)研究受约束非线性动力学中学习控制器的预测安全过滤。[Zhang、Mattsson 与 Zachariah，IEEE CDC 2024](https://arxiv.org/abs/2409.16041)以模型不确定性下的基线遗憾为出发点，用有限脉冲响应辨识和情景优化改进输出反馈。[Sabag 等](https://arxiv.org/abs/2105.01244)比较因果控制器和预知扰动的无限时域 LQR 最优控制器。
+
+保持未来可行、比较指定基线、用误差半径收紧不等式，均有既有研究。[这里的判据](WAVE10_FORCED.md)固定逐期最小化的规则，比较同一驱动下的零控制轨迹，要求任意加性输入都满足累计二次代价保证。动作像封闭、二次差矩阵半正定以及抵消历史偏离的命令始终可行，合起来是该保证的充要条件。修改可行域得到的充分保证只控制累计代价。参考调节器和安全过滤器还关心状态限制，不能将两种目标等同。未据此主张优先权。
