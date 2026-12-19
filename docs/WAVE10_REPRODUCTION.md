@@ -23,6 +23,11 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Do the feedback signs and fixed-observation roots agree? | [Feedback reader](../paper/wave10/review/FEEDBACK.md) | H500, both stress panels, utility, 16 tests |
 | How do seven fixed rules respond to a change in orientation? | [Orientation reader](../paper/wave10/review/ROTATION.md) | NumPy, all 24 shear assignments |
 | Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
+| What risk can zero failures exclude after retraining? | [Block risk](WAVE10_BLOCK_RISK.md) | The five primary rules in each task with one-sided limits from the 32 independent blocks |
+| Do outcomes change under alternate training draws? | [ControlGym analysis](WAVE10_CG_EPOCHS.md) and [development schedule](WAVE10_STREAM_REPAIR.md) | Original and revised training share the designated inputs |
+| Can the history cost be checked from paired free advances? | [Distance reader](../paper/wave10/review/DISTANCES.md) | All full-path aggregates, plus the 48 prespecified example histories |
+| Are the same control comparisons reproduced on the host? | [Block replay](../paper/wave10/review/DEVICES.md) and [fixed and live actions](../paper/wave10/review/REPLAY.md) | Original fits on the same ordered starts |
+| Do the cross-family calculations agree? | [Vote checks](../paper/wave10/review/MULTIPLICITY.md) | Exact counts, adjusted limits and sensitivity to errors shared by a training label |
 | Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
 | Can I regenerate the statistics? | `python scripts/reproduce_wave10.py --statistics --workers 8` | Checks the ledgers first, then rebuilds the supported tables and figures in a temporary directory |
 | Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin` | Full Git history, no dispatch |

@@ -10,7 +10,8 @@
 
 - 从[十二个主比较](docs/WAVE10_INTERNAL_RESULTS.md)读起。Turb 两组各一条异常，均值如实留空。[缺失值分析](docs/WAVE10_COMPLETION.md)只约束固定记录上的可能范围。
 - [修订的 Wave-9 统计](results/wave9_corrected_analysis_report.md)与[旧协议核对](results/wave9_protocol_audit.md)列清哪些历史结论需要撤回。旧归档保留。
-- [独立复核包](paper/wave10/review/README.md)可以从公开端点重算统计。完整实验按[执行计划](docs/WAVE10_EXECUTION_PLAN.md)区分开发、预先锁定和事后诊断。
+- [边际风险分析](docs/WAVE10_BLOCK_RISK.md)说明 32 个独立块全部零失败时，为何还无法证明重训后的失败率低于 1%。[训练轮次更正](docs/WAVE10_CG_EPOCHS.md)保留了 ControlGym 的 17 项通过结论，同时暴露出 KS 个别拟合的长期敏感性。
+- [独立复核包](paper/wave10/review/AUDIT.md)可以从公开端点重算统计。完整实验按[执行计划](docs/WAVE10_EXECUTION_PLAN.md)区分开发、预先锁定和事后诊断。
 - 论文当前优先评估系统性负结果与机制解释。下文是 Wave-6 时的历史计划，保留当时的投稿判断、设备假设与实验数字，当前裁决见上方报告。
 
 ---

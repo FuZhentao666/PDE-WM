@@ -8,6 +8,14 @@
 2. **比值失效是否影响方向。** Turb 交叉组有一个非有限分子，独立组有一个非有限共用分母。检查[原始口径](WAVE10_INTERNAL_RESULTS.md)、[前缀和成对上界](WAVE10_COMPLETION.md)及[外部任务原生代价](WAVE10_CG_RESULTS.md)。任何删失均值或替换时钟都可能夸大结论。
 3. **单步比较究竟约束了什么。** [撤控记录](../results/wave10_archive/replication/withdrawal_blocks.csv)的局部节省之和为正，允许一些时期动作变差。[逐步非劣](WAVE10_STAGE_BOUND.md)、[逐步真最优](WAVE10_GREEDY.md)与[有界输入和外部驱动](WAVE10_FORCED.md)采用不同假设。请分别核对量词、边界、反例、与瞬时流体控制和经典策略改进的关系。
 
+## 统计和执行细节
+
+请分别核对三个层面的证据。
+
+- **风险上限。** 在独立重训的 32 块上，KS 和 Jets 每个主策略都没有记录到失败。各块的 256 个起点共用同一个拟合。对允许块内相关的[边际风险](WAVE10_BLOCK_RISK.md)，即使 32 块全为零，单项 95% 上界仍有 8.94%。请留意是否混淆样本内目标与总体风险。
+- **随机性复用。** [ControlGym 轮次更正](WAVE10_CG_EPOCHS.md)复算了全部 96 个受影响拟合和 120 个评测，投票有十次变化，54 项检验的通过名单不变。KS 某一块的 pH 代价却从 204.54 升至 514.18。各拟合用相同数据和同样的验证准则，不保证训练次序的变化无害。
+- **可复现范围。** [输入独立重建](WAVE10_INPUT_REPLAY.md)包括 111 个评测输入集。Linux 重建吻合，跨平台的首例中噪声出现末位差异。请区分端点表复算、固定命令模拟、重新闭环、重训和换求解器五种不同的检查，核对[技术作业清单](WAVE10_TECHNICAL_INDEX.md)没有为正式检验增加样本。
+
 ## 建议复核顺序
 
 先从[Wave-9 原始审计](../results/wave9_protocol_audit.md)和[修正报告](../results/wave9_corrected_analysis_report.md)检查基准。按[内部预设](WAVE10_INTERNAL_PREREGISTRATION.md)和[外部预设](WAVE10_CG_BLOCKS_PREREGISTRATION.md)核对所有指定方向，尤其是未通过的方向。随后检查[失效定位](WAVE10_FAILURE_DIAGNOSIS.md)、[动作回放](WAVE10_SIGNED_REPLAY_RESULTS.md)、[频带和步长](WAVE10_RESOLUTION_RESULTS.md)与[持续强迫](WAVE10_PERSISTENCE_RESULTS.md)。旧训练标签上的新路径不等于新的独立重训。
