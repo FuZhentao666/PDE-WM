@@ -50,3 +50,7 @@ python scripts/build_wave10_review_packet.py
 ~~~
 
 The metadata-minimized reader requires only NumPy once extracted. It recomputes the main comparisons and risk rows using the paired costs and first alarms. It cannot verify the upstream simulator, training, raw fields or novelty. Full public inputs for the numerical audit are accessible through the [release manifest](../results/wave10_manifest.json).
+
+## Sensitivity to unavailable endpoints
+
+The [finite-record upper bound](WAVE10_COMPLETION.md) holds all valid endpoints fixed. Even assigning both unavailable ratios the most favorable possible gain in their respective studies leaves C below −19.38% in the crossed Turb study and below −18.71% in replication. This post hoc argument neither fills the missing scores in the primary analysis nor covers a change of integrator that could move every endpoint.

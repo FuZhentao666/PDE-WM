@@ -9,3 +9,5 @@ The master is `paper.tex`. All referenced table bodies, vector exhibits and the 
 The supplied SHA-256 list checks file integrity. It does not authenticate the sender. The conference style is supplied separately by the conference. PDF metadata and file hashes can differ between TeX installations.
 
 For an independent arithmetic check of the shear examples, run `python -I -S check_shear.py`. It requires no additional software, data or network access. It uses rational and integer operations, solves the policy cost equation directly, and checks an entire continuum of fixed feedback gains and action caps. It covers the stated examples and assumptions only.
+
+For a separate sensitivity check, supply the primary comparison packet and run `python -I bounds.py primary-audit.zip` with NumPy installed. Use `--out completion.csv` to write all 24 comparisons. The integer calculations bound what missing endpoints could change under the nonnegative-cost assumption. The registered score remains unavailable whenever any required gain is missing.
