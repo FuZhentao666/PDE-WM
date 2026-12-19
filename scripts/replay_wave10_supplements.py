@@ -74,10 +74,13 @@ SERIES["ks_blocks"]=("ks_blocks","ks_blocks/jobs",[
     ("--phase feedback",32),("--phase eval",2496)])
 SERIES["ks_analytic"]=("ks_analytic","ks_analytic/jobs",[("--phase development",2),("--phase independent",32)])
 SERIES["signed_replay"]=("signed_replay","signed_replay/jobs",[("",64)])
-COUNT=7182
-EXPECTED="63a802e81fa7b2b7632d79f82832a938bd44e86fcb39429e7b84f84b160b4978"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay")}
+VERSIONS["persistence"]=("de1c1fc6265f784e711ec3a9ae4b6a01d26b98b8","c7eae06830d2fe3cd715f5e7c5cd06f75c9c21ba45d0fce1e9c73e3f5e6be630")
+SERIES["persistence"]=("persistence","persistence/jobs",[("",96)])
+COUNT=7278
+EXPECTED="6a10e7162a4e779f4ffde8e4dcc404d766d789fe66a73e8f7822189e93053fd2"
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
+DOCS.add("docs/WAVE10_PERSISTENCE_PROTOCOL.md")
 
 PROBE="""
 import sys,json,importlib
@@ -90,12 +93,12 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks","signed_replay"):
+if k in ("return","ks_blocks","signed_replay","persistence"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k=="signed_replay":
+    if k in ("signed_replay","persistence"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
@@ -163,6 +166,14 @@ def pinned_tree(k):
         if name==k:
             require(stamp==pin["source_sha256"],"Unexpected study version")
         files[loc]=core.canonical(pin)
+    if k=="persistence":
+        # These two inputs are part of this source hash, including original JSON layout.
+        for name,expected in (("source","075900e8ea3c4344addde153d12f7dbb782c9d19"),
+                              ("signed_replay",VERSIONS["signed_replay"][0])):
+            loc="results/wave10_archive/planning/"+name+"_lock.json"
+            data=core.git("show",rev+":"+loc)
+            require(json.loads(data)["git_commit"]==expected,"Changed parent publication")
+            files[loc]=data
     return files
 
 
@@ -224,7 +235,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1410},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1506},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 

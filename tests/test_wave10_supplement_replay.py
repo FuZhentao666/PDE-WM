@@ -23,7 +23,8 @@ def test_plan_and_device_counts():
         count[group["folder"].split("/")[1]]+=len(group["jobs"])
     assert count==dict(wave10_phase=236,wave10_poles=16,wave10_return=392,
                        wave10_step=152,wave10_substeps=180,wave10_flux=172,wave10_cg_blocks=2112,
-                       wave10_crossflow=136,wave10_kernel=194,wave10_ridge=198,wave10_ks_blocks=3296,wave10_ks_analytic=34,wave10_signed_replay=64)
+                       wave10_crossflow=136,wave10_kernel=194,wave10_ridge=198,wave10_ks_blocks=3296,wave10_ks_analytic=34,wave10_signed_replay=64,
+                       wave10_persistence=96)
     with pytest.raises(ValueError):
         replay.check_assignment(groups[:-1])
     with pytest.raises(ValueError):
@@ -51,3 +52,25 @@ def test_source_change_and_attempt_guard(tmp_path):
     (folder/"active").mkdir()
     with pytest.raises(ValueError,match="Missing"):
         replay.verify_jobs(tmp_path,g)
+
+
+def test_frozen_fit_bindings():
+    from scripts.index_wave10_release import check_transfer
+    c=read()[-1]["jobs"][0]
+    specs={}
+    fits={}
+    for k in c["arms"][1:]:
+        t=42 if k in ("fir","load_filter") else c["seed"]
+        row=dict(env="jets",objective=k,ds=c["train_ds"],seed=t,sensors="default",
+                 state_id=k,anchor_id="a",stream_id="s",path=k,coverage="extended",protocol=1)
+        specs[k]=row
+        fits[c["train_ds"],k,t]=row.copy()
+    check_transfer(c,specs,fits)
+    check_transfer(c,specs,{},partial=True)
+    with pytest.raises(ValueError,match="primary fit"):
+        check_transfer(c,specs,{})
+    specs["direct"]["anchor_id"]="wrong"
+    with pytest.raises(ValueError,match="primary fit"):
+        check_transfer(c,specs,fits,partial=True)
+    with pytest.raises(ValueError,match="source"):
+        check_transfer(dict(c,seed=43),specs,fits,partial=True)
