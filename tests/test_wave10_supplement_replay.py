@@ -24,7 +24,7 @@ def test_plan_and_device_counts():
     assert count==dict(wave10_phase=236,wave10_poles=16,wave10_return=392,
                        wave10_step=152,wave10_substeps=180,wave10_flux=172,wave10_cg_blocks=2112,
                        wave10_crossflow=136,wave10_kernel=194,wave10_ridge=198,wave10_ks_blocks=3296,wave10_ks_analytic=34,wave10_signed_replay=64,
-                       wave10_persistence=96)
+                       wave10_persistence=96,wave10_resolution=192)
     with pytest.raises(ValueError):
         replay.check_assignment(groups[:-1])
     with pytest.raises(ValueError):
@@ -56,7 +56,7 @@ def test_source_change_and_attempt_guard(tmp_path):
 
 def test_frozen_fit_bindings():
     from scripts.index_wave10_release import check_transfer
-    c=read()[-1]["jobs"][0]
+    c=next(g for g in read() if g["series"]=="persistence")["jobs"][0]
     specs={}
     fits={}
     for k in c["arms"][1:]:

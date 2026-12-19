@@ -76,11 +76,13 @@ SERIES["ks_analytic"]=("ks_analytic","ks_analytic/jobs",[("--phase development",
 SERIES["signed_replay"]=("signed_replay","signed_replay/jobs",[("",64)])
 VERSIONS["persistence"]=("de1c1fc6265f784e711ec3a9ae4b6a01d26b98b8","c7eae06830d2fe3cd715f5e7c5cd06f75c9c21ba45d0fce1e9c73e3f5e6be630")
 SERIES["persistence"]=("persistence","persistence/jobs",[("",96)])
-COUNT=7278
-EXPECTED="6a10e7162a4e779f4ffde8e4dcc404d766d789fe66a73e8f7822189e93053fd2"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence")}
+VERSIONS["resolution"]=("e188561db6545dcb4ca64ef1208ad2ade438fc65","b10edfab97f656c0805dc7db80187030997e46b0f6948d61e7c132d63971f531")
+SERIES["resolution"]=("resolution","resolution/jobs",[("",192)])
+COUNT=7470
+EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
-DOCS.add("docs/WAVE10_PERSISTENCE_PROTOCOL.md")
+DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -93,12 +95,12 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks","signed_replay","persistence"):
+if k in ("return","ks_blocks","signed_replay","persistence","resolution"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k in ("signed_replay","persistence"):
+    if k in ("signed_replay","persistence","resolution"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
@@ -158,7 +160,8 @@ def pinned_tree(k):
             if p in DOCS or p.endswith(".py") and p.startswith(("pde_wm/","scripts/")):
                 files[p]=t.extractfile(item).read()
     # The receipt naming a commit was necessarily published after that commit.
-    required = {"return":("phase","return"),"crossflow":("phase",),"signed_replay":("return","signed_replay")}
+    required = {"return":("phase","return"),"crossflow":("phase",),"signed_replay":("return","signed_replay"),
+                "resolution":("signed_replay","resolution")}
     for name in required.get(k,(k,) if k in LOCKS else ()):
         loc=LOCKS[name]
         pin=json.loads((ROOT/loc).read_bytes())
@@ -235,7 +238,7 @@ def check_assignment(groups):
             seen.add(eid)
             devices[c["device"]]+=1
             h.update(core.canonical([group["series"],group["source"],c]))
-    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1506},"Incomplete assignment")
+    require(len(seen)==COUNT and devices=={"cpu":5772,"cuda":1698},"Incomplete assignment")
     require(h.hexdigest()==EXPECTED,"Changed assignments")
     return h.hexdigest()
 

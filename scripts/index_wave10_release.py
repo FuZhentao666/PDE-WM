@@ -1,4 +1,4 @@
-"""Join the protected core, historical runs and fourteen auxiliary result ledgers.
+"""Join the protected core, historical runs and fifteen auxiliary result ledgers.
 
 Every simulation appears exactly once. Additional after-run diagnostics and
 theory tests are validation products, never extra observations.
@@ -21,14 +21,14 @@ from scripts import replay_wave10_supplements as aux
 from scripts.replay_wave10_simulations import BASE,canonical
 
 COMPONENTS={"phase":236,"return":392,"poles":16,"failure":152,"substeps":180,"flux":172,"cg_blocks":2112,
-            "crossflow":136,"kernel":194,"ridge":198,"ks_blocks":3296,"ks_analytic":34,"signed_replay":64,"persistence":96}
+            "crossflow":136,"kernel":194,"ridge":198,"ks_blocks":3296,"ks_analytic":34,"signed_replay":64,"persistence":96,"resolution":192}
 KEYS={"experiment_id","hypothesis","git_commit","configuration","dataset_seed","training_seed",
       "evaluation_seed","environment","device","checkpoint","status","runtime","metrics",
       "failure_reason","artifact_path","node","pid"}
 STUDIES={"alignment":"phase","decoder":"phase","parity":"phase","moments":"phase","phase":"phase",
          "pilot":"return","return":"return","step":"failure","adaptive":"substeps","precision":"substeps",
          "poles":"poles","flux":"flux","cg_blocks":"cg_blocks","crossflow":"crossflow","kernel":"kernel","ridge":"ridge","ks_blocks":"ks_blocks",
-         "ks_analytic":"ks_analytic","signed_replay":"signed_replay","persistence":"persistence"}
+         "ks_analytic":"ks_analytic","signed_replay":"signed_replay","persistence":"persistence","resolution":"resolution"}
 
 
 def require(cond,reason):
@@ -51,7 +51,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k in ("flux","cg_blocks","ks_blocks","persistence"):
+    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -113,6 +113,7 @@ def index(results,partial=False):
         require(main["status"]=="final" and main["jobs"]==32642,"Core publication is pending")
     seen=set()
     fits={}
+    parents={}
     times,attempts,devices=Counter(),{},Counter()
     for file,v in main["files"].items():
         require(file.startswith("wave10_archive/records/"),"Unexpected primary record")
@@ -151,6 +152,12 @@ def index(results,partial=False):
                 kind,source,c=todo.pop(key)
                 require(k==kind and c==r["configuration"] and all(r[u]==v for u,v in source.items()),
                         f"Source or assignment differs at {key}")
+                if k=="signed_replay":
+                    parents[key]=(c["env"],c["ds"],c["checkpoint"],r["trace_validation"]["trace_sha256"])
+                if k=="resolution":
+                    require(c["parent"] in parents and parents[c["parent"]]==(
+                        c["env"],c["ds"],c["checkpoint"],r["parent_trace_sha256"]),
+                        "Resolution replay has a different action source")
                 if k=="persistence":
                     check_transfer(c,r["metrics"]["sources"],fits,partial)
                 elif "source" in c:
@@ -170,7 +177,8 @@ def index(results,partial=False):
                         manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
                         ids_sha256=hashlib.sha256(canonical(sorted(ids))).hexdigest())
     if not partial:
-        require(len(fits)==160 and len(seen)==39920 and not todo and devices=={"cuda":9411,"cpu":30509},
+        require(len(fits)==160 and len(parents)==64 and len(seen)==40112 and not todo
+                and devices=={"cuda":9603,"cpu":30509},
                 "Incomplete integrated ledger")
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
