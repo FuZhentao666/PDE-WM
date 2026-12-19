@@ -290,12 +290,135 @@ def verify_intervals(folder, groups):
     return len(results)
 
 
+def corner_masks(valid, x, endpoint):
+    """Classify each sign vector by all eight literals before counting."""
+    trial = flags(x[:, :16].reshape(-1,2,8,3))
+    up = (trial[endpoint] > trial["threshold"]).all(axis=1)
+    down = (trial[endpoint] < -trial["threshold"]).all(axis=1)
+    good = valid & trial["finite"].all(axis=(1,2))
+    ready = good & np.logical_xor(up, down).all(axis=1)
+    codes = np.packbits(up, bitorder="little", axis=1)[:,0]
+    sets = dict(eligible=np.ones(len(x),bool), missing=~good, ambiguous=good & ~ready, complete=ready,
+                always=ready & up.all(1), never=ready & down.all(1))
+    n_terms = np.zeros(len(x), int)
+    for term in "FVA":
+        zeros = [k for k, law in enumerate(LAWS) if term not in law]
+        ones = [LAWS.index("".join(t for t in "AVF" if t in LAWS[k] or t == term)) for k in zeros]
+        increase = down[:,zeros] & up[:,ones]
+        decrease = up[:,zeros] & down[:,ones]
+        change = np.any(increase | decrease, axis=1)
+        n_terms += change
+        sets[term+"_determines"] = ready & increase.all(1)
+        sets[term+"_opposite"] = ready & decrease.all(1)
+        sets[term+"_matters"] = ready & change
+        sets[term+"_mixed"] = ready & increase.any(1) & decrease.any(1)
+    sets["multi"] = ready & (n_terms >= 2)
+    return sets, np.bincount(codes[ready], minlength=256)
+
+
+def segments(valid, x, endpoint, visc):
+    left, right = (x[:, 18+j] if visc else x[:,16+j] for j in range(2))
+    good = valid & np.isfinite(left).all(1) & np.isfinite(right).all(1)
+    last = 3 if endpoint == "paid" else 2
+    a, b = [q[:,1:last]-q[:,0:1] for q in (left, right)]
+    scale = np.maximum(1., np.maximum(abs(left).max(1),abs(right).max(1)))*1.e-9
+
+    def classify(v):
+        m = v.min(1)
+        return np.where(m>scale,1,np.where(m < -2.*scale,-1,0))
+
+    l, r = classify(a), classify(b)
+    upward = good & (l == -1) & (r == 1)
+    downward = good & (l == 1) & (r == -1)
+    below = good & (l == -1) & (r == -1)
+    both = good & (l == 1) & (r == 1)
+    counts = dict(eligible=np.ones(len(x),bool), unavailable=~good, ambiguous=good & (l*r == 0),
+                  upward=upward, downward=downward, both_positive=both, both_negative=below)
+    # Intersection of the open half-intervals where each candidate exceeds the reference.
+    lower, upper = np.zeros(len(a)), np.ones(len(a))
+    feasible = below.copy()
+    for first, last in zip(a.T, b.T, strict=True):
+        slope = last-first
+        root = np.divide(scale-first, slope, out=np.zeros(len(a)), where=slope!=0)
+        feasible &= np.maximum(first,last) > scale
+        lower = np.where(slope>0, np.maximum(root,lower), lower)
+        upper = np.where(slope<0, np.minimum(root,upper), upper)
+    counts["interior_only"] = feasible & (lower < upper)
+    for j in range(1,4):
+        k = classify((a*(4-j)+b*j)*.25)
+        counts[f"positive_{j}"] = good & (k == 1)
+        counts[f"negative_{j}"] = good & (k == -1)
+
+    def bisect(delta):
+        start, finish = a[upward], b[upward]
+        lo, hi = np.zeros(len(start)), np.ones(len(start))
+        for _ in range(56):
+            mid = (lo+hi)/2
+            value = ((1-mid[:,None])*start+mid[:,None]*finish).min(1)
+            above = value >= delta*scale[upward]
+            hi = np.where(above, mid, hi)
+            lo = np.where(above, lo, mid)
+        return .5*(lo+hi)
+
+    stats = dict.fromkeys(["q25","median","q75","max_band"])
+    if upward.any():
+        middle = bisect(0)
+        stats["q25"], stats["median"], stats["q75"] = map(float,np.percentile(middle,[25,50,75]))
+        stats["max_band"] = float(np.max(bisect(1)-bisect(-2)))
+    return counts, stats
+
+
+def posthoc(folder, groups):
+    published = json.loads((folder/"inventory.json").read_bytes())["posthoc"]
+    fields = ("env","scheme","policy","timing","endpoint")
+    def keys(table):
+        extra = ("viscosity",) if table == "amplitudes" else ()
+        items = {tuple(r[k] for k in fields+extra): r for r in published[table]}
+        need(len(items) == len(published[table]), "Duplicate secondary comparison")
+        return items
+    truth, levels, masks = (keys(k) for k in ("truth", "amplitudes", "patterns"))
+    totals = []
+    def check(row, events, ids):
+        need(int(row["assigned"]) == 2048, "Wrong assignment total")
+        for name, indicator in events.items():
+            vec = np.bincount(ids[indicator], minlength=BLOCKS)
+            need(int(row[name]) == int(vec.sum()), "Different event count "+name)
+            totals.append((vec, [float(row[name+k]) for k in ("_lo","_hi")]))
+    for group, blocks in groups.items():
+        labels = np.repeat(np.arange(BLOCKS), [len(k[0]) for k in blocks])
+        good, costs = (np.concatenate([b[k] for b in blocks]) for k in (0,1))
+        for name in ("free", "paid"):
+            key = (*group, name)
+            d, hist = corner_masks(good, costs, name)
+            record = masks.pop(key)
+            need(all(int(record[f"mask_{i:03d}"]) == n for i, n in enumerate(hist)), "Truth table differs")
+            check(truth.pop(key), d, labels)
+            for visc in ("0","1"):
+                row = levels.pop((*key,visc))
+                bits, quantiles = segments(good, costs, name, visc=="1")
+                check(row, bits, labels)
+                for label, value in quantiles.items():
+                    need((value is None and row[label] == "") or (value is not None and
+                         abs(float(row[label])-value) <= 5.e-13), "Drive threshold differs")
+    need(not truth and not levels and not masks and len(totals)==3384, "Secondary coverage")
+    sampled = np.random.default_rng(20261217).integers(32,size=(20000,32))
+    for start in range(0, len(totals), 24):
+        values, bands = zip(*totals[start:start+24])
+        # Draw the 32 block counts jointly before dividing by the full assignment.
+        draws = np.take(np.stack(values).astype(np.int16), sampled, axis=1).sum(2)
+        need(np.allclose(np.quantile(draws,[.025,.975],axis=1).T/2048, bands, atol=2.e-14, rtol=0.),
+             "Secondary interval mismatch")
+    return len(totals)
+
+
 def check(folder, workers=1, stats_only=False):
     groups, samples = read(folder)
     count = verify_intervals(folder, groups)
     print("Matched", count, "event counts and whole-block intervals", flush=True)
+    extra = posthoc(folder, groups)
+    print("Checked", extra, "additional descriptive intervals at matched starts", flush=True)
     if stats_only:
-        return dict(intervals=count)
+        return dict(intervals=count, posthoc=extra)
     if workers > 1:
         with ProcessPoolExecutor(max_workers=min(workers, len(samples) or 1)) as pool:
             reports = dict(pool.map(exercise, samples))
@@ -305,7 +428,7 @@ def check(folder, workers=1, stats_only=False):
     peak = max((r["max_abs"] for r in reports.values()), default=None)
     print("Reintegrated", len(samples), "examples,", size,
           "finite charges, largest absolute difference", peak, flush=True)
-    return dict(intervals=count, physical_replay=reports)
+    return dict(intervals=count, posthoc=extra, physical_replay=reports)
 
 
 if __name__ == "__main__":

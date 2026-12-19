@@ -23,6 +23,7 @@
 
 | 干预或检查 | 证据入口 | 能排除或不能排除的解释 |
 | --- | --- | --- |
+| 外力开关能否同时决定四种方程的代价高低 | [事后的逐起点分析](WAVE10_DRIVE_SWITCHES.md) · [256 种符号组合](../results/wave10_archive/crossing/patterns.csv) | Turb、C 的 1,413 个严格反转中，1,166 个在全部四对方程下同向切换。中间强度的精确推导只适用于无平流的单期方程 |
 | 首次超支与固定期有何不同 | [单期干预](WAVE10_CROSSING_RESULTS.md) · [完整八种动力学](../results/wave10_archive/crossing/interventions.csv) · [独立求解](../paper/wave10/review/CROSSING.md) | Turb、C 在细步长下有 1,413 个严格反转。仅在首次超支期去驱动使其中 1,375 个超支消失。固定第 50 期有 70 个消失、15 个新增，不能外推至改变整段驱动的效果 |
 | 逐期零动作否决仍可输掉全程 | [三种离散化的共同起点](WAVE10_VETO_RESULTS.md) · [预定设计](WAVE10_VETO_PROTOCOL.md) · [做功分解](../results/wave10_archive/veto/work.csv) | Turb 的 C 有 1,089/2,048 个共同反转，Jets 为零。全场与否决均需特权，收支项的符号不能隔离干预效应 |
 | 稀疏历史能否重建执行动作 | [原平台审计](WAVE10_ACTUATION_AUDIT.md) · [逐策略结果](../results/wave10_archive/actuation/commands.csv) · [跨平台记录](../results/wave10_archive/actuation/platform.csv) | 759 个动作数组在原硬件逐一复现，保留 115 个含 NaN 的向量。固定执行原动作不能直接评估异平台闭环 |

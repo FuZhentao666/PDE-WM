@@ -163,8 +163,8 @@ def verify(src, out, workers=1, quick=False):
             subprocess.run([*cmd, dynamics/"crossing.py", "--out", out/"physics.json", "--workers", str(workers)],
                            cwd=tmp, env=env, check=True)
             physics = json.loads((out/"physics.json").read_bytes())
-            need(physics["intervals"] == 15552, "Missing physical comparisons")
-            report.update(intervals=physics["intervals"], examples=len(physics["physical_replay"]))
+            need(physics["intervals"] == 15552 and physics["posthoc"] == 3384, "Missing physical comparisons")
+            report.update(intervals=physics["intervals"], posthoc=physics["posthoc"], examples=len(physics["physical_replay"]))
     report.update(complete=not quick, readers=len(core["checks"]), manifest=sha256(sums).hexdigest())
     with (out/"result.json").open("x", encoding="utf8", newline="\n") as f:
         json.dump(report, f, sort_keys=True, indent=2)

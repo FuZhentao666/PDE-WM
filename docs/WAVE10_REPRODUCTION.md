@@ -65,7 +65,7 @@ python -I output/review/review-materials/verify.py --out output/review/checks --
 
 The first command builds four deterministic archives in a temporary directory, checks their membership and attribution, unpacks the assembled ZIP and reruns the review command in isolation before publishing the bundle. The last two commands show how to repeat the check elsewhere. With separately generated `supplement.zip`, `crossing.zip`, `inputs.zip` and `example.zip` available, `--existing output/review` on the builder packs these exact copies and repeats verification. The [review guide](../paper/wave10/review/GUIDE.md) explains the quick mode, full calculation and two optional PyTorch exercises.
 
-The full command uses Python and NumPy for 31 readers, 15,552 counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+The full command uses Python and NumPy for 31 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
 
 ### Build the statistical and theory archive alone
 
@@ -243,6 +243,7 @@ For the original state replay use the Linux simulation tree and its verified par
 python scripts/replay_wave10_crossing.py --study outputs/wave10_veto --work /scratch/incoming --shard 0 1
 python scripts/replay_wave10_crossing.py --work /scratch/incoming --export /scratch/crossing
 python scripts/summarize_wave10_crossing.py --input /scratch/crossing --parents results/wave10_archive/veto --out /scratch/crossing
+python scripts/summarize_wave10_switches.py --input /scratch/crossing --parents results/wave10_archive/veto
 ~~~
 
 With the complete public crossing and veto folders use the following commands.
@@ -251,6 +252,8 @@ With the complete public crossing and veto folders use the following commands.
 python scripts/summarize_wave10_crossing.py --out /scratch/comparison
 python scripts/build_wave10_crossing_packet.py --workers 8
 ~~~
+
+The last command adds [joint comparisons and amplitude thresholds](WAVE10_DRIVE_SWITCHES.md) after the prespecified endpoints. The independent reader builds all 256 sign patterns from the paired trials and inverts the minimum of affine gaps by bisection. Rebuild both plots with `python scripts/plot_wave10_crossing.py` and `python scripts/plot_wave10_switches.py`.
 
 In the standalone crossing archive run the [NumPy reader](../paper/wave10/review/CROSSING.md). It recomputes the estimates, checks counts and all intervals, and reintegrates each first eligible example with an independent flux implementation on larger dealiased grids. The equations use the same retained modes. The original incoming histories still come from the recorded actions. A one-period replay at a different convolution size is not an independent history or evidence of convergence to the continuum.
 

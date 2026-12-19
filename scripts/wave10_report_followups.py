@@ -470,6 +470,45 @@ def separation(a):
 两式未归一化的最大绝对闭合误差依次为 {fmt(doc['distance_error'],6)} 和 {fmt(doc['cost_error'],6)}。[各设置及区间](wave10_archive/separation/paired.csv) · [首次时刻](wave10_archive/separation/timing.csv) · [复核与定义](../docs/WAVE10_SEPARATION_REPLAY.md)。"""
 
 
+def drive_signs(a):
+    folder=a/"crossing"
+    if not (folder/"truth.csv").is_file():
+        return ""
+    keys="env scheme policy timing endpoint"
+    q=lookup(rows(folder/"truth.csv"), keys)
+    masks=lookup(rows(folder/"patterns.csv"), keys)
+    levels=lookup(rows(folder/"amplitudes.csv"), keys+" viscosity")
+    require(set(masks)==set(q) and len(q)==72 and len(levels)==144, "Unmatched secondary tables")
+    for key,r in q.items():
+        hist=masks[key]
+        require(r["assigned"]=="2048" and r["complete"]==r["eligible"] and
+                all(int(r[j])==0 for j in ("missing","ambiguous")) and
+                sum(int(hist[f"mask_{j:03d}"]) for j in range(256))==int(r["complete"]) and
+                all(hist[f"mask_{j:03d}"]==r[term+"_determines"] for term,j in
+                    (("F",170),("A",240),("V",204))), "Incorrect matched sign table")
+    results=[]
+    for timing,time in (("first","首次超支"),("strict","首次超支且严格反转"),("50","第 50 期")):
+        k="turb","fine","contrast_veto",timing
+        z=q[(*k,"paid")]
+        ci0=dict(p=int(z["F_determines"])/2048,p_lo=z["F_determines_lo"],p_hi=z["F_determines_hi"])
+        results.append([time,z["eligible"],q[(*k,"free")]["F_determines"],z["F_determines"],
+                        ci(ci0,"p",2,100),z["F_opposite"],z["multi"]])
+    h=levels["turb","fine","contrast_veto","strict","paid","1"]
+    require(h["eligible"]==str(sum(int(h[k]) for k in ("upward","downward","both_positive","both_negative")))
+            and int(h["interior_only"])<=int(h["both_negative"]), "Drive classification differs")
+    return f"""### 事后分析中哪些起点的超支符号由外力决定
+
+看过删去单项的结果后，再对每个起点逐一核对全部八种方程。无论平流和黏性是否存在，保留外力就超支、去掉外力就严格节省，才计入“随外力”。要求两个时间步长下都超出容差。下表为 Turb、C、42 阶半步。比例分母始终为 2,048。“反向”要求四对符号都相反。“多项”指改变至少两个不同的物理项都可能改变符号。各时间行重叠。
+
+{table(["时点","入选","自由随外力","付费随外力","付费占比 %","付费反向","付费多项"],results)}
+
+删去平流、保留黏性后，三个后继共享同一个外力响应。因此原提案和零动作各自相对未控场的代价差随外力比例线性变化。重新否决后的超额在两者最小值的一个容差以内。原严格反转中有 {int(h["upward"]):,} 例随外力从零增至原强度而由负转正。其交点中位数为 {fmt(h["median"],4)}，四分位数为 {fmt(h["q25"],4)} 和 {fmt(h["q75"],4)}。两端均负的 {h["both_negative"]} 例中，{h["interior_only"]} 例出现中间超支。这个强度推导只适用于给定入场状态下去掉平流的一期。
+
+![八种方程的符号交集和中间强度超支的一个实例](wave10_figures/drive_switches.png)
+
+[推导和例子](../docs/WAVE10_DRIVE_SWITCHES.md) · [全部符号频数](wave10_archive/crossing/patterns.csv) · [各项开关](wave10_archive/crossing/truth.csv) · [外力强度](wave10_archive/crossing/amplitudes.csv)。"""
+
+
 def crossing(a):
     folder=a/"crossing"
     if not (folder/"summary.json").is_file():

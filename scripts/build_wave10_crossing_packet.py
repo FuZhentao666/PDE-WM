@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -28,7 +29,11 @@ def prepare(archive, dest):
     for path, name in [(folder/"interventions.csv", "interventions.csv"),
                        (SOURCE/"crossing.py", "crossing.py"), (SOURCE/"CROSSING.md", "README.md")]:
         (dest/name).write_bytes(clean_text(name, path.read_bytes()))
-    meta = dict(jobs=jobs, cases=reader.CASES,
+    extra = {}
+    for stem in ("truth","patterns","amplitudes"):
+        with (folder/(stem+".csv")).open(encoding="utf-8-sig", newline="") as f:
+            extra[stem] = list(csv.DictReader(f))
+    meta = dict(jobs=jobs, cases=reader.CASES, posthoc=extra,
                 sha256={p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(dest.iterdir())})
     raw = (json.dumps(meta, sort_keys=True, separators=(",", ":"))+"\n").encode()
     (dest/"inventory.json").write_bytes(clean_text("inventory.json", raw))

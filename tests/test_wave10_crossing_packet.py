@@ -95,9 +95,11 @@ def test_joint_packet_with_synthetic_parents(tmp_path, monkeypatch):
     data = synthetic(directory)
     monkeypatch.setattr(stats, "read", lambda *args: iter(data))
     stats.summarize(directory, tmp_path/"veto", directory)
+    from scripts import summarize_wave10_switches as switches
+    switches.summarize(directory, tmp_path/"veto", directory)
     fn = tmp_path/"example.zip"
     metrics = packet.build(tmp_path, fn, stats_only=True)
-    assert metrics["intervals"] == 576*27
+    assert metrics["intervals"] == 576*27 and metrics["posthoc"] == 3384
     dest = tmp_path/"check"
     with zipfile.ZipFile(fn) as z:
         z.extractall(dest)
