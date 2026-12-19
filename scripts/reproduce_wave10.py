@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","families","joint_family","all_families","overview")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","families","joint_family","all_families","overview")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -363,6 +363,11 @@ class Rebuild:
                 self.rebuild(tuple(d/name for name in names),script,*out)
                 run("check_wave10_signed_replay",*out)
                 self.rebuild((fig/"signed_replay.png",),"plot_wave10_signed_replay",*base,"--out",fig)
+            elif suite == "persistence":
+                names = [k+ext+".csv" for k in ("policy","paired","intervention") for ext in ("","_blocks")]
+                names += ["first_counts.csv","validation.json"]
+                self.rebuild(tuple(d/name for name in names),script,*out)
+                self.rebuild((fig/"persistence.png",),"plot_wave10_persistence",*base,"--out",fig)
             elif suite == "all_families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out,"--with-signed")
             elif suite == "joint_family":
@@ -385,7 +390,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "families", "joint_family", "all_families", "overview"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "persistence", "families", "joint_family", "all_families", "overview"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 
@@ -406,6 +411,8 @@ def audit(root, tmp, partial):
         run("check_wave10_ks_signs", "--out", a/"ks_blocks")
     if not partial or (a/"signed_replay/manifest.json").is_file():
         run("check_wave10_signed_replay","--out",a/"signed_replay")
+    if not partial or (a/"persistence/manifest.json").is_file():
+        run("export_wave10_persistence","--out",a/"persistence","--verify")
     pilot = partial and read(a/"return/manifest.json")["jobs"] == 8
     run("check_wave10_return_signs", "--out", a/"return", *(["--pilot"] if pilot else []))
 
