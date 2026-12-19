@@ -25,3 +25,5 @@ Run `python -I -S transport.py` to verify rational finite-horizon weight inequal
 Run `python -I -S margins.py` for the intermediate-margin cases, nonlinear evolution and a fixed-price greedy example. It verifies the small rational quadratic forms, evaluates both trajectories of each nonlinear example and reports absolute costs as well as the ratio in the fixed-price case.
 
 For the steady forced shear run `python -I -S preview.py`. It uses rational greedy trajectories, exact integer elimination of each planning problem and intervals with outward rounding. It checks all 500 prediction horizons, their commands, the sign change of the cumulative comparison and the bounded-error statements. These finite calculations do not prove an asymptotic law.
+
+Run `python -I -S driven.py` to verify the twelve finite worst-case ratio brackets under common forcing. The code uses floating point to propose a pair of rational thresholds and checks the signs and optimal directions by integer arithmetic. This routine needs no external packages.

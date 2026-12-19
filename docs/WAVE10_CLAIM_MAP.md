@@ -33,6 +33,7 @@
 | 潜空间传播能量 | [锚点和中点](WAVE10_THEORY.md) · [两模阈值](WAVE10_THRESHOLD.md) | 传播与同化分开。有限期估计不能替代物理闭环稳定性 |
 | 每期均不劣的所有策略 | [脉冲条件](WAVE10_STAGE_BOUND.md) · [次序诊断](WAVE10_STAGE_ORDER.md) | 线性仿射系统、可达集合与选定的二次代价。须区分对所有动作和只对唯一最优动作的保证 |
 | 固定无外力、逐期真最优 | [谱条件](WAVE10_GREEDY.md) · [固定系统的逐期结论](WAVE10_HORIZONS.md) · [单文件核算](../paper/wave10/review/check_shear.py) | 正自伴收缩、单输入、无约束。两个和三个衰减率的反例分别说明暂时退化与每个有限期都可能退化 |
+| 在同一外力下允许任意平移 | [精确最坏界](WAVE10_DRIVEN_BOUND.md) · [整数复核](../paper/wave10/review/driven.py) · [实现轨迹](../results/wave10_archive/theory/driven.csv) | 针对两条轨迹的自由演化距离有界。最坏构造用一次四分之一转向，使用当期外力。弱阈值最坏控制不必单步最优 |
 | 固定预测长度何时不够 | [受迫剪切流与预测期极限](WAVE10_PREVIEW.md) · [整数与区间核算](../paper/wave10/review/preview.py) · [全部 500 种长度](../results/wave10_archive/theory/preview.csv) | 受力恒定，系统参数随计分期限变化。长预测给定真状态。有限算例的单位动作限制不活跃。没有证明湍流中的通用预测长度 |
 | 局部余量和非线性会怎样改变界 | [一般推导](WAVE10_LOCAL_MARGIN.md) · [精确分数](../paper/wave10/review/margins.py) · [实验方案](WAVE10_MARGIN_PROTOCOL.md) | 要求实际后继满足条件。限制范数、限制任意两条轨迹的距离和线性是不同要求。受驱基准仅检验局部规则 |
 | 引入输运后上限怎样变化 | [固定期限紧界与剪切构造](WAVE10_TRANSPORT_BOUND.md) · [有理数证明核对](../paper/wave10/review/transport.py) · [代价曲线](../results/wave10_archive/theory/transport.csv) | 无外力非扩张线性转移，允许动作限幅。逐期最优比值上确界 (H+1)²/(4H)。专用传感器和高频输入，不能解释湍流中的发生率 |

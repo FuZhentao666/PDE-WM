@@ -523,3 +523,9 @@ The family varies drift and viscosity with H. For fixed m the ratio grows linear
 ## 2026-12-19 21:50 China Standard Time · Long-horizon precision check
 
 At 3a6ffa7 the Linux rebuild of the asymptotic illustration differed from Windows in an H=100,000,000 relative error by 1.17e-9. The finite H=500 exact arithmetic checks were unaffected. The long-horizon archive now uses 60-digit decimal arithmetic in rescaled variables alongside a double-precision check in the original coordinates. Independent 90-digit calculations agreed with the new values at the tested lengths. The release tolerances are unchanged. All 26 local preview and report tests passed.
+
+## 2026-12-19 22:03 China Standard Time · How large can a reversal be under common forcing?
+
+A [sharp comparison](../docs/WAVE10_DRIVEN_BOUND.md) handles an arbitrary common drive when the free map controls the distance between the two histories. The extremum at a prescribed local saving margin and displacement charge reduces to two coordinates and at most one quarter turn. With the full margin the extremal rule is an exact one-step minimizer. At the decay and price in the steady example the 500-period worst case is 478.729, compared with 182.766 for that particular steady load. With smaller margins the extremal response can exceed the greedy command. The bound does not assign a Lipschitz constant to the turbulent experiments.
+
+Integer arithmetic bracketed twelve cases. All 12,192 short axis schedules were checked against the ordered reduction. Sampled shear fields recovered the extremal histories on two grids. Fourteen dedicated tests and ten report tests passed locally. The proof cites the known triangular cotangent identity and distinguishes this comparison from competitive control against an optimal policy.

@@ -253,6 +253,7 @@ class Rebuild:
                 self.rebuild((d/"horizons.csv",),"check_wave10_horizons",*base)
                 self.rebuild((d/"ratio.json",d/"ratio.csv",fig/"ratio.png"),"check_wave10_ratio",*base)
                 self.rebuild((d/"margins.json",),"check_wave10_margins",*base)
+                self.rebuild((d/"driven.json",d/"driven.csv"),"check_wave10_driven",*base)
                 self.rebuild((d/"preview.json",d/"preview.csv",d/"preview_paths.csv",d/"preview_scaling.csv",
                               fig/"preview.png"),"check_wave10_preview",*base)
                 self.rebuild((d/"transport.json",d/"transport.csv",fig/"transport_bound.png"),

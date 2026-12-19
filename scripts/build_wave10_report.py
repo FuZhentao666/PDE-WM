@@ -778,6 +778,38 @@ def local_margin(a):
 **只把线性映射放宽到不扩张的非线性映射，H500 的上界几乎翻倍。** 三维分段线性例子只需要一个测量坐标和一个限幅执行器。固定动作费系数为 0.01 时，真贪心策略仅第一步动作非零，累计代价 {p['greedy']['value']:.4f}，零控制 {p['untreated']['value']:.4f}，比值 {float(factor):.4f}。这一例子排除了积分和训练误差。上界还允许显式计入局部条件的不足量，未证明这些附加项的系数最优。受外力驱动的 Jets 和 Turb 不满足这里的统一假设。对它们只能直接检验局部阈值的效果。[中间阈值、证明与构造](../docs/WAVE10_LOCAL_MARGIN.md) · [有理数复核](wave10_archive/theory/margins.json)。"""
 
 
+def driven(a):
+    from fractions import Fraction
+    cert=read(a/"theory/driven.json")
+    paths=rows(a/"theory/driven.csv")
+    require(cert["enumerated"]==12192 and len(cert["brackets"])==12 and len(paths)==6000 and
+            cert["grids"]==[16,32],"Incomplete driven bound")
+    data=[]
+    bounds={(r["q_squared"],r["gamma"],r["price"]):r for r in cert["brackets"]}
+    last={(r["q_squared"],r["gamma"],r["price"]):r for r in paths if r["step"]=="500"}
+    require(set(last)==set(bounds),"Missing witness")
+    for g in ("0","1/2","1"):
+        for price in ("0","1/100"):
+            line=[g,price]
+            for q in ("1","62499/62500"):
+                r=bounds[q,g,price]
+                m=last[q,g,price]
+                lo,hi=map(Fraction,(r["low"],r["high"]))
+                require(hi-lo==Fraction(1,5000000) and lo<float(m["cost"])/float(m["untreated"])<hi,
+                        "Driven ratio missed the exact bracket")
+                line.append(fmt(r["estimate"],4))
+            data.append([*line,r["aligned"]])
+    return f"""### 共同外力如何改变上界
+
+允许零输入映射把原点推走，只限制同一外力下两个自由后继之间的距离至多为两来态距离的 q 倍。另要求动作费至少是动作所致后继位移的平方乘以 ρ。以下是第 500 期的最坏累计代价比。对通用动作，须先确定从物理响应到 ρ 的换算。不能直接使用损失中的动作系数。
+
+{table(["局部阈值 γ","费用下界 ρ","q = 1","q² = 62499/62500","右列构造的同轴期数"],data)}
+
+最坏情形可由两个方向实现。先在执行器方向演化，至多转动 90 度一次，之后只用垂直方向。在 q = 1、余量和费用下界都为零时，最坏比值为 cot²(π/(4H))。当两者中至少一个为正时，最坏比值除以 H 趋于 1/(γ + 2ρ(1+γ))。弱条件下的极端策略可主动耗尽全部节省。只有最后两行的构造执行真贪心控制。其余各行不能用于估计真贪心策略的表现。
+
+在 12 种配置下，用整数比较把最坏比值夹在宽 0.0000002 的区间内。对短期限穷举 12,192 个方向序列，并在两种网格上重放 12 个单频构造。当期外力已知，感知与施力时序特定。这里的余切范数有已知文献依据。完整论证见[推导和适用范围](../docs/WAVE10_DRIVEN_BOUND.md)、[整数区间](wave10_archive/theory/driven.json)、[逐期轨迹](wave10_archive/theory/driven.csv)。"""
+
+
 def preview(a):
     from fractions import Fraction
     cert=read(a/"theory/preview.json")
@@ -1028,6 +1060,7 @@ python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/margins.py
 python -I -S paper/wave10/review/preview.py
+python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
@@ -1070,7 +1103,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 
