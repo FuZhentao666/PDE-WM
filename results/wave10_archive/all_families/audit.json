@@ -1,0 +1,46 @@
+{
+  "assigned": 191,
+  "votes": 6112,
+  "blocks_per_test": 32,
+  "threshold": 27,
+  "families": {
+    "replication": {
+      "tests": 53,
+      "passes": 31,
+      "retained": 30,
+      "threshold": 26
+    },
+    "phase": {
+      "tests": 32,
+      "passes": 18,
+      "retained": 18,
+      "threshold": 25
+    },
+    "return": {
+      "tests": 16,
+      "passes": 10,
+      "retained": 10,
+      "threshold": 25
+    },
+    "cg_blocks": {
+      "tests": 54,
+      "passes": 17,
+      "retained": 15,
+      "threshold": 26
+    },
+    "ks_blocks": {
+      "tests": 32,
+      "passes": 5,
+      "retained": 4,
+      "threshold": 25
+    },
+    "signed_replay": {
+      "tests": 4,
+      "passes": 2,
+      "retained": 2,
+      "threshold": 23
+    }
+  },
+  "passed": 83,
+  "retained": 79
+}

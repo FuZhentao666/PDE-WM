@@ -1,0 +1,19 @@
+{
+  "jobs": 192,
+  "blocks_per_task": 32,
+  "starts_per_block": 16,
+  "branches": [
+    "contrast_full",
+    "contrast_continuation",
+    "oracle_full",
+    "oracle_continuation"
+  ],
+  "bootstrap_seed": 20261217,
+  "bootstrap_draws": 20000,
+  "new_tests": 0,
+  "missing_prefixes": 0,
+  "largest_max_abs": 0.0,
+  "largest_sum_abs": 0.0,
+  "largest_roundoff": 1.7962520360015333e-11,
+  "largest_residual": 1.7962520360015333e-11
+}
