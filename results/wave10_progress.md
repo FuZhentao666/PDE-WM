@@ -391,3 +391,9 @@ The rerun of the matched KS branch audit reached 512 of 512 pairs after preservi
 The [KS block report](../docs/WAVE10_KS_RESULTS.md) covers 3,296 registered assignments, 32 independent analytic panels and the 512 downstream matched probes. Five exact events pass within the family of 32. Four survive the broader correction. All four concern FIR under comparison with four MPC models at once. A pH/C zero-complement reversal passes at 26/32 within its family. No carry reversal or planner-only interaction passes. The separately designed analytic benchmark gives tracking LQR a +0.207 point late advantage over D after an early deficit. Its stronger physical prior is disclosed.
 
 Of 3,407,872 branch probes, 514 are unavailable in one Free/S block. The figure shows that gap. No incomplete average is filled. A 159-site exact recheck passed and the direct squared errors were preserved. Extreme finite errors remain in the analysis.
+
+## 19 December, 18:02 CST. What must happen if the stage veto loses?
+
+A strict decrease in realized single-period cost relative to the local zero alternative need not beat the untreated path. A [first-loss condition](../docs/WAVE10_STAGE_ORDER.md) identifies a necessary reversal of two fields' energy order under a shared untreated step. We recorded this supplementary accounting while the 192 diagnostic assignments were still running. It does not add any event to the directional families. Tests on a contractive linear example, tampered stage ledgers and synthetic Fourier rollouts check the witness and the additional independent verification. All 15 selected tests passed. No efficacy outputs from the veto study were inspected.
+
+The independent Linux copy of f77fda5 passed 615 tests and 147 subtests. The additional veto source and all 192 configurations also reconstructed from the pinned publication. Use the separate `--with-veto` option with the auxiliary simulation replay to retain the original plan digest.

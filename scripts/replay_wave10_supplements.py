@@ -78,11 +78,15 @@ VERSIONS["persistence"]=("de1c1fc6265f784e711ec3a9ae4b6a01d26b98b8","c7eae06830d
 SERIES["persistence"]=("persistence","persistence/jobs",[("",96)])
 VERSIONS["resolution"]=("e188561db6545dcb4ca64ef1208ad2ade438fc65","b10edfab97f656c0805dc7db80187030997e46b0f6948d61e7c132d63971f531")
 SERIES["resolution"]=("resolution","resolution/jobs",[("",192)])
+# Preserve the original ledger and its fingerprint. The later study has a separate receipt.
+FOLLOWUP=("59dbe0b00d0edb15bbca687d787563331d2de01f","7b578e967bc0a098fea04cb8bdc10700b99b6b3cd8fe24b22a5e8a4b9e522500")
+SOURCES=dict(VERSIONS,veto=FOLLOWUP)
+BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]))
 COUNT=7470
 EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution")}
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
-DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md"))
+DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -95,12 +99,12 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks","signed_replay","persistence","resolution"):
+if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k in ("signed_replay","persistence","resolution"):
+    if k in ("signed_replay","persistence","resolution","veto"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
@@ -145,7 +149,7 @@ def require(ok,message):
 
 
 def pinned_tree(k):
-    rev,stamp=VERSIONS[k]
+    rev,stamp=SOURCES[k]
     require(re.fullmatch("[0-9a-f]{40}",rev),"Invalid revision")
     core.git("merge-base","--is-ancestor",rev,"HEAD")
     src=core.git("archive","--format=tar",rev,"pde_wm","scripts","docs")
@@ -165,14 +169,17 @@ def pinned_tree(k):
     for name in required.get(k,(k,) if k in LOCKS else ()):
         loc=LOCKS[name]
         pin=json.loads((ROOT/loc).read_bytes())
-        require((pin["git_commit"],pin["source_sha256"])==VERSIONS[name],"Invalid source receipt")
+        require((pin["git_commit"],pin["source_sha256"])==SOURCES[name],"Invalid source receipt")
         if name==k:
             require(stamp==pin["source_sha256"],"Unexpected study version")
         files[loc]=core.canonical(pin)
-    if k=="persistence":
-        # These two inputs are part of this source hash, including original JSON layout.
-        for name,expected in (("source","075900e8ea3c4344addde153d12f7dbb782c9d19"),
-                              ("signed_replay",VERSIONS["signed_replay"][0])):
+    if k in ("persistence","veto"):
+        # Preserve the original byte layout of the parent receipts.
+        inputs = dict(source="075900e8ea3c4344addde153d12f7dbb782c9d19",
+                      signed_replay=VERSIONS["signed_replay"][0])
+        if k=="veto":
+            inputs.update(persistence=VERSIONS["persistence"][0])
+        for name,expected in inputs.items():
             loc="results/wave10_archive/planning/"+name+"_lock.json"
             data=core.git("show",rev+":"+loc)
             require(json.loads(data)["git_commit"]==expected,"Changed parent publication")
@@ -207,8 +214,8 @@ def environment(root,rev):
 
 
 def check(k,root,files):
-    rev,stamp=VERSIONS[k]
-    runner,folder,cells=SERIES[k]
+    rev,stamp=SOURCES[k]
+    runner,folder,cells=BATCHES[k]
     d=put(root,rev,files)
     result=subprocess.check_output([sys.executable,"-I","-B","-c",PROBE,str(d),k,runner],
                                    cwd=root,env=environment(root,rev))
@@ -257,6 +264,17 @@ def plan():
     return groups,sources
 
 
+def veto_plan():
+    """Recover the pinned diagnostic in isolation, without reading any outcomes."""
+    files = pinned_tree("veto")
+    with tempfile.TemporaryDirectory(prefix="w10_veto_") as temp:
+        batch, = check("veto",Path(temp).resolve(),files)
+    ids = {v["experiment_id"] for v in batch["jobs"]}
+    require(len(ids)==192 and batch["device"]=="cuda","Invalid veto schedule")
+    print("Additional veto diagnostics",len(ids),FOLLOWUP[0][:7],flush=True)
+    return batch,files
+
+
 def serialize(groups):
     check_assignment(groups)
     return b"".join(core.canonical(group) for group in groups)
@@ -288,13 +306,16 @@ def verify_jobs(root,group):
                 and all(v[k]==w for k,w in group["source"].items()),f"Changed or incomplete job {d.name}")
 
 
-def execute(root,groups,sources,slots,cards,resume):
+def execute(root,groups,sources,slots,cards,resume,followup=None):
     require(not root.is_relative_to(ROOT) and (root/"groups.jsonl").is_file(),"Run the main replay first")
     require(slots>=1 and cards and min(cards)>=0 and len(cards)==len(set(cards)),"Allocate distinct cards")
     for p in ("groups.jsonl","aux_sources","auxiliary.jsonl","attempts_auxiliary.jsonl",
               *(group["folder"] for group in groups)):
         name=root/p
         require(name.resolve()==name,"Unexpected redirection")
+    if followup:
+        for p in ("veto.jsonl",followup["folder"]):
+            require((root/p).resolve()==root/p,"Unexpected follow-up redirection")
     cards=cards[:slots]
     devices(root,cards)
     with (root/"groups.jsonl").open("rb") as core_log:
@@ -314,6 +335,15 @@ def execute(root,groups,sources,slots,cards,resume):
         else:
             with proof.open("xb") as f:
                 f.write(payload)
+        if followup:
+            extra=root/"veto.jsonl"
+            raw=core.canonical(followup)
+            if extra.exists():
+                require(resume and extra.read_bytes()==raw,"Different veto assignment on resume")
+            else:
+                with extra.open("xb") as f:
+                    f.write(raw)
+            groups=[*groups,followup]
         for rev,files in sources.items():
             put(root,rev,files)
         gated=set()
@@ -327,7 +357,7 @@ def execute(root,groups,sources,slots,cards,resume):
                 if k in LOCKS and k not in gated and g["args"]!=before_gate.get(k):
                     subprocess.run([*cli,"--preflight"],cwd=root,env=env,check=True,pass_fds=lock)
                     gated.add(k)
-                cmd=[*cli,*g["args"],"--stall","14400"]
+                cmd=[*cli,*g["args"],"--stall","21600" if k=="veto" else "14400"]
                 if g["device"]=="cuda":
                     cmd.extend(["--cards",*map(str,cards)])
                     if k=="alignment":
@@ -348,6 +378,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute",action="store_true")
     parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-veto",action="store_true",help="Also recover the 192 subsequent numerical diagnostics")
     parser.add_argument("--with-core",action="store_true",help="Plan or replay all 32,642 primary jobs first")
     parser.add_argument("--run-root",type=Path)
     parser.add_argument("--results",type=Path,default=ROOT/"results")
@@ -361,6 +392,9 @@ def main():
     if not args.execute and args.resume:
         parser.error("Use --execute to resume")
     groups,sources=plan()
+    followup=None
+    if args.with_veto:
+        followup,sources[FOLLOWUP[0]]=veto_plan()
     if args.write_plan:
         data=serialize(groups)
         with args.write_plan.open("xb") as f, gzip.GzipFile(filename="",mode="wb",fileobj=f,mtime=0) as dst:
@@ -375,7 +409,7 @@ def main():
                 cli.append("--resume")
         core.main(cli)
     if args.execute:
-        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume)
+        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume,followup)
 
 
 if __name__=="__main__":

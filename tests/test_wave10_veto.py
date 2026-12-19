@@ -73,6 +73,9 @@ def test_short_cuts_and_detection(monkeypatch):
         readers = {k:Read() for k in s.RULES if k!="oracle"}
         trace = s.simulate(bank,"jets","low",readers,"cpu",False)
         res = audit(trace)
+        from scripts.export_wave10_veto import verify_local
+        independent = verify_local(trace)
+        assert all(independent[k]["violations"]==[0,0] for k in s.ARMS[1::2])
         assert res["periods"]==120 and res["solver_branches"]==200
         for key in s.ARMS[1::2]:
             assert res["rows"][key]["first_worse"]==[-1,-1]

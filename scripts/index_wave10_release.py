@@ -51,7 +51,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution"):
+    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -105,6 +105,42 @@ def check_transfer(c,sources,fits,partial=False):
                     "Transferred checkpoint differs from primary fit")
 
 
+def follow_up(results,main_ids,fits):
+    """Join the separately locked diagnostic without expanding an earlier family."""
+    archive=results/"wave10_archive"
+    folder=archive/"veto"
+    path=folder/"manifest.json"
+    doc=load(path)
+    receipt=load(archive/"planning/veto_lock.json")
+    require(doc["lock"]==receipt and (receipt["git_commit"],receipt["source_sha256"])==aux.FOLLOWUP,
+            "Incorrect follow-up receipt")
+    seen,times,attempts,used=set(),Counter(),{},set()
+    configs={}
+    for name,check in specifications(archive,"veto",doc).items():
+        for r in entries(folder,name,check):
+            add(r,seen,"veto",times,attempts)
+            c=r["configuration"]
+            require(r["device"]=="cuda" and all(r[k]==receipt[k] for k in ("git_commit","source_sha256")),
+                    "Diagnostic execution mismatch")
+            configs[c["scheme"],c["ds"],c["env"]]=c
+            for method,meta in r["metrics"]["sources"].items():
+                key=(c["env"],c["train_ds"],method,42 if method=="fir" else c["seed"])
+                require(key in fits and all(meta[t]==fits[key][t] for t in
+                        ("state_id","anchor_id","stream_id","path","coverage","protocol","objective","sensors","env","ds","seed")),
+                        "Diagnostic checkpoint differs from the original")
+                used.add(key)
+    require(len(seen)==len(configs)==doc["jobs"]==receipt["jobs"]==192 and len(used)==len(fits)==256
+            and not seen.intersection(main_ids),"Repeated diagnostic or missing source")
+    order=[configs[g,151081003+487*i,e] for g in ("low","wide","fine") for i in range(32)
+           for e in ("jets","turb")]
+    require(hashlib.sha256(b"".join(canonical(c) for c in order)).hexdigest()==receipt["config_sha256"],
+            "Different diagnostic assignment")
+    return dict(manifest=path.relative_to(results).as_posix(),jobs=len(seen),device="cuda",primary_fits=len(used),
+                ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(),previous_attempts=sum(attempts.values()),
+                manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),process_hours=round(times["cuda"]/3600,4),
+                directional_tests=0)
+
+
 def index(results,partial=False):
     main=load(results/"wave10_manifest.json")
     a=results/"wave10_archive"
@@ -113,6 +149,7 @@ def index(results,partial=False):
         require(main["status"]=="final" and main["jobs"]==32642,"Core publication is pending")
     seen=set()
     fits={}
+    frozen={}
     parents={}
     times,attempts,devices=Counter(),{},Counter()
     for file,v in main["files"].items():
@@ -122,11 +159,16 @@ def index(results,partial=False):
                 continue
             add(r,seen,"core",times,attempts)
             c=r["configuration"]
-            if (c.get("env")=="jets" and c.get("sensors")=="default" and
+            if (c.get("env") in ("jets","turb") and c.get("sensors")=="default" and
                 c.get("preregistration",{}).get("phase") in {"replica_observer","replica_fir"}):
                 ident=(c["ds"],c["objective"],c["seed"])
-                require(ident not in fits,"Duplicate transferred fit")
-                fits[ident]=r["metrics"]
+                if c["env"]=="jets":
+                    require(ident not in fits,"Duplicate transferred fit")
+                    fits[ident]=r["metrics"]
+                if c["objective"] in ("fir","state","contrast","direct"):
+                    key=(c["env"],*ident)
+                    require(key not in frozen,"Repeated diagnostic source")
+                    frozen[key]=r["metrics"]
             devices[r["device"]]+=1
     require(set(attempts)==set(main["prior_attempts"]) and len(seen)==main["jobs"],"Primary manifest differs")
     primary=set(seen)
@@ -180,6 +222,9 @@ def index(results,partial=False):
         require(len(fits)==160 and len(parents)==64 and len(seen)==40112 and not todo
                 and devices=={"cuda":9603,"cpu":30509},
                 "Incomplete integrated ledger")
+    extra={}
+    if not partial or (a/"veto/manifest.json").is_file():
+        extra["veto"]=follow_up(results,seen,frozen)
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
                 core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),
@@ -187,7 +232,8 @@ def index(results,partial=False):
                 previous_attempts=sum(attempts.values()),jobs_retried=len(attempts),
                 process_hours={k:round(times[k]/3600,4) for k in ("cpu","cuda")},
                 untimed_jobs=times["untimed"],auxiliary_assignment="wave10_archive/"+cfg,
-                auxiliary_sha256=aux.EXPECTED,additional_manifests=details)
+                auxiliary_sha256=aux.EXPECTED,additional_manifests=details,follow_up=extra,
+                total_including_follow_up=len(seen)+sum(v["jobs"] for v in extra.values()))
 
 
 def main():
