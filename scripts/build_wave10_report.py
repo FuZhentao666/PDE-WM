@@ -268,6 +268,36 @@ def common_design():
 Worst10 取最差的向上取整 10% 初态。CVaR10 按边界初态的分数权重精确取最低 10%。先在规定的初态组内算尾部再平均。缺失无条件量用“—”表示，负收益或无效的联合比例保留全部分母。只有比较所需的所有路径都有效且无指定报警、块均值差严格为正，才计一次合格胜出。平局和异常都计为未胜出。正式检验针对整块成功概率超过一半。该检验与总体平均收益是不同问题。"""
 
 
+def training(a):
+    runs=rows(a/"evidence/teacher_counts.csv")
+    models=rows(a/"evidence/primary_fits.csv")
+    result=[]
+    require(len(runs)==111 and len(models)==len({r["state_id"] for r in models})==759,"Fit roster changed")
+    for e in ("ks","jets","turb"):
+        for k,name,n in [("cross","交叉",5),("block","独立",32)]:
+            x=[r for r in runs if r["env"]==e and r["split"]==k]
+            y=[r for r in models if r["env"]==e and r["split"]==k]
+            tot=lambda f:sum(int(q[f]) for q in x)
+            require(len(x)==n and len(y)==n*(25 if n==5 else 4) and
+                    tot("valid_labels")+tot("masked_labels")==n*2048*193,"Unmatched supervision")
+            coeff=[]
+            for m in ("contrast","state","direct","fir"):
+                values={int(q["coefficients"]) for q in y if q["arm"]==m}
+                require(len(values)==1,"Different sizes within one condition")
+                coeff.append(values.pop())
+            require(coeff[0]==coeff[1],"State and contrast sizes differ")
+            result.append([NAMES[e]+" · "+name,len(y),f'{tot("paths"):,}',tot("alarm_paths"),tot("nonfinite_paths"),
+                           f'{tot("valid_labels"):,}',f'{tot("masked_labels"):,}',f"{coeff[1]:,} / {coeff[2]:,} / {coeff[3]:,}"])
+    require(sum(int(r["masked_labels"]) for r in runs)==4078,"Training labels changed")
+    return f"""### 训练代价、无效后缀和模型去向
+
+每份数据的额外监督由八个 256 轨迹分片组成。每条轨迹 192 次推进，加上初始帧有 193 个状态标签。只在单个分片内无放回抽取，分片间起点会重用。五类行为使用有噪声的真场反馈，另三类使用开环动作。C、S、D、FIR 共享同一批训练续跑。真场反馈只负责生成训练轨迹。部署时网络输入是测量、掩码、相邻可见读数差与已执行动作。
+
+{table(["任务","拟合","续跑数","报警","非有限","有效标签","屏蔽","参数 C 或 S / D / FIR"],result)}
+
+报警列包含非有限情况。所有 43,874,304 个候选训练标签中，4,078 个位于失效时点或之后。这些标签保留在原始记录中，按预设训练规则屏蔽。测试轨迹无此屏蔽。按 111 份数据的 888 个分片重建流标识，逐一核对共享锚点、监督行数及每个确认模型从拟合到评测的系数摘要。759 个摘要均与对应评测一致。参数数目只计拟合系数，不计固定线性读出、POD 和归一化常数。[逐数据集账目](wave10_archive/evidence/teacher_counts.csv)和[主拟合记录](wave10_archive/evidence/primary_fits.csv)可复算。对照短离线轨迹时，额外监督同时改变了数据量、历史长度与行为分布。"""
+
+
 def primary(a):
     p=lookup(rows(a/"internal/primary.csv"),"env reference")
     groups=lookup(rows(a/"internal/groups.csv"),"key")
@@ -890,7 +920,7 @@ def report(root,partial):
     pending="""## 10　反方评审状态
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
-    parts=[opening(partial),historical(a),scope,primary(a),completion(a),mechanism(a),
+    parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
            theory(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)

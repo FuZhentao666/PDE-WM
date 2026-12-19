@@ -434,6 +434,8 @@ class Rebuild:
                 self.rebuild(paths(d,"majority_blocks.csv majority_size.csv majority_margins.csv"),
                              "check_wave10_majority",*base,*out)
                 self.rebuild((fig/"majority.png",),"plot_wave10_majority",*base,"--out",fig)
+                self.rebuild(paths(d,"teacher_counts.csv primary_fits.csv"),
+                             "check_wave10_training",*base,*out)
             elif suite == "overview":
                 self.rebuild((d/"primary.csv",d/"by_seed.csv",fig/"confirmation.png"),
                              "plot_wave10_confirmation",*base,*out,"--figures",fig)
