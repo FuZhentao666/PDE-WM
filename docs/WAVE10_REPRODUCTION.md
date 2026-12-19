@@ -72,6 +72,17 @@ python -I output/review/interventions/interventions.py --out output/review/check
 
 The last reader preserves the 32 training blocks, the three solver labels and all ordered starts. It checks the control and withdrawal prefixes, balance of external and actuator work with viscosity, location and energy ordering of the first higher paid stage, cumulative margin and fraction counts. It recomputes strict reversals on the same starts across solvers, including failed starts in the denominator. It does not read candidate fields. The full export scripts separately check every stored action against all its alternatives before reducing the data.
 
+### Binary decisions and block sensitivity
+
+After generating the six study tables and the joint 191-test comparison, the [standard-library reader](../paper/wave10/review/MULTIPLICITY.md) reconstructs all 6,112 block decisions from the published margins, failure indicators, intervention frequencies and counts. It checks the corrected upper tails and inverts the binomial tail on a dyadic grid. The last two columns give the smallest number of binary changes that could switch each decision. A separate calculation exhausts up to four common failed labels across the seed grids, counting a failed label in every applicable denominator.
+
+~~~bash
+python scripts/check_wave10_joint_family.py --with-signed
+python scripts/check_wave10_multiplicity.py --packet output/review/multiplicity-audit.zip
+python -m zipfile -e output/review/multiplicity-audit.zip output/review/multiplicity
+python -I -S output/review/multiplicity/multiplicity.py --out output/review/check-multiplicity
+~~~
+
 ## Missing ratios
 
 The [post hoc sensitivity analysis](WAVE10_COMPLETION.md) reruns with `python scripts/check_wave10_completion.py`. It reads the two H200 prefixes from the raw records. The following additional calculation uses just these two observations and the offline H500 panel.

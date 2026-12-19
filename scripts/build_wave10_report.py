@@ -308,6 +308,9 @@ def primary(a):
     effects=lookup(rows(a/"replication/comparison_effects.csv"),"environment left right metric")
     tests=lookup(rows(a/"replication/sign_tests.csv"),"environment left right")
     body,risk,horizons=[],[],[]
+    counts=[int(row["wins"]) for (e,left,right),row in tests.items() if left=="contrast"]
+    require(len(counts)==12 and min(w for w in counts if w>=26)==31 and
+            max(w for w in counts if w<26)==20,"Check the primary vote margins")
     wins=0
     for e in ENVS:
         for k in ("zero","state","direct","fir"):
@@ -342,6 +345,8 @@ C 是在指定动作坐标损失外加 0.1 倍状态损失的估计器。S 使�
 {table(["任务 · 参照","交叉差 pp","12 项加宽区间","绝对节省","独立块差 pp","合格胜出","53 项校正 p"],body)}
 
 原 53 项中通过 31 项，12 项主比较中通过 7 项。**三个环境的 C 对 D 均未通过。** 在 Jets，C 对 S 的收益提升约 1.41 个百分点，可复现，但与直接反馈的差很小且不确定。在 KS，三种循环规则都很强。Turb 的相对排序未解决绝对亏损问题。
+
+**改动多少个块会改变判定。** 七项通过者各赢 31 或 32 块，五项未通过者最多赢 20 块。固定每项的分母 32，门槛为 26 时至少要翻转一项中的 6 个块判定，才可能改变这十二项里的任何结论。按 191 项统一校正把门槛提高到 27，至少仍需翻转 5 个。这个事后计算只考察二元判定，不保护平均收益，也不能应对同时影响许多块的共同偏差。
 
 ![保留全部任务的主比较](wave10_figures/confirmation.png)
 
@@ -1039,7 +1044,8 @@ def route():
 
 def reproduction(partial):
     extra=("" if partial else "python scripts/build_wave10_feedback_packet.py\n"
-                              "python scripts/build_wave10_intervention_packet.py\n")
+                              "python scripts/build_wave10_intervention_packet.py\n"
+                              "python scripts/check_wave10_multiplicity.py --packet output/review/multiplicity-audit.zip\n")
     flag=" --partial" if partial else ""
     return f"""## 12　复现实验与统计
 

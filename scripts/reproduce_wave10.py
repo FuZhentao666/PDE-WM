@@ -437,6 +437,7 @@ class Rebuild:
                 self.rebuild((fig/"veto.png",),"plot_wave10_veto",*base,"--out",fig)
             elif suite == "all_families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out,"--with-signed")
+                self.rebuild(paths(d,"vote_changes.csv shared_failures.csv"),"check_wave10_multiplicity",*base,*out)
             elif suite == "joint_family":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out)
             elif suite == "families":

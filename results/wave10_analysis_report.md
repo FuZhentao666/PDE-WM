@@ -147,6 +147,8 @@ C 是在指定动作坐标损失外加 0.1 倍状态损失的估计器。S 使�
 
 原 53 项中通过 31 项，12 项主比较中通过 7 项。**三个环境的 C 对 D 均未通过。** 在 Jets，C 对 S 的收益提升约 1.41 个百分点，可复现，但与直接反馈的差很小且不确定。在 KS，三种循环规则都很强。Turb 的相对排序未解决绝对亏损问题。
 
+**改动多少个块会改变判定。** 七项通过者各赢 31 或 32 块，五项未通过者最多赢 20 块。固定每项的分母 32，门槛为 26 时至少要翻转一项中的 6 个块判定，才可能改变这十二项里的任何结论。按 191 项统一校正把门槛提高到 27，至少仍需翻转 5 个。这个事后计算只考察二元判定，不保护平均收益，也不能应对同时影响许多块的共同偏差。
+
 ![保留全部任务的主比较](wave10_figures/confirmation.png)
 
 逐种子证据包括[交叉拟合](wave10_archive/internal/by_seed.csv)、[数据生成种子](wave10_archive/internal/by_dataset.csv)、[独立逐臂](wave10_archive/replication/per_arm.csv)、[独立配对](wave10_archive/replication/comparison_blocks.csv)、[逐块胜负](wave10_archive/replication/batch_events.csv)和[逐初态压缩记录](wave10_archive/records)。逐组训练、数据和测试身份及失败原因从清单定位。还可查看[按原始数据独立复算的 1,696 个事件](wave10_archive/replication/independent_checks.json)。
