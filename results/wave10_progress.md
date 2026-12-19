@@ -413,3 +413,11 @@ Two clean Linux executions gave identical hashes for three synthetic tests that 
 All 2,112 [ControlGym assignments](../docs/WAVE10_CG_RESULTS.md) completed without a retry. Ten tests passed. An independent standard-library implementation recovered all 1,728 block events. Seventeen of 54 directions cleared the original family threshold. On Burgers the direct observer D beat the half-gain linear comparator in 29/32 blocks. It lost all 32 on Allen–Cahn. On external KS it won 28/32 against that comparator while averaging −0.34% against zero, with a descriptive 95% interval [−3.11, 1.99]. The Free and low-rank Free KS gains remain unavailable, with 30 and 34 invalid trajectory costs. The expanded alarm definition changes two directional counts and no passing result.
 
 A clean Linux copy also rebuilt 57 products across eight suites including the earlier ControlGym study, and 65 more across phase, the return pilot, substep, flux and development suites. These are comparisons of archived statistics. The full release and final return study still require separate checks.
+
+## 19 December, 18:51 CST. Intervention audit and a corrected label
+
+[The CPU packet](../scripts/build_wave10_path_packet.py) rebuilt 554 summary rows from 116 arrays, then repeated the checks from the extracted zip in isolated Python with NumPy only. The rows include nine withdrawal and four signed hypotheses. The remaining rows are descriptive. Endpoint sums, first alarm times and invalid paths are retained. This does not audit training or any unrecorded field. Five tests cover threshold ties, incomplete blocks, adverse prefix timing, strict majorities and intersections on the same starts.
+
+A reporting error was found in [the internal note](../docs/WAVE10_INTERNAL_RESULTS.md). Extending Jets control from 50 to 250 saves **19.70** points in total. The previously quoted 19.42 points were the downstream component alone. The immediate contribution is 0.28. The underlying withdrawal file and all tests are unchanged.
+
+A fresh Linux checkout rebuilt 27 diagnostics including all synthetic comparisons after the platform fixes, then all eight independent ControlGym products at d4f2efe. The English draft compiles at six main pages before including the outstanding interventions.
