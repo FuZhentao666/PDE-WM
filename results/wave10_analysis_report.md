@@ -1427,7 +1427,7 @@ $$
 python scripts/reproduce_wave10.py --statistics --workers 8 --partial
 ~~~
 
-**离线复核和 CPU 小示例。** 第一条生成一个经过隔离运行验证的离线包。第二条提取已固定版本的求解器和学习代码，使用新的示例数据在 CPU 上完成三套小规模演练。[示例说明](../paper/wave10/review/SIMULATION.md)列出输入、输出和完整规模选项。演练结果不进入论文统计。
+**离线复核和 CPU 小示例。** 第一条生成一个经过隔离运行验证的离线包。第二条提取已固定版本的求解器和学习代码，使用新的示例数据在 CPU 上完成三个环境的闭环回放和一组 Jets 特权干预演练。[示例说明](../paper/wave10/review/SIMULATION.md)列出输入、输出和完整规模选项。演练结果不进入论文统计。
 
 ~~~bash
 python scripts/build_wave10_supplement.py --partial
@@ -1458,7 +1458,7 @@ python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
-python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge
+python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision
 ~~~
 
 **一键重跑训练与模拟。** 以下示例需要 Linux、兼容计算环境、充足空间和分配给自己的八张卡。新目录须在仓库外且尚不存在。中断后沿用同样的设置并追加 `--resume`。训练重跑和公开记录的统计重算是两个不同步骤。

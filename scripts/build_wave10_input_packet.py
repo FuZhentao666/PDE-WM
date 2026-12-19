@@ -148,16 +148,21 @@ def verify(rows,replay):
             "Input replay digest mismatch")
 
 
+def sources(rows):
+    raw = (json.dumps(rows,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+    return {"regenerate.py":code(), "inputs.json":clean_text("inputs.json",raw),
+            "precision.py":clean_text("precision.py",(SOURCE/"precision.py").read_bytes()),
+            "README.md":clean_text("README.md",(SOURCE/"INPUTS.md").read_bytes())}
+
+
 def packet(rows,out):
     out.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as t:
         root=Path(t)
         d=root/"inputs"
         d.mkdir()
-        (d/"regenerate.py").write_bytes(code())
-        (d/"precision.py").write_bytes(clean_text("precision.py",(SOURCE/"precision.py").read_bytes()))
-        (d/"README.md").write_bytes(clean_text("README.md",(SOURCE/"INPUTS.md").read_bytes()))
-        (d/"inputs.json").write_bytes(clean_text("inputs.json",(json.dumps(rows,sort_keys=True,indent=2)+"\n").encode()))
+        for name, data in sources(rows).items():
+            (d/name).write_bytes(data)
         file=root/"output.zip"
         write_packet(d,file)
         file.replace(out)

@@ -1,6 +1,6 @@
 # What the recorded process times cover
 
-The [study inventory](../scripts/index_wave10_release.py) describes the assigned experiments, development runs and physical follow-ups. It retains 40,112 original jobs, 192 privileged comparisons, 192 comparisons of acceptance margins and 24 rotating-flow panels. Some jobs use the same fitted policies or starts. A job is a dispatch unit. Counts of independent data draws and inferential units come from the protocol of each study.
+The [study inventory](../scripts/index_wave10_release.py) describes the assigned experiments, development runs and physical follow-ups. It retains 40,112 original jobs, 192 privileged comparisons, 192 comparisons of acceptance margins, 24 rotating-flow panels, 192 separate versus cumulative charge comparisons and 640 new Jets preparation and evaluation jobs. These add to 41,352. Some jobs use the same fitted policies or starts. A job is a dispatch unit. Counts of independent data draws and inferential units come from the protocol of each study.
 
 The [technical index](../scripts/index_wave10_technical.py) separately accumulates the following eleven sets of checks. Each group has its own expected membership. Do not pool these technical runs into the study denominators. For example, a development repair fits one model and evaluates one panel in one job. A ControlGym repair schedules fits and evaluations separately.
 

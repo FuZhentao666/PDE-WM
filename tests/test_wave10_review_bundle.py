@@ -90,3 +90,36 @@ def test_only_flat_unlinked_files(tmp_path):
     with pytest.raises(ValueError, match="filename"):
         verify.unpack(buf, tmp_path/"folder")
     assert not (tmp_path/"other").exists()
+
+
+@pytest.mark.parametrize("name,key", [
+    ("inputs.zip", "regenerate.py"), ("inputs.zip", "inputs.json"), ("example.zip", "charge.py"),
+    ("example.zip","pulses.py"), ("example.zip","README.md")
+])
+def test_verify_packaged_exercises(tmp_path, monkeypatch, name, key):
+    from scripts import build_wave10_review_bundle as bundle, build_wave10_input_packet as inputs
+    from scripts import build_wave10_example as example
+    records = [{"env":"jets","digest":"a"*64}]
+    monkeypatch.setattr(inputs,"references",lambda results:records)
+    files = inputs.sources(records) if name=="inputs.zip" else example.sources()
+    def verify_archive():
+        stream = BytesIO()
+        with ZipFile(stream,"w") as writer:
+            for path, content in files.items():
+                writer.writestr(path,content)
+        with ZipFile(stream) as z:
+            bundle.check_optional(name,z,tmp_path)
+    verify_archive()
+    files[key] += b" "
+    with pytest.raises(ValueError,match="Stale"):
+        verify_archive()
+
+
+def test_full_commands_cover_all_experiments():
+    from scripts.build_wave10_report import reproduction
+    for partial in (False,True):
+        commands = reproduction(partial)
+        assert "--with-charge --with-precision" in commands
+        assert ("build_wave10_review_bundle.py --existing" in commands) == (not partial)
+        for suffix in ("precision","charge","crossing"):
+            assert ("build_wave10_"+suffix+"_packet.py" in commands) == (not partial)

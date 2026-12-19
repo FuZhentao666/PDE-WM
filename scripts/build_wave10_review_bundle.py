@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,29 +26,42 @@ def generate(results, folder, workers):
     crossing.build(results/"wave10_archive", folder/"crossing.zip", workers=workers, stats_only=True)
 
 
-def inspect_text(folder):
+def check_optional(name, archive, results):
+    """Bind both optional exercises even when the outer builder reuses existing files."""
+    from scripts import build_wave10_example as example, build_wave10_input_packet as inputs
+    if name == "example.zip":
+        expected = example.sources()
+    elif name == "inputs.zip":
+        expected = inputs.sources(inputs.references(results))
+    else:
+        raise ValueError("Unexpected optional archive")
+    audit.need(sorted(archive.namelist()) == sorted(expected)
+               and all(archive.read(k) == v for k,v in expected.items()), "Stale contents of "+name)
+
+
+def inspect_text(folder, results):
     for name in verify.PACKS:
         with ZipFile(folder/name) as z:
             names = z.namelist()
-            if name == "example.zip":
-                from scripts import build_wave10_example as example
-                canonical = example.sources()
-                audit.need(sorted(names)==sorted(canonical) and all(z.read(k)==v for k,v in canonical.items()),
-                           "Incorrect CPU example sources")
+            audit.need(not z.comment and all(not e.comment and not e.extra for e in z.infolist()),
+                       "Unexpected metadata in "+name)
+            if name in ("example.zip", "inputs.zip"):
+                check_optional(name, z, results)
                 continue
             if name == "supplement.zip":
                 expected = (*audit.STATIC, "manifest.json", *(k+"-audit.zip" for k in audit.PACKETS))
             else:
-                expected = {
-                    "crossing.zip": ("README.md", "inventory.json", "trials.zip", "interventions.csv", "crossing.py"),
-                    "inputs.zip": ("README.md", "inputs.json", "regenerate.py", "precision.py"),
-                }[name]
+                audit.need(name == "crossing.zip", "Unrecognized archive")
+                expected = ("README.md", "inventory.json", "trials.zip", "interventions.csv", "crossing.py")
+                audit.need(audit.digest(results/"wave10_archive/crossing/trials.zip")
+                           == sha256(z.read("trials.zip")).hexdigest(),
+                           "Physical intervention data changed")
             audit.need(sorted(names) == sorted(expected), "Unexpected files in "+name)
             for k in names:
                 if k.endswith((".py", ".md", ".json", ".csv")):
                     body = z.read(k)
                     audit.need(body == main.clean_text(k, body), "Text format changed "+k)
-                    if k.endswith(".py") and k != "regenerate.py":
+                    if k.endswith(".py"):
                         audit.need(body == main.clean_text(k, (main.SOURCE/k).read_bytes()), "Outdated "+k)
     with TemporaryDirectory() as d:
         temp = Path(d)
@@ -69,7 +83,7 @@ def build(results, out, workers=1, existing=None):
                 shutil.copyfile(existing/pack, folder/pack)
         else:
             generate(results, folder, workers)
-        inspect_text(folder)
+        inspect_text(folder, results)
         for name, source in (("README.md", "GUIDE.md"), ("verify.py", "verify.py")):
             (folder/name).write_bytes(main.clean_text(name, (main.SOURCE/source).read_bytes()))
         (folder/"SHA256SUMS").write_bytes(verify.checksums(folder))

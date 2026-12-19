@@ -893,3 +893,9 @@ Windows and Linux passed the same 56 order, reporting and reproduction tests. Th
 Added a comparison with the linear operator interpolation result of Bousselmi, Hendrickx and Glineur. The affine proof uses their forward Gram inequality. The restriction on histories withdrawn at different times and the resulting strict asymptotic gaps concern the present control comparison.
 
 The [standalone CPU example](../paper/wave10/review/SIMULATION.md) now runs all three privileged experiments on new inputs. A Windows exercise used two starts per comparison, eight decisions and 2,992 one-period advances across the branches. On a shorter independent run every recorded array and each audit agreed exactly with the corresponding research functions. Windows passed 39 tests of the example, release bundle and supplements. Demonstration data are excluded from the studies.
+
+## 2026-12-20 07:57 China Standard Time · Full charge dispatch and review checks
+
+The six charge pilots finished successfully. At 07:53 the worker accepted the remaining 186 jobs on all eight cards with the same lock. We inspected only completion and computing resources. The Jets preparations and host checks continue.
+
+The full reproduction plan now includes the Jets preparation and evaluation switch in both the report and simulation guide. The review builder checks both optional exercises against their current source, the 111 input receipts and the crossing data. A first report test read the older text while the report was being regenerated. All 55 tests passed after regeneration. The standalone CPU examples ran through all three plants and all three filters on Windows. No new control outcomes enter the study from these exercises.
