@@ -71,6 +71,44 @@ def extract(out):
     print("Wrote",out/FILE)
 
 
+# Keep the original E4 diagnostic geometry. Recheck the archived decisions
+# against both the actual Linux simulator input and the local reconstruction.
+CONTROL_HASHES = {
+    "windows": "d2a3772822fc0e7efbc950fe05ec8902a18c6e662323063e1770de4e5ade2deb",
+    "linux": "69260c6fb864abe9d384c8bb9794d8abd8e2d154b2eb1886e15872f3e2ea2208",
+}
+
+
+def reference_limits(pde, runtime):
+    from types import SimpleNamespace
+
+    bounds = {"native": audit.bound(pde)}
+    native = pde.ctrl_curls.detach().cpu().double().numpy()
+    for name, expected in CONTROL_HASHES.items():
+        data = gzip.decompress((runtime/(name+"_curls.f32.gz")).read_bytes())
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("Changed E4 input field for "+name)
+        field = np.frombuffer(data,dtype="<f4").reshape(8,64,64).copy()
+        # Input agreement only. Never use this tolerance to compare any statistic.
+        if (np.linalg.norm(field-native) > 1.e-6*np.linalg.norm(native)
+                or np.max(np.abs(field-native)) > 6.e-5):
+            raise ValueError("Mismatched E4 actuator geometry")
+        frozen = SimpleNamespace(ctrl_curls=torch.from_numpy(field), kf=pde.kf,
+                                 dt=pde.dt, substeps=pde.substeps)
+        bounds[name] = audit.bound(frozen)
+    return bounds
+
+
+def compare_limits(data, stop, bounds):
+    growth = audit.check(data[:,1:],data[:,0],bounds["windows"]["step"],stop)
+    for name in ("native","linux"):
+        other = audit.check(data[:,1:],data[:,0],bounds[name]["step"],stop)
+        if not all(np.array_equal(growth[k],other[k],equal_nan=True) for k in growth):
+            raise ValueError("Platform changed a growth diagnostic for "+name)
+        # Equal counts under ordered scalar thresholds mean equal event sets.
+    return growth
+
+
 def summarize(out,archive=None):
     items = list(registry())
     canonical = {}
@@ -79,7 +117,9 @@ def summarize(out,archive=None):
         for r in read_records(archive,["e4"]):
             canonical[r["experiment_id"]] = r
     paths,blocks = [],[]
-    limits = {e:audit.bound(ph.operators(e,0)[0]) for e in ("jets","turb")}
+    runtime = (archive/"wave10_archive" if archive is not None else DEST.parent)/"runtime"
+    bounds = {e:reference_limits(ph.operators(e,0)[0],runtime) for e in ("jets","turb")}
+    limits = {e:b["windows"] for e,b in bounds.items()}
     signatures = {}
     with gzip.open(out/FILE,"rb") as f:
         for line,(phase,c) in zip(f,items,strict=True):
@@ -107,7 +147,7 @@ def summarize(out,archive=None):
             if data.shape!=(32,501):
                 raise ValueError("Unbalanced trajectories")
             cap = limits[env]["step"]
-            r = audit.check(data[:,1:],data[:,0],cap,rec["exposure"])
+            r = compare_limits(data,rec["exposure"],bounds[env])
             bad = np.array(rec["first_nonfinite"])
             alarm = np.array(rec["physical"])
             above = r["first"]>0

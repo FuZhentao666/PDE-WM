@@ -103,6 +103,11 @@ def values(a, b, tag, *, csv_cell=False):
         for i, (x, y) in enumerate(zip(a, b)):
             values(x, y, tag+"/"+str(i))
         return
+    if csv_cell and a.startswith("[") and b.startswith("["):
+        # Several ledgers serialize numeric vectors into individual CSV cells.
+        # Preserve the exact length, ordering, discrete types and labels.
+        values(json.loads(a), json.loads(b), tag)
+        return
     if csv_cell and NUMBER.fullmatch(a) and NUMBER.fullmatch(b):
         if any(k in a+b for k in ".Ee"):
             a, b = float(a), float(b)
@@ -110,6 +115,32 @@ def values(a, b, tag, *, csv_cell=False):
         if math.isfinite(a) and math.isfinite(b) and math.isclose(a, b, abs_tol=ATOL, rel_tol=RTOL):
             return
     raise ValueError(f"{tag} published {str(a)[:100]!r} rebuilt {str(b)[:100]!r}")
+
+
+# Generated single-precision checks on synthetic fields have separate platform
+# references. Do not use this path for any statistic estimated on held-out data.
+SYNTHETIC = {
+    "theory":("605663d1c6e16865e5d594af187f115b251ff47dcde7194b5eb3a886564f00a0",
+              "51a45561c8786f069ccad205d0d51dbc4a360633071f03f8e2e7dd4bfc9daba6"),
+    "actuator":("c8101fd999179bde57667d92bac5b3d61f128831d409bfe91e3acebe337c38c8",
+                "85f770ad24e294440fad2c5236cadded76c15e7850a93c09ce382a986014ce0a"),
+    "geometry":("eab8105f9ee27be13de2e23a2bafb9e2b20ef5292916e16f6f2872591e19c0b5",
+                "a1407d6d37462c126b247fc7aed5487e79cb7c87b8302f31be7223cfa88809c3"),
+}
+
+
+def published(root, relative):
+    source = root/relative
+    name = relative.parent.name
+    if name not in SYNTHETIC or relative.parts!=("wave10_archive",name,"verification.json"):
+        return source
+    linux = root/"wave10_archive/runtime/linux"/name/"verification.json"
+    for p,want in zip((source,linux),SYNTHETIC[name]):
+        data = p.read_bytes().replace(b"\r\n",b"\n")
+        require(hashlib.sha256(data).hexdigest()==want, f"Changed synthetic reference {p}")
+    chosen = linux if sys.platform.startswith("linux") else source
+    print("Synthetic reference",chosen.relative_to(root),flush=True)
+    return chosen
 
 
 def compare(reference, fresh):
@@ -181,7 +212,7 @@ class Rebuild:
 
     def rebuild(self, files, program, *argv):
         out = self.tmp/"results"
-        pairs = [(self.source/f.relative_to(out), f) for f in files]
+        pairs = [(published(self.source,f.relative_to(out)), f) for f in files]
         # Removing the named scratch copies prevents an unchanged output from passing.
         for src, fresh in pairs:
             require(src.is_file() and fresh.resolve().is_relative_to(out.resolve()),

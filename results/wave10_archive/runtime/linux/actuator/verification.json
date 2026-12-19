@@ -1,0 +1,726 @@
+{
+  "scope": "Synthetic one-step fields and algebra, no benchmark trajectories.",
+  "device": "cpu",
+  "torch_version": "2.7.1",
+  "forcing_2d": [
+    0.7,
+    1.1,
+    1.0
+  ],
+  "files": {
+    "scripts/verify_wave10_actuator.py": "3c19d38943047101ffe9f0e352d5da9e8cc6b98afc86a92d6de281eb73ba9a8c",
+    "pde_wm/envs/spectral_control_envs.py": "b64401e0e4ede5aa45295e1b186cd241f75538b464995f5c2912984479fb4b3d",
+    "pde_wm/wave10/physical.py": "407947d1f7599a338dd2b95158d97dd1955574b61a65ffcc008f8697f69167ff",
+    "pde_wm/wave10/bank.py": "0d136903e1cb6562f21f07e10a2f589a2ee4ca8808a23f1959257ead0c8abeeb",
+    "pde_wm/wave10/teaching.py": "92188bf89dcfe49afcc11bd1856b99a97a79038c1041917585794669c8c1b3cb"
+  },
+  "algebra": {
+    "box_gap": 0.32000000000000006,
+    "non_dominant_saving": -2.8799999999999986,
+    "horizon": {
+      "local_savings": [
+        0.7425742574257406,
+        0.18933787310698502
+      ],
+      "actual_saving": -2.244247069545697,
+      "J_pi": 20.244247069545697,
+      "J_zero": 18.0
+    },
+    "information_shift": {
+      "teacher": {
+        "history_mse": 0.0,
+        "history_saving": 0.75,
+        "sensor_only_mse": 0.75,
+        "sensor_only_saving": 0.1875
+      },
+      "deployed": {
+        "history_mse": 2.0,
+        "history_saving": -0.25,
+        "sensor_only_mse": 0.75,
+        "sensor_only_saving": 0.1875
+      }
+    }
+  },
+  "tasks": {
+    "KS": {
+      "environment": "ks1d_burnin",
+      "matrix": {
+        "period": 0.2,
+        "modes": 8,
+        "grid_points": 128,
+        "sensors": 8,
+        "margin_min": 0.00358064311320248,
+        "max_offdiagonal": 0.000311358769425835,
+        "condition": 1.3476828176576032,
+        "rank": 8,
+        "max_Q_error": 1.908793439975298e-08,
+        "max_H_error": 3.5477553186891164e-11,
+        "instantaneous_invisible_rank": 8,
+        "geometric_fraction": 0.9385307693350925
+      },
+      "construction": {
+        "band": 5,
+        "dimension": 10,
+        "rank": 8,
+        "invisible_control_rank": 2,
+        "max_before_clear": 1.5504141012105285e-14,
+        "max_after_clear": 0.0,
+        "max_absolute_field": 2.3569912910461426,
+        "rms": 1.0
+      },
+      "refinements": {
+        "1": {
+          "dt": 0.05,
+          "substeps": 4,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.8692784905433655,
+                0.8621490001678467,
+                0.8654587268829346
+              ],
+              [
+                0.8417435884475708,
+                0.8481811881065369,
+                0.84470534324646
+              ]
+            ],
+            "plus_minus_gap": [
+              0.007129490375518799,
+              -0.0064375996589660645
+            ],
+            "best_shared_regret": 0.0031357407569885254,
+            "best_binary_regret": 0.0032187998294830322,
+            "worst_state_regret_lower_bound": 0.0031357407569885254
+          },
+          "drift": {
+            "D": 3.1315178445102195e-05,
+            "L": 0.0,
+            "E": -5.128588158943394e-13,
+            "T": -0.00016513767362935617,
+            "R": -2.5707127764251843e-06,
+            "proxy_saving": 3.1315177932243396e-05,
+            "true_saving": -0.0001363932084735379,
+            "residual": 8.131516293641283e-20,
+            "proxy_residual": 2.0328790734103208e-20,
+            "physical_fp32_saving": -0.00013639320968650281,
+            "max_effective_p_error": 1.5576308090570201e-09
+          }
+        },
+        "2": {
+          "dt": 0.025,
+          "substeps": 8,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.8693440556526184,
+                0.8622183203697205,
+                0.8655263185501099
+              ],
+              [
+                0.841840922832489,
+                0.8482807278633118,
+                0.8448035717010498
+              ]
+            ],
+            "plus_minus_gap": [
+              0.007125735282897949,
+              -0.006439805030822754
+            ],
+            "best_shared_regret": 0.0031353235244750977,
+            "best_binary_regret": 0.003219902515411377,
+            "worst_state_regret_lower_bound": 0.0031353235244750977
+          },
+          "drift": {
+            "D": 3.1315178445102195e-05,
+            "L": 0.0,
+            "E": -5.128588158943394e-13,
+            "T": -0.0001651363532856939,
+            "R": -2.568627650868942e-06,
+            "proxy_saving": 3.1315177932243396e-05,
+            "true_saving": -0.00013638980300431945,
+            "residual": 2.710505431213761e-20,
+            "proxy_residual": 2.0328790734103208e-20,
+            "physical_fp32_saving": -0.00013638989184983075,
+            "max_effective_p_error": 1.5576308090570201e-09
+          }
+        },
+        "4": {
+          "dt": 0.0125,
+          "substeps": 16,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.8693695068359375,
+                0.8622450232505798,
+                0.8655517101287842
+              ],
+              [
+                0.8418701887130737,
+                0.8483108878135681,
+                0.844833493232727
+              ]
+            ],
+            "plus_minus_gap": [
+              0.007124483585357666,
+              -0.006440699100494385
+            ],
+            "best_shared_regret": 0.003134995698928833,
+            "best_binary_regret": 0.0032203495502471924,
+            "worst_state_regret_lower_bound": 0.003134995698928833
+          },
+          "drift": {
+            "D": 3.1315178445102195e-05,
+            "L": 0.0,
+            "E": -5.128588158943394e-13,
+            "T": -0.000165136080464059,
+            "R": -2.568003312435656e-06,
+            "proxy_saving": 3.1315177932243396e-05,
+            "true_saving": -0.00013638890584425126,
+            "residual": 2.710505431213761e-20,
+            "proxy_residual": 2.0328790734103208e-20,
+            "physical_fp32_saving": -0.00013638896052725613,
+            "max_effective_p_error": 1.5576308090570201e-09
+          }
+        }
+      }
+    },
+    "Jets": {
+      "environment": "ns2d_jets_switch",
+      "matrix": {
+        "period": 0.05,
+        "modes": 8,
+        "grid_points": 4096,
+        "sensors": 36,
+        "margin_min": 0.006823590636983158,
+        "max_offdiagonal": 0.008467121829846418,
+        "condition": 5.200512147485792,
+        "rank": 8,
+        "max_Q_error": 8.053583633316208e-10,
+        "max_H_error": 1.5883385023895968e-09,
+        "instantaneous_invisible_rank": 8,
+        "geometric_fraction": 0.988980778298246
+      },
+      "construction": {
+        "band": 5,
+        "dimension": 120,
+        "rank": 36,
+        "invisible_control_rank": 8,
+        "max_before_clear": 8.651740278367273e-15,
+        "max_after_clear": 0.0,
+        "max_absolute_field": 6.387881755828857,
+        "rms": 1.0
+      },
+      "refinements": {
+        "1": {
+          "dt": 0.01,
+          "substeps": 5,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.4919455945491791,
+                0.41110488772392273,
+                0.44985854625701904
+              ],
+              [
+                0.508943498134613,
+                0.6038513779640198,
+                0.5547307729721069
+              ]
+            ],
+            "plus_minus_gap": [
+              0.08084070682525635,
+              -0.09490787982940674
+            ],
+            "best_shared_regret": 0.040420353412628174,
+            "best_binary_regret": 0.040420353412628174,
+            "worst_state_regret_lower_bound": 0.040420353412628174
+          },
+          "drift": {
+            "D": 0.0002457549953317202,
+            "L": 0.0,
+            "E": 1.706481431352529e-12,
+            "T": -0.0013133044686834635,
+            "R": 4.5619174699260646e-06,
+            "proxy_saving": 0.0002457549970382017,
+            "true_saving": -0.0010629875541753367,
+            "residual": -8.673617379884035e-19,
+            "proxy_residual": 1.0842021724855044e-19,
+            "physical_fp32_saving": -0.001062987488694489,
+            "max_effective_p_error": 1.4777276971522646e-09
+          }
+        },
+        "2": {
+          "dt": 0.005,
+          "substeps": 10,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.4919458329677582,
+                0.4111051559448242,
+                0.4498588740825653
+              ],
+              [
+                0.5089433193206787,
+                0.6038505434989929,
+                0.5547302961349487
+              ]
+            ],
+            "plus_minus_gap": [
+              0.08084067702293396,
+              -0.09490722417831421
+            ],
+            "best_shared_regret": 0.04042033851146698,
+            "best_binary_regret": 0.04042033851146698,
+            "worst_state_regret_lower_bound": 0.04042033851146698
+          },
+          "drift": {
+            "D": 0.0002457549953317202,
+            "L": 0.0,
+            "E": 1.706481431352529e-12,
+            "T": -0.0013133047392349761,
+            "R": 4.561809675103063e-06,
+            "proxy_saving": 0.0002457549970382017,
+            "true_saving": -0.00106298793252167,
+            "residual": 1.5178830414797062e-18,
+            "proxy_residual": 1.0842021724855044e-19,
+            "physical_fp32_saving": -0.0010629879543557763,
+            "max_effective_p_error": 1.4777276971522646e-09
+          }
+        },
+        "4": {
+          "dt": 0.0025,
+          "substeps": 20,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.4919451177120209,
+                0.411104679107666,
+                0.44985830783843994
+              ],
+              [
+                0.5089426636695862,
+                0.603849470615387,
+                0.5547294616699219
+              ]
+            ],
+            "plus_minus_gap": [
+              0.08084043860435486,
+              -0.09490680694580078
+            ],
+            "best_shared_regret": 0.04042021930217743,
+            "best_binary_regret": 0.04042021930217743,
+            "worst_state_regret_lower_bound": 0.04042021930217743
+          },
+          "drift": {
+            "D": 0.0002457549953317202,
+            "L": 0.0,
+            "E": 1.706481431352529e-12,
+            "T": -0.0013133039389330054,
+            "R": 4.564145750005834e-06,
+            "proxy_saving": 0.0002457549970382017,
+            "true_saving": -0.0010629847961447973,
+            "residual": 4.336808689942018e-19,
+            "proxy_residual": 1.0842021724855044e-19,
+            "physical_fp32_saving": -0.0010629837634041905,
+            "max_effective_p_error": 1.4777276971522646e-09
+          }
+        }
+      }
+    },
+    "Turb": {
+      "environment": "ns2d_turb_switch",
+      "matrix": {
+        "period": 0.1,
+        "modes": 8,
+        "grid_points": 4096,
+        "sensors": 16,
+        "margin_min": 0.02354436254793263,
+        "max_offdiagonal": 0.03386848731938567,
+        "condition": 5.706922681406792,
+        "rank": 8,
+        "max_Q_error": 3.861262542342869e-10,
+        "max_H_error": 7.410645014305217e-09,
+        "instantaneous_invisible_rank": 8,
+        "geometric_fraction": 0.9943464166892768
+      },
+      "construction": {
+        "band": 5,
+        "dimension": 120,
+        "rank": 16,
+        "invisible_control_rank": 8,
+        "max_before_clear": 5.7777019141583994e-15,
+        "max_after_clear": 0.0,
+        "max_absolute_field": 7.1790266036987305,
+        "rms": 1.0
+      },
+      "refinements": {
+        "1": {
+          "dt": 0.0025,
+          "substeps": 40,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.5201426148414612,
+                0.34702470898628235,
+                0.42713308334350586
+              ],
+              [
+                0.5613455176353455,
+                0.7911356091499329,
+                0.6697940826416016
+              ]
+            ],
+            "plus_minus_gap": [
+              0.17311790585517883,
+              -0.2297900915145874
+            ],
+            "best_shared_regret": 0.08655895292758942,
+            "best_binary_regret": 0.08655895292758942,
+            "worst_state_regret_lower_bound": 0.08655895292758942
+          },
+          "drift": {
+            "D": 0.0010119874915016178,
+            "L": 0.0,
+            "E": -7.883998758870372e-12,
+            "T": -0.005399431029219926,
+            "R": 3.778299681521784e-06,
+            "proxy_saving": 0.001011987483617618,
+            "true_saving": -0.004383665245920785,
+            "residual": 0.0,
+            "proxy_residual": -1.0842021724855044e-18,
+            "physical_fp32_saving": -0.004383666440844536,
+            "max_effective_p_error": 1.7927896181491043e-09
+          }
+        },
+        "2": {
+          "dt": 0.00125,
+          "substeps": 80,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.5201420187950134,
+                0.34702444076538086,
+                0.427132248878479
+              ],
+              [
+                0.5613444447517395,
+                0.7911345362663269,
+                0.6697925925254822
+              ]
+            ],
+            "plus_minus_gap": [
+              0.17311757802963257,
+              -0.2297900915145874
+            ],
+            "best_shared_regret": 0.08655878901481628,
+            "best_binary_regret": 0.08655878901481628,
+            "worst_state_regret_lower_bound": 0.08655878901481628
+          },
+          "drift": {
+            "D": 0.0010119874915016178,
+            "L": 0.0,
+            "E": -7.883998758870372e-12,
+            "T": -0.005399427127107321,
+            "R": 3.756975367361703e-06,
+            "proxy_saving": 0.001011987483617618,
+            "true_saving": -0.004383682668122346,
+            "residual": -6.071532165918825e-18,
+            "proxy_residual": -1.0842021724855044e-18,
+            "physical_fp32_saving": -0.004383685067296028,
+            "max_effective_p_error": 1.7927896181491043e-09
+          }
+        },
+        "4": {
+          "dt": 0.000625,
+          "substeps": 160,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.5201331973075867,
+                0.34701812267303467,
+                0.4271251857280731
+              ],
+              [
+                0.5613373517990112,
+                0.7911249995231628,
+                0.6697837114334106
+              ]
+            ],
+            "plus_minus_gap": [
+              0.173115074634552,
+              -0.2297876477241516
+            ],
+            "best_shared_regret": 0.086557537317276,
+            "best_binary_regret": 0.086557537317276,
+            "worst_state_regret_lower_bound": 0.086557537317276
+          },
+          "drift": {
+            "D": 0.0010119874915016178,
+            "L": 0.0,
+            "E": -7.883998758870372e-12,
+            "T": -0.005399421687338107,
+            "R": 3.7866689120962128e-06,
+            "proxy_saving": 0.001011987483617618,
+            "true_saving": -0.004383647534808393,
+            "residual": -8.673617379884035e-19,
+            "proxy_residual": -1.0842021724855044e-18,
+            "physical_fp32_saving": -0.004383642226457596,
+            "max_effective_p_error": 1.7927896181491043e-09
+          }
+        }
+      }
+    },
+    "Original Jets": {
+      "environment": "ns2d_jets",
+      "matrix": {
+        "period": 0.05,
+        "modes": 8,
+        "grid_points": 4096,
+        "sensors": 36,
+        "margin_min": 0.006823590636983158,
+        "max_offdiagonal": 0.008467121829846418,
+        "condition": 5.200512147485792,
+        "rank": 8,
+        "max_Q_error": 8.053583633316208e-10,
+        "max_H_error": 1.5883385023895968e-09,
+        "instantaneous_invisible_rank": 8,
+        "geometric_fraction": 0.988980778298246
+      },
+      "construction": {
+        "band": 5,
+        "dimension": 120,
+        "rank": 36,
+        "invisible_control_rank": 8,
+        "max_before_clear": 8.651740278367273e-15,
+        "max_after_clear": 0.0,
+        "max_absolute_field": 6.387881755828857,
+        "rms": 1.0
+      },
+      "refinements": {
+        "1": {
+          "dt": 0.01,
+          "substeps": 5,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.4919455945491791,
+                0.41110488772392273,
+                0.44985854625701904
+              ],
+              [
+                0.508943498134613,
+                0.6038513779640198,
+                0.5547307729721069
+              ]
+            ],
+            "plus_minus_gap": [
+              0.08084070682525635,
+              -0.09490787982940674
+            ],
+            "best_shared_regret": 0.040420353412628174,
+            "best_binary_regret": 0.040420353412628174,
+            "worst_state_regret_lower_bound": 0.040420353412628174
+          },
+          "drift": {
+            "D": 0.0002457549953317202,
+            "L": 0.0,
+            "E": 1.706481431352529e-12,
+            "T": -0.0013133044686834635,
+            "R": 4.5619174699260646e-06,
+            "proxy_saving": 0.0002457549970382017,
+            "true_saving": -0.0010629875541753367,
+            "residual": -8.673617379884035e-19,
+            "proxy_residual": 1.0842021724855044e-19,
+            "physical_fp32_saving": -0.001062987488694489,
+            "max_effective_p_error": 1.4777276971522646e-09
+          }
+        },
+        "2": {
+          "dt": 0.005,
+          "substeps": 10,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.4919458329677582,
+                0.4111051559448242,
+                0.4498588740825653
+              ],
+              [
+                0.5089433193206787,
+                0.6038505434989929,
+                0.5547302961349487
+              ]
+            ],
+            "plus_minus_gap": [
+              0.08084067702293396,
+              -0.09490722417831421
+            ],
+            "best_shared_regret": 0.04042033851146698,
+            "best_binary_regret": 0.04042033851146698,
+            "worst_state_regret_lower_bound": 0.04042033851146698
+          },
+          "drift": {
+            "D": 0.0002457549953317202,
+            "L": 0.0,
+            "E": 1.706481431352529e-12,
+            "T": -0.0013133047392349761,
+            "R": 4.561809675103063e-06,
+            "proxy_saving": 0.0002457549970382017,
+            "true_saving": -0.00106298793252167,
+            "residual": 1.5178830414797062e-18,
+            "proxy_residual": 1.0842021724855044e-19,
+            "physical_fp32_saving": -0.0010629879543557763,
+            "max_effective_p_error": 1.4777276971522646e-09
+          }
+        },
+        "4": {
+          "dt": 0.0025,
+          "substeps": 20,
+          "pair": {
+            "action_order": [
+              "+0.25 e1",
+              "-0.25 e1",
+              "zero"
+            ],
+            "rows": [
+              "x",
+              "-x"
+            ],
+            "post_transition_cost": [
+              [
+                0.4919451177120209,
+                0.411104679107666,
+                0.44985830783843994
+              ],
+              [
+                0.5089426636695862,
+                0.603849470615387,
+                0.5547294616699219
+              ]
+            ],
+            "plus_minus_gap": [
+              0.08084043860435486,
+              -0.09490680694580078
+            ],
+            "best_shared_regret": 0.04042021930217743,
+            "best_binary_regret": 0.04042021930217743,
+            "worst_state_regret_lower_bound": 0.04042021930217743
+          },
+          "drift": {
+            "D": 0.0002457549953317202,
+            "L": 0.0,
+            "E": 1.706481431352529e-12,
+            "T": -0.0013133039389330054,
+            "R": 4.564145750005834e-06,
+            "proxy_saving": 0.0002457549970382017,
+            "true_saving": -0.0010629847961447973,
+            "residual": 4.336808689942018e-19,
+            "proxy_residual": 1.0842021724855044e-19,
+            "physical_fp32_saving": -0.0010629837634041905,
+            "max_effective_p_error": 1.4777276971522646e-09
+          }
+        }
+      }
+    }
+  }
+}

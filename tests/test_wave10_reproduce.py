@@ -79,3 +79,49 @@ def test_suite_scope(tmp_path):
     assert "internal" not in check.suites(tmp_path, True, None)
     assert check.suites(tmp_path, True, ["phase", "phase", "failure"]) == ("failure", "phase")
     assert check.suites(tmp_path, True, ["internal"]) == ("internal",)
+
+
+def test_synthetic_reference_is_chosen_before_reading_the_result(monkeypatch,tmp_path):
+    from pathlib import Path
+    root=check.ROOT/"results"
+    for name in check.SYNTHETIC:
+        item=Path("wave10_archive")/name/"verification.json"
+        with monkeypatch.context() as m:
+            m.setattr(check.sys,"platform","linux")
+            assert check.published(root,item)==root/"wave10_archive/runtime/linux"/name/"verification.json"
+        with monkeypatch.context() as m:
+            m.setattr(check.sys,"platform","win32")
+            assert check.published(root,item)==root/item
+    for p in ("wave10_archive/internal/primary.csv","wave10_archive/theory/stage_bound.json",
+              "wave10_archive/failure/verification.json"):
+        assert check.published(root,Path(p))==root/p
+    bad=tmp_path/item
+    bad.parent.mkdir(parents=True)
+    bad.write_text("{}")
+    with pytest.raises(ValueError,match="Changed synthetic"):
+        check.published(tmp_path,item)
+
+
+def test_platform_records_agree_on_all_nonnumeric_fields():
+    def same_discrete(x,y):
+        assert type(x) is type(y)
+        if type(x) is dict:
+            assert x.keys()==y.keys()
+            for k in x:
+                if k not in ("torch","torch_version"):
+                    same_discrete(x[k],y[k])
+        elif type(x) is list:
+            for a,b in zip(x,y,strict=True):
+                same_discrete(a,b)
+        elif type(x) is not float:
+            assert x==y
+    root=check.ROOT/"results/wave10_archive"
+    for k in check.SYNTHETIC:
+        same_discrete(check.read(root/k/"verification.json"),check.read(root/"runtime/linux"/k/"verification.json"))
+
+
+def test_nested_csv_vector():
+    check.values("[1.0, 2, 0.2]", "[1.00000000001, 2, 0.1999999999999]", "witness", csv_cell=True)
+    for wrong in ("[2.0,2,0.2]", "[1.0,2.0,0.2]", "[1.0, 2]", "[1.0,2,0.2,0]", "[1.0,2,0.201]"):
+        with pytest.raises(ValueError):
+            check.values("[1.0, 2, 0.2]", wrong, "witness", csv_cell=True)
