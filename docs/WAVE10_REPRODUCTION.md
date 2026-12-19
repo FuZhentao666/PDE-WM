@@ -53,13 +53,27 @@ The default uses eight test starts, six updates and 50 decisions. Add `--study-s
 
 ## One offline package
 
-From a complete release, build and validate the combined archive in a fresh temporary directory with
+The full release builds one submission archive directly from the tables and compact ledgers. Use a checkout with all follow-ups closed. No raw trajectories, private weights, identification files or manuscript drafts are copied.
+
+~~~bash
+python scripts/build_wave10_review_bundle.py --workers 4
+python -m zipfile -e output/review/review-materials.zip output/review/review-materials
+python -I output/review/review-materials/verify.py --out output/review/checks --workers 4
+~~~
+
+The first command builds four deterministic archives in a temporary directory, checks their membership and attribution, unpacks the assembled ZIP and reruns the review command in isolation before publishing the bundle. The last two commands show how to repeat the check elsewhere. With separately generated `supplement.zip`, `crossing.zip`, `inputs.zip` and `example.zip` available, `--existing output/review` on the builder packs these exact copies and repeats verification. The [review guide](../paper/wave10/review/GUIDE.md) explains the quick mode, full calculation and two optional PyTorch exercises.
+
+The full command uses Python and NumPy for 28 readers, 15,552 counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+
+### Build the statistical and theory archive alone
+
+Use
 
 ~~~bash
 python scripts/build_wave10_supplement.py
 ~~~
 
-The builder reads the published records, creates all six component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects ten self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+The builder reads the published records, creates all ten component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects fourteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
 
 ~~~bash
 python -m zipfile -e output/review/supplement.zip output/review/offline
