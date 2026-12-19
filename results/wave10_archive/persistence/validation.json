@@ -1,0 +1,10 @@
+{
+  "test_starts": 8192,
+  "episodes": 589824,
+  "periods": 294912000,
+  "blocks": 32,
+  "earlier_attempts": 0,
+  "new_tests": 0,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261217
+}

@@ -62,15 +62,15 @@ def draw(results,out):
     gain=LinearSegmentedColormap.from_list("effect",["#99334a","#f8e2df","#f5f8fb","#cae7de","#056661"])
     gain.set_bad("#e2e7eb")
     fig,axes=plt.subplots(3,1,figsize=(10.2,8.95))
-    fig.subplots_adjust(top=.83,left=.125,right=.978,bottom=.101,hspace=.38)
+    fig.subplots_adjust(top=.804,left=.125,right=.978,bottom=.101,hspace=.38)
     fig.text(.037,.956,"Original Jets under persistent and switching loads",fontsize=16,weight="bold")
-    fig.text(.037,.921,"Each cell follows 8,192 paired starts for 500 decisions. The three clocks share the same physical period.",color=GRAY,fontsize=10)
+    fig.text(.037,.921,"Each cell follows 8,192 paired starts for 500 decisions. All three step sizes use the same control period.",color=GRAY,fontsize=10)
     for j,case in enumerate(("Stationary","Phase jumps","Amplitude jumps","Joint jumps")):
         x=.125+.853*(j+.5)/4
-        fig.text(x,.875,case,fontsize=10.5,weight="bold",ha="center")
+        fig.text(x,.883,case,fontsize=10.5,weight="bold",ha="center")
         for i,k in enumerate(("dt","dt / 2","dt / 4")):
-            fig.text(x+(i-1)*.853/12,.852,k,fontsize=9,ha="center",color=GRAY)
-    titles=("A   Numerical failure, count","B   Physical alarm, count","C   Mean gain over the local zero policy, %")
+            fig.text(x+(i-1)*.853/12,.856,k,fontsize=9,ha="center",color=GRAY)
+    titles=("A   Numerical failure, count","B   Physical alarm, count","C   Mean gain over the untreated trajectory, %")
     for j,(ax,table) in enumerate(zip(axes,tables)):
         if j<2:
             level=np.log1p(table)/np.log1p(STARTS)
@@ -81,7 +81,7 @@ def draw(results,out):
         ax.set_xticks([])
         ax.tick_params(length=0,pad=9)
         if j==0:
-            ax.text(0,1.025,titles[j],transform=ax.transAxes,fontsize=9.5,weight="bold",va="bottom")
+            ax.text(0,1.046,titles[j],transform=ax.transAxes,fontsize=9.5,weight="bold",va="bottom")
         else:
             ax.text(0,1.075,titles[j],transform=ax.transAxes,fontsize=10,weight="bold",va="bottom")
         for spine in ax.spines.values():
