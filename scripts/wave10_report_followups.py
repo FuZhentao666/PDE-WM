@@ -671,6 +671,16 @@ def epoch_replay(a):
             panel.append([NAMES[e],labels[name],fmt(z["original"]),fmt(z["revised"]),diff(z),
                           diff(pick("project","all","gain")),diff(pick("native","affected","gain")),
                           fmt(pick("project","affected","adverse")["change"],3,100)])
+    selection=lookup(rows(d/"validation.csv"),"env dataset label method")
+    picked=[v for (e,ds,t,method),v in selection.items() if e=="cg_ks" and method=="ph"]
+    require(len(selection)==96 and len(picked)==8 and
+            all(r["original_epoch"]==r["revised_epoch"]=="60" for r in picked),
+            "Wrong number of matched training histories")
+    def ks(h,k):
+        return pairs["cg_ks","ph",h,"project","affected",k]
+    short=ks("20","gain")
+    long=ks("100","gain")
+    tail=ks("100","cvar10")
     return f"""### 更换重叠的训练轮次后
 
 对所有受影响的训练配置重新拟合。96 个拟合和 120 个控制评测共用原数据、初始化、验证准则、控制预算和测试输入。只改变每个受影响训练的前 59 个轮次种子。其余块和方法沿用原结果。按原 26 票门槛，原先有 {x}/54 个方向达到门槛，复算后有 {y}/54 个。其中 {flips} 个方向改变判定。1,728 个逐块方向中增加 {added} 票、失去 {lost} 票。下表列出票数具有理论跨线可能或实际发生过投票变化的全部方向。
@@ -680,6 +690,10 @@ def epoch_replay(a):
 下表为 H100。原收益和复算收益针对 8 个受影响块，以项目成本计算。收益差为复算减原结果，单位为百分点。方括号为整块配对重采样的 95% 逐项区间。32 块统计包括 24 个原样复用的块。原生目标单列，最后一列是 8 个受影响块中不良率的百分点变化。
 
 {table(["任务","控制器","原收益","复算收益","8 块收益差","32 块收益差","8 块原生差","不良率差"],panel)}
+
+**投票结论对部分大幅变化不敏感。** 事后查看 ControlGym KS 的 pH，8 个受影响块两次都选择第 60 轮，验证损失的相对变化绝对值都不到 3%。H20 平均收益变化 {diff(short)} 个百分点，H100 变化 {diff(long)} 点，后者的最差 10% 变化 {diff(tail)} 点。训练标签 1233 单块的 H100 收益变化为 −206.80 点，分数仍全部有限。全体 96 个配对拟合中有 {sum(r["original_epoch"]!=r["revised_epoch"] for r in selection.values())} 个改变了验证集选出的轮次。各自沿用原选择规则。[全部验证记录](wave10_archive/cg_epochs/validation.csv)。
+
+![外部 KS 的八个 pH 拟合及早晚收益变化](wave10_figures/cg_epochs.png)
 
 本次复算没有独立的新测试初态，保留原投票作为预先指定的分析。差值同时含有随机改变训练顺序的影响。[216 项记录](wave10_archive/cg_epochs/ledger.csv) · [逐块成本和风险](wave10_archive/cg_epochs/by_block.csv) · [全部 H20、H100 区间](wave10_archive/cg_epochs/paired.csv) · [逐票核对](wave10_archive/cg_epochs/events.csv) · [全部判定](wave10_archive/cg_epochs/decisions.csv)。"""
 

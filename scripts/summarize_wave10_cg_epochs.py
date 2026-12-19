@@ -93,7 +93,21 @@ def checked(archive,plan):
     return data,ledger
 
 
-def original(folder,records,cache):
+def fit_pair(c,left,right):
+    """Compare validation choices under the original and revised epoch streams."""
+    keys=("env","method","seed","dataset_seed","epochs","batch_size","precision","anchor_id","split_id")
+    require(all(left[k]==right[k] for k in keys) and left["epochs"]==60 and
+            left["dataset_seed"]==c["ds"] and left["seed"]==c["seed"],"Validation data changed")
+    for info in (left,right):
+        require(info["best_epoch"] in range(0,61,5) and math.isfinite(info["best_val_loss"])
+                and info["best_val_loss"]>0,"Invalid validation optimum")
+    a,b=left["best_val_loss"],right["best_val_loss"]
+    return dict(env=c["env"],dataset=c["ds"],label=c["seed"],method=c["method"],
+                original_epoch=left["best_epoch"],revised_epoch=right["best_epoch"],
+                original_loss=a,revised_loss=b,relative_change=100*(b/a-1))
+
+
+def original(folder,records,cache,fits):
     """Recover the parent execution before assigning either member of a pair."""
     found=set()
     for row in old.records(folder):
@@ -105,6 +119,8 @@ def original(folder,records,cache):
             v=records[ident]
             require(v["parent_metrics"]==row["metrics"]["canonical_sha256"] and v["payload"]["task"]==c and
                     v["approval"]==digest(cache[c["env"],c["ds"]]),"Different input certificate or parent")
+            if c["stage"]=="train":
+                fits.append(fit_pair(c,row["data"]["training"],v["payload"]["training"]))
             found.add(ident)
         yield row
     require(found==set(records),"Unrecorded parent")
@@ -223,8 +239,8 @@ def calculate(a,records):
     targets={(r["env"],int(r["dataset"]),r["first"],r["second"]):r
              for r in read_csv(source/"events.csv")}
     cache={}
-    controls,votes=[],[]
-    for group,bank,_ in old.batches(original(source,records,cache)):
+    controls,votes,fits=[],[],[]
+    for group,bank,_ in old.batches(original(source,records,cache,fits)):
         e,d=group
         t=dict(old.ex.BLOCKS)[d]
         after=revised(group,bank,records,cache[group])
@@ -241,7 +257,8 @@ def calculate(a,records):
     summary=decisions(votes,read_csv(a/"streams/exposed_votes.csv"))
     policy=aggregate(controls)
     require(len(policy)==120*len(FIELDS),"Missing sensitivity contrasts")
-    return dict(events=votes,decisions=summary,by_block=controls,paired=policy)
+    require(len(fits)==len({(r["env"],r["dataset"],r["method"]) for r in fits})==96,"Missing fit comparison")
+    return dict(events=votes,decisions=summary,by_block=controls,paired=policy,validation=fits)
 
 
 def report(results,out,private=None):

@@ -111,3 +111,18 @@ def test_directions_recover_threshold_and_respect_bounds():
     limits[0]["high"]=25
     with pytest.raises(ValueError,match="Incompatible"):
         decisions(votes,limits)
+
+
+def test_same_data_validation_choice_and_relative_change():
+    from scripts.summarize_wave10_cg_epochs import fit_pair
+    c=dict(env="cg_ks",ds=11,seed=3,method="ph")
+    a=dict(env="ks",method="ph",seed=3,dataset_seed=11,epochs=60,batch_size=32,precision="float32",
+           anchor_id="abc",split_id="def",best_epoch=60,best_val_loss=.005)
+    b=dict(a,best_epoch=55,best_val_loss=.004)
+    compared=fit_pair(c,a,b)
+    assert compared["relative_change"]==pytest.approx(-20.)
+    assert compared["revised_epoch"]==55
+    for change in (dict(split_id="other"),dict(anchor_id="alt"),dict(best_epoch=42),
+                   dict(best_val_loss=0.),dict(best_val_loss=float("nan"))):
+        with pytest.raises(ValueError):
+            fit_pair(c,a,dict(b,**change))

@@ -474,8 +474,9 @@ class Rebuild:
                                  "summarize_wave10_dev_streams",*base,"--out",dev)
                 epochs = a/"cg_epochs"
                 if (epochs/"rerun.json.gz").is_file():
-                    self.rebuild(paths(epochs,"summary.json events.csv decisions.csv paired.csv by_block.csv ledger.csv"),
+                    self.rebuild(paths(epochs,"summary.json events.csv decisions.csv paired.csv by_block.csv validation.csv ledger.csv"),
                                  "summarize_wave10_cg_epochs",*base,"--out",epochs)
+                    self.rebuild((fig/"cg_epochs.png",),"plot_wave10_cg_epochs",*base,"--out",fig)
                 host = a/"host_feedback"
                 if (host/"feedback.json.gz").is_file():
                     self.rebuild(paths(host,"audit.json blocks.csv arm_blocks.csv paired.csv alarms.csv"),

@@ -14,6 +14,7 @@
 | Turb 的均值缺失来自何处 | [首次异常与计数](WAVE10_INTERNAL_RESULTS.md) · [逐臂](../results/wave10_archive/replication/per_arm.csv) · [扩展监测](../results/wave10_archive/integration/exposure.csv) | 一个分子和另一组的一个共用分母分别失效。原始 H500 均值保持缺失。半步积分单独报告 |
 | 长期损失是否与局部节省并存 | [局部和累计损失门槛](WAVE10_MAJORITY.md) · [撤控分块](../results/wave10_archive/replication/withdrawal_blocks.csv) · [重采样](../results/wave10_archive/replication/withdrawal_effects.csv) · [独立复核代码](../paper/wave10/review/paths.py) | 统计的是同态零动作与本期动作的差。加总为正允许个别动作有害。撤控比较改变了后续状态 |
 | 控制目标与状态重建是否同向 | [KS 方案](WAVE10_KS_BLOCKS_PREREGISTRATION.md) · [分块效应](../results/wave10_archive/ks_blocks/paired_blocks.csv) · [检验](../results/wave10_archive/ks_blocks/sign_tests.csv) · [解析控制](WAVE10_KS_ANALYTIC.md) | pH 和 C 的特定补空间修改在原家族通过、在更宽的敏感性家族未通过。共同首帧与各自历史分别报告 |
+| 训练批次的种子重叠会改变结论吗 | [锁定修正及结果](WAVE10_CG_EPOCHS.md) · [逐块差值](../results/wave10_archive/cg_epochs/by_block.csv) · [通过名单](../results/wave10_archive/cg_epochs/decisions.csv) | 54 项判定不变，10 个逐块判定改变。KS 个别拟合长期代价变化很大。重排也会引起普通训练波动，不能把全部差值归给依赖性 |
 | 换外部系统能否保持优势 | [第一轮](WAVE10_EXTERNAL_CONFIRM_PREREGISTRATION.md) · [独立方案](WAVE10_CG_BLOCKS_PREREGISTRATION.md) · [54 项检验](../results/wave10_archive/cg_blocks/sign_tests.csv) · [分块配对](../results/wave10_archive/cg_blocks/paired_blocks.csv) | 各任务使用原生代价和新训练。相同任务中的强线性基线与零控制可能给出不同结论 |
 | 同一组固定命令反号后能否仍有利 | [锁定方案](WAVE10_SIGNED_REPLAY_PREREGISTRATION.md) · [四项检验](../results/wave10_archive/signed_replay/sign_tests.csv) · [联合事件](../results/wave10_archive/signed_replay/events.csv) | 固定动作序列按原顺序重放。命令取反后不再反馈。两点及中点只约束这一条线段 |
 

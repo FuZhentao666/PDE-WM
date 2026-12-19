@@ -1,0 +1,40 @@
+{
+  "base": "38026b554d2a25ddaf2b73759d5a387a5077b7d5",
+  "commit": "58073c302a2b4b12e343dbdc664922eb5ed60aa5",
+  "design": "8937070f888e0927893eb9ad93a17ed510d48f21f9426030354c77976095a452",
+  "source": "8859adf9dad524461543c6beb006afe7b3be908b4db192fe35a2219ef739668b",
+  "study": "CG training stream sensitivity",
+  "records": "2c5d9588cb09fd04442c484db02edb27855711d043ee23c41275008ebd29954d",
+  "workers_seconds": 56186.59066024376,
+  "jobs": 216,
+  "train": 96,
+  "eval": 120,
+  "retries": 0,
+  "changed_labels": [
+    1211,
+    1223,
+    1227,
+    1229,
+    1233,
+    1239,
+    1241,
+    1251
+  ],
+  "original_threshold": 26,
+  "original": 17,
+  "revised": 17,
+  "changed": 0,
+  "gained": 6,
+  "lost": 4,
+  "draws": 20000,
+  "seed": 20261217,
+  "arms": [
+    "ph",
+    "ph.fixed",
+    "free",
+    "lowrank",
+    "gru"
+  ],
+  "original_votes": 1728,
+  "added_tests": 0
+}

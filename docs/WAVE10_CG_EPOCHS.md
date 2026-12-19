@@ -1,6 +1,6 @@
 # Cross-study overlap in training randomness on ControlGym
 
-Recorded 20 December 2026, China Standard Time. All original study outcomes are known. No corrected model has been trained. This check has separate code, assignments and results.
+Recorded 20 December 2026, China Standard Time. All original study outcomes are known. At the time this protocol was recorded, no corrected model had been trained. This check has separate code, assignments and results.
 
 ## Extent
 
@@ -52,4 +52,28 @@ python scripts/replay_wave10_cg_epochs.py --frozen /scratch/original --revision 
 
 Each job runs in an isolated process with a separate checkpoint path. A module-local wrapper changes only the original epoch seed calls and records every assignment. The field train_stream_seed in the old model summary denotes the input to that wrapper. The authoritative seeds are in the new array epochs and the private call log. A resume may repeat calls if an epoch did not reach the next durable checkpoint. Every original epoch must still appear in order on first use. The driver verifies all 60 seed assignments, matches the validation winner to the full history, checks that every evaluator loads the corrected fit, and binds the inputs and untreated results to the original job.
 
-The exact driver commit is 58073c302a2b4b12e343dbdc664922eb5ed60aa5. The first export uses `python scripts/summarize_wave10_cg_epochs.py --private /scratch/epoch-replay`. Afterwards `python scripts/summarize_wave10_cg_epochs.py` reads the compact copies of both ledgers. It reconstructs every original vote from raw trajectory costs, checks the revised inputs and the unchanged arms, and recomputes the five tables. In paired.csv a change is revised minus original. Each draw samples whole data and training blocks, with the same block multiplicities on both sides. Rates are fractions. Gains use percentage points. Threshold changes refer only to the original family of 54 directions.
+The exact driver commit is 58073c302a2b4b12e343dbdc664922eb5ed60aa5. The first export uses `python scripts/summarize_wave10_cg_epochs.py --private /scratch/epoch-replay`. Afterwards `python scripts/summarize_wave10_cg_epochs.py` reads the compact copies of both ledgers. It reconstructs every original vote from raw trajectory costs, checks the revised inputs and the unchanged arms, and recomputes the five planned tables plus a descriptive comparison of validation losses. In paired.csv a change is revised minus original. Each draw samples whole data and training blocks, with the same block multiplicities on both sides. Rates are fractions. Gains use percentage points. Threshold changes refer only to the original family of 54 directions.
+
+## Results after all assignments closed
+
+The [ledger](../results/wave10_archive/cg_epochs/ledger.csv) contains 96 fits and 120 feedback evaluations. All 216 completed on the CPU with no retries. The five planned tables match byte for byte across Windows and Linux. The parsed summary records agree. The recorded processes total 15.61 hours, including overlapping work. No extra training set or test trajectory was drawn.
+
+The [vote comparison](../results/wave10_archive/cg_epochs/events.csv) covers all 1,728 votes. Only 144 votes could change because the affected policies occur in 18 directions and eight blocks. Six votes became wins and four ceased to be wins. Free against pH went from 21 to 22 wins in Allen–Cahn, and the reverse went from 11 to 10. On KS, pH against Free went from 5 to 7. Adaptive against fixed pH went from 23 to 21, with one new win and three losses. The reverse went from 6 to 8. No other direction changed. The [list of 17 passing directions](../results/wave10_archive/cg_epochs/decisions.csv) is identical at the original threshold of 26. Including internal alarms gives the same passing set in each version. At threshold 27, the same 15 pass in both versions.
+
+### Why the threshold comparison is incomplete
+
+Consider the affected adaptive pH runs on KS. The following table uses a paired resample of the eight affected blocks only. Gains and lower-decile gains are percentages. Differences are in percentage points. The last row reuses the other 24 blocks unchanged.
+
+| Objective and horizon | Original | Revised | Difference with descriptive 95% interval |
+| --- | ---: | ---: | ---: |
+| Project gain at 20 | 15.36 | 15.60 | +0.24 [0.07, 0.40] |
+| Project gain at 100 | −68.03 | −96.04 | −28.02 [−84.81, 9.99] |
+| Native gain at 100 | −66.76 | −93.58 | −26.82 [−81.16, 9.67] |
+| Project lower 10% at 100 | −181.80 | −249.46 | −67.66 [−263.02, 72.43] |
+| Project gain at 100, all 32 blocks | −98.33 | −105.34 | −7.00 [−21.95, 2.40] |
+
+The [96 validation comparisons](../results/wave10_archive/cg_epochs/validation.csv) are an exploratory follow-up. The selected epoch changed in 26 pairs. The eight KS pH pairs all selected epoch 60. Validation losses differed by less than 3% in relative magnitude in each of those pairs. At training label 1233 the increase was 2.08%, the 20-decision gain rose 0.09 points, and the 100-decision gain fell 206.80 points. The mean raw cost on that block grew from 204.54 to 514.18. Both evaluations had 256 adverse starts and zero alarms. This block contributes −25.85 of the observed −28.02 points. It remains in every applicable estimate. The interval crossing zero and this concentration preclude a stable effect-size claim.
+
+![All eight KS pH pairs](../results/wave10_figures/cg_epochs.png)
+
+The KS fixed pH arm experienced 32 alarms originally and seven after retraining on those eight blocks, with no alarms on the same starts in the two runs. The lower-decile change was +45.68 points [−465.99, 540.15]. Free and low-rank Free both had invalid outcomes in both versions. Their unconditional H100 means remain missing. All calculations, including unfavorable changes, are in the [1,320 paired summaries](../results/wave10_archive/cg_epochs/paired.csv) and [per-block records](../results/wave10_archive/cg_epochs/by_block.csv). The training change also changes the realization of random minibatches. This check cannot identify the effect of seed dependence alone.
