@@ -468,6 +468,10 @@ class Rebuild:
                 if (streams/"streams.json").is_file():
                     self.rebuild(paths(streams,"generator_ranges.csv generator_repaired.csv epoch_overlaps.csv exposed_votes.csv streams.json"),
                                  "check_wave10_streams",*base,"--out",streams)
+                dev = a/"dev_streams"
+                if (dev/"rerun.json.gz").is_file():
+                    self.rebuild(paths(dev,"summary.json endpoints.csv changes.csv first_events.csv discordance.csv ledger.csv"),
+                                 "summarize_wave10_dev_streams",*base,"--out",dev)
                 epochs = a/"cg_epochs"
                 if (epochs/"rerun.json.gz").is_file():
                     self.rebuild(paths(epochs,"summary.json events.csv decisions.csv paired.csv by_block.csv ledger.csv"),

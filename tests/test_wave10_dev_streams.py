@@ -42,3 +42,58 @@ def test_draw_invariance():
         broken[role][k][field]=series["original"][k][field]
         with pytest.raises(ValueError,match="input difference"):
             dev.check_batches(broken)
+
+
+def fixture():
+    ref=[100.]*32
+    zero=dict(by_horizon={"20":{"raw_cost":ref}})
+    row=dict(by_horizon={"20":{"raw_cost":list(range(84,116)),"zero_cost":ref}},
+             first_physical=[20]+[-1]*31,first_nonfinite=[21,19]+[-1]*30,
+             first_latent=[18,-1,25,1]+[-1]*28)
+    return row,zero
+
+
+def test_alarm_timing_and_crossed_special_case():
+    from pde_wm.wave10.statistics import group_summary
+    from scripts import summarize_wave10_dev_streams as stats
+    row,z=fixture()
+    assert list(stats.alarm_times(row)["first_any"][:5])==[18,19,25,1,-1]
+    table,raw=stats.samples(row,z,20,stats.starts(1000))
+    assert table["alarm"][0]==table["failure"][0]==3/32
+    assert table["nonfinite"][0]==1/32
+    assert table["physical"][0]==1/32
+    assert table["latent"][0]==2/32
+    other=group_summary(raw["cost"],raw["zero_cost"],physical_failure=raw["physical"],
+                        latent_failure=raw["latent"],numerical_failure=raw["nonfinite"],B=1000)
+    for a,b in (("cost","mean_cost"),("gain","mean_gain_pct"),("failure","observed_failure_rate"),
+                ("worst10","worst10_pct"),("cvar10","cvar10_pct"),("adverse","negative_or_nonfinite_rate")):
+        x=stats.describe(table[a])
+        assert x["estimate"]==pytest.approx(other[b]["estimate"])
+        assert [x["low"],x["high"]]==pytest.approx(other[b]["ci95"])
+    assert stats.describe(stats.paired(table["gain"],table["gain"]))==dict(estimate=0.,low=0.,high=0.)
+
+
+def test_missing_cost_and_changed_reference():
+    from scripts import summarize_wave10_dev_streams as stats
+    row,z=fixture()
+    row["by_horizon"]["20"]["raw_cost"][6]=None
+    table,raw=stats.samples(row,z,20,stats.starts(100))
+    assert table["failure"][0]==4/32
+    assert raw["invalid"][6] and raw["adverse"][6]
+    for k in ("gain","cost","worst10","cvar10"):
+        assert table[k] is None and stats.paired(table[k],table["adverse"]) is None
+    row["first_nonfinite"][3]=0
+    with pytest.raises(ValueError,match="alarm times"):
+        stats.alarm_times(row)
+    row["by_horizon"]["20"]["zero_cost"]=[99.]*32
+    with pytest.raises(ValueError,match="untreated"):
+        stats.samples(row,z,20,stats.starts(100))
+
+
+def test_no_paired_row_reordering():
+    from scripts import summarize_wave10_dev_streams as stats
+    tasks,pin=stats.registry()
+    assert pin["design"]=="eedc7cf76398ed6cd893db7bc09679e781191cc2b56581b8fa2f543cca58a3fd"
+    assert tasks[0]["id"]!=tasks[8]["id"]
+    assert {stats.arm(t["train"],g) for t in tasks for g in rules.SCALES}=={
+        f"{x}_{y}_{g}_history" for x,y in rules.PANELS for g in rules.SCALES}

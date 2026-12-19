@@ -35,3 +35,9 @@ python scripts/replay_wave10_dev_streams.py --frozen "$ORIGINAL" --revision "$DR
 ~~~
 
 The driver replaces only the training input provider and the storage of the terminal observer. The pilot covers the one-period truncation and the scratch model, with one of the two stream changes on each. Pilot tasks remain in the full design. A successful training checkpoint survives a subsequent evaluation exception. The private folder retains attempts, PIDs, actual batch calls, models and full traces.
+
+Use driver commit b98f51f57fd735d57c3f6e7b68cef286de9b2b1d. The digest of all preflight inputs is 28055d99b9cb3ff7b8531a371e9ec36e8edcad86216ec435a2795b0fd2c0735e. Export once with `python scripts/summarize_wave10_dev_streams.py --private "$OUT"`. All subsequent rebuilds use `python scripts/summarize_wave10_dev_streams.py` with the archived records.
+
+## Measurements
+
+Each cost includes effort. Gains and both tail measures are percentages relative to the matched zero trajectory. Worst10 averages the four smallest gains out of 32. CVaR10 uses the smallest three and one fifth of the fourth, divided by 3.2. Changes subtract the original estimate from the revised one, including for cost and alarm fractions. Each interval uses the same bootstrap indices on both sides. The tails are computed inside each draw before taking the difference. Endpoints and contrast rows with missing required values remain empty. A missing gain counts as adverse and as a failure. A recorded alarm counts by its first observed period, including an event exactly at the endpoint. In first_events.csv, −1 denotes no recorded event through 500. The event called nonfinite concerns the numerical monitor. Invalid separately counts unavailable gains. Failure counts their union with the physical and latent monitors. Discordance lists both switches in each pair. These are conditional checks on individual trajectories. No estimate is pooled over the three runs or used as a new test.
