@@ -442,6 +442,7 @@ class Rebuild:
                 names = [k+ext+".csv" for k in ("policy", "preview", "paired", "agreement")
                          for ext in ("", "_blocks")]
                 self.rebuild(tuple(d/name for name in [*names, "validation.json"]), script, *out)
+                self.rebuild((fig/"charge.png",), "plot_wave10_charge", *base, "--out", fig)
             elif suite == "margin":
                 names = [k+ext+".csv" for k in ("policy","stage","future","paired","agreement","solver")
                          for ext in ("","_blocks")]

@@ -29,6 +29,7 @@ Use one or more names with `--only` to restrict the calculation. Each component 
 | majority | Dependence of the observed reversal count on the number of starts and loss margins |
 | rotation | Raw control charges for a rotating flow and the paired changes of policy differences |
 | distances | Link 24,576 path records to interventions. Check free and paid distances, event ordering, block intervals and 48 complete examples. |
+| charges | Rebuild 192 matched panels for two and four charge comparisons. Count common reversals across three schemes on fresh starts. |
 | interventions | True successor comparisons, withdrawals, first cost-order reversal, fractions of the command and joint two-period checks |
 | feedback | Feedback through the previous command, poles, effect sizes and independent block counts |
 | multiplicity | Recount of 6,112 block decisions across six families and sensitivity to common failed blocks |

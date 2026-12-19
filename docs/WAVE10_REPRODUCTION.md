@@ -23,6 +23,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Do the feedback signs and fixed-observation roots agree? | [Feedback reader](../paper/wave10/review/FEEDBACK.md) | H500, both stress panels, utility, 16 tests |
 | How do seven fixed rules respond to a change in orientation? | [Orientation reader](../paper/wave10/review/ROTATION.md) | NumPy, all 24 shear assignments |
 | Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
+| What changes if each future charge must improve? | [Fresh tests](../paper/wave10/review/CHARGES.md) | Paired selectors, new starts, solver intersections, all five horizons |
 | What risk can zero failures exclude after retraining? | [Block risk](WAVE10_BLOCK_RISK.md) | The five primary rules in each task with one-sided limits from the 32 independent blocks |
 | Do outcomes change under alternate training draws? | [ControlGym analysis](WAVE10_CG_EPOCHS.md) and [development schedule](WAVE10_STREAM_REPAIR.md) | Original and revised training share the designated inputs |
 | Can the history cost be checked from paired free advances? | [Distance reader](../paper/wave10/review/DISTANCES.md) | All full-path aggregates, plus the 48 prespecified example histories |
@@ -30,7 +31,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Do the cross-family calculations agree? | [Vote checks](../paper/wave10/review/MULTIPLICITY.md) | Exact counts, adjusted limits and sensitivity to errors shared by a training label |
 | Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
 | Can I regenerate the statistics? | `python scripts/reproduce_wave10.py --statistics --workers 8` | Checks the ledgers first, then rebuilds the supported tables and figures in a temporary directory |
-| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin` | Full Git history, no dispatch |
+| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge` | Full Git history, no dispatch |
 | Can I regenerate training and simulation traces? | [Simulation replay](WAVE10_SIMULATION_REPLAY.md) | Dedicated Linux storage, CPU, ROCm and a compatible accelerator set |
 
 For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
@@ -63,7 +64,7 @@ python -I output/review/review-materials/verify.py --out output/review/checks --
 
 The first command builds four deterministic archives in a temporary directory, checks their membership and attribution, unpacks the assembled ZIP and reruns the review command in isolation before publishing the bundle. The last two commands show how to repeat the check elsewhere. With separately generated `supplement.zip`, `crossing.zip`, `inputs.zip` and `example.zip` available, `--existing output/review` on the builder packs these exact copies and repeats verification. The [review guide](../paper/wave10/review/GUIDE.md) explains the quick mode, full calculation and two optional PyTorch exercises.
 
-The full command uses Python and NumPy for 29 readers, 15,552 counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+The full command uses Python and NumPy for 30 readers, 15,552 counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
 
 ### Build the statistical and theory archive alone
 
@@ -73,12 +74,14 @@ Use
 python scripts/build_wave10_supplement.py
 ~~~
 
-The builder reads the published records, creates all ten component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects fifteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+The builder reads the published records, creates all eleven component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects fifteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
 
 ~~~bash
 python -m zipfile -e output/review/supplement.zip output/review/offline
 python -I output/review/offline/audit.py --out output/review/recomputed
 ~~~
+
+The paired-charge packet can also be built separately with `python scripts/build_wave10_charge_packet.py` once its export is complete. It contains 17,800 expected estimates. It checks summary arithmetic without access to candidate trajectories. The public records store start and fit identities for all 192 assignments. The check of the 12,288,000 selected commands requires the original candidate arrays and runs on export.
 
 The [offline guide](../paper/wave10/review/AUDIT.md) describes the evidence for each question. The inputs include explicit supplementary observations for two H200 costs. The driver checks the identity of 49,152 shared costs and first alarms between the primary and withdrawal packets. There is no new independent replication in these overlapping records.
 

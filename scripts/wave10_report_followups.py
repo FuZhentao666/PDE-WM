@@ -350,6 +350,83 @@ def margin(a):
 分歧率在两条历史各自的到达状态上计算，分母为前 499 个决策。末两列仅在预见路径的同一状态比较两种备选动作，分别为多付的当期代价和少付的两期代价，相对零控制的 500 期成本计。它们与两个完整闭环的收益差分开报告。[原始区组](wave10_archive/margin/policy_blocks.csv) · [配对差](wave10_archive/margin/paired.csv) · [全部前缀](wave10_archive/margin/windows.csv) · [三组求交](wave10_archive/margin/window_joint.csv)。"""
 
 
+def charge(a):
+    folder=a/"charge"
+    if not (folder/"validation.json").is_file():
+        return ""
+    meta=read(folder/"validation.json")
+    require((meta["jobs"],meta["fresh_starts"],meta["blocks_per_task"],meta["periods"],
+             meta["solver_advances"],meta["new_tests"],meta["bootstrap_seed"],meta["bootstrap_draws"])==
+            (192,1024,32,13824000,185425920,0,20261217,20000) and
+            meta["verified"]==dict(commands=12288000,fractions=61440000,continuations=122449920),
+            "Unverified charge comparison")
+    policy=series(folder,"policy","env scheme horizon arm")
+    preview=series(folder,"preview","env scheme horizon arm")
+    paired=series(folder,"paired","env scheme horizon left right")
+    common=series(folder,"agreement","env horizon arm")
+    benefits,losses,changes=[],[],[]
+    for e in FLOWS:
+        for src in SOURCES:
+            for m in ("2","4"):
+                desc=[NAMES[e],LABELS[src],m]
+                for rule,title in (("sum","累计"),("each","逐项")):
+                    name=src+"_"+rule+m
+                    key=e,"fine","500",name
+                    gain=policy(*key,"gain")
+                    total=preview(*key,"preview_pp")
+                    remain=preview(*key,"remaining_pp")
+                    equal_sum(gain,total,remain)
+                    benefits.append([*desc,title,point(gain),fmt(policy(*key,"cvar10")["mean"]),
+                                     fmt(preview(*key,"instant_pp")["mean"]),fmt(total["mean"]),
+                                     fmt(remain["mean"]),fmt(preview(*key,"nonzero")["mean"],1,100),
+                                     count(policy(*key,"failure"),512)])
+                    repeated=[]
+                    for metric in ("reversal","separate"):
+                        counts=[count(preview(e,s,"500",name,metric),512) for s in SCHEMES]
+                        target=common(e,"500",name,metric)
+                        both=count(target,512)
+                        require(both<=min(counts),"Unmatched solver events")
+                        repeated.append((" / ".join(map(str,counts)),both,point(target,1,100)))
+                    joint,strong=repeated
+                    n=count(common(e,"500",name,"missing"),32,512)
+                    b=count(common(e,"500",name,"each_majority"),32)
+                    require(strong[1]<=joint[1]<=512-n and 9*b<=strong[1] and
+                            (rule!="each" or joint==strong),"Impossible separate losses")
+                    losses.append([*desc,title,joint[0],joint[1],strong[0],strong[1],strong[2],b,n])
+                tags=e,"fine","500",src+"_each"+m,src+"_sum"+m
+                changes.append([*desc,"逐项−累计",point(paired(*tags,"gain_pp")),
+                                point(paired(*tags,"cvar10_change")),
+                                point(paired(*tags,"adverse_change"),1,100),
+                                point(preview(*tags[:4],"disagreement"),1,100),
+                                point(preview(*tags[:3],tags[4],"disagreement"),1,100)])
+            for rule,title in (("sum","累计"),("each","逐项")):
+                tags=e,"fine","500",src+"_"+rule+"4",src+"_"+rule+"2"
+                changes.append([NAMES[e],LABELS[src],title,"四期−两期",point(paired(*tags,"gain_pp")),
+                                point(paired(*tags,"cvar10_change")),
+                                point(paired(*tags,"adverse_change"),1,100),"—","—"])
+    return f"""### 在作出选择时逐项核对每一期费用
+
+先前的两期检查中，Turb 的 C 提案在 512 个起点中有 270 个同时满足三种离散化下的累计检查并在长期亏损，其中没有一个起点同时通过三种离散化下的所有单期检查。为检验实际改变选择的效果，[后续方案](../docs/WAVE10_CHARGE_PROTOCOL.md)冻结 32 个拟合区组，另取每任务 512 个起点，比较两期和四期。两种规则在相同状态下各模拟五个幅度，使用真实未来驱动，首期必须满足完整裕量。累计规则要求所有前缀均通过。逐项规则还要求每一个未来时点都通过。规则分别选取合格方案中试验总代价最低者，仅执行首个动作。
+
+下表给出 42 阶半步积分的 H500 结果。即时和预见分别是同一状态下首期及整段试验的节省，均相对从未控制的费用归一化。预见窗口彼此重叠，余差等于实际收益减预见节省。尾部为每块最差 10% 的分数权重均值。报警列合计触发报警或收益无效的起点，分母为 512。
+
+{table(["任务","提案","期数","规则","收益 %","尾部 %","即时 pp","预见 pp","余差 pp","非零 %","报警数"],benefits)}
+
+当即时节省的总和、预见节省的总和均为正，全部前缀通过，长期仍亏损时，记作累计反转。再要求所有单期比较通过得到逐项反转。各列依次给出 21 阶、42 阶、42 阶半步积分的计数。交集要求同一起点在三种离散化下都满足。多数块数仅计 16 个起点全部有效且至少 9 个逐项反转的区组。缺失仍保留在 512 个起点的分母中。
+
+{table(["任务","提案","期数","规则","累计反转","交集","逐项反转","交集","逐项交集 %","多数块数","缺失数"],losses)}
+
+下面为 42 阶半步的配对差，单位为百分点。负收益率把无效收益也计入。右侧两列分别在逐项策略实际到达和累计策略实际到达的状态上，报告两种规则给出不同选择的决策比例。长度不同时计算预算也改变。区间使用同一组 20,000 次整块重采样，均为描述性 95% 区间。此次复核新增 {meta['new_tests']} 个方向检验。
+
+{table(["任务","提案","期数或规则","对比","收益差","尾部差","不利率差","逐项路径分歧 %","累计路径分歧 %"],changes)}
+
+![两种预见规则与长期控制](wave10_figures/charge.png)
+
+独立程序对照了 {meta['verified']['commands']:,} 条实际指令和 {meta['verified']['fractions']:,} 个候选，含未选中的方案。全部 192 项共使用 {meta['solver_advances']:,} 个单周期求解分支。三种离散化共用起点，两种选择规则均属于特权诊断。非扩张系统的渐近界无法给出切换流场在 500 期内的数值预测。
+
+[分块代价](wave10_archive/charge/policy_blocks.csv) · [逐块预见](wave10_archive/charge/preview_blocks.csv) · [全部对照](wave10_archive/charge/paired.csv) · [共同起点](wave10_archive/charge/agreement.csv) · [核验计数](wave10_archive/charge/validation.json)。"""
+
+
 def separation(a):
     folder=a/"separation"
     if not (folder/"validation.json").is_file():
