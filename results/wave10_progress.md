@@ -665,3 +665,7 @@ The local manuscript now contains a two-page fixed-system argument with vector p
 ## 2026-12-20 02:07 China Standard Time · Testing the distance assumption directly
 
 At 8cb6fc3 the Linux suite also passed all 60 platform checks. The [distance protocol](../docs/WAVE10_SEPARATION_PROTOCOL.md) specifies an additional test of the assumptions on which the sharp pulse bounds depend. The existing local displacement field compares two actions at one state. It cannot measure the distance to the separate untouched trajectory. Use the stored controls only after the complete margin release, check all parent energies and split the growth of the distance under a common drive into inviscid, viscous and numerical contributions. This check is descriptive and may rule out application of the bounds.
+
+## 2026-12-20 02:12 China Standard Time · A direct sign check for the transport term
+
+The separation replay and the original margin suite passed 30 Windows tests. A short synthetic trajectory reproduced all ten quantities with both FFT batch shapes. The trigonometric sign test uses a common field −sin(x) sin(2y), adding and subtracting half of cos(x)+cos(2y). The derivative of half the squared distance at the initial pair is 3/8 − 5/(2 Re). Direct Fourier differences and velocity against the reference gradient give the same positive transfer. In all four unforced numerical examples both energies decreased over one period while the separation increased. The planned replay of recorded decisions still depends on final parent publication.
