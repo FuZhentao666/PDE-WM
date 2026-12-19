@@ -45,6 +45,7 @@ These eleven readers use only the Python standard library. They verify concrete 
 | driven | Sharp finite ratios under a common drive and an effort floor |
 | rollout | Pulse comparisons at 250,500 decision and length pairs on two equilibria |
 | windows | Exact tridiagonal sign checks for 643 finite window bounds |
+| contraction | Five fixed, forced systems, their uniform factors, pulse lengths and reversals from two different starts |
 | joint | Integer enclosures for 499 scheduled systems, exact results near the last decision and two factor-of-two thresholds |
 | flips | Exact sign counts and cost bounds on all 32,768 load histories, with a separate numerical evaluation of limiting formulas |
 | preview | Replanning all future commands on a steady shear, including the 500 finite plan lengths |

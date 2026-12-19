@@ -216,3 +216,13 @@ python scripts/build_wave10_crossing_packet.py --workers 8
 ~~~
 
 In the standalone crossing archive run the [NumPy reader](../paper/wave10/review/CROSSING.md). It recomputes the estimates, checks counts and all intervals, and reintegrates each first eligible example with an independent flux implementation on larger dealiased grids. The equations use the same retained modes. The original incoming histories still come from the recorded actions. A one-period replay at a different convolution size is not an independent history or evidence of convergence to the continuum.
+
+### Checking a fixed plant across horizons
+
+~~~bash
+python -I -S paper/wave10/review/contraction.py
+python scripts/check_wave10_contraction.py
+python -m pytest -q tests/test_wave10_contraction.py
+~~~
+
+The [integer reader](../paper/wave10/review/contraction.py) follows both trajectories without floating point and checks the infinite tail for the controlled starts. The second program reconstructs two starts, the held input and the point sensor. It also compares 180 finite examples against the finite and uniform bounds. Read the [argument](WAVE10_FIXED_DRIVE.md) for the distinction between the last successful lookahead and the first cumulative loss. This check is included in the theory group of the reproduction script.

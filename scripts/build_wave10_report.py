@@ -989,6 +989,53 @@ def flips(a):
 [有限构造与极限证明](../docs/WAVE10_PHASE_FLIPS.md)｜[数值核查](wave10_archive/theory/flips.json)｜[分组](wave10_archive/theory/flip_groups.csv)｜[二阶矩与相关性](wave10_archive/theory/flip_scaling.csv)。这里的变号外力没有复刻 Jets 或 Turb 的跳变分布。不把该机制当作实际流场的因果解释。"""
 
 
+def fixed_system(a):
+    proof=read(a/"theory/fixed_drive.json")
+    cases=rows(a/"theory/fixed_cases.csv")
+    n=proof["scale"]
+    items=proof["systems"]
+    require(proof["cases"]==len(cases)==180 and n==10**8 and len(items)==5 and
+            {row["law"] for row in cases}=={"rotation","reflection"} and
+            all(float(row["fixed_path"])<=float(row["finite_factor"])*(1+2.e-12) and
+                float(row["finite_factor"])<=float(row["uniform_factor"])*(1+2.e-12)
+                for row in cases),"Bad fixed-system comparison")
+    def cost(interval):
+        low,up=interval
+        require(0<low<=up<=low+1,"Unexpected fixed-system interval")
+        return (low+up)/(2*n)
+    data=[]
+    for t in items:
+        x,z=t["controlled"],t["untreated"]
+        require(x["sign_changes"]==[x["first_loss"]] and
+                t["separate_min"]<=t["separate"]<=t["cumulative"] and
+                t["separate_min"]<=t["cumulative_min"]<=t["cumulative"],
+                "Fixed plant changed order")
+        data.append([t["q_squared"],t["separate"],t["cumulative"],x["first_loss"],
+                     fmt(cost(x["ratios"]["500"]),5),fmt(cost(z["ratios"]["500"]),5),
+                     fmt(cost(t["limit"]),5)])
+    x=items[-1]["controlled"]
+    require((items[-1]["q_squared"],items[-1]["separate"],items[-1]["cumulative"],
+             items[-1]["cumulative_min"],x["first_loss"])==("62499/62500",267,483,86,710),
+            "First bad horizon changed")
+    return f"""### 固定同一流场，延长计分期限
+
+令每个零动作转移将状态间距离至多缩至原来的 q 倍，其中 0 < q < 1。每个实际动作满足完整的即时节省条件，动作费不小于 ρ 乘以它造成的后继位移平方。对任意计分期限，**相对零控制的最坏代价比有同一个锐上界**。
+
+$$
+  1+\\frac{{q^2}}{{(1-q^2)[1+2\\rho(1+q^2)]}} .
+$$
+
+叠加各时刻的两个状态和动作位移，可将上界与实际代价之差乘以常数，写成一个平方和以及收缩、局部节省和动作价格的余量。一个黏性剪切模态、一个对准的点探头和固定外力即可逼近等号。各行是一套固定系统，ρ = 0.01。两条轨迹分别在相同的受控平衡点 X 和相同的零控制平衡点 Z 初始化，每一种初始化下均比较反复行动和全程零动作。表内检查长度和反转时间只针对从 X 出发的情形。
+
+{table(["q²","逐项通过","累计通过","首次转亏","从 X 出发 H500","从 Z 出发 H500","长期极限"],data)}
+
+最后一行中，从 X 出发，每次执行动作会回到 X。试一次动作再停控，等于把之后的自由轨迹整体推迟一期。第 268 期第一次出现新增代价反向，第 484 期单次动作的累计比较第一次反向，第 710 期重复决策的累计代价第一次高过零控制，之后一直亏损。限定为满足完整即时节省的连续动作时，同一个动作对前 86 种检查长度的累计代价也分别最优。它在 H500 仍有正收益，到 H1000 的代价比才达到 {fmt(cost(x["ratios"]["1000"]),7)}。最后一列不能代表有限期实测值。实验中的 Jets 和 Turb 尚无上述收缩界。
+
+[固定参数证明及先例](../docs/WAVE10_FIXED_DRIVE.md) · [精确区间](wave10_archive/theory/fixed_drive.json) · [有限期对照](wave10_archive/theory/fixed_cases.csv)
+
+![固定参数下两种初始化及三个转折点](wave10_figures/fixed_drive.png)"""
+
+
 def preview(a):
     from fractions import Fraction
     cert=read(a/"theory/preview.json")
@@ -1255,6 +1302,7 @@ python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
+python -I -S paper/wave10/review/contraction.py
 python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
@@ -1298,7 +1346,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,inputs(a),training(a),primary(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),fixed_system(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 
