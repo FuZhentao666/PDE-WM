@@ -351,3 +351,7 @@ The [full assignment replay](../docs/WAVE10_SIMULATION_REPLAY.md) preserved the 
 ## 19 December, 16:58 CST. Independent primary table reader
 
 A [separate NumPy-only reader](../paper/wave10/review) uses paired raw costs and first alarms to regenerate the twelve primary estimates, their two interval levels, tail summaries and exact independent votes. The independent implementation of the crossed resampling matches the production implementation on a synthetic balanced array to 1e−12. Two additional tests verify the treatment of ties, alarms and nonfinite values, preserve singleton fixed controls and reject duplicate or mispaired inputs. The [builder](../scripts/build_wave10_review_packet.py) will verify the full comparison and risk rows before packaging. No archive of held-out endpoints is claimed yet.
+
+## 19 December, 17:04 CST. Prior art for the manuscript
+
+Checked the plan selection bound in [You et al., Eq. 3](https://arxiv.org/pdf/2607.10362#page=3) and the scope of the two signed menu comparisons. Accuracy restricted to the plan chosen by the surrogate does not control regret. [Related work](../docs/WAVE10_RELATED_WORK.md) includes an explicit two-action example and bounds the proposed contribution relative to prior nonlinear control theory. The [working bibliography](../paper/wave10/references.bib) separates preprints from archival publications. The active eight worker1 batches have no reported process failures. No partial efficacy summaries were used.
