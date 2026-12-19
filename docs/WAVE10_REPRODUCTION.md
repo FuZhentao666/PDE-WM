@@ -30,6 +30,25 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 
 For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
 
+## One offline package
+
+From a complete release, build and validate the combined archive in a fresh temporary directory with
+
+~~~bash
+python scripts/build_wave10_supplement.py
+~~~
+
+The builder reads the published records, creates all six component packets, includes the missing-data and majority checks and collects nine self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+
+~~~bash
+python -m zipfile -e output/review/supplement.zip output/review/offline
+python -I output/review/offline/audit.py --out output/review/recomputed
+~~~
+
+The [offline guide](../paper/wave10/review/AUDIT.md) describes the evidence for each question. The inputs include explicit supplementary observations for two H200 costs. The driver checks the identity of 49,152 shared costs and first alarms between the primary and withdrawal packets. There is no new independent replication in these overlapping records.
+
+At an interim checkout the separate command `python scripts/build_wave10_supplement.py --partial` checks primary, paths and rotation with the theory and sensitivity readers. Its output `supplement-partial.zip` is labelled incomplete and cannot be mistaken for the full run in `verified.json`. For rapid review after packet construction, `--existing output/review` can reuse the separate files. The default build regenerates them from the archive. Floating-point tables are compared using the tolerances above. Compressed byte sizes may vary across platforms.
+
 ## Build the primary and path packets
 
 The build step reads the approved public records in the full checkout. Use the project Python environment, with PyTorch, NumPy, SciPy and Matplotlib available. On Windows CPU the original environment used Python 3.12.7, PyTorch 2.7.1+cpu, NumPy 1.26.4, SciPy 1.13.1 and Matplotlib 3.9.2. The offline readers need only Python and NumPy. Each zip is self-contained.

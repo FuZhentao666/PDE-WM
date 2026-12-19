@@ -1,0 +1,171 @@
+"""Check the offline archive, then run selected readers as isolated processes."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+PACKETS={
+    "primary":("recompute.py","inventory.json","outcomes.npz","reference.csv"),
+    "paths":("paths.py","checks.json","paths.npz","published.csv"),
+    "rotation":("rotation.py","rotation.npy"),
+    "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
+    "feedback":("feedback.py","feedback.npz","costs.csv","poles.csv","signs.csv","tests.csv","inventory.json"),
+    "multiplicity":("multiplicity.py","inventory.json","reference.csv","replication.csv",
+                    "phase.csv","return.csv","cg_blocks.csv","ks_blocks.csv","signed_replay.csv"),
+}
+BASE=("primary","paths","rotation")
+NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview")
+MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation")
+EXTRA=("completion","majority")
+ALL=(*PACKETS,*EXTRA,*NUMERIC)
+STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv",
+        *(s+".py" for s in NUMERIC),*(s+".csv" for s in MATCH))
+
+
+def need(condition,reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def inventory(root):
+    info=json.loads((root/"manifest.json").read_bytes())
+    need(set(info)=={"format","partial","sha256"} and type(info["partial"]) is bool and
+         info["format"]==1,"Unexpected supplement manifest")
+    packets=BASE if info["partial"] else tuple(PACKETS)
+    files=set(STATIC)|{k+"-audit.zip" for k in packets}
+    need(files==set(info["sha256"]),"Incomplete supplement")
+    for name in sorted(files):
+        p=root/name
+        need(p.is_file() and not p.is_symlink() and digest(p)==info["sha256"][name],"Modified "+name)
+    return packets
+
+
+def extract(packet,key,folder):
+    """Use only the known flat members, with no archive member used as a path."""
+    expected=(*PACKETS[key],"README.md")
+    with ZipFile(packet) as z:
+        need(sorted(z.namelist())==sorted(expected),"Unexpected contents in "+key)
+        folder.mkdir()
+        for name in expected:
+            (folder/name).write_bytes(z.read(name))
+    return folder/expected[0]
+
+
+def match(expected,actual):
+    """Compare integers and labels exactly. Accept last-bit variation for real data."""
+    with expected.open(encoding="utf-8-sig",newline="") as f,actual.open(encoding="utf-8-sig",newline="") as g:
+        count=0
+        for i,(x,y) in enumerate(zip(csv.reader(f),csv.reader(g),strict=True)):
+            for a,b in zip(x,y,strict=True):
+                if a==b:
+                    continue
+                message=f"Different {expected.name}, row {i+1}: {a!r} and {b!r}"
+                need(i and a and b and not (re.fullmatch("-?[0-9]+",a) or re.fullmatch("-?[0-9]+",b)),message)
+                u,v=map(float,(a,b))
+                need(math.isfinite(u) and math.isfinite(v) and math.isclose(u,v,rel_tol=2.e-8,abs_tol=1.e-10),
+                     message)
+            count+=1
+        need(count>1,"Empty "+expected.name)
+    return count-1
+
+
+def shared(primary,paths):
+    """The withdrawal endpoints reuse the untreated and uninterrupted paths."""
+    import numpy as np
+    n=0
+    absent=0
+    for env in ("ks","jets","turb"):
+        for k,t in (("zero",0),("contrast",500)):
+            p=primary[f"block_{env}_{k}"]
+            u=paths[f"cut_{env}_{t}"]
+            need(p.shape==(32,1,256,4) and u.shape==(32,256,4),"Mismatched common panel")
+            p=p[:,0]
+            valid=np.isfinite(p[...,0])
+            need(np.array_equal(p[...,0],u[...,1],equal_nan=True),"Changed endpoint or ordering")
+            first=np.where(p[...,1:]<0,501,p[...,1:]).min(-1)
+            need(np.array_equal(first,u[...,2]),"Different alarm times")
+            n+=valid.size
+            absent+=int((~valid).sum())
+    return dict(matched=n,missing=absent)
+
+
+def crosscheck(root):
+    import numpy as np
+    from io import BytesIO
+    def load(stem,array):
+        with ZipFile(root/(stem+"-audit.zip")) as z:
+            return np.load(BytesIO(z.read(array+".npz")),allow_pickle=False)
+    with load("primary","outcomes") as p, load("paths","paths") as b:
+        return shared(p,b)
+
+
+def audit(root,out,only=()):
+    packets=inventory(root)
+    have=(*packets,*EXTRA,*NUMERIC)
+    selected=only or have
+    need(len(selected)==len(set(selected)) and set(selected)<=set(have),"Unavailable or repeated check")
+    partial=len(packets)!=len(PACKETS)
+    if partial:
+        print("INTERIM ARCHIVE with three empirical packets",flush=True)
+    out.mkdir(parents=True,exist_ok=False)
+    logs=out/"logs"
+    logs.mkdir()
+    env={**os.environ,**{k:"1" for k in ("OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS")}}
+    checked={}
+    with TemporaryDirectory() as work:
+        for k in selected:
+            args=[]
+            tests={}
+            if k in packets:
+                script=extract(root/(k+"-audit.zip"),k,Path(work)/k)
+                if k=="rotation":
+                    tests["orientation"]=out/"orientation.csv"
+                    args=["--out",tests["orientation"]]
+                else:
+                    args=["--out",out/k]
+            elif k=="completion":
+                script=root/"bounds.py"
+                tests={name:out/(name+".csv") for name in MATCH[:2]}
+                args=[root/"primary-audit.zip","--prefixes",root/"prefixes.csv",
+                      "--out",tests["completion"],"--paired-out",tests["completion_pairs"]]
+            elif k=="majority":
+                script=root/"majority.py"
+                args=[root/"paths-audit.zip","--out",out/"majority"]
+                tests={name:out/"majority"/(name+".csv") for name in MATCH[2:5]}
+            else:
+                script=root/(k+".py")
+            cmd=[sys.executable,"-I","-B","-X","utf8"]
+            if k in NUMERIC or k=="multiplicity":
+                cmd.append("-S")
+            print("Checking",k,flush=True)
+            with (logs/(k+".txt")).open("xb") as f:
+                subprocess.run([*cmd,script,*args],cwd=work,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
+            checked[k]={name:match(root/(name+".csv"),target) for name,target in tests.items()}
+    reuse=crosscheck(root) if {"primary","paths"}<=set(selected) else None
+    info={"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
+          "input_manifest":digest(root/"manifest.json")}
+    (out/"verified.json").write_bytes((json.dumps(info,indent=2,sort_keys=True)+"\n").encode())
+    print("Verified",len(checked),"readers. Results in",out)
+    return info
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out",type=Path,default=Path("recomputed"),help="New output directory")
+    p.add_argument("--only",nargs="+",choices=ALL)
+    a=p.parse_args()
+    audit(Path(__file__).resolve().parent,a.out.resolve(),a.only)

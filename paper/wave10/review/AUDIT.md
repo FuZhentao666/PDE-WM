@@ -1,0 +1,50 @@
+# Verify the control results offline
+
+Extract this archive into an empty directory. From that directory, using Python 3.11 or 3.12 with NumPy 1.26 or later, run
+
+~~~bash
+python -I audit.py --out recomputed
+~~~
+
+Choose a new output directory. The command verifies the manifest, opens the component archives in temporary folders and runs each reader in a fresh isolated Python process. It writes tables and plain-text logs under the specified output directory. It creates `verified.json` only after the selected checks succeed. A complete run has `complete_run` set to true. You need no network, GPU, PyTorch, fitted weights or access to the authors' development environment.
+
+The quickest empirical check is `python -I audit.py --only primary --out first-check`. The primary directory contains the twelve original comparisons in `primary.csv` and their path risk summaries in `risk.csv`. A held-out test concerns how often an entire batch improves under refitting. It does not certify the sign of a mean. A blank mean is deliberate when a required cost is invalid.
+
+When both primary and paths are selected, the driver also checks 49,152 shared endpoints. The H500 cost, missing-value location and earliest alarm must agree for every ordered start in the two copies. The overlap is reported in `verified.json`.
+
+## Which calculation supports each claim?
+
+Use one or more names with `--only` to restrict the calculation. Each component archive has a README with the fields, ordering and assumptions. Individual logs are in `logs/`. Every new invocation needs a new output directory.
+
+| Name | Evidence checked |
+| --- | --- |
+| primary | Horizon 500 costs and alarms, paired crossed estimates, independent block frequency and risk |
+| completion | Optimistic bounds for missing costs, including pairwise bounds using the two additional valid prefixes in `prefixes.csv` |
+| paths | Costs at shorter horizons, stopping the controller, drive changes, signed actions and transfers |
+| majority | Dependence of the observed reversal count on the number of starts and loss margins |
+| rotation | Raw control charges for a rotating flow and the paired changes of policy differences |
+| interventions | True successor comparisons, withdrawals, first cost-order reversal, fractions of the command and joint two-period checks |
+| feedback | Feedback through the previous command, poles, effect sizes and independent block counts |
+| multiplicity | Recount of 6,112 block decisions across six families and sensitivity to common failed blocks |
+
+## Finite theory checks
+
+These nine readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
+
+| Name | Calculation |
+| --- | --- |
+| check_shear | One-step optimization and explicit viscous flows |
+| horizons | The signature of finite-horizon quadratic forms |
+| ratio | Sharp constant for self-adjoint dynamics |
+| transport | General linear contractions and transport |
+| margins | Nonlinear dynamics and the strength of immediate improvement |
+| driven | Sharp finite ratios under a common drive and an effort floor |
+| rollout | Pulse comparisons at 250,500 decision and length pairs on two equilibria |
+| windows | Exact tridiagonal sign checks for 643 finite window bounds |
+| preview | Replanning all future commands on a steady shear, including the 500 finite plan lengths |
+
+## Limits
+
+The readers reconstruct calculations from the observations supplied in each packet. They cannot recover the entire simulated history from endpoint records, certify a data split, establish the accuracy of a numerical PDE solution or verify that no experiment was omitted. For example, the two prefix observations provide extra information about failed trajectories that the endpoint packet alone cannot identify. Several diagnostics reuse fits, starts or both. Solver labels, candidate actions, prefixes and subsets do not add independent training replications. An observed alarm on a finite path is distinct from a missing cost.
+
+The outer manifest and the component digests detect accidental changes relative to those manifests. They establish neither provenance nor authenticity. The checks of the additional sensitivity and rotation tables keep integer fields and labels exact, with absolute tolerance 1e-10 or relative tolerance 2e-8 for floating-point results. Each component also applies its own internal checks. A discrepancy stops the run and leaves the corresponding log for diagnosis.
