@@ -82,15 +82,17 @@ SERIES["resolution"]=("resolution","resolution/jobs",[("",192)])
 FOLLOWUP=("59dbe0b00d0edb15bbca687d787563331d2de01f","7b578e967bc0a098fea04cb8bdc10700b99b6b3cd8fe24b22a5e8a4b9e522500")
 SHEAR=("b1ea54466e3d0fb0cbd7cdce34669450e4c89cff","3ea8ce13198f6c4e62cafe87109580d8597b739e6a6acf904302b7ebf952d6f5")
 MARGIN=("e1375849004c0da2dc41d379942bdef86ee34db1","4cdd259c885ad99cb7989cef9ce5e166bd3232ef64c2355c3f370b73e93bf1c7")
-SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN)
+CHARGE_INPUT="f50945c12d97e6974ca2490df273e7a2a6109b9bc5d38a42ab9af0b8af19edfb"
+CHARGE=("5a8c42b7be7c08396069a514027314dcfbfdf4f2","098a13de0cb6e66bedfebbfa4f3ced9c90204a132a02504b571c5558abc8c537")
+SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN,charge=CHARGE)
 BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]),shear=("shear","shear/jobs",[("",24)]),
-             margin=("margin","margin/jobs",[("",192)]))
+             margin=("margin","margin/jobs",[("",192)]),charge=("charge","charge/jobs",[("",192)]))
 COUNT=7470
 EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin")}
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin","charge")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
 DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md","docs/WAVE10_SHEAR_PROTOCOL.md",
-             "docs/WAVE10_MARGIN_PROTOCOL.md"))
+             "docs/WAVE10_MARGIN_PROTOCOL.md","docs/WAVE10_CHARGE_PROTOCOL.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -103,12 +105,12 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin"):
+if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin","charge"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k in ("signed_replay","persistence","resolution","veto","shear","margin"):
+    if k in ("signed_replay","persistence","resolution","veto","shear","margin","charge"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
@@ -177,14 +179,16 @@ def pinned_tree(k):
         if name==k:
             require(stamp==pin["source_sha256"],"Unexpected study version")
         files[loc]=core.canonical(pin)
-    if k in ("persistence","veto","margin"):
+    if k in ("persistence","veto","margin","charge"):
         # Preserve the original byte layout of the parent receipts.
         inputs = dict(source="075900e8ea3c4344addde153d12f7dbb782c9d19",
                       signed_replay=VERSIONS["signed_replay"][0])
-        if k in ("veto","margin"):
+        if k in ("veto","margin","charge"):
             inputs.update(persistence=VERSIONS["persistence"][0])
-        if k=="margin":
+        if k in ("margin","charge"):
             inputs.update(veto=FOLLOWUP[0])
+        if k=="charge":
+            inputs["return"]=VERSIONS["return"][0]
         for name,expected in inputs.items():
             loc="results/wave10_archive/planning/"+name+"_lock.json"
             data=core.git("show",rev+":"+loc)
@@ -313,6 +317,36 @@ def margin_plan(parent):
     return batch,files
 
 
+def validate_charge(batch, parent):
+    """Match existing fits without duplicating their test panel."""
+    jobs = batch["jobs"]
+    ref = {(c["env"], c["scheme"], c["ds"]): c for c in parent["jobs"]}
+    require(batch["series"] == "charge" and batch["device"] == "cuda" and parent["series"] == "veto"
+            and len(jobs) == len({c["experiment_id"] for c in jobs}) == len(ref) == 192,
+            "Missing charge assignment")
+    keys = set()
+    for c in jobs:
+        i = c["block"]
+        key = c["env"], c["scheme"], i
+        base = ref.get((c["env"], c["scheme"], 151081003+487*i))
+        require(0 <= i < 32 and key not in keys and base and c["n"] == 16 and
+                c["ds"] == 211615303+509*i and c["evaluation"] == 221619811+509*i and
+                c["fractions"] == [0., .25, .5, .75, 1.] and c["preview"] == [2, 2, 4, 4]*2 and
+                all(c[k] == base[k] for k in ("env", "scheme", "train_ds", "seed", "physics",
+                                               "sensors", "horizon", "device")), "Incorrect pulse pairing")
+        keys.add(key)
+    require({c["block"] for c in jobs[:6]} == {0}, "First block must precede the other assignments")
+
+
+def charge_plan(parent):
+    files = pinned_tree("charge")
+    with tempfile.TemporaryDirectory(prefix="w10_charge_") as temp:
+        batch, = check("charge", Path(temp).resolve(), files)
+    validate_charge(batch, parent)
+    print("Additional paired charge diagnostics", len(batch["jobs"]), CHARGE[0][:7], flush=True)
+    return batch, files
+
+
 def serialize(groups):
     check_assignment(groups)
     return b"".join(core.canonical(group) for group in groups)
@@ -352,7 +386,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
         name=root/p
         require(name.resolve()==name,"Unexpected redirection")
     for followup in followups:
-        require(followup["series"] in ("veto","shear","margin"),"Unregistered supplement")
+        require(followup["series"] in ("veto","shear","margin","charge"),"Unregistered supplement")
         for p in (followup["series"]+".jsonl",followup["folder"]):
             require((root/p).resolve()==root/p,"Unexpected follow-up redirection")
     cards=cards[:slots]
@@ -396,7 +430,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
                 if k in LOCKS and k not in gated and g["args"]!=before_gate.get(k):
                     subprocess.run([*cli,"--preflight"],cwd=root,env=env,check=True,pass_fds=lock)
                     gated.add(k)
-                cmd=[*cli,*g["args"],"--stall","21600" if k in ("veto","margin") else "14400"]
+                cmd=[*cli,*g["args"],"--stall","21600" if k in ("veto","margin","charge") else "14400"]
                 if g["device"]=="cuda":
                     cmd.extend(["--cards",*map(str,cards)])
                     if k=="alignment":
@@ -407,6 +441,8 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
                 print("Auxiliary",i,k,len(g["jobs"]),g["args"],flush=True)
                 log.write(core.canonical(dict(info,status="started",utc=core.now())))
                 log.flush()
+                if k=="charge":
+                    subprocess.run([*cmd,"--pilot"],cwd=root,env=env,pass_fds=lock,check=True)
                 subprocess.run(cmd,cwd=root,env=env,pass_fds=lock,check=True)
                 verify_jobs(root,g)
                 log.write(core.canonical(dict(info,status="complete",utc=core.now())))
@@ -417,6 +453,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute",action="store_true")
     parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-charge",action="store_true",help="Recover 192 paired pulse diagnostics and their veto inputs")
     parser.add_argument("--with-margin",action="store_true",help="Recover 192 margin diagnostics and their veto parents")
     parser.add_argument("--with-shear",action="store_true",help="Also recover the 24 forced shear diagnostics")
     parser.add_argument("--with-veto",action="store_true",help="Also recover the 192 subsequent numerical diagnostics")
@@ -434,7 +471,7 @@ def main():
         parser.error("Use --execute to resume")
     groups,sources=plan()
     followups=[]
-    if args.with_veto or args.with_margin:
+    if args.with_veto or args.with_margin or args.with_charge:
         followup,sources[FOLLOWUP[0]]=veto_plan()
         followups.append(followup)
     if args.with_shear:
@@ -442,6 +479,9 @@ def main():
         followups.append(followup)
     if args.with_margin:
         followup,sources[MARGIN[0]]=margin_plan(followups[0])
+        followups.append(followup)
+    if args.with_charge:
+        followup,sources[CHARGE[0]]=charge_plan(followups[0])
         followups.append(followup)
     if args.write_plan:
         data=serialize(groups)

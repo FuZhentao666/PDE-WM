@@ -51,7 +51,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear","margin"):
+    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear","margin","charge"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -227,6 +227,64 @@ def measured(results,main_ids,parents):
                 directional_tests=0,reused_starts=len(subsets)*16,veto_parents=len(parents))
 
 
+def charge_follow_up(results, main_ids, parents):
+    """Verify new inputs, reused fit identities and one record per physical assignment."""
+    archive = results/"wave10_archive"
+    folder = archive/"charge"
+    path = folder/"manifest.json"
+    doc = load(path)
+    pin = load(archive/"planning/charge_lock.json")
+    require(doc["lock"] == pin and (pin["git_commit"], pin["source_sha256"]) == aux.CHARGE,
+            "Incorrect charge publication")
+    with gzip.open(folder/"preflight.json.gz", "rb") as stream:
+        proof = json.loads(stream.read(), object_pairs_hook=unique)
+    require(proof.pop("sha256") == hashlib.sha256(canonical(proof)[:-1]).hexdigest() ==
+            doc["input_certificate"] == aux.CHARGE_INPUT and proof["publication"] == pin,
+            "Incorrect charge input certificate")
+    require(proof["parents"] == dict(veto=load(archive/"veto/manifest.json")["input_certificate"],
+                                     **{"return": load(archive/"return/manifest.json")["certificate"]}),
+            "Charge input history differs")
+    for anc in ("veto", "return"):
+        data = (archive/"planning"/(anc+"_lock.json")).read_bytes().replace(b"\r\n", b"\n")
+        require(hashlib.sha256(data).hexdigest() == pin[anc+"_sha256"], "Changed parent receipt")
+    fits = {(c["env"], c["train_ds"], c["seed"]): fit for c, _, fit in parents.values()}
+    seen, times, attempts, configs = set(), Counter(), {}, {}
+    banks, starts, traces = set(), set(), set()
+    for name, check in specifications(archive, "charge", doc).items():
+        for r in entries(folder, name, check):
+            add(r, seen, "charge", times, attempts)
+            c, m = r["configuration"], r["metrics"]
+            key = (c["block"], c["scheme"], c["env"])
+            require(name == c["env"]+"_"+c["scheme"]+".jsonl.gz" and key not in configs
+                    and r["device"] == "cuda" and r["experiment_id"].startswith("charge_")
+                    and all(r[k] == pin[k] for k in ("git_commit", "source_sha256")),
+                    "Different charge assignment or execution")
+            configs[key] = c
+            recorded = proof["banks"][f"{c['env']}_{c['ds']}"]
+            fit = fits[c["env"], c["train_ds"], c["seed"]]
+            require(m["sources"] == {"contrast": fit} and fit == recorded["sources"]["contrast"]
+                    and r["checkpoint"] == fit["path"] and m["input_id"] == recorded["input_id"]
+                    and r["starts"] == recorded["starts"] and r["projected"] == recorded["projected"]
+                    and m["trace"] not in traces, "Incorrect charge policy or input provenance")
+            banks.add(recorded["input_id"])
+            starts.update((c["env"], v) for v in r["starts"])
+            traces.add(m["trace"])
+    require(len(seen) == len(configs) == doc["jobs"] == pin["jobs"] == 192
+            and len(banks) == len(fits) == 64 and len(starts) == 1024
+            and not seen.intersection(main_ids | set(parents)), "Incorrect charge inventory")
+    order = [configs[i, g, e] for indices, schemes in
+             (([0], ("low", "wide", "fine")), (range(1, 32), ("fine", "wide", "low")))
+             for g in schemes for i in indices for e in ("jets", "turb")]
+    aux.validate_charge(dict(series="charge", device="cuda", jobs=order),
+                        dict(series="veto", jobs=[c for c, _, _ in parents.values()]))
+    require(hashlib.sha256(canonical(order)[:-1]).hexdigest() == pin["config_sha256"],
+            "Different charge plan")
+    return dict(manifest=path.relative_to(results).as_posix(), jobs=len(seen), device="cuda",
+                primary_fits=len(fits), ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(),
+                previous_attempts=sum(attempts.values()), manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
+                process_hours=round(times["cuda"]/3600, 4), directional_tests=0, fresh_starts=len(starts))
+
+
 def index(results,partial=False):
     main=load(results/"wave10_manifest.json")
     a=results/"wave10_archive"
@@ -315,6 +373,8 @@ def index(results,partial=False):
         extra["shear"]=rotation(results,seen)
     if not partial or (a/"margin/manifest.json").is_file():
         extra["margin"]=measured(results,seen,veto_parents)
+    if not partial or (a/"charge/manifest.json").is_file():
+        extra["charge"]=charge_follow_up(results,seen,veto_parents)
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
                 core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),

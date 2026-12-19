@@ -249,3 +249,71 @@ def test_start_overlap_and_proposal_guard(monkeypatch):
     proof["banks"]["turb_211615303"]["sources"]["contrast"] = 31
     with pytest.raises(ValueError, match="Frozen proposal"):
         jobs.validate(proof, prior)
+
+
+def test_unmodified_historical_roster_and_portable_index(tmp_path, monkeypatch):
+    import gzip
+    import hashlib
+    import json
+    import shutil
+    from scripts import index_wave10_release as index, replay_wave10_supplements as replay
+    from scripts import export_wave10_charge as exp
+    from pde_wm.wave10.common import ident
+    assert (exp.VERSION, exp.BANK) == (replay.CHARGE, replay.CHARGE_INPUT)
+    batch = dict(series="charge", device="cuda", jobs=list(jobs.tasks()))
+    ref = dict(series="veto", jobs=list(jobs.parent.tasks()))
+    replay.validate_charge(batch, ref)
+    for key, item in (("train_ds", 1), ("n", 8), ("ds", 0), ("preview", [1]*8), ("block", 9)):
+        corrupt = deepcopy(batch)
+        corrupt["jobs"][1][key] = item
+        with pytest.raises(ValueError):
+            replay.validate_charge(corrupt, ref)
+
+    a = tmp_path/"wave10_archive"
+    for group in ("planning", "veto", "return", "charge"):
+        (a/group).mkdir(parents=True)
+    for path in (jobs.PIN, jobs.parent.PIN, jobs.feedback.PIN_FILE):
+        shutil.copyfile(path, a/"planning"/path.name)
+    pin = exp.read(jobs.PIN)
+    parents, banks = {}, {}
+    (a/"veto/manifest.json").write_text('{"input_certificate":"v"}')
+    (a/"return/manifest.json").write_text('{"certificate":"r"}')
+    for p in ref["jobs"]:
+        group = f"{p['env']}_{p['ds']}"
+        fit = dict(path=group, state_id=ident(group))
+        parents[p["experiment_id"]] = p, group, fit
+        ds = 211615303+509*((p["ds"]-151081003)//487)
+        bank = f"{p['env']}_{ds}"
+        names = [bank+f"_{i}" for i in range(16)]
+        banks[bank] = dict(starts=names, projected=[ident(v) for v in names], input_id=ident(bank),
+                           sources={"contrast": fit})
+    proof = dict(banks=banks, parents={"veto": "v", "return": "r"}, publication=pin)
+    certificate = ident(proof)
+    with gzip.open(a/"charge/preflight.json.gz", "wb") as f:
+        f.write(index.canonical(dict(**proof, sha256=certificate)))
+    manifest = dict(jobs=192, input_certificate=certificate, lock=pin, shards={})
+    for group, configs in exp.plan(pin).items():
+        content = []
+        for c in configs:
+            name = f"{c['env']}_{c['ds']}"
+            bank = banks[name]
+            r = dict.fromkeys(index.KEYS, "test")
+            r.update(device="cuda", status="complete", git_commit=pin["git_commit"], exit_code=0,
+                     checkpoint=bank["sources"]["contrast"]["path"], experiment_id=c["experiment_id"],
+                     configuration=c, failure_reason=None, runtime=10., source_sha256=pin["source_sha256"],
+                     earlier_attempts=[], starts=bank["starts"], projected=bank["projected"],
+                     metrics=dict(input_id=bank["input_id"], sources=bank["sources"], trace=ident(c)))
+            content.append(index.canonical(r))
+        data = b"".join(content)
+        with gzip.open(a/"charge"/(group+".jsonl.gz"), "wb") as f:
+            f.write(data)
+        manifest["shards"][group] = dict(jobs=len(configs), sha256=hashlib.sha256(data).hexdigest())
+    (a/"charge/manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="input certificate"):
+        index.charge_follow_up(tmp_path, set(), parents)
+    monkeypatch.setattr(replay, "CHARGE_INPUT", certificate)
+    info = index.charge_follow_up(tmp_path, set(), parents)
+    assert info["jobs"] == 192 and info["fresh_starts"] == 1024
+    assert info["directional_tests"] == 0 and info["primary_fits"] == 64
+    with pytest.raises(ValueError):
+        index.charge_follow_up(tmp_path, {batch["jobs"][0]["experiment_id"]}, parents)
