@@ -70,7 +70,7 @@ python -m zipfile -e output/review/interventions-audit.zip output/review/interve
 python -I output/review/interventions/interventions.py --out output/review/check-interventions
 ~~~
 
-The last reader preserves the 32 training blocks, the three solver labels and all ordered starts. It checks the control and withdrawal prefixes, balance of external and actuator work with viscosity, location and energy ordering of the first higher paid stage, cumulative margin and fraction counts. It recomputes strict reversals on the same starts across solvers, including failed starts in the denominator. It does not read candidate fields. The full export scripts separately check every stored action against all its alternatives before reducing the data.
+The last reader preserves the 32 training blocks, the three solver labels and all ordered starts. It checks the control and withdrawal prefixes, balance of external and actuator work with viscosity, location and energy ordering of the first higher paid stage, cumulative margin and fraction counts. It recomputes strict reversals on the same starts across solvers, including failed starts in the denominator. For the [two-period comparisons](WAVE10_WINDOW_DIAGNOSTIC.md), `python scripts/summarize_wave10_windows.py` generates three sets of tables from the closed margin ledger. The reader uses the separate signed totals, minima, violation counts and measured free-step discrepancies to check events, intersections, paired changes and uncertainty. It does not read candidate fields. The full export scripts separately check every stored action against all its alternatives before reducing the data.
 
 ### Binary decisions and block sensitivity
 

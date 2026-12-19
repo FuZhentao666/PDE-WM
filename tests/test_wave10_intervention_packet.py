@@ -7,6 +7,7 @@ import pytest
 
 from paper.wave10.review import interventions as rd
 from scripts import build_wave10_intervention_packet as build
+from scripts import summarize_wave10_windows as sw
 from scripts import summarize_wave10_veto as sv, summarize_wave10_margin as sm
 
 
@@ -15,6 +16,7 @@ def ledger(s):
     def v(x): return [x]*n
     m={"rows":{},"initial":v(1.),"sources":{"contrast":"same"},"input_id":"all","parent_id":"all"}
     checks={}
+    windows={}
     fee=.0001
     for k in rd.ARMS[s]:
         a=m["rows"][k]=dict(physical=v(-1),numerical=v(-1),latent=v(-1),by_horizon={})
@@ -45,7 +47,11 @@ def ledger(s):
                 if gamma==1.:
                     a["next_bad"]=v(-1)
                     d.update(changed=v(h-1),regret=v(.2),improvement=v(.3))
-    return dict(metrics=m,checks=checks)
+                    out=windows.setdefault(k,{})[str(h)]={f:v(0.) for f in rd.WINDOW}
+                    q=.04*h+.03*(h-1)
+                    out.update(next=v(.03*(h-1)),two=v(q),drop=v(h-d["cost"][0]-q),min_one=v(.04),
+                               min_two=v(.04),min_next=v(.03),worse_one=v(0),worse_two=v(0),worse_next=v(0))
+    return dict(metrics=m,checks=checks,windows=windows)
 
 
 def sample(s):
@@ -71,6 +77,7 @@ def test_packet_matches_both_independent_block_programs(bank):
     for s in rd.STUDIES:
         products=defaultdict(list)
         cross={}
+        windows={}
         for solver in rd.SOLVERS:
             r=ledger(s)
             r.update(configuration=dict(env="jets",ds=1,scheme=solver))
@@ -78,11 +85,14 @@ def test_packet_matches_both_independent_block_programs(bank):
                 sv.process(r,products,Counter(),cross)
             else:
                 sm.process(r,products,cross)
+                sw.process(r,products,windows)
         if s=="veto":
             for (env,_,h,k),pieces in cross.items():
                 products["agreement"].append(dict(env=env,horizon=h,arm=k,**sv.agreement(pieces)))
         else:
             sm.across(cross,products)
+            for (env,_,h,k),parts in windows.items():
+                products["window_joint"].append(dict(env=env,horizon=h,arm=k,**sw.compare(parts)))
         observed=set()
         for tag,records in products.items():
             for row in records:
@@ -115,6 +125,10 @@ def test_interval_and_incomplete_block():
     ("margin_jets_oracle_full_path",(2,0,0,1,4),0.),
     ("margin_jets_oracle_local_path",(0,0,0,0,7),1.),
     ("margin_jets_contrast_continuation_path",(0,0,0,0,-1),-1.),
+    ("margin_jets_contrast_continuation_window",(0,0,0,0,1),.21),
+    ("margin_jets_contrast_continuation_window",(0,0,0,1,5),-.01),
+    ("margin_jets_oracle_full_window",(0,1,1,0,6),1),
+    ("margin_jets_oracle_full_window",(0,1,1,0,13),.1),
 ])
 def test_illegal_change(bank,key,pos,new):
     trial={**bank,key:bank[key].copy()}
@@ -128,11 +142,17 @@ def test_failure_and_solver_intersection(bank):
     trial={**bank,key:bank[key].copy()}
     trial[key][0,0,0,0]=21
     trial[key][0,1,1,0]=30
+    w="margin_jets_contrast_full_window"
+    trial[w]=bank[w].copy()
+    trial[w][0,0,1:,0,:]=np.nan
+    trial[w][0,1,1:,1,:]=np.nan
     table=rd.results(trial)
     def first(h,m):
         return table["margin","agreement","jets","",str(h),"contrast_full","",m][0]
     assert first(20,"strict_count")==16 and first(50,"strict_count")==14
     assert first(500,"missing")==2 and first(500,"majority")==0
+    assert table["margin","window_joint","jets","","500","contrast_full","","joint_count"][0]==14
+    assert table["margin","window_joint","jets","","500","contrast_full","","joint_majority"][0]==0
     k=("margin","policy","jets","wide","500","contrast_full","")
     assert np.isnan(table[*k,"gain"][0]) and table[*k,"failure"][0]==1./16
 
@@ -167,3 +187,20 @@ def test_archive_recomputes_without_repo_or_torch(tmp_path,bank):
         f.write(b"x")
     with pytest.raises(ValueError,match="Changed"):
         rd.main(tmp_path,None)
+
+
+def test_full_window_products_on_artificial_ledger(tmp_path,monkeypatch,bank):
+    import json
+    monkeypatch.setattr(sw.export,"records",lambda folder:sample("margin"))
+    dest=tmp_path/"margin"
+    dest.mkdir()
+    sw.summarize(dest)
+    note=json.loads((dest/"window_validation.json").read_bytes())
+    assert note["missing_prefixes"]==note["largest_sum_abs"]==0
+    assert note["jobs"]==192 and note["new_tests"]==0
+    table={k:v for k,v in rd.results(bank).items() if k[1] in sw.GROUPS}
+    expected=build.reference(tmp_path,table.keys())
+    estimates=rd.estimates(table)
+    assert len(table)>5000
+    for k,row in expected.items():
+        assert estimates[k]==pytest.approx(tuple(map(float,row)),abs=1.e-10)

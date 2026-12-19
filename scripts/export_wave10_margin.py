@@ -13,7 +13,7 @@ import torch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from pde_wm import wave10_margin as s
+from pde_wm import wave10_margin as s, wave10_window as pulse
 from pde_wm.wave10.common import hashes,ident,load,sha
 from pde_wm.wave10_galerkin import require
 from scripts import run_wave10_margin as reg, export_wave10_veto as veto
@@ -83,6 +83,8 @@ def metadata(r,c,lock,proof):
                 keep=clean&((next_bad<0)|(next_bad>=h))
                 require(all((np.asarray(a[t],float)[keep]>=0).all() for t in ("regret","improvement","changed"))
                         and (np.asarray(a["changed"])[keep]<=h-1).all(),"Indeterminate continuation comparisons")
+    require("windows" in r,"Missing pulse data")
+    pulse.validate(r["windows"],m)
 
 
 def independent(trace,report,ends=s.ENDS):
@@ -179,11 +181,12 @@ def extract(item):
     require(audit=={k:r["metrics"][k] for k in audit},"Changed raw trajectories or accounting")
     with np.errstate(invalid="ignore",over="ignore"):
         verification=independent(trace,audit)
+        windows=pulse.derive(trace,audit)
     r.pop("launch",None)
     r.update(earlier_attempts=previous,hypothesis=c["hypothesis"],environment=c["env"],
              dataset_seed=c["train_ds"],training_seed=c["seed"],test_seed=c["ds"],evaluation_seed=c["evaluation"],
              checkpoint=sources["contrast"]["path"],trace_sha256=sha(file),
-             starts=proof["starts"][:s.N],projected=proof["projected"][:s.N],verified=verification)
+             starts=proof["starts"][:s.N],projected=proof["projected"][:s.N],verified=verification,windows=windows)
     metadata(r,c,lock,proof)
     return raw(r)
 

@@ -25,6 +25,8 @@ ALARMS=("numerical","physical","latent")
 KEY=("study","table","env","scheme","horizon","arm","other","metric")
 FIELDS=(*KEY,"mean","ci_low","ci_high")
 WORK=("external","control","viscous","residual","absolute_residual")
+WINDOW=("next","two","drop","min_one","min_next","min_two","worse_one","worse_next","worse_two",
+        "first_gap","second_gap","shift","sum_abs","max_abs","residual","roundoff")
 CROSSING=("valid","first","crossings","incoming","untreated","free","paid","positive","new","inherited")
 
 
@@ -34,7 +36,7 @@ def require(test,message):
 
 
 def layout(study,arm):
-    """Each arm has its own data fields. Only 'path' has a prefix axis."""
+    """Each arm has its own data fields. Both 'path' and 'window' have a prefix axis."""
     require(arm in ARMS[study],"Unassigned arm")
     if study=="veto":
         data={"time":ALARMS,"path":("cost","fee")}
@@ -54,6 +56,7 @@ def layout(study,arm):
             if arm.endswith(("_full","_continuation")):
                 data["path"]+=("changed","regret","improvement")
                 data["time"]+=("next_bad",)
+                data["window"]=WINDOW
     if arm=="zero":
         data["time"]+=("initial",)
     return data
@@ -64,7 +67,7 @@ def schema():
         for task in TASKS:
             for arm in ARMS[s]:
                 for part,cols in layout(s,arm).items():
-                    prefix=(len(HORIZONS[s]),) if part=="path" else ()
+                    prefix=(len(HORIZONS[s]),) if part in ("path","window") else ()
                     yield "_".join((s,task,arm,part)),(32,3,*prefix,N[s],len(cols))
 
 
@@ -89,6 +92,54 @@ def tick(t):
 def through(t,ends):
     t=tick(t)
     return (t>0)&(t<=np.array(ends)[None,None,:,None])
+
+
+def pulse_check(w,p,ok,z,h,arm):
+    """Rebuild the two-period events from costs, signed differences and extrema."""
+    x=p["cost"]
+    s=p["instant"]
+    require(all(np.array_equal(np.isfinite(v),ok) for v in w.values()),"Wrong window availability")
+    q=w["two"]
+    tol=2.e-11*np.maximum.reduce([np.ones_like(x),z,x,s,np.abs(w["next"]),np.abs(w["drop"])])
+    check=lambda a,b:np.all((np.abs(a-b)<=tol)[ok])
+    require(check(s+w["next"],q) and check(z-x-q-w["drop"],w["residual"]) and
+            check(w["first_gap"]+w["second_gap"]+w["shift"]+w["roundoff"],w["residual"]) and
+            check(w["roundoff"],0.),"Unbalanced two-period charges")
+    require(np.all(((w["max_abs"]>=0)&(w["sum_abs"]>=w["max_abs"])&
+                   (w["sum_abs"]+tol>=np.abs(w["shift"])+np.abs(w["first_gap"])+np.abs(w["second_gap"]))&
+                   (np.abs(w["first_gap"])<=w["max_abs"])&(np.abs(w["second_gap"])<=w["max_abs"])&
+                   (w["sum_abs"]<=(h+1)*w["max_abs"]+tol))[ok]),"Incorrect roundoff audit")
+    for name,value,length in (("one",s,h),("two",q,h),("next",w["next"],h-1)):
+        count=w["worse_"+name]
+        smallest=w["min_"+name]
+        require(np.all(((count==np.floor(count))&(count>=0)&(count<=length)&
+                        ((count==0)==(smallest>=0))&(smallest*length<=value+tol))[ok]),
+                "Invalid comparison minimum")
+    require(np.all(w["min_one"][ok]>=0) and
+            (not arm.endswith("_continuation") or np.all(w["min_two"][ok]>=0)),"Dominated pulse")
+    event=ok&(s>0)&(q>0)&(w["min_one"]>=0)&(w["min_two"]>=0)&(x>z)
+    guard=w["sum_abs"]+1.e-9*np.maximum(1.,np.maximum(x,z))
+    events=dict(joint=event,pointwise=event&(w["min_next"]>=0),guarded=event&(q>guard)&(x-z>guard))
+    fields=dict(**w,saving=np.where(ok,z-x,np.nan),instant=np.where(ok,s,np.nan))
+    for k in ("saving","instant","next","two","drop","residual"):
+        fields[k+"_pp"]=relative(fields[k],z)
+    for k in ("two","next"):
+        fields["any_"+k]=np.where(ok,w["min_"+k]<0,np.nan)
+    per_block={k:t.mean(-1) for k,t in fields.items()}
+    shared={}
+    missing=~ok.all(axis=1)
+    for k,v in dict(**events,missing=~ok).items():
+        per_block[k]=v.mean(-1)
+        per_block[k+"_count"]=v.sum(-1)
+        same=v.all(axis=1) if k!="missing" else missing
+        shared[k]=same.mean(-1)
+        shared[k+"_count"]=same.sum(-1)
+        if k!="missing":
+            shared[k+"_majority"]=(~missing.any(-1))&(same.sum(-1)>8)
+            shared[k+"_different"]=(~missing&v.any(axis=1)&~same).mean(-1)
+    for k in ("max_abs","sum_abs","roundoff","residual"):
+        per_block["largest_"+k]=np.abs(w[k]).max(-1)
+    return per_block,shared
 
 
 def check_paths(s,arm,rows):
@@ -163,6 +214,7 @@ def check_paths(s,arm,rows):
                    amplitude=np.where(valid,p["amplitude"]/end,np.nan).mean(-1))
         if "next_bad" in t:
             ok=valid&~through(t["next_bad"],[u-1 for u in h])
+            result["windows"],result["window_joint"]=pulse_check(rows[arm]["window"],p,ok,z,end,arm)
             changed,regret,improvement=(np.where(ok,p[key],np.nan)
                                        for key in ("changed","regret","improvement"))
             require((changed[ok]>=0).all() and (changed[ok]<=np.broadcast_to(end-1,raw.shape)[ok]).all()
@@ -305,7 +357,7 @@ def results(arrays):
 
             def emit(table,arm,values,other=""):
                 for metric,x in values.items():
-                    for j,scheme in enumerate(("",) if table=="agreement" else SOLVERS):
+                    for j,scheme in enumerate(("",) if table in ("agreement","window_joint") else SOLVERS):
                         v=x if scheme=="" else x[:,j]
                         if v.ndim==1:
                             v=v[:,None]
@@ -317,7 +369,7 @@ def results(arrays):
                             out[key]=v[:,i]
 
             for k,a in arms.items():
-                for table in ("policy","stage","future"):
+                for table in ("policy","stage","future","windows","window_joint"):
                     if table in a:
                         emit(table,k,a[table])
                 if "strict" in a:
@@ -329,6 +381,14 @@ def results(arrays):
                     emit("work",k,work(a,data[k]["work"],data["zero"]["work"],initial))
                 if k in WITHDRAW:
                     emit("withdrawal",k,withdrawal(arms,k))
+            if s=="margin":
+                for proposal in PROPOSALS[:2]:
+                    left,right=proposal+"_continuation",proposal+"_full"
+                    diffs={k:arms[left]["windows"][k]-arms[right]["windows"][k] for k in
+                           ("joint","pointwise","guarded","saving_pp","instant_pp","two_pp","drop_pp","any_two","any_next")}
+                    bad=np.logical_or.reduce([through(data[k]["time"]["next_bad"],[h-1 for h in HORIZONS[s]])|
+                                             ~arms[k]["valid"] for k in (left,right)])
+                    emit("window_pair",left,dict(**diffs,missing=bad.mean(-1)),right)
             for left,right in compare_pairs(s):
                 a,b=(arms[k]["gain"] for k in (left,right))
                 emit("paired",left,dict(gain_pp=(a-b).mean(-1)),right)
@@ -400,6 +460,10 @@ def main(root,out):
             b=table[s,"agreement",task,"","500",arm,"","majority"][0]
             print(task,arm,"strict reversals across all solvers",int(n*32),"/",32*N[s],
                   "complete blocks with majorities",int(b*32),"/ 32")
+            if s=="margin":
+                k=(s,"window_joint",task,"","500",arm,"")
+                print("  two-period joint, pointwise and guarded",
+                      *(int(table[k+(event+"_count",)][0]*32) for event in ("joint","pointwise","guarded")))
 
 
 if __name__=="__main__":

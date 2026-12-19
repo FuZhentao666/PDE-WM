@@ -362,3 +362,18 @@ def test_study_identity_and_synthetic_index(tmp_path):
     parents[c["parent"]]=p,g,dict(source,state_id="changed")
     with pytest.raises(ValueError):
         index.measured(tmp_path,set(),parents)
+
+
+def test_saved_field_continuations_agree_at_next_period(data):
+    from pde_wm import wave10_window as pulse
+    trace=data[1]
+    metrics=s.audit(trace,(2,4))
+    win=pulse.derive(trace,metrics,(2,4))
+    for key in pulse.ARMS:
+        for h in ("2","4"):
+            v=win[key][h]
+            assert max(v["sum_abs"])<1.e-10
+            assert max(map(abs,v["residual"]))<1.e-10
+            assert v["worse_one"]==[0,0]
+            if key.endswith("_continuation"):
+                assert v["worse_two"]==[0,0]

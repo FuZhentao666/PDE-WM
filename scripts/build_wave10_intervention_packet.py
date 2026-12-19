@@ -33,6 +33,8 @@ def raw_columns(r,study,arm,part,cols):
         return data.astype("<f8")
     if part=="path":
         return np.stack([matrix(v["by_horizon"][str(h)]) for h in reader.HORIZONS[study]])
+    if part=="window":
+        return np.stack([matrix(r["windows"][arm][str(h)]) for h in reader.HORIZONS[study]])
     if part=="order":
         return matrix(r["checks"][arm]["order"])
     return matrix(v["work"] if part=="work" else v)
@@ -75,7 +77,7 @@ def reference(archive,keys):
     for s,table in tables:
         with (archive/s/(table+".csv")).open(encoding="utf-8-sig",newline="") as f:
             for row in csv.DictReader(f):
-                arm=row["left"] if table=="paired" else row["arm"]
+                arm=row["left"] if table in ("paired","window_pair") else row["arm"]
                 key=(s,table,row["env"],row.get("scheme",""),row.get("horizon","500"),
                      arm,row.get("right",""),row["metric"])
                 if key in keys:

@@ -426,6 +426,8 @@ class Rebuild:
                 names = [k+ext+".csv" for k in ("policy","stage","future","paired","agreement","solver")
                          for ext in ("","_blocks")]
                 self.rebuild(tuple(d/name for name in [*names,"validation.json"]),script,*out)
+                extra=[k+ext+".csv" for k in ("windows","window_joint","window_pair") for ext in ("","_blocks")]
+                self.rebuild(tuple(d/name for name in [*extra,"window_validation.json"]),"summarize_wave10_windows",*out)
                 self.rebuild((fig/"margin.png",),"plot_wave10_margin",*base,"--out",fig)
             elif suite == "shear":
                 self.rebuild(paths(d,"policy.csv paired.csv audits.csv validation.json"),script,*out)
