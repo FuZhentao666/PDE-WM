@@ -222,3 +222,10 @@
 
 - [Boffetta 与 Musacchio，Physics of Fluids 13, 1060 (2001)](https://doi.org/10.1063/1.1350877) 研究二维逆能量级联中的可预测性与误差增长。[Fraternale 等，Physical Review E 97, 063102 (2018)](https://doi.org/10.1103/PhysRevE.97.063102)给出剪切流扰动涡量增长的条件。有限时间的分离现象已有充分先例。
 - [Morosi、Pernici 与 Pizzocchero，Hyperbolic Problems, 847–855 (2014)](https://air.unimi.it/handle/2434/252649)介绍 Euler 和 Navier–Stokes 方程近似解的后验估计，并对时间多项式给出计算机代数验证。[本文的具体检验](WAVE10_EXPANSION.md)在二维涡量范数中使用四阶多项式，给出任意常值相位、给定黏性区间和实验物理时长的显式下界。一个不满足全局假设的初态对不能代表实际闭环所遇到的状态分布。
+
+### 两期真实代价检查与有限期最坏情形估计
+
+- [Ryu、Taylor、Bergeling 与 Giselsson，SIAM Journal on Optimization 2020](https://doi.org/10.1137/19M1304854) 从算子插值与 Gram 矩阵出发，研究算子分裂法的最坏收缩因子。[论文 Fact 2](https://arxiv.org/pdf/1812.00146#page=5) 给出 Lipschitz 映射插值条件，使用 Kirszbraun–Valentine 延拓定理。这套工具有明确先例。
+- [Couthures、Bianchin 与 Hendrickx，2026 年 10 月预印本，11 月更新](https://arxiv.org/pdf/2610.29910) 考虑给定反馈控制律、系统遭受范数有界扰动时的有限期代价。模型和真实系统的不一致进入带秩约束的半定规划。仅据预印本列示。
+- [同一团队 2026 年 12 月 15 日的预印本](https://arxiv.org/pdf/2612.24277) 用线性算子插值研究有限时域 LQR，讨论状态放大、执行器振荡以及权重和规划期敏感性。他们给出与维数无关的半定规划，并由数值极端系统指导解析推导。这直接排除了将控制问题转成最坏情形半定规划本身作为论文贡献的说法。
+- [本项目的比较](WAVE10_TWO_STEP.md)以同一初态始终不控为分母，要求真实访问状态上的当期和下一期停控比较成立。三个相邻自由后继之间的距离约束产生逐期四维矩阵证书。约束来自被检查的动作，允许时变外力、平面旋转和非线性自由转移。第三种比较的最优性解释限于动作段及其下一步的仿射响应。与前两篇 LQR 论文在对象、分母和局部检查条件上均有区别。

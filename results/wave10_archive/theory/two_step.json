@@ -1,0 +1,43 @@
+{
+  "periods": 500,
+  "squared_contraction": "62499/62500",
+  "price": "1/100",
+  "turns": 21,
+  "pivots": 1996,
+  "other_pivots": 1996,
+  "other_smallest_pivot": 1.237500977265566e-10,
+  "optimum_low": 448.6740157,
+  "optimum_high": 448.674016,
+  "joint_example": 448.67401580165404,
+  "guarded": 448.64919434690944,
+  "least_slack": 1.1904572689319143e-09,
+  "smallest_pivot": 3.927573665318267e-11,
+  "separate_low": 476.5236516,
+  "separate_high": 476.5236519,
+  "example": 476.52365166085525,
+  "largest_scaled_command": 0.5980130022061972,
+  "cumulative_low": 478.7293811,
+  "cumulative_high": 478.7293813,
+  "proposal_float64": {
+    "calls": 1000,
+    "full": 1000,
+    "minimum_surplus": 1.1904572845378975e-09,
+    "ratio": 448.6491943468758,
+    "minimum_extra": 2.1736409283601432e-08
+  },
+  "proposal_float32": {
+    "calls": 1000,
+    "full": 1000,
+    "minimum_surplus": 1.191583835894682e-09,
+    "ratio": 448.6491901018259,
+    "minimum_extra": 2.1737536604060637e-08
+  },
+  "separate_cartesian": {
+    "final_ratio": 476.5236516607371,
+    "maximum_error": 1.887379141862766e-15
+  },
+  "cumulative_cartesian": {
+    "final_ratio": 478.7293812387147,
+    "maximum_error": 1.1102230246251565e-16
+  }
+}

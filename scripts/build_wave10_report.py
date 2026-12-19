@@ -939,6 +939,41 @@ def flips(a):
 [有限构造与极限证明](../docs/WAVE10_PHASE_FLIPS.md)｜[数值核查](wave10_archive/theory/flips.json)｜[分组](wave10_archive/theory/flip_groups.csv)｜[二阶矩与相关性](wave10_archive/theory/flip_scaling.csv)。这里的变号外力没有复刻 Jets 或 Turb 的跳变分布。不把该机制当作实际流场的因果解释。"""
 
 
+def two_step(a):
+    folder=a/"theory"
+    v=read(folder/"two_step.json")
+    records=rows(folder/"two_step.csv")
+    require(v["periods"]==500 and v["squared_contraction"]=="62499/62500" and v["price"]=="1/100"
+            and v["pivots"]==v["other_pivots"]==1996 and min(v["smallest_pivot"],v["other_smallest_pivot"])>0
+            and v["least_slack"]>1.e-9 and len(records)==1000,"Two-period certificates changed")
+    data=[]
+    for key,label,support in (("cumulative","两期总和","一次动作达到原上界"),
+                              ("separate","逐项节省","平面内每期严格节省"),
+                              ("optimum","下一期也在动作段上最优","三维系统中全线最优")):
+        lo,hi=(v[key+"_"+k] for k in ("low","high"))
+        require(hi-lo<3.1e-7 and lo>1,"Unverified accuracy")
+        if key!="optimum":
+            seq=[r for r in records if r["test"]==key]
+            require([int(r["period"]) for r in seq]==list(range(1,501)) and lo<float(seq[-1]["ratio"])<hi,
+                    "Numerical replay not in certified interval")
+        data.append([label,fmt(lo,7),fmt(hi,7),support])
+    for name in ("proposal_float64","proposal_float32"):
+        r=v[name]
+        require(r["full"]==r["calls"]==1000 and r["minimum_surplus"]>1.e-9 and r["minimum_extra"]>0,
+                "Guarded command changed")
+    return f"""### 两期检查的最坏代价能精确到什么程度
+
+固定 H500、自由转移的收缩率平方 62499/62500，以及后继位移平方的价格下界 0.01。三个问题均要求动作相对当前零输入的节省达到完整即时门槛。第一行检验累计至第二期的节省。第二行还要求第二期本身不亏。第三行进一步要求沿零至所选动作的线性响应，第二期零动作代价也在全幅处最小。下表给出最坏代价比的严格下界和有效上界。
+
+{table(["检查要求","下界","上界","下界构造"],data)}
+
+第二行收紧了前节在两期检查下的构造下界。即使第三行的同一个标量动作分别在整条实线上最小化当期代价和下一期停控后的场能量，仍可损失数百倍。后两行的上界由两份有理数证书支持，每份检查 {v["pivots"]:,} 个严格为正的消元主元。最坏比值覆盖一类带外力的系统，对具体流场不提供发生率估计。
+
+![前期动作及两组长期代价比](wave10_figures/two_step.png)
+
+前两幅图是第二行的构造。最后一幅在两个不同的预定系统上比较前两行的比值。另一个平面构造在动作段上可达到 {fmt(v["guarded"],6)} 倍，全部 500 次动作都严格通过实验的数值余量。把预定提案舍入成单精度后，原即时与两期选择代码合计 {r["full"]:,} 次均在五档中选中全幅，最小额外余量为 {float(r["minimum_surplus"]):.4e}。这个设置使用指定提案和线性单频演化，不能保证学得的控制器提出同样的动作。[证明与复核](../docs/WAVE10_TWO_STEP.md) · [逐期记录](wave10_archive/theory/two_step.csv) · [精确读者](../paper/wave10/review/two_step.py)。"""
+
+
 def fixed_system(a):
     proof=read(a/"theory/fixed_drive.json")
     cases=rows(a/"theory/fixed_cases.csv")
@@ -1330,7 +1365,7 @@ def report(root,partial):
            primary(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.margin(a),followups.separation(a),
            ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts if s.strip())+"\n",root)
 
 

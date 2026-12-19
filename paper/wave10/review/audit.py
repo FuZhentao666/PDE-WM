@@ -25,12 +25,12 @@ PACKETS={
                     "phase.csv","return.csv","cg_blocks.csv","ks_blocks.csv","signed_replay.csv"),
 }
 BASE=("primary","paths","rotation")
-NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview","flips","joint","contraction","expansion")
+NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview","flips","joint","contraction","expansion","two_step")
 MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation","weights","weight_blocks")
 EXTRA=("completion","majority","ballots","weights")
 DERIVED=("ballot-inputs.npz","assigned.csv")
 ALL=(*PACKETS,*EXTRA,*NUMERIC)
-STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md","weights.py",*DERIVED,
+STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md","weights.py","two_step.csv","two_optima.csv","two_turns.csv",*DERIVED,
         *(s+".py" for s in NUMERIC),*(s+".csv" for s in MATCH))
 
 

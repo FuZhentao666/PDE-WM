@@ -71,7 +71,7 @@ def assemble(results,folder,partial):
             if name.endswith(".csv"):
                 clean_text(name,(folder/name).read_bytes())
             continue
-        if name.endswith(".csv"):
+        if name.endswith(".csv") and not name.startswith("two_"):
             path=archive/("shear" if name=="orientation.csv" else "evidence")/name
         else:
             path=SOURCE/("AUDIT.md" if name=="README.md" else name)
