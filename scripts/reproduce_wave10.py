@@ -457,6 +457,13 @@ class Rebuild:
             elif suite == "families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
             elif suite == "evidence":
+                act = a/"actuation"
+                if (act/"replay.json.gz").is_file():
+                    self.rebuild(paths(act,"audit.json plant.csv commands.csv"),
+                                 "summarize_wave10_actuation",*base,"--out",act)
+                    if (act/"masks").is_dir():
+                        self.rebuild(paths(act,"platform.json platform.csv differences.csv"),
+                                     "summarize_wave10_platform",*base,"--out",act)
                 self.rebuild((d/"input_digests.csv",),"build_wave10_input_packet",*base,*out,
                              "--verify",d/"input_replay.json")
                 self.rebuild(paths(d,"legacy.csv e9.csv frozen.csv external.csv"),

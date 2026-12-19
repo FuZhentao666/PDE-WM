@@ -54,3 +54,5 @@ python scripts/diagnose_wave10_platform.py --host /scratch/cpu --private /path/t
 ~~~
 
 Repeat for indices 1 through 5. The masks contain 500 decisions per path, with booleans packed from the least significant bit of each byte. The last four bits are padding.
+
+Place the six binary records in the actuation archive under the masks directory when the parent receipts have been collected. Use `python scripts/summarize_wave10_platform.py` to verify these bindings and locate discrepancies. The panel table counts elapsed positions and counts distinct starts in separate columns. The pooled start table shares the same 256 starts across both pilots of a given environment and removes the repeated untreated arm. Rows in the differences table remain labeled by panel, arm and zero-based start. All first occurrence times are one-based. An alarm disagreement at one period need not imply that the two runs differ in whether an alarm ever occurs. “Only host” and “only original” compare the entire path on each arm. A union of those events can still overlap across different arms.

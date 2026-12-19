@@ -35,3 +35,20 @@ def test_action_vectors_and_bitwise_archive(tmp_path):
         np.testing.assert_array_equal(pred, recovered)
     with pytest.raises(ValueError):
         replay.pack(dst, {}, {}, {})
+
+
+def test_positions_and_starts_are_different():
+    from scripts.summarize_wave10_platform import events, predicates
+    v = np.zeros((9, 2, 3, 500), dtype=bool)
+    v[0, 0, 0, 200:] = True
+    v[1, 0, 0, 190:] = True
+    v[1, 1, 0, 180:] = True
+    v[1, 1, 1, 499] = True
+    m = predicates(v)
+    report = events(m["alarm_changed"].any(axis=0))
+    assert report == dict(slots=321, starts=2, first=181, median_first=340.5,
+                          last_first=500, affected_20=0, affected_50=0, affected_100=0,
+                          affected_200=1, affected_500=2)
+    assert not m["alarm_only_host"][0].any()
+    assert events(m["alarm_only_host"][1])["slots"] == 321
+    assert events(m["alarm_only_original"][0])["first"] is None
