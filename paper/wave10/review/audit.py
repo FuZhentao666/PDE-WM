@@ -24,12 +24,12 @@ PACKETS={
                     "phase.csv","return.csv","cg_blocks.csv","ks_blocks.csv","signed_replay.csv"),
 }
 BASE=("primary","paths","rotation")
-NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview")
-MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation")
-EXTRA=("completion","majority","ballots")
+NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview","flips")
+MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation","weights","weight_blocks")
+EXTRA=("completion","majority","ballots","weights")
 DERIVED=("ballot-inputs.npz","assigned.csv")
 ALL=(*PACKETS,*EXTRA,*NUMERIC)
-STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md",*DERIVED,
+STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md","weights.py",*DERIVED,
         *(s+".py" for s in NUMERIC),*(s+".csv" for s in MATCH))
 
 
@@ -166,6 +166,10 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+            elif k=="weights":
+                script=root/"weights.py"
+                args=[root/"primary-audit.zip","--out",out/"weights"]
+                tests={name:out/"weights"/(name+".csv") for name in MATCH[6:]}
             elif k=="ballots":
                 script=root/"ballots.py"
                 args=["--out",out/"ballots.csv"]

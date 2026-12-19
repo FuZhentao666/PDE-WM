@@ -52,7 +52,7 @@ From a complete release, build and validate the combined archive in a fresh temp
 python scripts/build_wave10_supplement.py
 ~~~
 
-The builder reads the published records, creates all six component packets, includes the missing-data and majority checks and collects nine self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+The builder reads the published records, creates all six component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects ten self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
 
 ~~~bash
 python -m zipfile -e output/review/supplement.zip output/review/offline
@@ -123,6 +123,17 @@ The [post hoc sensitivity analysis](WAVE10_COMPLETION.md) reruns with `python sc
 ~~~bash
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 ~~~
+
+## Comparing the aggregation rules
+
+[Strict savings and conflicting summaries](WAVE10_PHASE_FLIPS.md) gives an exact finite example, the proof of its large-horizon limit and a post hoc sensitivity on all twelve original directions. To regenerate the tables run
+
+~~~bash
+python scripts/check_wave10_flips.py
+python scripts/check_wave10_weights.py
+~~~
+
+The offline archive supports `--only flips weights`. The first check exhausts all possible sign histories in one synthetic law. The second retains the original starts, denominators and eligibility conditions when changing how the improvements are averaged. It does not replace any registered decision.
 
 ## Analytic examples
 

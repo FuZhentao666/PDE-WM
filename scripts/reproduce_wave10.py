@@ -258,6 +258,8 @@ class Rebuild:
                              "check_wave10_rollout",*base)
                 self.rebuild((d/"window_bound.json",d/"window_bound.csv",fig/"window_bound.png"),
                              "check_wave10_windows",*base)
+                self.rebuild((d/"flips.json",d/"flip_groups.csv",d/"flip_limit.csv",d/"flip_scaling.csv",
+                              fig/"sign_aggregation.png"),"check_wave10_flips",*base)
                 self.rebuild((d/"preview.json",d/"preview.csv",d/"preview_paths.csv",d/"preview_scaling.csv",
                               fig/"preview.png"),"check_wave10_preview",*base)
                 self.rebuild((d/"transport.json",d/"transport.csv",fig/"transport_bound.png"),
@@ -454,6 +456,7 @@ class Rebuild:
                 self.rebuild(paths(d,"completion.csv prefixes.csv completion_pairs.csv"),"check_wave10_completion",*base,*out)
                 self.rebuild(paths(d,"majority_blocks.csv majority_size.csv majority_margins.csv"),
                              "check_wave10_majority",*base,*out)
+                self.rebuild(paths(d,"weights.csv weight_blocks.csv"),"check_wave10_weights",*base,*out)
                 self.rebuild((fig/"majority.png",),"plot_wave10_majority",*base,"--out",fig)
                 self.rebuild(paths(d,"teacher_counts.csv primary_fits.csv"),
                              "check_wave10_training",*base,*out)

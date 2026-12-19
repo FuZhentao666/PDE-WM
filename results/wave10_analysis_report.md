@@ -231,6 +231,12 @@ C 是在指定动作坐标损失外加 0.1 倍状态损失的估计器。S 使�
 
 两组都不能仅靠补全这一条异常让 C 胜过 D。独立组 C 对 S 和 FIR 的优势在这个假设下保留，交叉组仍无法定向。独立组 C 相对 D 多付原始代价 67.31 [18.39, 116.18]，这里按完整块重采样，不使用零参考。见[前缀](wave10_archive/evidence/prefixes.csv)、[成对界](wave10_archive/evidence/completion_pairs.csv)和[代价配对结果](wave10_archive/replication/comparison_effects.csv)。
 
+### 什么算一次胜出
+
+**事后敏感性检查。** 对 C 与每个基线，在相同起点、同一失败规则下，将逐轨百分比差的均值换成先平均成本再除以平均零控制成本。384 个块判定中只有 1 个变化。Turb 上 C 对 D，数据种子 513342、拟合标签 635，从 +0.040 变到 -0.110 个百分点。若要求超过一半起点获益，则有 10 个判定变化。两种改法都没让任何一项越过原有的 26 胜门槛。各比较共用轨迹。这里没有追加正式检验。
+
+[逐块结果](wave10_archive/evidence/weight_blocks.csv)与[交叉估计和总数](wave10_archive/evidence/weights.csv)还显示，交叉研究中八个可计算的差值均未变号。Turb 的缺失值仍使其余四项无法报告。第 7 节给出一个两种均值相差很大的精确例子。
+
 ## 5　失效发生在哪里
 
 数值非有限、经验物理报警、潜变量报警与收益为负回答四个不同的问题。物理报警包括场或累计代价非有限，或场能量超过初始能量与 1 中较大者的 100 倍。潜变量阈值依控制器的可监测量定义。没有报警只说明未越过这些阈值。控制收益还依赖每一步积累的代价，以及未控参考是否有效。
@@ -726,6 +732,16 @@ H500 的上界为 125.5005 倍，带均匀横向流速的黏性剪切算例第�
 
 ![恒定受迫剪切流上的预测长度、收益和极限](wave10_figures/preview.png)
 
+### 每条轨迹和每单位成本，应该给谁相同权重
+
+保持上一例的初态、输入上限和外力幅度，把 500 个决策期分成 16 段。首段外力固定，以后每段独立等概率取正负号。只用一个点的瞬时观测就能给出唯一真单步最优动作，而且每个动作都严格节省当期费用。整数递推穷举了全部 32,768 种等可能序列。
+
+**59.00% 的序列获益，平均成本下降了 22.97%，但逐轨平均收益为 -61.74%。** 零控制成本最低的八分之一序列就贡献了 -57.52 个百分点。独立有放回抽 256 条时，整块平均收益非负的概率小于万分之一。外力符号的抽取间隔约为计分期数平方根的 1.4 倍时，极限下两种平均也给出相反符号。推导改变了系统参数，并排除了特定共振点。
+
+![按零控制成本分组的收益贡献和极限](wave10_figures/sign_aggregation.png)
+
+[有限构造与极限证明](../docs/WAVE10_PHASE_FLIPS.md)｜[数值核查](wave10_archive/theory/flips.json)｜[分组](wave10_archive/theory/flip_groups.csv)｜[二阶矩与相关性](wave10_archive/theory/flip_scaling.csv)。这里的变号外力没有复刻 Jets 或 Turb 的跳变分布。不把该机制当作实际流场的因果解释。
+
 ### 受迫系统中，限幅改变了结论
 
 [完整证明与代码](../docs/WAVE10_FORCED.md)考虑时变仿射动力学、列满秩执行器、闭凸动作集和任意加性驱动。对真实逐期最优动作，要保证每个前缀累计代价都不高于零控制，三个条件合起来充要。执行器造成的偏离经下一次传播后仍在下一步输入像空间内。代价差分解中的二次矩阵半正定。对所有可能历史，下一步精确回到零控制轨迹所需的动作始终可行。对每期剩余幅值为 q 的单模态收缩和固定对称限幅，所有期限都满足的分界是 |q| ≤ 1/2。
@@ -817,7 +833,14 @@ H500 的上界为 125.5005 倍，带均匀横向流速的黏性剪切算例第�
 python scripts/reproduce_wave10.py --statistics --workers 8 --partial
 ~~~
 
-**重建报告、离线复核及全量调度计划。**
+**离线复核和 CPU 小示例。** 第一条生成一个经过隔离运行验证的离线包。第二条提取已固定版本的求解器和学习代码，使用新的示例数据在 CPU 上完成三套小规模演练。[示例说明](../paper/wave10/review/SIMULATION.md)列出输入、输出和完整规模选项。演练结果不进入论文统计。
+
+~~~bash
+python scripts/build_wave10_supplement.py --partial
+python scripts/build_wave10_example.py --check
+~~~
+
+**重建报告、分项复核及全量调度计划。**
 
 ~~~bash
 python scripts/build_wave10_report.py --partial --check
@@ -832,6 +855,7 @@ python -I -S paper/wave10/review/preview.py
 python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
+python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py

@@ -883,6 +883,44 @@ def window_bound(a):
 ![有限比较窗口的最坏代价](wave10_figures/window_bound.png)"""
 
 
+def weighting(a):
+    effects=rows(a/"evidence/weights.csv")
+    entries=rows(a/"evidence/weight_blocks.csv")
+    changed=[r for r in entries if r["paired"]!=r["pooled"]]
+    switched=sum(r["paired"]!=r["majority"] for r in entries)
+    require(len(effects)==12 and len(entries)==384 and len(changed)==1 and switched==10
+            and all((int(r["paired"])>=26)==(int(r["pooled"])>=26)==(int(r["majority"])>=26)
+                    for r in effects),"Recheck post hoc weighting")
+    r,=changed
+    require((r["env"],r["reference"])==("turb","direct"),"Unexpected change of block")
+    return f"""### 什么算一次胜出
+
+**事后敏感性检查。** 对 C 与每个基线，在相同起点、同一失败规则下，将逐轨百分比差的均值换成先平均成本再除以平均零控制成本。384 个块判定中只有 1 个变化。Turb 上 C 对 D，数据种子 {r['dataset']}、拟合标签 {r['label']}，从 {float(r['paired_pp']):+.3f} 变到 {float(r['pooled_pp']):+.3f} 个百分点。若要求超过一半起点获益，则有 {switched} 个判定变化。两种改法都没让任何一项越过原有的 26 胜门槛。各比较共用轨迹。这里没有追加正式检验。
+
+[逐块结果](wave10_archive/evidence/weight_blocks.csv)与[交叉估计和总数](wave10_archive/evidence/weights.csv)还显示，交叉研究中八个可计算的差值均未变号。Turb 的缺失值仍使其余四项无法报告。第 7 节给出一个两种均值相差很大的精确例子。"""
+
+
+def flips(a):
+    law=read(a/"theory/flips.json")
+    pop=law["population"]
+    groups=rows(a/"theory/flip_groups.csv")
+    paths=rows(a/"theory/flip_scaling.csv")
+    require(pop["paths"]==32768 and pop["wins"]==19334 and pop["moment_ceiling"]<.963
+            and pop["ties"]==0 and pop["paired_high"]<0<pop["aggregate_gain"]
+            and law["physical"]["count"]==pop["paths"] and len(groups)==8
+            and float(paths[-1]["mean_V"])>.499 and abs(float(paths[-1]["correlation"]))<.001,
+            "Revisit the sign-history example")
+    return f"""### 每条轨迹和每单位成本，应该给谁相同权重
+
+保持上一例的初态、输入上限和外力幅度，把 500 个决策期分成 16 段。首段外力固定，以后每段独立等概率取正负号。只用一个点的瞬时观测就能给出唯一真单步最优动作，而且每个动作都严格节省当期费用。整数递推穷举了全部 {pop['paths']:,} 种等可能序列。
+
+**{pop['win_rate']:.2f}% 的序列获益，平均成本下降了 {pop['aggregate_gain']:.2f}%，但逐轨平均收益为 {pop['paired_low']:.2f}%。** 零控制成本最低的八分之一序列就贡献了 {float(groups[0]['paired_contribution']):.2f} 个百分点。独立有放回抽 256 条时，整块平均收益非负的概率小于万分之一。外力符号的抽取间隔约为计分期数平方根的 1.4 倍时，极限下两种平均也给出相反符号。推导改变了系统参数，并排除了特定共振点。
+
+![按零控制成本分组的收益贡献和极限](wave10_figures/sign_aggregation.png)
+
+[有限构造与极限证明](../docs/WAVE10_PHASE_FLIPS.md)｜[数值核查](wave10_archive/theory/flips.json)｜[分组](wave10_archive/theory/flip_groups.csv)｜[二阶矩与相关性](wave10_archive/theory/flip_scaling.csv)。这里的变号外力没有复刻 Jets 或 Turb 的跳变分布。不把该机制当作实际流场的因果解释。"""
+
+
 def preview(a):
     from fractions import Fraction
     cert=read(a/"theory/preview.json")
@@ -1125,7 +1163,14 @@ def reproduction(partial):
 python scripts/reproduce_wave10.py --statistics --workers 8{flag}
 ~~~
 
-**重建报告、离线复核及全量调度计划。**
+**离线复核和 CPU 小示例。** 第一条生成一个经过隔离运行验证的离线包。第二条提取已固定版本的求解器和学习代码，使用新的示例数据在 CPU 上完成三套小规模演练。[示例说明](../paper/wave10/review/SIMULATION.md)列出输入、输出和完整规模选项。演练结果不进入论文统计。
+
+~~~bash
+python scripts/build_wave10_supplement.py{flag}
+python scripts/build_wave10_example.py --check
+~~~
+
+**重建报告、分项复核及全量调度计划。**
 
 ~~~bash
 python scripts/build_wave10_report.py{flag} --check
@@ -1140,6 +1185,7 @@ python -I -S paper/wave10/review/preview.py
 python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
+python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
@@ -1180,9 +1226,9 @@ def report(root,partial):
     pending="""## 10　反方评审状态
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
-    parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
+    parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 

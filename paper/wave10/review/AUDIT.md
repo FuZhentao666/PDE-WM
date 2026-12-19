@@ -19,6 +19,7 @@ Use one or more names with `--only` to restrict the calculation. Each component 
 | Name | Evidence checked |
 | --- | --- |
 | primary | Horizon 500 costs and alarms, paired crossed estimates, independent block frequency and risk |
+| weights | Reweighting by the untreated cost and replacing a positive average by a majority, keeping eligibility fixed |
 | completion | Optimistic bounds for missing costs, including pairwise bounds using the two additional valid prefixes in `prefixes.csv` |
 | paths | Costs at shorter horizons, stopping the controller, drive changes, signed actions and transfers |
 | ballots | 5,600 binary decisions and affected-start counts from ordered observations in five studies, detailed in BALLOTS.md |
@@ -32,7 +33,7 @@ When ballots, feedback and multiplicity run together, the driver aligns the deci
 
 ## Finite theory checks
 
-These nine readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
+These ten readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
 
 | Name | Calculation |
 | --- | --- |
@@ -44,6 +45,7 @@ These nine readers use only the Python standard library. They verify concrete wi
 | driven | Sharp finite ratios under a common drive and an effort floor |
 | rollout | Pulse comparisons at 250,500 decision and length pairs on two equilibria |
 | windows | Exact tridiagonal sign checks for 643 finite window bounds |
+| flips | Exact sign counts and cost bounds on all 32,768 load histories, with a separate numerical evaluation of limiting formulas |
 | preview | Replanning all future commands on a steady shear, including the 500 finite plan lengths |
 
 ## Limits

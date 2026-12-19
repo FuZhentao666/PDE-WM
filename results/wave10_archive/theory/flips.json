@@ -1,0 +1,38 @@
+{
+  "population": {
+    "segments": 16,
+    "paths": 32768,
+    "wins": 19334,
+    "ties": 0,
+    "mean_zero": 782.7662115729219,
+    "mean_greedy": 602.9989556569116,
+    "aggregate_gain": 22.96563817627983,
+    "win_rate": 59.002685546875,
+    "paired_low": -61.73864611321626,
+    "paired_high": -61.73864611321616,
+    "minimum_ratio_floor": 0.013527223719275,
+    "maximum_ratio_floor": 182.76625623599696,
+    "moment_ceiling": 0.9626095548918198,
+    "upper_probability": 5.797530670515306e-05
+  },
+  "physical": {
+    "min_command": 6.725489156904609e-09,
+    "max_command": 0.5596979763652687,
+    "count": 32768,
+    "traces": 16384000,
+    "relative_discrepancy": 1.3988810110276972e-14
+  },
+  "limit": {
+    "mean_U": 0.18350173111131557,
+    "mean_V": 0.5,
+    "variance_U": 0.024324412181320837,
+    "variance_V": 0.16666666666666666,
+    "Catalan": 0.9159655941772188,
+    "inv_V": 3.663862376708875,
+    "roots": [
+      1.6460196673847853,
+      1.0695565267743417,
+      1.6476153064895527
+    ]
+  }
+}
