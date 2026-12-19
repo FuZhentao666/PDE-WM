@@ -693,3 +693,7 @@ The report now separates command reconstruction, changed alarm positions with fi
 ## 2026-12-20 02:45 China Standard Time · Device reader
 
 The isolated [CPU comparison reader](../docs/WAVE10_HOST_FEEDBACK.md) passed its identity check, including linkage to 480 original block decisions. The 48 Windows tests include deliberately changed votes, alarms, invalid starts, ties, hashes and near-zero local savings. The 20-reader interim supplement still excludes this new reader until the CPU assignments are complete. Windows produced 33,545,998 bytes with SHA-256 9426812cc4434363a21f8283bc0b38adda03d2093dd4443e3b2dea7eff525703. Linux separately passed the 63 report checks for fc4e6ff. At 02:44 the three GPU cohorts had completed 160 feedback, 169 veto and 150 margin tasks without failed exits.
+
+## 2026-12-20 02:50 China Standard Time · Fixed-command pilot and matched follow-up
+
+Both Turb pilot masks matched the earlier host receipts. Fixed playback produced new alarms on 117 of 256 distinct starts across all arms and nonfinite cumulative charges on 113. No alarm changed on KS or Jets. These are fixed commands from another platform. The [matched follow-up](../docs/WAVE10_FIXED_FEEDBACK.md) will compare fixed and online controls on the same inputs as the pilot, including the other 129 crossed panels under the original settings. The 192 independent panels remain separate. Linux also reproduced the 20-reader interim packet for 65a73dc byte for byte.
