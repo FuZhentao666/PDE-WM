@@ -839,3 +839,9 @@ The new [anonymous review program](../paper/wave10/review/CHARGES.md) will indep
 ## 2026-12-20 06:41 China Standard Time · A separate precision question for Jets
 
 The [new protocol](../docs/WAVE10_JETS_PRECISION.md) fixes 320 fresh datasets and training draws for the five original internal policies on Jets. It addresses the one-percent target while allowing arbitrary dependence among the 256 starts of a fit. The only inferential upper limit concerns the fraction of starts with a failure on any of the five matched policies. This bound applies by inclusion to each of them. The actual upper limit is unknown. We will report failed and unavailable runs. The earlier samples, directions, model choices and frozen primary results remain separate. No new starts for this precision study have been generated.
+
+## 2026-12-20 06:53 China Standard Time · Jets preparation and independent export checks
+
+The [assignment receipt](wave10_archive/planning/jets_precision_lock.json) pins the 640 jobs to `23c9c78`. Both initial preparation jobs finished and the other 318 entered the CPU queue. Evaluation is locked until all initial fields clear the comparison against earlier inputs. No new effectiveness or failure result is available.
+
+A rehearsal on previously recorded Jets and Turb runs verified 1,280,000 ordered charges plus their prefix costs and first alarms. Synthetic tests cover coincident alarms, a failed training block, unavailable references, changed fees and the integer comparison with one percent. The new [exporter](../scripts/export_wave10_precision.py) and [summary](../scripts/summarize_wave10_precision.py) each accept the published earlier certificates for an isolated reproduction.
