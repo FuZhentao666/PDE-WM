@@ -36,3 +36,14 @@ python -m pytest -q tests/test_wave10_separation.py tests/test_wave10_separation
 ~~~
 
 The public ledger has 192 by 8 by 16 entries per statistic. It includes the full 500-period energy, distance and work sequences for the first start in the first block of every task and scheme, covering all eight controlled arms. The program rechecks the telescoping identities, alarm records and published parent charges. The timing table retains censored counts. The counts table gives conditional medians only among the entries with a first time or a defined factor. The paired table includes pointwise descriptive intervals. Rate denominators always include all assigned starts. An aggregate bound relies on retrospective distances, displacements and prices. The “useful” column counts bounds of at most two on full-margin branches, including the direct case where each free alternative coincides with the untreated field.
+
+## Independent arithmetic check
+
+After both intervention releases and the paired-distance release, run the following two commands. The second procedure is also part of the full offline review bundle.
+
+~~~bash
+python scripts/build_wave10_intervention_packet.py
+python scripts/build_wave10_distance_packet.py
+~~~
+
+The [NumPy reader](../paper/wave10/review/distances.py) receives no solver code or weights. It joins the two releases in protocol order, checks 24,576 assigned paths including alarms against the independent copy of the intervention results, and reconstructs all paired estimates and their descriptive intervals. The 48 first histories also permit recomputing the event ordering and the time weights by summing prefixes. For every available path the reader checks the Cauchy bound for aggregate alignment and the triangle inequality on concatenated fields. These checks cannot recover unrecorded states. See the [packet instructions](../paper/wave10/review/DISTANCES.md) for conventions.

@@ -22,6 +22,7 @@ PACKETS={
              "decisions.csv","events.csv","paired.csv"),
     "devices":("devices.py","cpu.npz","blocks.csv","arm_blocks.csv","paired.csv","alarms.csv","inventory.json"),
     "rotation":("rotation.py","rotation.npy"),
+    "distances":("distances.py","distances.npz","paired.csv"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
     "feedback":("feedback.py","feedback.npz","costs.csv","poles.csv","signs.csv","tests.csv","inventory.json"),
     "multiplicity":("multiplicity.py","inventory.json","reference.csv","replication.csv",
@@ -208,6 +209,8 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+                    if k=="distances":
+                        args.extend(["--interventions",root/"interventions-audit.zip"])
                     if k=="seeds":
                         args.extend(["--ballots",root/"ballot-inputs.npz"])
                     if k in ("devices","replay"):

@@ -120,6 +120,63 @@ def test_all_starts(tmp_path):
         compute.write_csv(folder/(table+".csv"),records)
     (folder/"validation.json").write_text(json.dumps(meta),encoding="ascii")
     assert "38,400,000" in separation(tmp_path)
+    from paper.wave10.review import distances
+    batch,series=distances.read(p)
+    assert distances.examples(batch,series)==48
+    check=list(distances.estimates(batch,5))
+    distances.compare(folder/"paired.csv",check)
+    series["free"][0,0,0,0]+=.25
+    with pytest.raises(ValueError):
+        distances.examples(batch,series)
     idx["free"][0,0,0,0]+=1.
     with pytest.raises(ValueError):
         export.check_examples(idx,raw)
+
+
+def test_distance_reader_uses_parent_alarms(tmp_path):
+    from paper.wave10.review import distances as review
+    from scripts.wave10_review_storage import write_arrays,write_packet
+    record=s.compute(trajectory(-.125,h=500,k=8,n=16),clean(8,16))
+    summary={k:np.broadcast_to(v,(3,32,2,8,16)).copy() for k,v in record.items()}
+    results=review.measures({k:v[0,:,0,2] for k,v in summary.items()},True)
+    assert results["useful"].all()
+    data={}
+    for e in review.TASKS:
+        for rule in ("zero",*review.RULES):
+            key="margin_"+e+"_"+rule
+            paths=np.zeros((32,3,5,16,4))
+            paths[:,:,4,:,0]=record["reference" if rule=="zero" else "charge"][0]
+            paths[:,:,4,:,1]=record["effort"][0]
+            paths[:,:,4,:,2]=record["saving"][0]
+            paths[:,:,4,:,3]=(record["effort"]+record["pulse"])[0]
+            data[key+"_path"]=paths
+            data[key+"_time"]=np.full((32,3,16,3),-1)
+    data["margin_turb_zero_time"][2,1,3,2]=133
+    src=tmp_path/"observations"
+    src.mkdir()
+    write_arrays(src/"starts.npz",data)
+    path=tmp_path/"interventions.zip"
+    write_packet(src,path)
+    with pytest.raises(ValueError,match="alarm"):
+        review.matched(summary,path)
+    summary["latent"][1,2,1,:,3]=True
+    assert review.matched(summary,path)==24576
+    summary["pulse"][0,0,0,0,0]+=1
+    with pytest.raises(ValueError,match="pulse"):
+        review.matched(summary,path)
+
+
+def test_distance_reader_censored_and_missing():
+    from paper.wave10.review import distances as review
+    flags=clean(1,3)
+    flags["numerical"][0,-1]=True
+    sample=trajectory(0.,0.,h=500,n=3)
+    sample["free"][0,2,-1]=np.nan
+    book=s.compute(sample,flags)
+    stats=review.measures(book,True)
+    assert stats["loss_neither"].tolist()==[[True,True,False]]
+    assert stats["unavailable"].tolist()==[[False,False,True]]
+    assert np.isnan(stats["net_pct"].mean())
+    book["first_guard"][0,2]=-1
+    with pytest.raises(ValueError,match="range"):
+        review.measures(book,True)
