@@ -43,3 +43,5 @@ Run `python -I -S joint.py` for rational checks of the full-margin comparison at
 Run `python -I -S contraction.py` for fixed steady shears. The two simultaneous trajectories use integer coordinates with a common denominator at each period. The reader checks the exact recovery of equilibrium, pulse signs and the eventual persistence of the losses. These checks apply to a particular family of contracting systems.
 
 Run `python -I -S expansion.py` to verify a two-field distance lower bound for one period under a common sinusoidal load. The reader forms real Fourier coefficients of a degree-four polynomial in time and bounds its residual through degree eight using rational arithmetic. This is separate from the timing of any measured loss in feedback.
+
+Run `python -I -S two_step.py` for the two-period comparison with a lower bound on effort cost. It reads three short tables of rational data included beside the program, verifies positive pivots for both upper bounds, evaluates the attaining examples and checks the strict margins of the guarded proposal.

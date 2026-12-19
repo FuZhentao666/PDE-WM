@@ -597,3 +597,37 @@ def feedback_pair(a):
 {table(["范围","组","记录数","仅固定","均报警","仅闭环","报警率差","仅固定无效","均无效","仅闭环无效"],flow)}
 
 区间是 20,000 次配对重采样的逐项描述。训练标签在数据集间交叉，轨迹在数据集内抽取。先导区间只重采样原有起点。未见事件给出的零宽区间不能证明总体风险为零。反馈使之后整段命令和物理历史都可能变化。此对比无法区分哪种浮点轨迹更接近真解，也不增加独立重复数。[逐批结果](wave10_archive/feedback_pair/by_seed.csv) · [五个期限](wave10_archive/feedback_pair/endpoints.csv) · [成对事件](wave10_archive/feedback_pair/discordance.csv) · [全部差值和区间](wave10_archive/feedback_pair/differences.csv) · [命令指纹](wave10_archive/feedback_pair/actions.csv)。"""
+
+
+def stream_inventory(a):
+    directory=a/"streams"
+    meta=read(directory/"streams.json")
+    fits=meta["fits"]
+    require((meta["epoch_pairs"],meta["shared_160_orders"],fits["later_fits_prior_internal"],
+             fits["later_fits_prior_external"])==(472,295,96,60),"Wrong epoch overlap")
+    require(meta["possible_vote_changes"]=={"external":2,"any":4} and
+            meta["separated"]["prior_overlaps"]==0 and meta["original"]["prior_overlaps"]==472 and
+            [(x["entries"],x["distinct_state_count"]) for x in meta["screen"]]==[(64,49),(64,64),(64,64)],
+            "Incorrect seed inventory")
+    checks=lookup(rows(directory/"exposed_votes.csv"),"scope env first second")
+    require(len(checks)==108,"Incomplete sensitivity bounds")
+    table_rows=[]
+    for (scope,e,x,y),r in checks.items():
+        if scope!="any" or not int(r["possible_change"]):
+            continue
+        b=checks["external",e,x,y]
+        name={**NAMES,"ph.fixed":"固定增益 pH"}
+        table_rows.append([NAMES[e],name[x],name[y],r["original"],b["low"]+"–"+b["high"],r["low"]+"–"+r["high"]])
+    require(len(table_rows)==4,"Incomplete sensitive directions")
+    return f"""### 初态不重复仍可能共享训练随机数
+
+[生成器审计](../docs/WAVE10_CG_EPOCHS.md)发现两处跨用途或跨研究的复用。两者都发生在训练阶段。没有观察到这两条路径把测试状态送入训练。它们限制了可以主张的独立性。重新抽样本身也会改变训练结果，因而前后差不能解释为依赖关系的净因果效应。
+
+- Turb 早期反馈开发组在 32 批中共启动 64 次生成器，但只有 49 个不同初始状态。前 15 批的外力与后 15 批的抽样和噪声复用了初始状态。两份[预先规定的修正](../docs/WAVE10_STREAM_REPAIR.md)分别只改其中一侧。八个候选使用相同的训练批次。
+- ControlGym 后一轮的 32 个块在每个任务内没有轮次种子重叠，但其中 8 个标签与早期内部训练标签正好相差 1,000。每个标签有 59 轮共用种子。其中 5 个标签还与前一轮 ControlGym 重叠。重建 160 项的采样次序确认了 295 对相同排列。数据本身不同。96 次随机动力学拟合受影响，C、S、D、FIR 及确定性线性模型不使用这些轮次。
+
+允许涉及这些拟合的方向在受影响块上任意改变投票。表中列出所有可能跨过 26 票的方向。每项原分母都是 32。各区间是逐方向的逻辑范围，不能同时任意取值。
+
+{table(["任务","比较方","参照","原胜数","仅 5 块","全部 8 块"],table_rows)}
+
+两组技术复算保留原始结果，不增加独立样本、正式检验或原研究作业数。[种子清单](wave10_archive/streams/generator_ranges.csv) · [修正清单](wave10_archive/streams/generator_repaired.csv) · [逐轮配对](wave10_archive/streams/epoch_overlaps.csv) · [54 个方向的范围](wave10_archive/streams/exposed_votes.csv)。"""
