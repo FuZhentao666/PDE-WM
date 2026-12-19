@@ -141,3 +141,14 @@ def test_prior_observation_successor_charge_and_no_feedback(forced):
         total += x.square().mean((1, 2)) + .01*controls[:, k].square().mean(1)
         assert torch.equal(trace["cumulative"][:, k], total)
     assert trace["physical_flag"][4, -1]
+
+
+def test_terminal_noise_is_verified_but_never_used_by_the_policy():
+    from scripts.replay_wave10_actuation import incoming_noise
+    noise = torch.rand(2, 13, 6)
+    noise[:, -1] = float("nan")
+    y = incoming_noise(noise, 2, 12, 6)
+    assert torch.equal(y, noise[:, :12]) and y.isfinite().all()
+    for h in (11, 13):
+        with pytest.raises(ValueError, match="terminal"):
+            incoming_noise(noise, 2, h, 6)

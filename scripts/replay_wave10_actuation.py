@@ -120,6 +120,12 @@ def prepare(results, dest):
     print("tasks", len(jobs), "rules", sum(len(s["active"]) for s in jobs), "roster", digest(jobs))
 
 
+def incoming_noise(noise, n, h, sensors):
+    # The bank retains terminal sensor noise at t=H. Only t=0,...,H-1 can drive a command.
+    require(noise.shape == (n, h+1, sensors), "Expected noise through the terminal state")
+    return noise[:, :-1]
+
+
 def check_files(spec, root):
     import torch
     from pde_wm.wave10.common import load, tensor_id, ident, hashes
@@ -136,7 +142,8 @@ def check_files(spec, root):
     require(spec["input_id"] == bank["input_id"] ==
             ident(hashes({k: bank[k] for k in ("forcing", "noise", "initial", "mask")})) and
             bank["param"] is None and bank["eval_seed"] == 740000 + spec["dataset"] and
-            (bank["mask"] == 1).all() and bank["noise"].shape == (256, 500, len(idx)), "Input mismatch")
+            (bank["mask"] == 1).all() and bank["mask"].shape == bank["noise"].shape, "Input mismatch")
+    incoming_noise(bank["noise"], 256, 500, len(idx))
     require(panel["labels"] == spec["names"] and panel["pair_id"] == spec["pair_id"], "Wrong panel")
     t = panel["trace"]
     require(t["action"].shape == (len(panel["labels"])*256, 500, 8) and
@@ -214,7 +221,8 @@ def reconstruct(spec, raw, device):
     require((pde.dt, pde.substeps) == (bank["dt"], bank["substeps"]), "Integrator changed")
     actions = t["action"].to(device)
     fp = None if bank["forcing"] is None else bank["forcing"].to(device)
-    readings, traces = play(pde, bank["initial"].to(device), actions, fp, bank["noise"].to(device),
+    noise = incoming_noise(bank["noise"], 256, 500, len(idx))
+    readings, traces = play(pde, bank["initial"].to(device), actions, fp, noise.to(device),
                             idx.to(device), [v["index"] for v in spec["active"].values()])
     charges = {key: comparison(values.cpu(), t[key]) for key, values in traces.items()}
     audit = {}
