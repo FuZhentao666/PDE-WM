@@ -37,3 +37,5 @@ Run `python -I -S flips.py` for the population of 32,768 random sign histories a
 For the full collection of offline checks, extract the supplement separately and use its `audit.py` driver. A separate example archive provides a fresh CPU simulation and training exercise. Its unassigned inputs do not enter the reported studies.
 
 To verify the seed assignments separately, extract the input archive and use the instructions alongside `regenerate.py`. This step uses PyTorch and NumPy. The bitwise reference was produced on Linux. The archive also includes a cross-platform precision check.
+
+Run `python -I -S joint.py` for rational checks of the full-margin comparison at all lengths 2 through 500. It reconstructs the time-dependent greedy schedule and the single-pulse example, tests two sufficient conditions for sharpness, verifies the two minimal lengths that guarantee at most twice the reference cost, and checks the positive root for a single uninspected charge.

@@ -2,6 +2,8 @@
 
 A single action is tried against doing nothing at the same reached state. Both continuations then take zero action. Suppose the action costs no more over **every** shorter window through length $m$, including the effort in the first period. Repeat this decision at each time. Here is the sharp worst-case cost relative to zero from the start for free transitions with a common Lipschitz bound. We allow a different forcing at every step. The claim holds for the specified comparison rule. A jointly optimized plan solves a [different problem](WAVE10_PREVIEW.md).
 
+For a true greedy decision or a prescribed minimum saving proportional to the displacement energy, see [the combined guarantee](WAVE10_JOINT_BOUND.md). In particular, the following bound remains valid but can be loose under these additional restrictions.
+
 ## Result
 
 Keep the [pulse notation](WAVE10_WINDOW_DIAGNOSTIC.md). Write $x_i$ for the state after the action, $z_i$ for the trajectory with zero input from $x_0=z_0$, and $F_i$ for the common zero-input map. Assume $F_i$ is $q$-Lipschitz, $q\ge0$. The charge at $i$ is $\|x_i\|^2/2+e_i$, with $e_i\ge0$ and no effort under zero. Let $J$ be the sum over $H$ decisions and $J_0$ the sum on the zero trajectory. For each $1\le m\le H$, define

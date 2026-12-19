@@ -167,6 +167,7 @@ python -I -S paper/wave10/review/margins.py
 python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
+python -I -S paper/wave10/review/joint.py
 python -I -S paper/wave10/review/preview.py
 ~~~
 

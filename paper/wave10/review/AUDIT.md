@@ -33,7 +33,7 @@ When ballots, feedback and multiplicity run together, the driver aligns the deci
 
 ## Finite theory checks
 
-These ten readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
+These eleven readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
 
 | Name | Calculation |
 | --- | --- |
@@ -45,6 +45,7 @@ These ten readers use only the Python standard library. They verify concrete wit
 | driven | Sharp finite ratios under a common drive and an effort floor |
 | rollout | Pulse comparisons at 250,500 decision and length pairs on two equilibria |
 | windows | Exact tridiagonal sign checks for 643 finite window bounds |
+| joint | Integer enclosures for 499 scheduled systems, exact results near the last decision and two factor-of-two thresholds |
 | flips | Exact sign counts and cost bounds on all 32,768 load histories, with a separate numerical evaluation of limiting formulas |
 | preview | Replanning all future commands on a steady shear, including the 500 finite plan lengths |
 

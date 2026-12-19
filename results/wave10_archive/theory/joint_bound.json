@@ -1,0 +1,18 @@
+{
+  "H": 500,
+  "price": 0.01,
+  "q_squared": "62499/62500",
+  "lengths": 499,
+  "ratio_scale": 100000000,
+  "minimum_immediate_scale": 1000000000000000000000000000000000000,
+  "direct_checks": 41791250,
+  "exact_two_zero_price": [
+    49999799999,
+    49999800000
+  ],
+  "point_threshold": 444,
+  "cumulative_threshold": 445,
+  "certified_point_lengths": 81,
+  "certified_price_lengths": 235,
+  "turn_examples": 15
+}

@@ -471,3 +471,9 @@ The [feedback analysis](WAVE10_FEEDBACK_LIMIT.md) studies a separate, nonlatent 
 ## 无外力时的两个最坏代价比
 
 [自伴线性收缩](WAVE10_RATIO.md)的精确无约束贪心控制至多支付零控制的 1.298425608 倍。这个上确界跨系统与期限。[一般线性收缩](WAVE10_TRANSPORT_BOUND.md)在给定 H 的精确上确界是 (H+1)²/(4H)，允许动作限幅。此结论用到沿实际动作方向的最优性条件。保留逐期节省、去掉该条件时，上确界变为 H。剪切加横向平移提供了正规算子、单输入、单点观测的构造。阈值涉及能量与动作费的和，均不提供受驱非线性模拟器上的相同保证。
+
+## 2026-12-20 · Strong local decisions with multiple checks
+
+The [joint bound](WAVE10_JOINT_BOUND.md) tightens the [earlier window result](WAVE10_WINDOW_BOUND.md) when each realized action also satisfies a specified one-period margin. It proves the sharp two-period cumulative factor at full margin and zero price floor. There is also a sharp cumulative formula in the final half of the horizon under the stated conditions, with separate equalities for positive prices, and an exact formula when only the last charge of one pulse is missing. The proof compares each prefix followed by zero with the untreated path over the first block. One can then use the full margin to bound the sum of squared distances on that prefix.
+
+The finite result separates two uniformly sufficient lengths. At 500 decisions with squared Lipschitz bound 62499/62500 and effort 0.01 per squared unit command, the least length guaranteeing a factor of two is 444 if every charge must be non-increasing and 445 if only all partial sums are checked. Neither number is a recommended MPC horizon. Replanning several commands, as in [the preview example](WAVE10_PREVIEW.md), has a different information set and feasible set. The asymptotic estimates concern a worst case over a different system for each horizon. We have no contraction premise for the experimental turbulence simulator.

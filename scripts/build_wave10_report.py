@@ -912,6 +912,45 @@ def window_bound(a):
 ![有限比较窗口的最坏代价](wave10_figures/window_bound.png)"""
 
 
+def joint_bound(a):
+    cert=read(a/"theory/joint_bound.json")
+    tbl=rows(a/"theory/joint_bound.csv")
+    by={int(z["m"]):z for z in tbl}
+    scale=cert["ratio_scale"]
+    def value(m,k):
+        r=by[m]
+        lo,hi=int(r[k+"lo"]),int(r[k+"hi"])
+        require(0<=hi-lo<=2 and int(r["minimum_immediate"])>0,"Joint bound enclosure")
+        return .5*(lo+hi)/scale
+    require(set(by)==set(range(2,501)) and len(tbl)==cert["lengths"]==499 and scale==10**8 and
+            cert["q_squared"]=="62499/62500" and cert["price"]==.01 and
+            cert["direct_checks"]==sum(m*500-m*(m-1)//2 for m in by)==41791250 and
+            cert["turn_examples"]==len(rows(a/"theory/joint_turns.csv"))==15,
+            "Missing joint examples")
+    for label,cutoff,first in (("point",444,419),("sum",445,265)):
+        require({m for m,x in by.items() if int(x[label+"_certified"])}==set(range(first,500)) and
+                value(cutoff-1,label+"_")>2>value(cutoff,label+"_"),"Unconfirmed sharp threshold")
+    require(all((value(m,"")>1)==(m<=151) for m in by),"Wrong family change")
+    data=[]
+    for m in (2,8,28,100,151,152,443,444,445,499):
+        data.append([m,fmt(value(m,""),5),fmt(value(m,"point_"),5),fmt(value(m,"sum_"),5)])
+    return f"""### 真正达到当期最优，再额外检查未来
+
+设动作在已知的线性输入方向上最小化当期真实二次代价。除第一期的动作费以外，试验双方未来都停控。区分两个要求。其一，每一期都要单独不更贵。其二，每个长度的累计代价不更贵，允许用先前节省抵扣后续损失。两者都在每次决策时重新检查。
+
+**在同一类系统上，两种判据保证至多两倍代价所需的最短长度分别为 444 和 445。** 这里总期限为 500，零输入转移的 Lipschitz 上界平方为 62499/62500，单位输入方向的动作价格为 0.01。允许共同外力和输运按预先给定的时间表变化。下表三列是三种不同的构造。第二、第三个数值列分别自 419 和 265 期起，至 499 期都有匹配的上界，给出对应类别的精确最坏值。表中更短长度只列可实现的下界。
+
+{table(["检查长度","每次决策各期严格改善的例子","逐期检查 · 一次动作","累计检查 · 一次动作"],data)}
+
+即使只漏掉最后一项，逐期检查也允许增加约 {fmt(value(499,"point_")-1,2,100)}% 的成本。一次动作的例子允许打平，严格改善可逼近相同上确界。第一列数值来自另一组随长度变化的单频系统。直接积分单独核对了 {cert['direct_checks']:,} 个当期或延续代价。该组从长度 152 起不再亏损，但这不是对其他系统的保证。
+
+在非扩张类上，固定价格 ρ，在真实当期最优且每项被检查代价都改善的条件下，若 m 相对 √H 趋于零，最坏代价比除以 H 趋于 1/(1+4ρ)。若 m 相对 √H 趋于无穷，最坏值与无额外当期裕量的最坏上界之比趋于一。两者同阶的过渡区仍未确定最优常数。时间表构造与恒定外力剪切例的假设不同，也未假设 Turb 满足收缩条件。
+
+[定理、范围与推导](../docs/WAVE10_JOINT_BOUND.md) · [有理数区间](wave10_archive/theory/joint_bound.csv) · [转向检查](wave10_archive/theory/joint_turns.csv) · [独立算术](../paper/wave10/review/joint.py)。
+
+![严格逐期改进和两种检查准则的代价比](wave10_figures/joint_bound.png)"""
+
+
 def weighting(a):
     effects=rows(a/"evidence/weights.csv")
     entries=rows(a/"evidence/weight_blocks.csv")
@@ -1215,6 +1254,7 @@ python -I -S paper/wave10/review/preview.py
 python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
+python -I -S paper/wave10/review/joint.py
 python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
@@ -1258,7 +1298,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,inputs(a),training(a),primary(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 

@@ -35,6 +35,7 @@
 | 每期均不劣的所有策略 | [脉冲条件](WAVE10_STAGE_BOUND.md) · [次序诊断](WAVE10_STAGE_ORDER.md) | 线性仿射系统、可达集合与选定的二次代价。须区分对所有动作和只对唯一最优动作的保证 |
 | 固定无外力、逐期真最优 | [谱条件](WAVE10_GREEDY.md) · [固定系统的逐期结论](WAVE10_HORIZONS.md) · [单文件核算](../paper/wave10/review/check_shear.py) | 正自伴收缩、单输入、无约束。两个和三个衰减率的反例分别说明暂时退化与每个有限期都可能退化 |
 | 在同一外力下允许任意平移 | [精确最坏界](WAVE10_DRIVEN_BOUND.md) · [整数复核](../paper/wave10/review/driven.py) · [实现轨迹](../results/wave10_archive/theory/driven.csv) | 针对两条轨迹的自由演化距离有界。最坏构造用一次四分之一转向，使用当期外力。弱阈值最坏控制不必单步最优 |
+| 每步真最优后，逐期检查与累计检查有何区别 | [联合条件与精确门槛](WAVE10_JOINT_BOUND.md) · [逐长度区间](../results/wave10_archive/theory/joint_bound.csv) · [整数复核](../paper/wave10/review/joint.py) | H500、给定价格与收缩界下，保证代价至多两倍分别需要 444 和 445 期。构造允许输运与驱动随时间变化。过渡尺度最优常数未知 |
 | 通过多个长度的局部核算后最多亏多少 | [精确窗口上界](WAVE10_WINDOW_BOUND.md) · [整数消元](../paper/wave10/review/windows.py) · [643 组界](../results/wave10_archive/theory/window_bound.csv) | 在共同外力下自由演化满足给定的 Lipschitz 条件。每个较短长度累计非负即可。反射紧例的动作费趋零。全裕量另有达到量级的下界 |
 | 逐次只试一个动作，之后都置零 | [任意次线性比较长度的反例](WAVE10_ROLLOUT.md) · [独立整数复核](../paper/wave10/review/rollout.py) · [逐长度节省与差额](../results/wave10_archive/theory/rollout_windows.csv) | 允许系统随总期限变化。强制单步裕量后贪心在每次短比较中仍最优。比较到终点则恢复策略改进保证。与同时优化多期动作有别 |
 | 固定预测长度何时不够 | [受迫剪切流与预测期极限](WAVE10_PREVIEW.md) · [整数与区间核算](../paper/wave10/review/preview.py) · [全部 500 种长度](../results/wave10_archive/theory/preview.csv) | 受力恒定，系统参数随计分期限变化。长预测给定真状态。有限算例的单位动作限制不活跃。没有证明湍流中的通用预测长度 |
