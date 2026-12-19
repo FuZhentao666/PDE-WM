@@ -335,3 +335,9 @@ The new extraction code requires all 96 assignments, checks the hash of every in
 Four [evidence tables](wave10_archive/evidence) bind 30 separate archive and CPU reproduction rows, six historical reconstruction rows, all 36 matched fixed-filter contrasts over three horizons, and all nine original ControlGym questions. The historical aggregate alarm rates retain their missing confidence limits. With the pH predictor fixed, Turb gained 4.64 points from the filter change at H20 in development. At H500 the difference was 1.52 points with an interval of −1.19 to 3.84, and both arms lost against zero. This leaves generalization to independent fits open.
 
 Twelve targeted tests passed. The command `python scripts/reproduce_wave10.py --partial --statistics --only evidence` rebuilt four files and checked existing sign ledgers. The full isolated Linux suite is running. No new primary outcome was opened to choose these rows.
+
+## 19 December, 16:46 CST. Independent solver protocol
+
+The complete Linux checkout at `989760d` passed 586 tests and 147 subtests. A smaller staging archive had omitted four public input files, causing 16 missing-file errors and two skips. The full Git checkout fixed that testing setup. No tests were weakened or removed.
+
+The [spatial resolution protocol](../docs/WAVE10_RESOLUTION_PROTOCOL.md) was written after seeing the signed interventions. It checks a specific residual concern, the common spatial approximation of the two original clocks. The new implementation uses independent complex128 Fourier dynamics and RK4. An artificial timing check ran on one accelerator. Seven numerical and assignment tests passed locally, including direct convolution, an analytic solution, convergence, effort timing, nonfinite outcomes and donor indexing. There are 192 new open-loop replays of a fixed subset, with no new confirmatory tests. No trajectories from the new solver have been used for scientific selection or evaluation.
