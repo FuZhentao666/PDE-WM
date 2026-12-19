@@ -468,6 +468,10 @@ class Rebuild:
                 if (host/"feedback.json.gz").is_file():
                     self.rebuild(paths(host,"audit.json blocks.csv arm_blocks.csv paired.csv alarms.csv"),
                                  "summarize_wave10_host",*base,"--out",host)
+                pair = a/"feedback_pair"
+                if (pair/"pairs.json.gz").is_file():
+                    self.rebuild(paths(pair,"audit.json by_seed.csv endpoints.csv discordance.csv differences.csv actions.csv"),
+                                 "summarize_wave10_feedback_pair",*base,"--out",pair)
                 act = a/"actuation"
                 if (act/"replay.json.gz").is_file():
                     self.rebuild(paths(act,"audit.json plant.csv commands.csv"),

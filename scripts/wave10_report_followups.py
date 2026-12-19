@@ -533,3 +533,67 @@ def platform(a):
 {table(["任务","场超限轨迹","首次中位","报警差时点","报警差轨迹","最早报警差","首次中位","无效差时点","无效差轨迹"],data)}
 
 这些先导由任务顺序决定，不能外推到整个样本。[逐策略统计](wave10_archive/actuation/platform.csv) · [逐初态记录](wave10_archive/actuation/differences.csv)。"""
+
+
+def feedback_pair(a):
+    path=a/"feedback_pair"
+    if not (path/"audit.json").is_file():
+        return ""
+    x=read(path/"audit.json")
+    require((x["panels"],x["recomputations"],x["bootstrap"],x["seed"],x["distinct_starts_per_task"],
+             x["pilot_included_in_all"])==(135,270,20000,20261217,1280,True),"Incomplete crossed replay")
+    p=lookup(rows(path/"endpoints.csv"),"environment arm scope mode horizon")
+    q=lookup(rows(path/"discordance.csv"),"environment arm scope reference horizon event")
+    d=lookup(rows(path/"differences.csv"),"environment arm scope reference horizon metric")
+    require((len(p),len(q),len(d))==(450,720,1500),"Incomplete replay comparison")
+    def number(e,arm,scope):
+        return 256 if scope=="pilot" else 1280*(8 if arm in ("contrast","state","direct") else 1)
+    def rate(k,event):
+        r=q[(*k,event)]
+        n=number(*k[:3])
+        both,first,last,neither=[int(r[t]) for t in ("both","reference_only","online_only","neither")]
+        require(n==int(r["paths"])==both+first+last+neither and min(both,first,last,neither)>=0,
+                "Pair counts changed")
+        if k[1]!="any_control":
+            for m,num in ((k[3],first+both),("online",last+both)):
+                v=p[(*k[:3],m,k[4])]
+                require(int(v["paths"])==n and int(v[event+"_count"])==num and
+                        abs(float(v[event])-num/n)<1.e-12,"Event margins changed")
+            v=d[(*k,event)]
+            require(int(v["paths"])==n and int(v["undefined"])==0 and
+                    abs(float(v["delta"])-(last-first)/n)<1.e-12,"Difference changed")
+        return [first,both,last]
+    def interval(r,units=1):
+        return ci(dict(x=r["delta"],x_lo=r["low"],x_hi=r["high"]),"x",3,units)
+    summary,flow=[],[]
+    for k in q:
+        if k[-1]=="physical":
+            for event in ("physical","invalid_cost"):
+                rate(k[:-1],event)
+    for e in INTERNAL:
+        for arm in ("zero","contrast","state","direct","fir"):
+            tag=(e,arm,"all")
+            gpu,fixed,online=[p[(*tag,m,"500")] for m in ("accelerator","fixed","online")]
+            deltas=[interval(d[(*tag,m,"500","gain_pct")]) for m in ("fixed","accelerator")]
+            summary.append([NAMES[e],NAMES[arm],number(*tag),
+                            *[fmt(v["gain_pct"]) for v in (gpu,fixed,online)],*deltas,
+                            *[v["invalid_cost_count"] for v in (gpu,fixed,online)]])
+    for scope,name in (("pilot","先导"),("all","全部")):
+        for arm in ("zero","contrast","state","direct","fir","any_control"):
+            key=("turb",arm,scope,"fixed","500")
+            diff=interval(d[(*key,"physical")],100) if arm!="any_control" else "—"
+            flow.append([name,NAMES.get(arm,"四臂并集"),number(*key[:3]),
+                         *rate(key,"physical"),diff,*rate(key,"invalid_cost")])
+    return f"""### 相同初态换回反馈后，哪些告警仍在
+
+在[原交叉研究的 135 个批次](../docs/WAVE10_FIXED_FEEDBACK.md)上，CPU 分别作两种计算。固定组执行原加速卡命令，闭环组每期根据 CPU 上的观测重新执行控制器。每个输入批次中，CPU 两种计算的未控场摘要、动作、累计成本和首次异常必须相同。加速卡和 CPU 的收益分别使用各自的未控轨迹。固定命令只用于回放。
+
+下表在 H500 报告收益百分比及闭环减两个参照的配对差，单位为百分点。末三列计累计代价非有限的轨迹，顺序与三列收益相同。缺一条也不计算整体均值。每个任务有 1,280 个不同初态，三种神经策略的每个初态对应八个训练标签。零控制和 FIR 各只计一次。
+
+{table(["任务","组","记录数","加速卡","固定","闭环","闭环减固定","闭环减加速卡","卡无效","固定无效","闭环无效"],summary)}
+
+六批先导中有两批属于 Turb，共 256 个起点。下表将先导和包含它的全集分别列出。前三个计数列按 H500 前是否曾有物理告警配对，差为闭环减固定的告警率百分点。末三列按累计成本非有限配对。四臂并集先在每个初态上合并训练标签和策略，再比较两种回放。剩余起点在两边都没有该事件。
+
+{table(["范围","组","记录数","仅固定","均报警","仅闭环","报警率差","仅固定无效","均无效","仅闭环无效"],flow)}
+
+区间是 20,000 次配对重采样的逐项描述。训练标签在数据集间交叉，轨迹在数据集内抽取。先导区间只重采样原有起点。未见事件给出的零宽区间不能证明总体风险为零。反馈使之后整段命令和物理历史都可能变化。此对比无法区分哪种浮点轨迹更接近真解，也不增加独立重复数。[逐批结果](wave10_archive/feedback_pair/by_seed.csv) · [五个期限](wave10_archive/feedback_pair/endpoints.csv) · [成对事件](wave10_archive/feedback_pair/discordance.csv) · [全部差值和区间](wave10_archive/feedback_pair/differences.csv) · [命令指纹](wave10_archive/feedback_pair/actions.csv)。"""

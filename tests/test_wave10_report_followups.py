@@ -12,7 +12,7 @@ def test_unreleased(tmp_path):
     panel=tmp_path/"return"
     panel.mkdir()
     (panel/"manifest.json").write_bytes(b'{"jobs":8}')
-    for produce in (f.veto,f.feedback,f.margin,f.separation,f.actuation,f.platform,f.host_feedback,f.crossing):
+    for produce in (f.veto,f.feedback,f.margin,f.separation,f.actuation,f.platform,f.host_feedback,f.feedback_pair,f.crossing):
         assert produce(tmp_path)==""
 
 
