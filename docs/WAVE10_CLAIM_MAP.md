@@ -24,6 +24,7 @@
 | 干预或检查 | 证据入口 | 能排除或不能排除的解释 |
 | --- | --- | --- |
 | 逐期零动作否决仍可输掉全程 | [三种离散化的共同起点](WAVE10_VETO_RESULTS.md) · [预定设计](WAVE10_VETO_PROTOCOL.md) · [做功分解](../results/wave10_archive/veto/work.csv) | Turb 的 C 有 1,089/2,048 个共同反转，Jets 为零。全场与否决均需特权，收支项的符号不能隔离干预效应 |
+| 稀疏历史能否重建执行动作 | [原平台审计](WAVE10_ACTUATION_AUDIT.md) · [逐策略结果](../results/wave10_archive/actuation/commands.csv) · [跨平台记录](../results/wave10_archive/actuation/platform.csv) | 759 个动作数组在原硬件逐一复现，保留 115 个含 NaN 的向量。固定执行原动作不能直接评估异平台闭环 |
 | 重建 Wave-9 | [统计整改](../results/wave9_corrected_analysis_report.md) · [历史协议](../results/wave9_protocol_audit.md) · [E4 轨迹](../results/wave10_archive/evidence/legacy.csv) · [E9](../results/wave10_archive/evidence/e9.csv) | 重训练不等于找回原权重。分别训练的滤波器不能隔离状态同化 |
 | 首次失效、积分与动作回放 | [诊断](WAVE10_FAILURE_DIAGNOSIS.md) · [逐轨增长](../results/wave10_archive/failure/growth_paths.csv) · [步长干预](../results/wave10_archive/failure/step_intervals.csv) · [功率预算](WAVE10_FLUX.md) | 固定前缀、开环重放和重新规划改变的因素不同。有限阈值报警可能早于首个非有限值 |
 | 冻结预测器和规划器干预 | [冻结组](../results/wave10_archive/evidence/frozen.csv) · [同态候选](../results/wave10_archive/decision/per_seed.csv) · [动作预算](../results/wave10_archive/planners/budget_paths.csv) · [交互效应](../results/wave10_archive/planners/interactions.csv) | 统一了候选和时点。全池存在无效值时，子集遗憾不能代替全池最优差距 |

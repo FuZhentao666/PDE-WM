@@ -1,0 +1,21 @@
+{
+  "roster": "6243da95e61f64eb21b268632f91b681a8470519a26f48c9abbbd5b03afa9955",
+  "observations": {
+    "accelerator_plant": {
+      "jobs": 327,
+      "policies": 759,
+      "charges": 159232000,
+      "decisions": 97152000,
+      "process_seconds": 23691.173678801395,
+      "digest": "a1b1378bf332bd8961acae46888988dc514c6574632f366797f72b19c7864e81"
+    },
+    "host_plant": {
+      "jobs": 6,
+      "policies": 12,
+      "charges": 3072000,
+      "decisions": 1536000,
+      "process_seconds": 9330.746992622502,
+      "digest": "40e54e6e205d2165ae607493422d836829a2bcd84980e5c38791d20b51e745f6"
+    }
+  }
+}
