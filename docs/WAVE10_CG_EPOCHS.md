@@ -40,3 +40,14 @@ The following are the only directions for which arbitrary changes to the eight e
 | KS, Linear over pH | 31 | 26–31 | 23–31 |
 
 [All sensitivity ranges](../results/wave10_archive/streams/exposed_votes.csv) use each direction's own assigned votes. Rebuild with `python scripts/check_wave10_streams.py`.
+
+## Execution
+
+Use a source export containing the original pde_wm, scripts and the two ControlGym registration documents at 38026b5. Run from the study root containing the retained data and parent jobs. Use the correction driver's own revision and a separate empty output directory. Start with the five-worker pilot on the first affected Burgers block, then omit the pilot option. Reuse the same output directory.
+
+~~~bash
+python scripts/replay_wave10_cg_epochs.py --frozen /scratch/original --revision "$DRIVER" --out /scratch/epoch-replay --workers 5 --pilot
+python scripts/replay_wave10_cg_epochs.py --frozen /scratch/original --revision "$DRIVER" --out /scratch/epoch-replay --workers 24
+~~~
+
+Each job runs in an isolated process with a separate checkpoint path. A module-local wrapper changes only the original epoch seed calls and records every assignment. The field train_stream_seed in the old model summary denotes the input to that wrapper. The authoritative seeds are in the new array epochs and the private call log. A resume may repeat calls if an epoch did not reach the next durable checkpoint. Every original epoch must still appear in order on first use. The driver verifies all 60 seed assignments, matches the validation winner to the full history, checks that every evaluator loads the corrected fit, and binds the inputs and untreated results to the original job.
