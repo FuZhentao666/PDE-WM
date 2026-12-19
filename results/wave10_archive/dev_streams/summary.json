@@ -1,0 +1,31 @@
+{
+  "commit": "b98f51f57fd735d57c3f6e7b68cef286de9b2b1d",
+  "base": "536d8e48abdde554018af415c83b9640bf663e45",
+  "source": "66729bac05219dee84cb94e5cb5be55d7b9372e373d6ce3c133bf102b55503a8",
+  "design": "eedc7cf76398ed6cd893db7bc09679e781191cc2b56581b8fa2f543cca58a3fd",
+  "study": "Turb pilot sensitivity to training generator reuse",
+  "records": "03073297f48727285367b936450b954f9875982652086787154780f3270fab51",
+  "inputs": "28055d99b9cb3ff7b8531a371e9ec36e8edcad86216ec435a2795b0fd2c0735e",
+  "jobs": 16,
+  "original": 8,
+  "workers_seconds": 7975.949901103508,
+  "retries": 0,
+  "draws": 20000,
+  "seed": 20261217,
+  "starts": 32,
+  "methods": 8,
+  "scales": [
+    0.1,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "rules": [
+    "original",
+    "drive",
+    "sample"
+  ],
+  "direction": "revised minus original",
+  "blocks": 1,
+  "added_tests": 0
+}

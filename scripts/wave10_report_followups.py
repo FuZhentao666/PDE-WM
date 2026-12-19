@@ -722,18 +722,34 @@ def dev_replay(a):
                     abs(32*float(x["estimate"])-int(count["new"])+int(count["resolved"]))<1.e-10,
                     "Unpaired development counts")
     def interval(r):
-        return ci(r,"estimate",2,suffix=("_low","_high"))
+        return ci(dict(x=r["estimate"],x_lo=r["low"],x_hi=r["high"]),"x")
     table_rows=[]
+    signs=[]
+    for arm in ("original","drive","sample"):
+        sign=[]
+        for h in ("20","50","100","200","500"):
+            keys=[k for k in stats if k[3:]==(h,arm,"gain")]
+            require(len(keys)==32 and all(stats[k]["estimate"] and
+                    not float(stats[(*k[:-1],"failure")]["estimate"]) for k in keys),
+                    "Development count or alarm changed")
+            sign.append(sum(float(stats[k]["estimate"])>0 for k in keys))
+            if h in ("200","500"):
+                require(all(float(stats[k]["estimate"])<0 for k in keys),"Long signs changed")
+            if h=="500":
+                require(all(float(stats[(*k[:-1],"adverse")]["estimate"])>.5 for k in keys),
+                        "Adverse minority")
+        signs.append(sign)
+    require(signs==[[32,31,2,0,0],[32,32,2,0,0],[32,31,2,0,0]],"Development signs changed")
     summaries=[]
     for (rule,name) in (("drive","外力"),("sample","抽样和噪声")):
         subset=[k for k in delta if k[3]=="500" and k[4]==rule and k[5]=="gain"]
         require(len(subset)==32,"Missing H500 arm")
         changes=[float(delta[k]["estimate"]) for k in subset if delta[k]["estimate"]]
-        alarms=[switch[(*k[:-1],"failure")] for k in subset]
-        n=sum(int(z["new"]) for z in alarms)
-        r=sum(int(z["resolved"]) for z in alarms)
+        adverse=[switch[(*k[:-1],"adverse")] for k in subset]
+        prev,curr,n,r=(sum(int(z[field]) for z in adverse)
+                        for field in ("original","revised","new","resolved"))
         span=fmt(min(changes))+" 至 "+fmt(max(changes)) if changes else "无可用差值"
-        summaries.append(f"仅改变{name}的 32 个配置中有 {len(changes)} 个可计算 H500 收益差，范围为 {span} 个百分点。按配置与初态计，新增 {n} 条失败，消失 {r} 条。")
+        summaries.append(f"仅改变{name}的 32 个配置中有 {len(changes)} 个可计算 H500 收益差，范围为 {span} 个百分点。1,024 组配置与初态配对中，负收益从 {prev} 组变为 {curr} 组，新增 {n} 组，转为非负 {r} 组。")
         for k in subset:
             if k[2]!="0.5":
                 continue
@@ -743,9 +759,22 @@ def dev_replay(a):
             risk=delta[(*g,"adverse")]
             table_rows.append([name,k[0],k[1],fmt(orig["estimate"]),interval(delta[k]),
                                interval(c),fmt(risk["estimate"],2,100)])
+    chosen=[k for k,x in delta.items() if k[3]=="500" and k[-1]=="gain" and
+            float(x["low"])*float(x["high"])>0]
+    largest=max((k for k in delta if k[3]=="500" and k[-1]=="cvar10"),
+                key=lambda k:abs(float(delta[k]["estimate"])))
+    only=("contrast","joint8","0.25","500","drive","gain")
+    require(chosen==[only] and largest==("direct","onpolicy","0.5","500","sample","cvar10"),
+            "Development contrast summary changed")
     return f"""### Turb 开发筛选对改变训练批次的敏感性
 
-复用开发数据 42 和训练标签 101，在 32 个共同起点上比较 8 种估计器、4 档部署幅度和 5 个期限。外力修正只换前 15 批的外力，抽样修正只换末 15 批的训练样本索引及噪声。两种方案各保留 64 次原始分配中的 49 次。{"".join(summaries)}
+复用开发数据 42 和训练标签 101，在 32 个共同起点上比较 8 种估计器、4 档部署幅度和 5 个期限。外力修正只换前 15 批的外力，抽样修正只换末 15 批的训练样本索引及噪声。两种方案各保留 64 次原始分配中的 49 次。
+
+三种训练方案下，H20 的 32 个配置均获得正平均收益。H50 为 31、32、31 个，H100 各剩 2 个，H200 和 H500 全为负。H500 每个配置都有过半起点损失，所有代价有效且没有告警。{"".join(summaries)}
+
+64 个 H500 平均收益差的逐项区间中，仅外力修正下 contrast/joint8、幅度 0.25 的区间排除零，差值为 {interval(delta[only])} 个百分点。尾部变化绝对值最大的是抽样修正下 direct/onpolicy、幅度 0.5，差值为 {interval(delta[largest])} 个百分点。两项均为事后描述，区间没有做多重校正。换批次也引入了通常的拟合波动，不能把差异全部归因于随机数复用。
+
+![开发筛选的收益反转及尾部变化](wave10_figures/dev_streams.png)
 
 下表统一使用训练时的幅度 0.5。列出 H500 平均收益、收益差、最差 10% 条件均值差和不良率差。差值均为复算减原结果，以百分点计。区间只在同一组 32 个起点上配对重采样，不能表示重新训练的不确定性。配置之间共享初态，失败总数不代表不同初态数。
 

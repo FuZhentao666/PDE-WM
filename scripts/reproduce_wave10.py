@@ -475,6 +475,7 @@ class Rebuild:
                 if (dev/"rerun.json.gz").is_file():
                     self.rebuild(paths(dev,"summary.json endpoints.csv changes.csv first_events.csv discordance.csv ledger.csv"),
                                  "summarize_wave10_dev_streams",*base,"--out",dev)
+                    self.rebuild((fig/"dev_streams.png",),"plot_wave10_dev_streams",*base,"--out",fig)
                 epochs = a/"cg_epochs"
                 if (epochs/"rerun.json.gz").is_file():
                     self.rebuild(paths(epochs,"summary.json events.csv decisions.csv paired.csv by_block.csv validation.csv ledger.csv"),

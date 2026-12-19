@@ -97,3 +97,19 @@ def test_no_paired_row_reordering():
     assert tasks[0]["id"]!=tasks[8]["id"]
     assert {stats.arm(t["train"],g) for t in tasks for g in rules.SCALES}=={
         f"{x}_{y}_{g}_history" for x,y in rules.PANELS for g in rules.SCALES}
+
+
+def test_visible_streams_are_paired_and_complete():
+    from scripts import plot_wave10_dev_streams as plot
+    folder=plot.ROOT/"results/wave10_archive/dev_streams"
+    rows=plot.rows(folder/"endpoints.csv")
+    diffs=plot.rows(folder/"changes.csv")
+    g,m=plot.check(rows[::-1],diffs)
+    assert g.shape==(3,5,32) and m.shape==(2,2,32)
+    assert (g>0).sum(axis=2).tolist()==[[32,31,2,0,0],[32,32,2,0,0],[32,31,2,0,0]]
+    assert m[1,1].max()==pytest.approx(20.815,abs=.0005)
+    with pytest.raises(ValueError,match="Missing development"):
+        plot.check(rows[:-1],diffs)
+    next(r for r in diffs if r["horizon"]=="500" and r["metric"]=="gain")["estimate"]="1e6"
+    with pytest.raises(ValueError,match="Inconsistent difference"):
+        plot.check(rows,diffs)

@@ -41,3 +41,21 @@ Use driver commit b98f51f57fd735d57c3f6e7b68cef286de9b2b1d. The digest of all pr
 ## Measurements
 
 Each cost includes effort. Gains and both tail measures are percentages relative to the matched zero trajectory. Worst10 averages the four smallest gains out of 32. CVaR10 uses the smallest three and one fifth of the fourth, divided by 3.2. Changes subtract the original estimate from the revised one, including for cost and alarm fractions. Each interval uses the same bootstrap indices on both sides. The tails are computed inside each draw before taking the difference. Endpoints and contrast rows with missing required values remain empty. A missing gain counts as adverse and as a failure. A recorded alarm counts by its first observed period, including an event exactly at the endpoint. In first_events.csv, −1 denotes no recorded event through 500. The event called nonfinite concerns the numerical monitor. Invalid separately counts unavailable gains. Failure counts their union with the physical and latent monitors. Discordance lists both switches in each pair. These are conditional checks on individual trajectories. No estimate is pooled over the three runs or used as a new test.
+
+## Paired development results
+
+All 16 assignments passed on the first attempt. The [ledger](../results/wave10_archive/dev_streams/ledger.csv) identifies the original fits and both corrections. Each entry in the table counts configurations with positive **mean** gain out of 32. The last column counts negative gains among the 1,024 overlapping configuration and start pairs at 500.
+
+| Training schedule | 20 | 50 | 100 | 200 | 500 | Losses at 500 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 32 | 31 | 2 | 0 | 0 | 931 |
+| Forcing replaced | 32 | 32 | 2 | 0 | 0 | 923 |
+| Sampling and noise replaced | 32 | 31 | 2 | 0 | 0 | 924 |
+
+Every mean was negative by 200. At 500 every configuration lost on a majority of starts. All costs were available with no physical, latent or numerical alarms. In the forcing comparison 41 pairs acquired a loss and 49 ceased to have one. For sampling the counts were 38 and 45.
+
+![All 480 estimates of gain, and mean versus tail changes at 500](../results/wave10_figures/dev_streams.png)
+
+The [changes](../results/wave10_archive/dev_streams/changes.csv) in mean gain at 500 ranged from −4.63 to +2.81 points after replacing the forcing stream, and from −3.06 to +3.93 after changing sampling. One of the 64 individual paired 95% intervals excluded zero, for contrast/joint8 at scale 0.25 with the forcing correction, −4.63 [−8.74, −0.93]. The largest absolute change in the lower tenth occurred for direct/onpolicy at scale 0.5 with corrected sampling, +20.81 [1.04, 27.36] points. Its mean changed by +3.81 [−1.04, 8.78] points. These are descriptive extremes without multiplicity adjustment. Every interval conditions on the one realized fit per variant and schedule. Replacing a stream also changes the data consumed in training, so the paired check cannot attribute the differences solely to shared randomness.
+
+The independent reader in the seed audit archive reproduced 480 configuration endpoints across horizons and 1,320 paired summaries from the trajectory records. Windows and Linux produced identical bytes in all five CSV tables. The JSON metadata agree after parsing. See [the other seed audit](WAVE10_CG_EPOCHS.md) for a separate collision across external studies. Both evaluations reuse previously inspected starts.
