@@ -711,3 +711,7 @@ Linux rebuilt the two-period results and matched the Windows interim supplement 
 ## 2026-12-20 03:22 China Standard Time · Independent crossed replay reader
 
 Linux passed the 88 tests on the analysis commit. Windows passed 89 offline and related checks. The independent NumPy implementation agreed with the public estimator on a synthetic comparison using every original accelerator endpoint, artificial perturbations, failed suffixes and all 20,000 resamples. Tests reject permuted training labels, invalid alarm times and repeated rows. The complete supplement now requires this comparison as well as the independent block replay. It therefore requires 26 readers. This engineering check used temporary fixtures only.
+
+## 2026-12-20 03:27 China Standard Time · Training stream overlap in a development pilot
+
+The eight Turb feedback development fits share 32 training batches. In the archived implementation, the random generator for forcing in batches 0–14 reused the seeds for training index selection and noise in batches 17–31. The [correction plan](../docs/WAVE10_STREAM_REPAIR.md) preserves the original runs, separates the two streams in two different ways and fixes all 16 follow-up assignments before execution. It has no model-selection role. All 89 related tests and the interim 21-reader archive passed on Linux at 76b69f7.
