@@ -464,6 +464,10 @@ class Rebuild:
             elif suite == "families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
             elif suite == "evidence":
+                streams = a/"streams"
+                if (streams/"streams.json").is_file():
+                    self.rebuild(paths(streams,"generator_ranges.csv generator_repaired.csv epoch_overlaps.csv exposed_votes.csv streams.json"),
+                                 "check_wave10_streams",*base,"--out",streams)
                 host = a/"host_feedback"
                 if (host/"feedback.json.gz").is_file():
                     self.rebuild(paths(host,"audit.json blocks.csv arm_blocks.csv paired.csv alarms.csv"),

@@ -1,0 +1,207 @@
+{
+  "epoch_pairs": 472,
+  "fits": {
+    "cg_blocks": 384,
+    "cg_crossed": 180,
+    "crossed": 480,
+    "later_fits_prior_external": 60,
+    "later_fits_prior_internal": 96
+  },
+  "original": {
+    "by_study": {
+      "cg_blocks": {
+        "numpy_reset": 43008,
+        "torch": 28032
+      },
+      "cg_crossed": {
+        "numpy_reset": 4032,
+        "torch": 45
+      },
+      "crossed": {
+        "torch": 6983
+      },
+      "dev_screen": {
+        "torch": 899
+      },
+      "fixed": {
+        "torch": 4
+      },
+      "ks_blocks": {
+        "torch": 27872
+      },
+      "persistence": {
+        "torch": 96
+      },
+      "phase": {
+        "torch": 96
+      },
+      "replication": {
+        "torch": 26240
+      },
+      "return": {
+        "torch": 96
+      },
+      "signed_replay": {
+        "torch": 96
+      },
+      "veto": {
+        "torch": 96
+      }
+    },
+    "common_integers_across_engines": 210,
+    "distinct": {
+      "numpy_reset": 47040,
+      "torch": 90083
+    },
+    "prior_overlaps": 472
+  },
+  "possible_vote_changes": {
+    "any": 4,
+    "external": 2
+  },
+  "screen": [
+    {
+      "conflicts": [
+        {
+          "forcing_batch": 0,
+          "sample_batch": 17,
+          "seed": 101690117
+        },
+        {
+          "forcing_batch": 1,
+          "sample_batch": 18,
+          "seed": 101690118
+        },
+        {
+          "forcing_batch": 2,
+          "sample_batch": 19,
+          "seed": 101690119
+        },
+        {
+          "forcing_batch": 3,
+          "sample_batch": 20,
+          "seed": 101690120
+        },
+        {
+          "forcing_batch": 4,
+          "sample_batch": 21,
+          "seed": 101690121
+        },
+        {
+          "forcing_batch": 5,
+          "sample_batch": 22,
+          "seed": 101690122
+        },
+        {
+          "forcing_batch": 6,
+          "sample_batch": 23,
+          "seed": 101690123
+        },
+        {
+          "forcing_batch": 7,
+          "sample_batch": 24,
+          "seed": 101690124
+        },
+        {
+          "forcing_batch": 8,
+          "sample_batch": 25,
+          "seed": 101690125
+        },
+        {
+          "forcing_batch": 9,
+          "sample_batch": 26,
+          "seed": 101690126
+        },
+        {
+          "forcing_batch": 10,
+          "sample_batch": 27,
+          "seed": 101690127
+        },
+        {
+          "forcing_batch": 11,
+          "sample_batch": 28,
+          "seed": 101690128
+        },
+        {
+          "forcing_batch": 12,
+          "sample_batch": 29,
+          "seed": 101690129
+        },
+        {
+          "forcing_batch": 13,
+          "sample_batch": 30,
+          "seed": 101690130
+        },
+        {
+          "forcing_batch": 14,
+          "sample_batch": 31,
+          "seed": 101690131
+        }
+      ],
+      "distinct_state_count": 49,
+      "entries": 64,
+      "rule": "original"
+    },
+    {
+      "conflicts": [],
+      "distinct_state_count": 64,
+      "entries": 64,
+      "rule": "drive"
+    },
+    {
+      "conflicts": [],
+      "distinct_state_count": 64,
+      "entries": 64,
+      "rule": "sample"
+    }
+  ],
+  "separated": {
+    "by_study": {
+      "cg_blocks": {
+        "numpy_reset": 43008,
+        "torch": 28032
+      },
+      "cg_crossed": {
+        "numpy_reset": 4032,
+        "torch": 45
+      },
+      "crossed": {
+        "torch": 6983
+      },
+      "dev_screen": {
+        "torch": 899
+      },
+      "fixed": {
+        "torch": 4
+      },
+      "ks_blocks": {
+        "torch": 27872
+      },
+      "persistence": {
+        "torch": 96
+      },
+      "phase": {
+        "torch": 96
+      },
+      "replication": {
+        "torch": 26240
+      },
+      "return": {
+        "torch": 96
+      },
+      "signed_replay": {
+        "torch": 96
+      },
+      "veto": {
+        "torch": 96
+      }
+    },
+    "common_integers_across_engines": 210,
+    "distinct": {
+      "numpy_reset": 47040,
+      "torch": 90555
+    },
+    "prior_overlaps": 0
+  },
+  "shared_160_orders": 295
+}
