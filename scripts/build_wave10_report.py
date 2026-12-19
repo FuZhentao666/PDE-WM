@@ -475,6 +475,36 @@ def continuation(a):
 每个任务有 32 块。仅 Turb 的三项均通过 53 项族内校正。无效轨迹所在的块不能胜出，涉及它们的总体平均不报告。Jets 从 50 延长至 250 的总变化为 19.70 点，其中 0.28 点来自即时项，19.42 点来自后续项。即时代理在这里低估了收益，在 Turb 还可能给错方向。累计同态节省允许个别决策有害，逐步拒绝有害动作另用新样本检验。[撤控分解](wave10_archive/replication/withdrawal_effects.csv) · [逐块事件](wave10_archive/replication/batch_events.csv)。"""
 
 
+def margins(a):
+    v=lookup(rows(a/"evidence/majority_size.csv"),"env m")
+    c=lookup(rows(a/"evidence/majority_margins.csv"),"env local_pp loss_pp")
+    groups=rows(a/"evidence/majority_blocks.csv")
+    require(len(v)==768 and len(c)==144 and len(groups)==96,"Incomplete subset sensitivity")
+    source=[r for r in groups if r["env"]=="turb"]
+    require(len(source)==32 and sum(int(u["bad"]) for u in groups)==1 and
+            min(int(u["events"]) for u in source)==221 and max(int(u["events"]) for u in source)==246,
+            "Revisit the all-subset threshold")
+    prob=[]
+    for i in range(1,257):
+        s=v["turb",str(i)]
+        j,d=int(s["favorable"]),int(s["subsets"])
+        require(d==32*math.comb(256,i) and
+                (i<71 or j*8192==(8192-i)*d),"Changed exact subset probability")
+        prob.append(j/d)
+    require(prob.index(min(prob))==1 and prob[0]==7428/8192 and prob[-1]==31/32 and
+            c["turb","0.1","10"]["events"]=="5351" and c["turb","0.5","0"]["events"]=="0",
+            "Changed reversal count")
+    return f"""### 每块起点数和收益门槛的影响
+
+按起点计数，Turb 中 7,428/8,192 条路径同时满足局部累计节省为正和全程代价上升。KS、Jets 各为 0/8,192。Turb 每块有 221 至 246 个反转。第 11 块从零编号，233 个起点发生反转，但一个未控起点失效，该块仍判未胜。
+
+固定已经记录的拟合和起点。等概率选择一块，再无放回抽取 m 个起点，仍要求严格多数且所有路径无异常。在 1 到 256 的所有取值中，合格子集比例最低为 {100*min(prob):.2f}%，出现在 m = 2。每块至多 35 个起点没有观测到有效反转，抽 71 个起点就一定有严格多数。从这里起，唯一可能让整块失去资格的是抽中那条无效路径，故合格概率正好是 1 − m/8192。
+
+反转中的局部节省幅度很小。若要求局部累计节省超过零控制总代价的 0.10%，同时长期损失超过 10%，有 5,351 个起点满足。把前者提高到 0.50%，即使只要求长期亏损也没有起点满足。[事后分析](../docs/WAVE10_MAJORITY.md)完整列出[子集计数](wave10_archive/evidence/majority_size.csv)与[门槛网格](wave10_archive/evidence/majority_margins.csv)。同一批数据的子集不能当作新样本。
+
+![不同块大小和局部节省及长期损失门槛](wave10_figures/majority.png)"""
+
+
 def ks(a):
     d=lookup(rows(a/"ks_blocks/policy.csv"),"arm horizon metric")
     k=lookup(rows(a/"ks_analytic/policy.csv"),"split arm horizon metric")
@@ -821,6 +851,7 @@ python scripts/build_wave10_report.py{flag} --check
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
+python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear
 ~~~
@@ -860,7 +891,7 @@ def report(root,partial):
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,primary(a),completion(a),mechanism(a),
-           ablations(a),continuation(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
+           ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
            theory(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 

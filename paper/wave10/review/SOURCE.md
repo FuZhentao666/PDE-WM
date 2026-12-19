@@ -13,3 +13,5 @@ For an independent arithmetic check of the shear examples, run `python -I -S che
 For a separate sensitivity check, supply the primary comparison packet and run `python -I bounds.py primary-audit.zip` with NumPy installed. Use `--out completion.csv` to write all 24 comparisons. The integer calculations bound what missing endpoints could change under the nonnegative-cost assumption. The registered score remains unavailable whenever any required gain is missing.
 
 Add `--prefixes prefixes.csv --paired-out completion_pairs.csv` to condition on the two recorded H200 costs. The program uses their zero-based indices to check the corresponding failed endpoints in the primary packet. This file supplies two additional observations from the simulator. The primary H500 packet alone cannot verify their values.
+
+The post hoc majority calculation requires the second offline packet. Run `python -I majority.py paths-audit.zip` with NumPy installed. Optionally use `--out sensitivity` with a new folder for exact counts and all joint margin cells. The calculation selects subsets of the original starts without replacement. It generates no independent evidence.

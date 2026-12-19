@@ -374,6 +374,16 @@ Turb 的任务阵列和余弦阵列各有 31 个合格块战胜零控制。默�
 
 每个任务有 32 块。仅 Turb 的三项均通过 53 项族内校正。无效轨迹所在的块不能胜出，涉及它们的总体平均不报告。Jets 从 50 延长至 250 的总变化为 19.70 点，其中 0.28 点来自即时项，19.42 点来自后续项。即时代理在这里低估了收益，在 Turb 还可能给错方向。累计同态节省允许个别决策有害，逐步拒绝有害动作另用新样本检验。[撤控分解](wave10_archive/replication/withdrawal_effects.csv) · [逐块事件](wave10_archive/replication/batch_events.csv)。
 
+### 每块起点数和收益门槛的影响
+
+按起点计数，Turb 中 7,428/8,192 条路径同时满足局部累计节省为正和全程代价上升。KS、Jets 各为 0/8,192。Turb 每块有 221 至 246 个反转。第 11 块从零编号，233 个起点发生反转，但一个未控起点失效，该块仍判未胜。
+
+固定已经记录的拟合和起点。等概率选择一块，再无放回抽取 m 个起点，仍要求严格多数且所有路径无异常。在 1 到 256 的所有取值中，合格子集比例最低为 82.24%，出现在 m = 2。每块至多 35 个起点没有观测到有效反转，抽 71 个起点就一定有严格多数。从这里起，唯一可能让整块失去资格的是抽中那条无效路径，故合格概率正好是 1 − m/8192。
+
+反转中的局部节省幅度很小。若要求局部累计节省超过零控制总代价的 0.10%，同时长期损失超过 10%，有 5,351 个起点满足。把前者提高到 0.50%，即使只要求长期亏损也没有起点满足。[事后分析](../docs/WAVE10_MAJORITY.md)完整列出[子集计数](wave10_archive/evidence/majority_size.csv)与[门槛网格](wave10_archive/evidence/majority_margins.csv)。同一批数据的子集不能当作新样本。
+
+![不同块大小和局部节省及长期损失门槛](wave10_figures/majority.png)
+
 ### KS 的重建反转、规划干预和已知物理基线
 
 新的 32 个独立块分别使用 256 个初态。将观测器输出分解为固定动作读出可见的分量和不影响这个读出的正交补。把正交补置零、换为递归滤波的分量或换为真实投影的分量，再交给六步规划器。所有策略沿自己的轨迹继续观测。最后两列将辨识正则从 0.0001 改为 0.001 后重新拟合。表内为 H500 收益百分比。
@@ -661,6 +671,7 @@ python scripts/build_wave10_report.py --partial --check
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
+python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear
 ~~~
