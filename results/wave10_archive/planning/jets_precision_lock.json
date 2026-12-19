@@ -1,0 +1,13 @@
+{
+  "git_commit": "23c9c782a27f1851a48bc0fb576a59e3d268b043",
+  "source_sha256": "9107ff9a6c0d18831f7ad698d68bd68d9b892d163dccb106f3cf65285310e767",
+  "jobs": 640,
+  "blocks": 320,
+  "protocol_sha256": "fcd23cce2afa18cbb32490abebff7a5ad63db28ac033494976a574e14c1b8fa7",
+  "config_sha256": "9eb9ddc8be68bff3c32c6dab5e7c02f1c6ecc6e75ed6ae012875d11174cdbaff",
+  "earlier": {
+    "return": "51c1ee8fd8d639811a785cd07732820a6ef0d2a87699f22d97af76c78496b0e0",
+    "veto": "cfdf1de9871cbf69602ebbd1663c50885aaa61649ffa4f1e47f3cd327b333994",
+    "charge": "f50945c12d97e6974ca2490df273e7a2a6109b9bc5d38a42ab9af0b8af19edfb"
+  }
+}
