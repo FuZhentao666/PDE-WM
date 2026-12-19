@@ -51,7 +51,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear"):
+    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear","margin"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -105,7 +105,7 @@ def check_transfer(c,sources,fits,partial=False):
                     "Transferred checkpoint differs from primary fit")
 
 
-def follow_up(results,main_ids,fits):
+def follow_up(results,main_ids,fits,parents=None):
     """Join the separately locked diagnostic without expanding an earlier family."""
     archive=results/"wave10_archive"
     folder=archive/"veto"
@@ -123,6 +123,8 @@ def follow_up(results,main_ids,fits):
             require(r["device"]=="cuda" and all(r[k]==receipt[k] for k in ("git_commit","source_sha256")),
                     "Diagnostic execution mismatch")
             configs[c["scheme"],c["ds"],c["env"]]=c
+            if parents is not None:
+                parents[r["experiment_id"]]=(c,r["metrics"]["input_id"],r["metrics"]["sources"]["contrast"])
             for method,meta in r["metrics"]["sources"].items():
                 key=(c["env"],c["train_ds"],method,42 if method=="fir" else c["seed"])
                 require(key in fits and all(meta[t]==fits[key][t] for t in
@@ -170,6 +172,59 @@ def rotation(results,main_ids):
                 ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(),previous_attempts=sum(attempts.values()),
                 manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),process_hours=round(times["cuda"]/3600,4),
                 directional_tests=0,paired_noise_histories=32)
+
+
+def check_margin_parent(r,parents,proof):
+    c=r["configuration"]
+    require(c["parent"] in parents,"Missing veto parent")
+    original,input_id,fit=parents[c["parent"]]
+    bank=proof["banks"][f"{c['env']}_{c['ds']}"]
+    require(input_id==r["metrics"]["parent_id"]==bank["input_id"] and
+            bank["sources"]["contrast"]==fit and r["metrics"]["sources"]=={"contrast":fit} and
+            r["checkpoint"]==fit["path"] and r["starts"]==bank["starts"][:16] and
+            r["projected"]==bank["projected"][:16] and c["subset"]==list(range(16)) and
+            all(c[k]==original[k] for k in ("env","ds","seed","train_ds","evaluation","scheme","physics")),
+            "Margin assignment differs from veto inputs")
+
+
+def measured(results,main_ids,parents):
+    """Verify reused inputs against both parent jobs and their signed input inventory."""
+    archive=results/"wave10_archive"
+    folder=archive/"margin"
+    path=folder/"manifest.json"
+    doc=load(path)
+    receipt=load(archive/"planning/margin_lock.json")
+    parent_lock=(archive/"planning/veto_lock.json").read_bytes().replace(b"\r\n",b"\n")
+    require(doc["lock"]==receipt and (receipt["git_commit"],receipt["source_sha256"])==aux.MARGIN and
+            hashlib.sha256(parent_lock).hexdigest()==receipt["parent_sha256"],"Incorrect margin receipt")
+    with gzip.open(archive/"veto/preflight.json.gz","rb") as stream:
+        proof=json.loads(stream.read(),object_pairs_hook=unique)
+    require(proof.pop("sha256")==hashlib.sha256(canonical(proof)[:-1]).hexdigest()==doc["parent_certificate"]
+            ==load(archive/"veto/manifest.json")["input_certificate"],"Wrong veto input certificate")
+    times,attempts,seen=Counter(),{},set()
+    configs,subsets={},{}
+    for name,check in specifications(archive,"margin",doc).items():
+        for r in entries(folder,name,check):
+            add(r,seen,"margin",times,attempts)
+            c=r["configuration"]
+            require(r["device"]=="cuda" and all(r[k]==receipt[k] for k in ("git_commit","source_sha256")),
+                    "Different margin execution")
+            check_margin_parent(r,parents,proof)
+            subset=r["metrics"]["input_id"]
+            require(subsets.setdefault((c["env"],c["ds"]),subset)==subset,"Unmatched starts across schemes")
+            configs[c["scheme"],c["ds"],c["env"]]=c
+    require(len(seen)==len(configs)==doc["jobs"]==receipt["jobs"]==192 and
+            len(subsets)==len(set(subsets.values()))==64 and all(k.startswith("margin_") for k in seen)
+            and not seen.intersection(main_ids|set(parents)),"Incorrect margin inventory")
+    order=[configs[g,151081003+487*i,e] for g in ("low","wide","fine") for i in range(32)
+           for e in ("jets","turb")]
+    aux.validate_margin(dict(series="margin",device="cuda",jobs=order),
+                        dict(series="veto",jobs=[c for c,_,_ in parents.values()]))
+    require(hashlib.sha256(canonical(order)[:-1]).hexdigest()==receipt["config_sha256"],"Different margin plan")
+    return dict(manifest=path.relative_to(results).as_posix(),jobs=len(seen),device="cuda",primary_fits=len(subsets),
+                ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(),previous_attempts=sum(attempts.values()),
+                manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),process_hours=round(times["cuda"]/3600,4),
+                directional_tests=0,reused_starts=len(subsets)*16,veto_parents=len(parents))
 
 
 def index(results,partial=False):
@@ -253,11 +308,13 @@ def index(results,partial=False):
         require(len(fits)==160 and len(parents)==64 and len(seen)==40112 and not todo
                 and devices=={"cuda":9603,"cpu":30509},
                 "Incomplete integrated ledger")
-    extra={}
+    extra,veto_parents={},{}
     if not partial or (a/"veto/manifest.json").is_file():
-        extra["veto"]=follow_up(results,seen,frozen)
+        extra["veto"]=follow_up(results,seen,frozen,veto_parents)
     if not partial or (a/"shear/manifest.json").is_file():
         extra["shear"]=rotation(results,seen)
+    if not partial or (a/"margin/manifest.json").is_file():
+        extra["margin"]=measured(results,seen,veto_parents)
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
                 core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),

@@ -159,3 +159,206 @@ def test_single_path_field_replay(data):
                     assert .5*op.physical(after).square().mean()==pytest.approx(
                         float(trace["tail"][q,0,step,i]),abs=1.e-10)
             x=opts[int(trace["choice"][policy,0,step])]
+
+
+def test_export_arrays_and_tamper(data):
+    from scripts import export_wave10_margin as export
+    trace=data[1]
+    report=s.audit(trace,(2,4))
+    assert export.independent(trace,report,(2,4))==dict(commands=64,fractions=320,continuations=120)
+    edited=deepcopy(trace)
+    edited["choice"][1,1,2]=(edited["choice"][1,1,2]+1)%5
+    with pytest.raises(ValueError,match="minimum"):
+        export.independent(edited,report,(2,4))
+    report["rows"]["oracle_continuation"]["by_horizon"]["2"]["improvement"][1]+=.1
+    with pytest.raises(ValueError,match="prefix"):
+        export.independent(trace,report,(2,4))
+
+
+def test_pinned_assignment_and_parent():
+    from scripts import export_wave10_margin as export
+    lock=export.read(jobs.PIN)
+    assert [len(q) for q in export.plan(lock).values()]==[32]*6
+    for name in ("config_sha256","source_sha256","protocol_sha256","parent_sha256"):
+        with pytest.raises(ValueError):
+            export.plan(dict(lock,**{name:"7"*64}))
+
+
+def test_paired_summaries(data):
+    from scripts import summarize_wave10_margin as metrics
+    report=s.audit(data[1],(2,4))
+    table={k:[] for k in metrics.GROUPS}
+    cross={}
+    for scheme in s.source.SCHEMES:
+        c=dict(env="jets",ds=42,scheme=scheme)
+        metrics.process(dict(configuration=c,metrics=report),table,cross,(2,4))
+    metrics.across(cross,table)
+    assert len(set(metrics.PAIRS))==24
+    assert {k:len(v) for k,v in table.items()}==dict(policy=54,stage=48,future=24,paired=144,
+                                                     agreement=16,solver=48)
+    for row in table["stage"]:
+        assert sum(row[f"count{j}"] for j in range(5))==pytest.approx(1.)
+        assert row["slack"]>=0 and 0<=row["nonzero"]<=1
+    assert all(row["gain_pp"]==0 for row in table["solver"])
+    assert all(row["disagreement"]==0 for row in table["agreement"])
+    assert all(0<=row["disagreement"]<=1 for row in table["future"])
+    key=dict(env="jets",scheme="fine",horizon=4)
+    def find(k,**labels):
+        return next(r for r in table[k] if all(r[z]==v for z,v in {**key,**labels}.items()))
+    a,b=("contrast_continuation","contrast_full")
+    assert find("paired",left=a,right=b)["gain_pp"]==pytest.approx(
+        find("policy",arm=a)["gain"]-find("policy",arm=b)["gain"])
+
+
+def test_incomplete_and_finite_alerts(data):
+    from scripts import summarize_wave10_margin as metrics
+    rows=s.audit(data[1],(2,4))["rows"]
+    trial,zero=rows["contrast_full"],rows["zero"]
+    trial["physical"]=[2,-1]
+    trial["next_bad"]=[2,-1]
+    two=metrics.outcome(trial,zero,2)
+    assert two["metrics"]["gain"] is not None
+    assert two["metrics"]["failure"]==.5
+    assert metrics.future(two,trial,2)["missing"]==0
+    four=metrics.outcome(trial,zero,4)
+    assert metrics.future(four,trial,4)["missing"]==.5
+    assert metrics.future(four,trial,4)["improvement"] is None
+    assert four["metrics"]["invalid"]==0
+    trial["numerical"]=[3,-1]
+    trial["by_horizon"]["4"]["cost"]=[0,0]
+    uncertain=metrics.outcome(trial,zero,4)
+    assert uncertain["metrics"]["invalid"]==uncertain["metrics"]["adverse"]==.5
+    assert uncertain["metrics"]["gain"] is uncertain["metrics"]["worst10"] is None
+    zero["by_horizon"]["4"]["cost"][1]=0
+    bad=metrics.outcome(trial,zero,4)
+    assert bad["metrics"]["invalid"]==bad["metrics"]["adverse"]==1
+    assert metrics.stage(bad,trial["by_horizon"]["4"],4)["reversal"]==0
+
+
+def test_accounting_and_agreement():
+    import numpy as np
+    from scripts import summarize_wave10_margin as m
+    zero=dict(physical=[-1]*3,numerical=[-1]*3,latent=[-1]*3,by_horizon={"2":{"cost":[10,4,8]}})
+    d=dict(cost=[11,3,8],instant=[2,1,0],base=[1,1,0],slack=[1,0,0],fee=[.1,.1,0],
+           count0=[0,1,2],count4=[2,1,0],count1=[0]*3,count2=[0]*3,count3=[0]*3,
+           nonzero=[2,1,0],amplitude=[2,1,0])
+    a=m.outcome(dict(zero,by_horizon={"2":d}),zero,2)
+    assert a["metrics"]["gain"]==pytest.approx(5.)
+    stage=m.stage(a,d,2)
+    assert stage["continuation_pp"]==-10. and stage["strict_count"]==1
+    assert stage["instant_pp"]==15.
+    assert m.compare(dict.fromkeys(s.source.SCHEMES,a))["strict_count"]==1
+    b=dict(a,reversal=np.array([False,False,False]))
+    assert m.compare(dict(low=a,wide=a,fine=b))["strict_count"]==0
+    with pytest.raises(ValueError):
+        m.compare(dict(low=a,wide=a))
+
+
+def test_synthetic_full_inventory(monkeypatch,tmp_path):
+    """Exercise all groups without loading an experimental outcome."""
+    import csv
+    import json
+    import numpy as np
+    from scripts import summarize_wave10_margin as m,plot_wave10_margin as plot
+    def sample(folder):
+        for i,c in enumerate(jobs.tasks()):
+            rows={}
+            for j,k in enumerate(s.LABELS):
+                ok=[-1]*16
+                row=rows[k]=dict(numerical=ok,physical=ok,latent=ok,by_horizon={})
+                for h in s.ENDS:
+                    d=row["by_horizon"][str(h)]={"cost":[h*(1+(j-4)*(.01+.001*(i%5))*(j>0))]*16}
+                    if j:
+                        d.update(instant=[h*.04]*16,base=[h*.02]*16,slack=[h*(.04-.02*s.GAMMA[j-1])]*16,
+                                 fee=[0.]*16,amplitude=[h]*16,nonzero=[h]*16,count4=[h]*16,
+                                 **{f"count{t}":[0]*16 for t in range(4)})
+                    if j-1 in s.FULL:
+                        row["next_bad"]=ok
+                        d.update(changed=[h-1]*16,regret=[.1]*16,improvement=[.2]*16)
+            yield dict(configuration=c,metrics=dict(rows=rows,periods=72000,solver_branches=487680),
+                       earlier_attempts=[],verified=dict(commands=64000,fractions=320000,continuations=159680))
+    out=tmp_path/"wave10_archive/margin"
+    out.mkdir(parents=True)
+    original=m.aggregate
+    monkeypatch.setattr(m,"aggregate",lambda *args:original(*args,B=31))
+    monkeypatch.setattr(m.export,"records",sample)
+    m.summarize(out)
+    receipt=json.loads((out/"validation.json").read_bytes())
+    assert receipt["periods"]==13824000 and receipt["solver_advances"]==93634560
+    assert receipt["verified"]==dict(commands=12288000,fractions=61440000,continuations=30658560)
+    def read(f):
+        with (out/(f+".csv")).open(encoding="utf8") as stream:
+            return list(csv.DictReader(stream))
+    assert len(read("paired_blocks"))==192*5*24
+    assert all(float(r["mean"])==1. for r in read("future") if r["metric"]=="disagreement")
+    values=plot.extract(out)
+    assert values["turb","contrast_full","all","reversal"][0]==0.
+    assert values["jets","oracle_full","all","reversal"][0]==1.
+    assert np.isfinite(values["jets","oracle_half","fine","gain"]).all()
+    plot.draw(tmp_path,tmp_path)
+    assert (tmp_path/"margin.png").stat().st_size>10000
+
+
+def test_study_identity_and_synthetic_index(tmp_path):
+    import gzip
+    import hashlib
+    import json
+    import shutil
+    from scripts import index_wave10_release as index,replay_wave10_supplements as replay
+    from scripts import export_wave10_margin as export
+    from pde_wm.wave10.common import ident
+    old=list(jobs.parent.tasks())
+    child=dict(series="margin",device="cuda",jobs=list(jobs.tasks()))
+    owner=dict(series="veto",device="cuda",jobs=old)
+    assert export.VERSION==replay.MARGIN
+    replay.validate_margin(child,owner)
+    for name,value in (("ds",123),("parent",child["jobs"][1]["parent"]),("subset",list(range(16,32)))):
+        altered=deepcopy(child)
+        altered["jobs"][0][name]=value
+        with pytest.raises(ValueError):
+            replay.validate_margin(altered,owner)
+    archive=tmp_path/"wave10_archive"
+    for sub in ("veto","planning","margin"):
+        (archive/sub).mkdir(parents=True)
+    for path in (jobs.PIN,jobs.parent.PIN):
+        shutil.copyfile(path,archive/"planning"/path.name)
+    lock=export.read(jobs.PIN)
+    banks,parents={},{}
+    for p in old:
+        group=f"{p['env']}_{p['ds']}"
+        source=dict(path=group,state_id=ident(group))
+        parents[p["experiment_id"]]=p,group,source
+        banks[group]=dict(starts=list(range(64)),projected=list(range(64)),input_id=group,
+                          sources=dict(contrast=source))
+    proof=dict(banks=banks)
+    tag=ident(proof)
+    with gzip.open(archive/"veto/preflight.json.gz","wb") as stream:
+        stream.write(index.canonical(dict(proof,sha256=tag)))
+    (archive/"veto/manifest.json").write_text(json.dumps(dict(input_certificate=tag)))
+    doc=dict(lock=lock,parent_certificate=tag,jobs=192,shards={})
+    for group,configs in export.plan(lock).items():
+        buf=[]
+        for c in configs:
+            p,g,source=parents[c["parent"]]
+            r=dict.fromkeys(index.KEYS)
+            r.update(device="cuda",experiment_id=c["experiment_id"],configuration=c,artifact_path=g,node="cpu",
+                     status="complete",earlier_attempts=[],exit_code=0,git_commit=lock["git_commit"],
+                     source_sha256=lock["source_sha256"],hypothesis=c["hypothesis"],checkpoint=g,runtime=100,
+                     starts=c["subset"],projected=c["subset"],
+                     metrics=dict(parent_id=g,input_id=ident([g,16]),sources=dict(contrast=source)))
+            buf.append(index.canonical(r))
+        data=b"".join(buf)
+        with gzip.open(archive/"margin"/(group+".jsonl.gz"),"wb") as stream:
+            stream.write(data)
+        doc["shards"][group]=dict(jobs=len(configs),sha256=hashlib.sha256(data).hexdigest())
+    (archive/"margin/manifest.json").write_text(json.dumps(doc))
+    info=index.measured(tmp_path,set(),parents)
+    assert info["jobs"]==192 and info["reused_starts"]==1024 and info["primary_fits"]==64
+    with pytest.raises(ValueError):
+        index.measured(tmp_path,{c["experiment_id"]},parents)
+    for name,value in (("starts",list(range(16,32))),("projected",list(range(15))),("checkpoint","elsewhere")):
+        with pytest.raises(ValueError):
+            index.check_margin_parent(dict(r,**{name:value}),parents,proof)
+    parents[c["parent"]]=p,g,dict(source,state_id="changed")
+    with pytest.raises(ValueError):
+        index.measured(tmp_path,set(),parents)

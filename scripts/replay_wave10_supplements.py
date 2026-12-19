@@ -81,13 +81,16 @@ SERIES["resolution"]=("resolution","resolution/jobs",[("",192)])
 # Preserve the original ledger and its fingerprint. The later study has a separate receipt.
 FOLLOWUP=("59dbe0b00d0edb15bbca687d787563331d2de01f","7b578e967bc0a098fea04cb8bdc10700b99b6b3cd8fe24b22a5e8a4b9e522500")
 SHEAR=("b1ea54466e3d0fb0cbd7cdce34669450e4c89cff","3ea8ce13198f6c4e62cafe87109580d8597b739e6a6acf904302b7ebf952d6f5")
-SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR)
-BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]),shear=("shear","shear/jobs",[("",24)]))
+MARGIN=("e1375849004c0da2dc41d379942bdef86ee34db1","4cdd259c885ad99cb7989cef9ce5e166bd3232ef64c2355c3f370b73e93bf1c7")
+SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN)
+BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]),shear=("shear","shear/jobs",[("",24)]),
+             margin=("margin","margin/jobs",[("",192)]))
 COUNT=7470
 EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear")}
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
-DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md","docs/WAVE10_SHEAR_PROTOCOL.md"))
+DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md","docs/WAVE10_SHEAR_PROTOCOL.md",
+             "docs/WAVE10_MARGIN_PROTOCOL.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -100,12 +103,12 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto","shear"):
+if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k in ("signed_replay","persistence","resolution","veto","shear"):
+    if k in ("signed_replay","persistence","resolution","veto","shear","margin"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
@@ -174,12 +177,14 @@ def pinned_tree(k):
         if name==k:
             require(stamp==pin["source_sha256"],"Unexpected study version")
         files[loc]=core.canonical(pin)
-    if k in ("persistence","veto"):
+    if k in ("persistence","veto","margin"):
         # Preserve the original byte layout of the parent receipts.
         inputs = dict(source="075900e8ea3c4344addde153d12f7dbb782c9d19",
                       signed_replay=VERSIONS["signed_replay"][0])
-        if k=="veto":
+        if k in ("veto","margin"):
             inputs.update(persistence=VERSIONS["persistence"][0])
+        if k=="margin":
+            inputs.update(veto=FOLLOWUP[0])
         for name,expected in inputs.items():
             loc="results/wave10_archive/planning/"+name+"_lock.json"
             data=core.git("show",rev+":"+loc)
@@ -286,6 +291,28 @@ def shear_plan():
     return batch,files
 
 
+def validate_margin(batch,parent):
+    old={c["experiment_id"]:c for c in parent["jobs"]}
+    jobs=batch["jobs"]
+    require(batch["series"]=="margin" and parent["series"]=="veto" and batch["device"]=="cuda"
+            and len(jobs)==len({c["experiment_id"] for c in jobs})==len(old)==192 and
+            {c["parent"] for c in jobs}==set(old),"Missing one-to-one parent assignment")
+    for c in jobs:
+        p=old[c["parent"]]
+        require(c["n"]==16 and p["n"]==64 and c["subset"]==list(range(16)) and
+                all(c[k]==p[k] for k in ("env","ds","seed","train_ds","evaluation","device","horizon",
+                                         "scheme","physics","sensors")),"Different parent inputs")
+
+
+def margin_plan(parent):
+    files=pinned_tree("margin")
+    with tempfile.TemporaryDirectory(prefix="w10_margin_") as temp:
+        batch,=check("margin",Path(temp).resolve(),files)
+    validate_margin(batch,parent)
+    print("Additional measured margin diagnostics",len(batch["jobs"]),MARGIN[0][:7],flush=True)
+    return batch,files
+
+
 def serialize(groups):
     check_assignment(groups)
     return b"".join(core.canonical(group) for group in groups)
@@ -325,7 +352,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
         name=root/p
         require(name.resolve()==name,"Unexpected redirection")
     for followup in followups:
-        require(followup["series"] in ("veto","shear"),"Unregistered supplement")
+        require(followup["series"] in ("veto","shear","margin"),"Unregistered supplement")
         for p in (followup["series"]+".jsonl",followup["folder"]):
             require((root/p).resolve()==root/p,"Unexpected follow-up redirection")
     cards=cards[:slots]
@@ -369,7 +396,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
                 if k in LOCKS and k not in gated and g["args"]!=before_gate.get(k):
                     subprocess.run([*cli,"--preflight"],cwd=root,env=env,check=True,pass_fds=lock)
                     gated.add(k)
-                cmd=[*cli,*g["args"],"--stall","21600" if k=="veto" else "14400"]
+                cmd=[*cli,*g["args"],"--stall","21600" if k in ("veto","margin") else "14400"]
                 if g["device"]=="cuda":
                     cmd.extend(["--cards",*map(str,cards)])
                     if k=="alignment":
@@ -390,6 +417,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute",action="store_true")
     parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-margin",action="store_true",help="Recover 192 margin diagnostics and their veto parents")
     parser.add_argument("--with-shear",action="store_true",help="Also recover the 24 forced shear diagnostics")
     parser.add_argument("--with-veto",action="store_true",help="Also recover the 192 subsequent numerical diagnostics")
     parser.add_argument("--with-core",action="store_true",help="Plan or replay all 32,642 primary jobs first")
@@ -406,11 +434,14 @@ def main():
         parser.error("Use --execute to resume")
     groups,sources=plan()
     followups=[]
-    if args.with_veto:
+    if args.with_veto or args.with_margin:
         followup,sources[FOLLOWUP[0]]=veto_plan()
         followups.append(followup)
     if args.with_shear:
         followup,sources[SHEAR[0]]=shear_plan()
+        followups.append(followup)
+    if args.with_margin:
+        followup,sources[MARGIN[0]]=margin_plan(followups[0])
         followups.append(followup)
     if args.write_plan:
         data=serialize(groups)
