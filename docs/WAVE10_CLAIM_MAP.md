@@ -1,0 +1,39 @@
+# Wave 10｜从论断到原始记录
+
+从[研究报告](../results/wave10_analysis_report.md)进入。下表将方向、估计对象和可能推翻结论的证据放在一起。所有“独立块”均把训练、数据及块内共享初态视为一个整体。沿用旧拟合的补充诊断不增加原检验的样本量。
+
+## 确认实验
+
+| 问题与范围 | 可重算的证据 | 判读限制 |
+| --- | --- | --- |
+| 默认阵列能否长期节省代价 | [锁定方案](WAVE10_INTERNAL_PREREGISTRATION.md) · [十二项主比较](../results/wave10_archive/internal/primary.csv) · [逐训练标签](../results/wave10_archive/internal/by_seed.csv) · [逐数据集](../results/wave10_archive/internal/by_dataset.csv) | H500 为主。每任务每个随机策略有 1,280 个不同起点。八次训练共享这些起点。FIR 只拟合五次 |
+| C 额外强调控制方向是否有益 | [独立配对](../results/wave10_archive/replication/comparison_blocks.csv) · [完整块判决](../results/wave10_archive/replication/batch_events.csv) · [53 项检验](../results/wave10_archive/replication/sign_tests.csv) | 只有 C 与 S 隔离训练损失。胜率门槛针对每块 256 个起点的合格事件。C 对 D 三项都不通过 |
+| Turb 的均值缺失来自何处 | [首次异常与计数](WAVE10_INTERNAL_RESULTS.md) · [逐臂](../results/wave10_archive/replication/per_arm.csv) · [扩展监测](../results/wave10_archive/integration/exposure.csv) | 一个分子和另一组的一个共用分母分别失效。原始 H500 均值保持缺失。半步积分单独报告 |
+| 长期损失是否与局部节省并存 | [撤控分块](../results/wave10_archive/replication/withdrawal_blocks.csv) · [重采样](../results/wave10_archive/replication/withdrawal_effects.csv) · [独立复核代码](../paper/wave10/review/paths.py) | 统计的是同态零动作与本期动作的差。加总为正允许个别动作有害。撤控比较改变了后续状态 |
+| 控制目标与状态重建是否同向 | [KS 方案](WAVE10_KS_BLOCKS_PREREGISTRATION.md) · [分块效应](../results/wave10_archive/ks_blocks/paired_blocks.csv) · [检验](../results/wave10_archive/ks_blocks/sign_tests.csv) · [解析控制](WAVE10_KS_ANALYTIC.md) | pH 和 C 的特定补空间修改在原家族通过、在更宽的敏感性家族未通过。共同首帧与各自历史分别报告 |
+| 换外部系统能否保持优势 | [第一轮](WAVE10_EXTERNAL_CONFIRM_PREREGISTRATION.md) · [独立方案](WAVE10_CG_BLOCKS_PREREGISTRATION.md) · [54 项检验](../results/wave10_archive/cg_blocks/sign_tests.csv) · [分块配对](../results/wave10_archive/cg_blocks/paired_blocks.csv) | 各任务使用原生代价和新训练。相同任务中的强线性基线与零控制可能给出不同结论 |
+| 同一组固定命令反号后能否仍有利 | [锁定方案](WAVE10_SIGNED_REPLAY_PREREGISTRATION.md) · [四项检验](../results/wave10_archive/signed_replay/sign_tests.csv) · [联合事件](../results/wave10_archive/signed_replay/events.csv) | 固定动作序列按原顺序重放。命令取反后不再反馈。两点及中点只约束这一条线段 |
+
+## 解释机制及反证
+
+| 干预或检查 | 证据入口 | 能排除或不能排除的解释 |
+| --- | --- | --- |
+| 重建 Wave-9 | [统计整改](../results/wave9_corrected_analysis_report.md) · [历史协议](../results/wave9_protocol_audit.md) · [E4 轨迹](../results/wave10_archive/evidence/legacy.csv) · [E9](../results/wave10_archive/evidence/e9.csv) | 重训练不等于找回原权重。分别训练的滤波器不能隔离状态同化 |
+| 首次失效、积分与动作回放 | [诊断](WAVE10_FAILURE_DIAGNOSIS.md) · [逐轨增长](../results/wave10_archive/failure/growth_paths.csv) · [步长干预](../results/wave10_archive/failure/step_intervals.csv) · [功率预算](WAVE10_FLUX.md) | 固定前缀、开环重放和重新规划改变的因素不同。有限阈值报警可能早于首个非有限值 |
+| 冻结预测器和规划器干预 | [冻结组](../results/wave10_archive/evidence/frozen.csv) · [同态候选](../results/wave10_archive/decision/per_seed.csv) · [动作预算](../results/wave10_archive/planners/budget_paths.csv) · [交互效应](../results/wave10_archive/planners/interactions.csv) | 统一了候选和时点。全池存在无效值时，子集遗憾不能代替全池最优差距 |
+| 缺失轨迹 | [推导](WAVE10_COMPLETION.md) · [全臂界](../results/wave10_archive/evidence/completion.csv) · [配对界](../results/wave10_archive/evidence/completion_pairs.csv) | 事后固定其余路径。保留 H200 后，C 对 D 在两组都无法仅靠补齐异常实现正优势。该界不覆盖全体重算 |
+| 读出、传感器几何与强迫 | [平移干预](WAVE10_PHASE_RESULTS.md) · [负载假设](WAVE10_LOAD_FILTER.md) · [持续性](WAVE10_PERSISTENCE_RESULTS.md) · [四种负载](../results/wave10_archive/persistence/intervention_blocks.csv) | 改变相位时序会改变收益符号。平移阵列后重新辨识的结果不能替换默认布局 |
+| 数值解的一致性 | [另一种求解器](WAVE10_RESOLUTION_RESULTS.md) · [事件迁移](../results/wave10_archive/resolution/changes_blocks.csv) · [起点交集](../results/wave10_archive/resolution/agreement_blocks.csv) | 先固定命令再改带宽及时间步。聚合率相近不能保证具体起点的事件一致 |
+
+## 理论边界
+
+| 命题 | 推导与独立检查 | 必要限定 |
+| --- | --- | --- |
+| 潜空间传播能量 | [锚点和中点](WAVE10_THEORY.md) · [两模阈值](WAVE10_THRESHOLD.md) | 传播与同化分开。有限期估计不能替代物理闭环稳定性 |
+| 每期均不劣的所有策略 | [脉冲条件](WAVE10_STAGE_BOUND.md) · [次序诊断](WAVE10_STAGE_ORDER.md) | 线性仿射系统、可达集合与选定的二次代价。须区分对所有动作和只对唯一最优动作的保证 |
+| 固定无外力、逐期真最优 | [谱条件](WAVE10_GREEDY.md) · [单文件核算](../paper/wave10/review/check_shear.py) | 正自伴收缩、单输入、无约束。两个和三个衰减率的反例分别说明暂时退化与每个有限期都可能退化 |
+| 受迫、有界输入 | [多步判据](WAVE10_FORCED.md) · [旋转实验方案](WAVE10_SHEAR_PROTOCOL.md) | 单模剪切流的阈值、噪声界和连续增益比较均有指定信息集。非线性横向背景会破坏该不变子空间 |
+
+## 复核顺序
+
+先检查[原始记录清单](../results/wave10_manifest.json)，再用[最小读者程序](../paper/wave10/review/README.md)从 H500 端点重算主表，最后按[全量复现说明](WAVE10_REPRODUCTION.md)复核依赖、统计汇总和额外干预。脚本退出成功不意味着每条轨迹数值有效。所有数值失败均保留在对应分母与结果中。

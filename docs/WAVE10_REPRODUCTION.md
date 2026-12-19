@@ -2,6 +2,18 @@
 
 Use a full Git clone at the release revision. The default working directory for every command here is the repository root. No simulator weights, machine paths or network sign-in are needed to check the offline tables.
 
+## Environment
+
+The [Linux package list](../requirements-wave10.txt) pins the top-level dependencies we used with Python 3.11.9. The accelerator host had PyTorch 2.7.1 with its vendor ROCm build. Install a compatible build first. A CPU build works for the numerical review. The GPU simulation stage requires the device stack. In an isolated environment run
+
+~~~bash
+python -m pip install -r requirements-wave10.txt
+python -m pip check
+python -m pytest -q tests
+~~~
+
+The package list excludes the optional TeX and figure tools for typesetting. CPU numerical checks also ran on Windows with Python 3.12.7, PyTorch 2.7.1 CPU, NumPy 1.26.4, SciPy 1.13.1 and Matplotlib 3.9.2. Do not use the pinned versions as evidence that all other hardware and library combinations will agree. Each offline reader has narrower requirements.
+
 ## Which question do you want to check?
 
 | Question | Starting point | Scope |
@@ -31,6 +43,14 @@ python -I output/review/paths/paths.py --out output/review/checked
 The first packet includes all H500 costs for the registered primary comparison, first alarm times, and a reader implementing paired resampling and exact sign counts. The second includes shorter prefixes, withdrawal effects, matched loading schedules, native and transferred command pairs, and 554 published summary rows including 13 directional votes. A block is the independently sampled unit for the block studies. Multiple observations, fits and time horizons are not independent replications. The readers use no serialized Python objects. Both check hashes after extraction. File ordering, permissions, operating system flags and timestamps are normalized. Compression libraries can still change container bytes.
 
 The packets are an audit of endpoint-level arithmetic. They omit simulator outputs between endpoints, model weights and the histories used to fit the controllers. They cannot prove freedom from leakage or validate simulated physics. Those questions require the split, implementation and provenance checks in the full checkout.
+
+## Missing ratios
+
+The [post hoc sensitivity analysis](WAVE10_COMPLETION.md) reruns with `python scripts/check_wave10_completion.py`. It reads the two H200 prefixes from the raw records. The following additional calculation uses just these two observations and the offline H500 panel.
+
+~~~bash
+python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
+~~~
 
 ## Analytic examples
 

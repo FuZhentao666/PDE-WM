@@ -1,6 +1,23 @@
 # PDE-WM: World Models for Partial Differential Equation Fields (ICML 2027)
 
-> **当前状态（Wave-1 至 Wave-6 实验已完成并归档）**：围绕 2026-12-11 外部技术审查建议完成全面整改并推进至 **Wave-6**——新增**必须反馈的 2D 环境 `ns2d_phase` 与 8 喷流多尺度环境 `ns2d_jets`（`1000` 轨 / 36 探针）**、**Route B v3（物理核心 vs 稀疏同化严格梯度隔离 + Huber 新息 + 全轨迹 `obs_encoder` + 稳健 Softplus/SmoothL1 读出头 + Woodbury `r=8`）**、**6 维统一深度诊断 `D1–D6`**（含冻结向量场刚性 `rk4` 100% 爆炸 vs `cayley` 0% 爆炸、同步 `batch=1` Pareto、CFL-clean `128x128` 迁移），以及 `ControlGym allen_cahn (noise=0.05/0.5)` 与统一协议 `PDEBench Burgers1D` 评测。最新总览见 [`results/wave6_analysis_report.md`](results/wave6_analysis_report.md) 与 [`docs/EXTERNAL_REVIEW_BRIEF.md`](docs/EXTERNAL_REVIEW_BRIEF.md)。
+## Wave-10｜部分观测下的长期控制
+
+[中文研究报告](results/wave10_analysis_report.md) · [逐项证据](docs/WAVE10_CLAIM_MAP.md) · [外部复审入口](docs/EXTERNAL_REVIEW_BRIEF.md) · [统计与模拟复现](docs/WAVE10_REPRODUCTION.md)
+
+相同状态下选出的动作能否节省整条轨迹的代价？在 Turb 的 32 个独立拟合块中，31 个块内多数初态的累计局部节省为正，500 期总代价却高于零控制。比较其他学习控制器时，高胜率仍可能伴随这种失效。KS 和 Jets 的原始对照没有复现该事件。
+
+![三个任务的主比较与独立复核](results/wave10_figures/confirmation.png)
+
+- 从[十二个主比较](docs/WAVE10_INTERNAL_RESULTS.md)读起。Turb 两组各一条异常，均值如实留空。[缺失值分析](docs/WAVE10_COMPLETION.md)只约束固定记录上的可能范围。
+- [修订的 Wave-9 统计](results/wave9_corrected_analysis_report.md)与[旧协议核对](results/wave9_protocol_audit.md)列清哪些历史结论需要撤回。旧归档保留。
+- [独立复核包](paper/wave10/review/README.md)可以从公开端点重算统计。完整实验按[执行计划](docs/WAVE10_EXECUTION_PLAN.md)区分开发、预先锁定和事后诊断。
+- 论文当前优先评估系统性负结果与机制解释。下文是 Wave-6 时的历史计划，保留当时的投稿判断、设备假设与实验数字，当前裁决见上方报告。
+
+---
+
+## 历史记录 · Wave-1 至 Wave-6
+
+> **Wave-1 至 Wave-6 实验已完成并归档**：围绕 2026-12-11 外部技术审查建议完成全面整改并推进至 **Wave-6**——新增**必须反馈的 2D 环境 `ns2d_phase` 与 8 喷流多尺度环境 `ns2d_jets`（`1000` 轨 / 36 探针）**、**Route B v3（物理核心 vs 稀疏同化严格梯度隔离 + Huber 新息 + 全轨迹 `obs_encoder` + 稳健 Softplus/SmoothL1 读出头 + Woodbury `r=8`）**、**6 维统一深度诊断 `D1–D6`**（含冻结向量场刚性 `rk4` 100% 爆炸 vs `cayley` 0% 爆炸、同步 `batch=1` Pareto、CFL-clean `128x128` 迁移），以及 `ControlGym allen_cahn (noise=0.05/0.5)` 与统一协议 `PDEBench Burgers1D` 评测。最新总览见 [`results/wave6_analysis_report.md`](results/wave6_analysis_report.md) 与 [`docs/EXTERNAL_REVIEW_BRIEF.md`](docs/EXTERNAL_REVIEW_BRIEF.md)。
 
 ---
 

@@ -1,0 +1,10 @@
+# Tested top-level versions for the Linux statistical audit and tests (CPython 3.11.9).
+# Install a hardware-compatible PyTorch 2.7.1 build first. Device-specific suffixes are accepted.
+torch==2.7.1
+numpy==1.26.4
+scipy==1.15.3
+matplotlib==3.10.8
+Pillow==12.2.0
+controlgym==1.0.0
+gymnasium==0.29.1
+pytest==9.0.2

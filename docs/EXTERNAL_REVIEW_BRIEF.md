@@ -1,4 +1,24 @@
-# PDE-WM 外部技术审查材料（ICML 2027 筹备 · Wave-4/5/6 更新版）
+# PDE-WM 外部技术审查材料｜Wave-10
+
+[中文主报告](../results/wave10_analysis_report.md) · [证据索引](WAVE10_CLAIM_MAP.md) · [原始清单](../results/wave10_manifest.json) · [复现命令](WAVE10_REPRODUCTION.md)
+
+## 请先检查三个可能推翻主张的地方
+
+1. **基线能否解释改善。** 比较 C 与 S 的损失干预，再看直接反馈 D、线性历史 FIR 和解析控制。KS 和 Jets 虽然比零控制好，但 C 相对 D 的合格胜出只有 9/32 与 20/32。检查[部署的信息和监督预算](WAVE10_METHOD_DESIGN.md)，尤其注意扩展模拟、已知物理和未来扰动之间的差别。
+2. **比值失效是否影响方向。** Turb 交叉组有一个非有限分子，独立组有一个非有限共用分母。检查[原始口径](WAVE10_INTERNAL_RESULTS.md)、[前缀和成对上界](WAVE10_COMPLETION.md)及[外部任务原生代价](WAVE10_CG_RESULTS.md)。任何删失均值或替换时钟都可能夸大结论。
+3. **单步比较究竟约束了什么。** [撤控记录](../results/wave10_archive/replication/withdrawal_blocks.csv)的局部节省之和为正，允许一些时期动作变差。[逐步非劣](WAVE10_STAGE_BOUND.md)、[逐步真最优](WAVE10_GREEDY.md)与[有界输入和外部驱动](WAVE10_FORCED.md)采用不同假设。请分别核对量词、边界、反例、与瞬时流体控制和经典策略改进的关系。
+
+## 建议复核顺序
+
+先从[Wave-9 原始审计](../results/wave9_protocol_audit.md)和[修正报告](../results/wave9_corrected_analysis_report.md)检查基准。按[内部预设](WAVE10_INTERNAL_PREREGISTRATION.md)和[外部预设](WAVE10_CG_BLOCKS_PREREGISTRATION.md)核对所有指定方向，尤其是未通过的方向。随后检查[失效定位](WAVE10_FAILURE_DIAGNOSIS.md)、[动作回放](WAVE10_SIGNED_REPLAY_RESULTS.md)、[频带和步长](WAVE10_RESOLUTION_RESULTS.md)与[持续强迫](WAVE10_PERSISTENCE_RESULTS.md)。旧训练标签上的新路径不等于新的独立重训。
+
+[主比较复算程序](../paper/wave10/review/README.md)和[干预复算程序](../paper/wave10/review/PATHS.md)只需 NumPy 即可读取打包端点。它们无法验证上游模拟代码是否正确。完整训练和模拟需要按[历史版本清单](WAVE10_SIMULATION_REPLAY.md)另行执行。检查[相关工作](WAVE10_RELATED_WORK.md)与[创新性审计](WAVE10_NOVELTY_AUDIT.md)时，请指出可能已经包含同一判据的已有研究。
+
+此文件用于具名技术复审。公开链接可识别项目身份。匿名送审时需要单独检查正文、附件和元数据。
+
+---
+
+## 历史材料 · Wave-4/5/6
 
 本文件按外部技术审查要求整理，提供 **GitHub 完整代码与实验结果索引（途径 B）**、**针对 2026-12-11 Wave-3 审查结论的逐条闭环整改对照**，以及 **Wave-4/5/6 全部实测结果、架构演进与公开局限（供裁决 ICML 2027 主线投稿决策）**。
 
