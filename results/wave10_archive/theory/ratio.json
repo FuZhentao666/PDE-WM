@@ -1,0 +1,81 @@
+{
+  "supremum_excess_pct": [
+    "29.84256075256391",
+    "29.84256075256392"
+  ],
+  "h500_excess_pct": [
+    "26.23691382743369",
+    "26.23691382743370"
+  ],
+  "heat": [
+    {
+      "n": 3,
+      "periods": 81,
+      "frequency": 27,
+      "excess_pct_above": "12.58394064070049"
+    },
+    {
+      "n": 4,
+      "periods": 256,
+      "frequency": 64,
+      "excess_pct_above": "20.25456482693694"
+    },
+    {
+      "n": 8,
+      "periods": 4096,
+      "frequency": 512,
+      "excess_pct_above": "27.48996927321250"
+    },
+    {
+      "n": 16,
+      "periods": 65536,
+      "frequency": 4096,
+      "excess_pct_above": "29.25783093013980"
+    },
+    {
+      "n": 32,
+      "periods": 1048576,
+      "frequency": 32768,
+      "excess_pct_above": "29.69660235050378"
+    },
+    {
+      "n": 64,
+      "periods": 16777216,
+      "frequency": 262144,
+      "excess_pct_above": "29.80608531965915"
+    },
+    {
+      "n": 100,
+      "periods": 100000000,
+      "frequency": 1000000,
+      "excess_pct_above": "29.82762156046271"
+    },
+    {
+      "n": 1000,
+      "periods": 1000000000000,
+      "frequency": 1000000000,
+      "excess_pct_above": "29.84241136851462"
+    },
+    {
+      "n": 10000,
+      "periods": 10000000000000000,
+      "frequency": 1000000000000,
+      "excess_pct_above": "29.84255925872419"
+    },
+    {
+      "n": 1000000,
+      "periods": 1000000000000000000000000,
+      "frequency": 1000000000000000000,
+      "excess_pct_above": "29.84256075241452"
+    }
+  ],
+  "spatial": {
+    "grids": [
+      256,
+      512
+    ],
+    "periods": 3000,
+    "matching_abs_tol": 2e-08,
+    "h500_absolute_tolerance_excess_pct": 1e-08
+  }
+}

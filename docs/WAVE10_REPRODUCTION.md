@@ -66,6 +66,14 @@ python -m pytest -q tests/test_wave10_forced.py tests/test_wave10_greedy.py test
 
 The first three commands regenerate their public JSON and figures. To leave the checkout untouched, supply `--results` and a scratch directory to each. [Forcing and action bounds](WAVE10_FORCED.md), [one-step minimization](WAVE10_GREEDY.md), [arbitrary local improvement](WAVE10_STAGE_BOUND.md) and the [latent two-mode transition](WAVE10_THRESHOLD.md) answer different questions. No synthetic example contributes extra statistical power.
 
+Three independent, standard-library checks cover [the shear examples](WAVE10_GREEDY.md), [each fixed horizon](WAVE10_HORIZONS.md) and [the sharp excess-cost bound](WAVE10_RATIO.md).
+
+~~~bash
+python -I -S paper/wave10/review/check_shear.py
+python -I -S paper/wave10/review/horizons.py
+python -I -S paper/wave10/review/ratio.py
+~~~
+
 ## Full simulations
 
 ```bash

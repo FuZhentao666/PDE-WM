@@ -17,3 +17,5 @@ Add `--prefixes prefixes.csv --paired-out completion_pairs.csv` to condition on 
 The post hoc majority calculation requires the second offline packet. Run `python -I majority.py paths-audit.zip` with NumPy installed. Optionally use `--out sensitivity` with a new folder for exact counts and all joint margin cells. The calculation selects subsets of the original starts without replacement. It generates no independent evidence.
 
 For the finite-horizon comparison run `python -I -S horizons.py`. It uses standard Python, reconstructs each quadratic form from individual costs and checks the independent coefficient representation using fractions. The finite tests include an exactly singular two-mode case.
+
+Run `python -I -S ratio.py` to check the bracket for the uniform excess-cost constant, the finite 500-decision two-mode example, and a sequence of lower bounds using rational arithmetic. The large-index entries are inequalities. No extremely long rollout is required.

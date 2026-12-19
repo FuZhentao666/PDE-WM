@@ -714,6 +714,24 @@ def resolution(a):
 
 """
 
+def ratio(a):
+    cert=read(a/"theory/ratio.json")
+    curve=lookup(rows(a/"theory/ratio.csv"),"horizon")
+    lo,hi=map(float,cert["supremum_excess_pct"])
+    ex=float(curve["500",]["excess_pct"])
+    require(29.84256<lo<=hi<29.842561 and 26.2369<ex<26.237 and
+            abs(float(cert["h500_excess_pct"][0])-ex)<1.e-8 and len(curve)==3000,
+            "Check uniform bound or spatial replay")
+    early=abs(float(curve["20",]["excess_pct"]))
+    return f"""### 精确贪心控制最多能多付多少
+
+**相对零控制的统一上确界为 {hi:.8f}%。** 假定没有外力，状态转移自伴且不扩张，按后继状态的二次代价加正定动作费计分，每步都精确选择无约束最优动作。允许多输入和负特征值。用折扣因子 1 − 1/H 构造两种策略均可比较的几何级数，再控制有限和与贴现和的谱比值。最大额外比例为 ξ exp(−ξ)，其中 ξ 是 exp(ξ) = 1 + ξ + ξ² 的唯一正根。
+
+由两个剪切频率、一个执行器和一个对齐的无噪声测点即可逼近此界。逼近过程中随系统改变计分期限。另一个固定算例使用频率 1 与 106。第 20 期节省 {early:.2f}%，到 500 期多付 {ex:.4f}%，第 2,000 期又有收益。256 和 512 点的物理空间计算与 500 期有理数区间核算一致。图 B 的大规模点由解析不等式得到，无需运行相应长度的仿真。[证明](../docs/WAVE10_RATIO.md)、[数值界](wave10_archive/theory/ratio.json)、[逐期重放](wave10_archive/theory/ratio.csv)。本结论不限制受迫流场、任意学习策略或一般有界输入下的损失。
+
+![逐步真最优的有限期额外成本和最坏界](wave10_figures/ratio.png)"""
+
+
 def forced(a):
     proof=read(a/"theory/forced.json")
     exact=rows(a/"theory/forced.csv")
@@ -890,6 +908,7 @@ python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefix
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/horizons.py
+python -I -S paper/wave10/review/ratio.py
 python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear
 ~~~
 
@@ -929,7 +948,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 
