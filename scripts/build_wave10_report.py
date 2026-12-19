@@ -1038,6 +1038,7 @@ def route():
 
 
 def reproduction(partial):
+    extra="" if partial else "python scripts/build_wave10_intervention_packet.py\n"
     flag=" --partial" if partial else ""
     return f"""## 12　复现实验与统计
 
@@ -1055,7 +1056,8 @@ python scripts/reproduce_wave10.py --statistics --workers 8{flag}
 python scripts/build_wave10_report.py{flag} --check
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
-python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
+python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip
+{extra}python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/margins.py

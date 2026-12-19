@@ -20,6 +20,8 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 |---|---|---|
 | Do the 12 primary effects and risks follow from the endpoints? | [Small reader](../paper/wave10/review/README.md) | NumPy only once the packet has been built |
 | Do withdrawal, phase changes and signed replay have the stated effects? | [Intervention reader](../paper/wave10/review/PATHS.md) | NumPy only, with all assigned starts |
+| How do seven fixed rules respond to a change in orientation? | [Orientation reader](../paper/wave10/review/ROTATION.md) | NumPy, all 24 shear assignments |
+| Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
 | Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
 | Can I regenerate the statistics? | `python scripts/reproduce_wave10.py --statistics --workers 8` | Checks the ledgers first, then rebuilds the supported tables and figures in a temporary directory |
 | Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin` | Full Git history, no dispatch |
@@ -27,7 +29,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 
 For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
 
-## Build both offline packets
+## Build the primary and path packets
 
 The build step reads the approved public records in the full checkout. Use the project Python environment, with PyTorch, NumPy, SciPy and Matplotlib available. On Windows CPU the original environment used Python 3.12.7, PyTorch 2.7.1+cpu, NumPy 1.26.4, SciPy 1.13.1 and Matplotlib 3.9.2. The offline readers need only Python and NumPy. Each zip is self-contained.
 
@@ -43,6 +45,21 @@ python -I output/review/paths/paths.py --out output/review/checked
 The first packet includes all H500 costs for the registered primary comparison, first alarm times, and a reader implementing paired resampling and exact sign counts. The second includes shorter prefixes, withdrawal effects, matched loading schedules, native and transferred command pairs, and 554 published summary rows including 13 directional votes. A block is the independently sampled unit for the block studies. Multiple observations, fits and time horizons are not independent replications. The readers use no serialized Python objects. Both check hashes after extraction. File ordering, permissions, operating system flags and timestamps are normalized. Compression libraries can still change container bytes.
 
 The packets are an audit of endpoint-level arithmetic. They omit simulator outputs between endpoints, model weights and the histories used to fit the controllers. They cannot prove freedom from leakage or validate simulated physics. Those questions require the split, implementation and provenance checks in the full checkout.
+
+### Orientation and privileged choices
+
+The orientation archive retains raw charges for the entire rotation study. The last three commands need both completed intervention ledgers and their published block tables. An intermediate checkout with open trials cannot generate that packet.
+
+~~~bash
+python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip
+python -m zipfile -e output/review/rotation-audit.zip output/review/rotation
+python -I output/review/rotation/rotation.py --out output/review/orientation.csv
+python scripts/build_wave10_intervention_packet.py
+python -m zipfile -e output/review/interventions-audit.zip output/review/interventions
+python -I output/review/interventions/interventions.py --out output/review/check-interventions
+~~~
+
+The last reader preserves the 32 training blocks, the three solver labels and all ordered starts. It checks the control and withdrawal prefixes, balance of external and actuator work with viscosity, location and energy ordering of the first higher paid stage, cumulative margin and fraction counts. It recomputes strict reversals on the same starts across solvers, including failed starts in the denominator. It does not read candidate fields. The full export scripts separately check every stored action against all its alternatives before reducing the data.
 
 ## Missing ratios
 
@@ -72,6 +89,15 @@ Three independent, standard-library checks cover [the shear examples](WAVE10_GRE
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
+~~~
+
+For [transport](WAVE10_TRANSPORT_BOUND.md), [local margins](WAVE10_LOCAL_MARGIN.md), [arbitrary common forcing](WAVE10_DRIVEN_BOUND.md) and [steady preview](WAVE10_PREVIEW.md) run the following independent checks. The last calculation covers all 500 integer plan lengths. Neither these examples nor their schedules are random draws from a fitted population.
+
+~~~bash
+python -I -S paper/wave10/review/transport.py
+python -I -S paper/wave10/review/margins.py
+python -I -S paper/wave10/review/driven.py
+python -I -S paper/wave10/review/preview.py
 ~~~
 
 ## Full simulations

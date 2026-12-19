@@ -775,6 +775,7 @@ python scripts/reproduce_wave10.py --statistics --workers 8 --partial
 python scripts/build_wave10_report.py --partial --check
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
+python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
