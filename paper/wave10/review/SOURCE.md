@@ -15,3 +15,5 @@ For a separate sensitivity check, supply the primary comparison packet and run `
 Add `--prefixes prefixes.csv --paired-out completion_pairs.csv` to condition on the two recorded H200 costs. The program uses their zero-based indices to check the corresponding failed endpoints in the primary packet. This file supplies two additional observations from the simulator. The primary H500 packet alone cannot verify their values.
 
 The post hoc majority calculation requires the second offline packet. Run `python -I majority.py paths-audit.zip` with NumPy installed. Optionally use `--out sensitivity` with a new folder for exact counts and all joint margin cells. The calculation selects subsets of the original starts without replacement. It generates no independent evidence.
+
+For the finite-horizon comparison run `python -I -S horizons.py`. It uses standard Python, reconstructs each quadratic form from individual costs and checks the independent coefficient representation using fractions. The finite tests include an exactly singular two-mode case.

@@ -250,6 +250,7 @@ class Rebuild:
                 self.rebuild((d/"threshold.json",), "verify_wave10_threshold", "--output", d/"threshold.json")
                 self.rebuild((d/"stage_bound.json",fig/"stage_bound.png"), "check_wave10_stage_bound", *base)
                 self.rebuild((d/"greedy.json",d/"greedy.csv",fig/"greedy.png"), "check_wave10_greedy", *base)
+                self.rebuild((d/"horizons.csv",),"check_wave10_horizons",*base)
                 self.rebuild((d/"forced.json",d/"forced.csv",d/"forced_causal.csv",fig/"forced.png"), "check_wave10_forced", *base)
                 for name, picture in (("actuator", "indistinguishable.png"), ("geometry", "geometry.png")):
                     self.rebuild(paths(a/name, "verification.json "+picture), "verify_wave10_"+name,

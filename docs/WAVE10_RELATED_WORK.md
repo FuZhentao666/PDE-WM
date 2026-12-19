@@ -170,3 +170,9 @@
 [Gilbert 与 Kolmanovsky，Automatica 38，2002](https://www2.et.byu.edu/~beard/papers/library/gilbertKolmanovsky02.pdf)研究带状态和控制约束的非线性跟踪参考调节器。[Wabersich 与 Zeilinger，Automatica，2021](https://www.sciencedirect.com/science/article/pii/S0005109821001175)的[开放版本](https://arxiv.org/abs/1812.05506)研究受约束非线性动力学中学习控制器的预测安全过滤。[Zhang、Mattsson 与 Zachariah，IEEE CDC 2024](https://arxiv.org/abs/2409.16041)以模型不确定性下的基线遗憾为出发点，用有限脉冲响应辨识和情景优化改进输出反馈。[Sabag 等](https://arxiv.org/abs/2105.01244)比较因果控制器和预知扰动的无限时域 LQR 最优控制器。
 
 保持未来可行、比较指定基线、用误差半径收紧不等式，均有既有研究。[这里的判据](WAVE10_FORCED.md)固定逐期最小化的规则，比较同一驱动下的零控制轨迹，要求任意加性输入都满足累计二次代价保证。动作像封闭、二次差矩阵半正定以及抵消历史偏离的命令始终可行，合起来是该保证的充要条件。修改可行域得到的充分保证只控制累计代价。参考调节器和安全过滤器还关心状态限制，不能将两种目标等同。未据此主张优先权。
+
+## 2026-12-19 补核｜固定阶矩阵单调性与有限期控制
+
+[Osaka、Silvestrov 与 Tomiyama，Math. Scand. 100，2007](https://doi.org/10.7146/math.scand.a-15019)研究相邻维数的矩阵单调函数类之差，以截断矩问题构造多项式。[Heinävaara，2019 预印本](https://arxiv.org/abs/1906.06155)通过秩一差矩阵的预解式把固定阶单调性联系到多项式与差商。[第 5–6 页的引理 3.3 与推论 3.6](https://arxiv.org/pdf/1906.06155#page=5)直接涉及这里用到的多项式表示。基础的行列式恒等式可对照 [Tamvakis 的 Schur 多项式综述，式 (2)](https://www.math.umd.edu/~harryt/papers/schurrev.pdf#page=1)。
+
+[本项目的有限期推导](WAVE10_HORIZONS.md)将指定贪心控制代价化成奇次幂之和，对每个给定的正严格收缩矩阵和它的有效控制方向分析二次型的正负惯性。函数不属于某一阶矩阵单调类只说明某些矩阵对发生反转，不能直接推出所有满足条件的固定系统均会发生。这里使用现有秩一表示，对特定的有限期函数族求出所有奇数阶首主子式的符号，并解释对部分观测单通道剪切流的意义。矩阵单调性、行列式公式和笛卡尔符号法则本身均有先例。

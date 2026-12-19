@@ -583,6 +583,8 @@ $$
 
 这一限制更强。[单点反馈定理](../docs/WAVE10_GREEDY.md)假设无外力、正自伴严格收缩的状态转移、正定动作罚、无需裁剪的真最优动作。无限时域贪心策略代价不超过零控制。在单通道下，存在对全部初态都适用的期限，此后每个有限期限都不亏，当且仅当被激励的不同衰减速率最多两个。这一期限依赖系统。对每个指定有限 H ≥ 2 都能构造在 H 亏损的二频系统。
 
+**固定同一系统，能否逐期限判断？** [有限期证明](../docs/WAVE10_HORIZONS.md)将代价差化为一个奇次幂和在秩一扰动下的差，再利用实根计数求出一组主子式的符号。固定上述单通道系统，只要有三个或更多活跃衰减率，任意选定 H ≥ 2 都存在严格亏损的初态，也存在获益初态。恰好三率时，代价节省二次型在活跃空间有两个正方向和一个负方向。这个初态允许随期限变化。系数为 3/4、1/4，控制向量为 (1, 1) 的两率例中，H = 2 还会出现动作费系数为 5/6 的退化边界。[分数核算](../paper/wave10/review/horizons.py)通过真实动作递推和独立多项式计算逐项比较[57 个代价差矩阵](wave10_archive/theory/horizons.csv)。
+
 下面是固定二频系统上从同一初态出发的结果。唯一的无噪声探头恰好测得所需的动作相关量。每期只优化当前代价，表中改变的是评价期限。
 
 | 期限 | 零代价 | 贪心代价 | 累计收益 % | 即时节省之和 |
@@ -688,6 +690,7 @@ python scripts/build_wave10_path_packet.py
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
+python -I -S paper/wave10/review/horizons.py
 python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear
 ~~~
 
