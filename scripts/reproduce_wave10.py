@@ -378,6 +378,9 @@ class Rebuild:
                     names += " events.csv tests.csv"
                 self.rebuild(paths(d, names), script, *out, *(["--final"] if final else []))
                 run("check_wave10_return_signs", *out, *([] if final else ["--pilot"]))
+                if final:
+                    self.rebuild((fig/"return_events.png",fig/"return_utility.png"),
+                                 "plot_wave10_return",*base,"--out",fig)
             elif suite in ("substeps", "flux"):
                 files = ("diagnostics.csv sensitivity.csv paths.csv" if suite == "substeps" else
                          "risks.csv terms.csv ceiling.csv windows.csv path_contributions.csv")

@@ -109,11 +109,15 @@ def feedback(a):
 
 {table(["任务","步长","读出","低低","低高","高低","高高","削主向","削正交","1.01 异常","先持续后越界"],stress(data))}
 
+![反馈通道干预的有限越界率与整块票数](wave10_figures/return_events.png)
+
 效用实验使用半步积分和同一批观测历史的生成规则。W、E、G、L 的倍数在裁剪投影之前使用。G 和 L 分别为递归与八帧线性负载估计。C 与 F 分别为递归和八帧线性当前场读出，缩放在限幅后执行。后五项检验使用 W 的 0.9g⋆。要胜过一组参照，候选必须干净且正收益、所有相关轨迹均通过有效性与报警检查，并且平均收益差对每个参照都严格为正。
 
 {table(["策略","Jets 收益 %","负或无效 %","尾部 %","Turb 收益 %","负或无效 %","尾部 %"],utility(data))}
 
-尾部使用最差 10% 的分数权重均值。区间是对整块配对抽样的点态 95% 区间。各组使用各自实际积分得到的零动作代价。不能跨求解器直接相减而假设分母相同。[逐块记录](wave10_archive/return/by_block.csv) · [成对差值](wave10_archive/return/effects.csv) · [逐次标定](wave10_archive/return/poles.csv) · [全部事件](wave10_archive/return/tests.csv) · [数值复核](wave10_archive/return/validation.csv)。"""
+![标定 W 相对另外 26 种策略的配对收益差](wave10_figures/return_utility.png)
+
+图中正差值表示 0.9g⋆ 的 W 收益更高。每条横线对应候选与一个参照的收益差。表中尾部使用最差 10% 的分数权重均值。区间是对整块配对抽样的点态 95% 区间。各组使用各自实际积分得到的零动作代价。不能跨求解器直接相减而假设分母相同。[逐块记录](wave10_archive/return/by_block.csv) · [成对差值](wave10_archive/return/effects.csv) · [逐次标定](wave10_archive/return/poles.csv) · [全部事件](wave10_archive/return/tests.csv) · [数值复核](wave10_archive/return/validation.csv)。"""
 
 
 def series(path,stem,cols):
