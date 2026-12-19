@@ -138,3 +138,21 @@ def test_two_different_asymptotic_regimes():
     assert study.powered(H,gains[32])==pytest.approx(H/(4*32**2),rel=.03)
     for m in (500,1000):
         assert study.powered(H,gains[m])==pytest.approx(1/np.tanh(2*m/np.sqrt(H))**2,rel=.001)
+
+
+def test_decimal_large_matrix_power_matches_exact_and_is_stable():
+    from decimal import Decimal
+    selected={1,2,43,50,100,500}
+    H=500
+    predicted=proof.precise(H,selected,precision=60)
+    with (Path(__file__).resolve().parents[1]/"results/wave10_archive/theory/preview.csv").open(encoding="utf8") as f:
+        for r in csv.DictReader(f):
+            m=int(r["lookahead"])
+            if m in selected:
+                assert Decimal(r["ratio_lower"])<=predicted[m]<=Decimal(r["ratio_upper"])
+    low=proof.precise(100000000,selected)
+    high=proof.precise(100000000,selected,precision=90)
+    for m in selected:
+        assert abs(low[m]-high[m])<Decimal("1.e-40")*high[m]
+    with pytest.raises(ValueError):
+        proof.precise(500,{1},precision=12)

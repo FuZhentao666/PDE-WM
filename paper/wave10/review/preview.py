@@ -1,4 +1,5 @@
 """Offline certificate for the steadily forced shear. Only Python integers and fractions."""
+from decimal import Decimal,localcontext
 from fractions import Fraction as F
 import math
 
@@ -193,6 +194,48 @@ def certify(H=500):
                 first_below=next((m for m,_,hi,_ in table if hi<1),None),
                 execute_entire_plan=float(opt/base),max_executed_upper=outward(max(r[3] for r in table),10,True))
     return cert,rows,[(m,outward(lo),outward(hi,up=True),outward(u,10,True)) for m,lo,hi,u in table]
+
+
+def precise(H,lengths,precision=60):
+    """Long-horizon comparison in the rational-coordinate basis, with finite precision."""
+    check(H>=4 and min(lengths)>=1 and precision>=32,"Invalid long-horizon check")
+    with localcontext() as context:
+        context.prec=precision
+        D=Decimal
+        n=D(H-2)
+        r=n/H
+        # Set the initial cosine scale to one. The cost ratio is scale invariant.
+        A=[[r, -r+1, D(0)],[-2*r,r,2*(n+1)/H],[D(0),D(0),D(1)]]
+        At=list(zip(*A))
+        Q=[[D(1),D(0),D(0)],[D(0),1/n,D(0)],[D(0),D(0),D(0)]]
+        P=[[D(0)]*3 for _ in range(3)]
+        def add(X,Y):
+            return [[a+b for a,b in zip(u,v)] for u,v in zip(X,Y)]
+        def form(M,Q):
+            return mul(list(zip(*M)),mul(Q,M))
+        results={}
+        for m in range(1,max(lengths)+1):
+            R=add(P,Q)
+            L=mul(R,A)
+            g=[-v/(D("0.02")+R[0][0]) for v in L[0]]
+            P=add(mul(At,L),[[a*b for b in g] for a in L[0]])
+            if m not in lengths:
+                continue
+            M=[list(row) for row in A]
+            M[0]=[a+b for a,b in zip(A[0],g)]
+            S=add(form(M,Q),[[a*b/50 for b in g] for a in g])
+            v=[[D(1)],[D(1)],[D(1)]]
+            remaining=H
+            value=D(0)
+            while remaining:
+                if remaining%2:
+                    value+=form(v,S)[0][0]
+                    v=mul(M,v)
+                remaining//=2
+                S=add(S,form(M,S))
+                M=mul(M,M)
+            results[m]=value/(H*(1+1/n))
+        return results
 
 
 if __name__=="__main__":

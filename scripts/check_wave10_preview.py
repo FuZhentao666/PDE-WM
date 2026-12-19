@@ -203,8 +203,12 @@ def growing():
         growing=[(float(c),round(c*math.sqrt(H))) for c in (.1,.25,.5,.75,1.,1.5,2.)]
         slow=[(float(b),max(1,round(H**b))) for b in (.25,1/3)]
         todo=set(fixed)|{m for _,m in growing+slow}
-        A,z=coefficients(H)
-        costs={m:powered(H,g) for m,g,_ in feedback(A,max(todo)) if m in todo}
+        A,_=coefficients(H)
+        binary={m:powered(H,g) for m,g,_ in feedback(A,max(todo)) if m in todo}
+        decimal=preview.precise(H,todo)
+        check(all(abs(float(decimal[m])-binary[m])<=1.e-8*float(decimal[m]) for m in todo),
+              "Double-precision propagation differs from decimal solution")
+        costs={m:float(v) for m,v in decimal.items()}
         for group,cases in (("fixed",[(m,m) for m in fixed]),("sqrt",growing),("subroot",slow)):
             for parameter,m in cases:
                 actual=costs[m]
