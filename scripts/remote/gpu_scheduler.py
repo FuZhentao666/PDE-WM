@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -258,6 +259,9 @@ def run_job_queue(
         return 2
 
     log_dir.mkdir(parents=True, exist_ok=True)
+    # Windows CreateProcess can pick the System32 WSL launcher ahead of
+    # the Git Bash selected on PATH. Resolve the shell before dispatch.
+    shell = shutil.which("bash") or "bash"
     pending = list(jobs)
     active: list[tuple[GPUSlot, dict[str, str], subprocess.Popen[bytes], object]] = []
     free_slots = list(slots)
@@ -282,7 +286,7 @@ def run_job_queue(
                 log_path = log_dir / f"{name}.log"
                 fh = open(log_path, "wb")
                 proc = subprocess.Popen(
-                    ["bash", "-c", cmd],
+                    [shell, "-c", cmd],
                     env=env,
                     stdout=fh,
                     stderr=subprocess.STDOUT,

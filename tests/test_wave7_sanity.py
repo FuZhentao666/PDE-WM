@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import py_compile
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -43,7 +44,7 @@ class Wave7SanityTests(unittest.TestCase):
 
         sh = REPO_ROOT / "scripts/run_pro5000_wave7.sh"
         self.assertTrue(sh.exists())
-        proc = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
+        proc = subprocess.run([shutil.which("bash") or "bash", "-n", str(sh)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         txt = sh.read_text(encoding="utf-8")
         self.assertIn('REPO_DIR="${1:-$(pwd)}"', txt)

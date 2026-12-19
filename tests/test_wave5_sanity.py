@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ast
 import py_compile
+import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -42,7 +44,7 @@ class Wave5SanityTests(unittest.TestCase):
     def test_wave5_shell_syntax_and_contracts(self) -> None:
         sh = REPO_ROOT / "scripts/run_pro5000_wave5.sh"
         self.assertTrue(sh.exists())
-        proc = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
+        proc = subprocess.run([shutil.which("bash") or "bash", "-n", str(sh)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         txt = sh.read_text(encoding="utf-8")
         for token in (
@@ -137,17 +139,16 @@ class Wave5SanityTests(unittest.TestCase):
             rec_dir = td_path / "rec"
             log_dir = td_path / "logs"
             rec_dir.mkdir(parents=True, exist_ok=True)
-            cmd_tmpl = (
-                f"{sys.executable} -c \""
-                "import os, time, pathlib; "
-                f"pathlib.Path('{rec_dir}/{{name}}.gpu').write_text(os.environ.get('CUDA_VISIBLE_DEVICES', '')); "
-                "time.sleep(0.22)\""
-            )
-            jobs = [
-                {"name": "j1", "cmd": cmd_tmpl.format(name="j1")},
-                {"name": "j2", "cmd": cmd_tmpl.format(name="j2")},
-                {"name": "j3", "cmd": cmd_tmpl.format(name="j3")},
-            ]
+            def record_command(name: str) -> str:
+                program = (
+                    "import os, sys, time, pathlib; "
+                    "pathlib.Path(sys.argv[1]).write_text(os.environ.get('CUDA_VISIBLE_DEVICES', '')); "
+                    "time.sleep(0.22)"
+                )
+                return shlex.join([Path(sys.executable).as_posix(), "-c", program,
+                                   (rec_dir / f"{name}.gpu").as_posix()])
+
+            jobs = [{"name": name, "cmd": record_command(name)} for name in ("j1", "j2", "j3")]
 
             with mock.patch.object(gs, "query_live_nvidia_smi", side_effect=_fake_nvidia_smi):
                 rc = gs.run_job_queue(

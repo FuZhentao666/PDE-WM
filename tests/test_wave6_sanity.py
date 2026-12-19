@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import py_compile
+import shutil
 import subprocess
 import unittest
 from pathlib import Path
@@ -29,7 +30,7 @@ class Wave6SanityTests(unittest.TestCase):
     def test_wave6_shell_syntax_and_contracts(self) -> None:
         sh = REPO_ROOT / "scripts/run_pro5000_wave6.sh"
         self.assertTrue(sh.exists())
-        proc = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
+        proc = subprocess.run([shutil.which("bash") or "bash", "-n", str(sh)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         txt = sh.read_text(encoding="utf-8")
         for token in (
