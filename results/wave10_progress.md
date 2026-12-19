@@ -311,3 +311,5 @@ Three closed supplements passed export and an independent rebuild of 31 distinct
 * [Two-clock signed replay](../docs/WAVE10_SIGNED_REPLAY_RESULTS.md) covers 64 fresh blocks. Both Turb events reach 31/32 wins. Neither Jets event qualifies in any block. The 591 own and 712 shifted Turb joint successes occur alongside negative mean returns for both shifts. The small marginal change in event frequency hides low agreement of individual hits across integration schemes.
 
 The partial release census includes 7,573 unique jobs. This figure counts only exported records. The large internal, independent KS, feedback and ControlGym block series still have outstanding assignments. The final release census and family-wide sensitivity remain pending.
+
+At 16:01 CST the [reporting plan](../docs/WAVE10_EXECUTION_PLAN.md#reporting-plan-while-the-protected-panels-are-running) fixed the display of all twelve primary contrasts and the three original external questions while those independent panels were still running. The signed replay extends the multiplicity sensitivity to 191 tests. No endpoint, analysis population, implementation or decision rule changed.
