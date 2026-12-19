@@ -17,6 +17,7 @@ from zipfile import ZipFile
 PACKETS={
     "primary":("recompute.py","inventory.json","outcomes.npz","reference.csv"),
     "paths":("paths.py","checks.json","paths.npz","published.csv"),
+    "devices":("devices.py","cpu.npz","blocks.csv","arm_blocks.csv","paired.csv","alarms.csv","inventory.json"),
     "rotation":("rotation.py","rotation.npy"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
     "feedback":("feedback.py","feedback.npz","costs.csv","poles.csv","signs.csv","tests.csv","inventory.json"),
@@ -142,6 +143,25 @@ def link(out):
     return 32*len(joint)
 
 
+def device_link(out):
+    def index(path):
+        with path.open(encoding="ascii",newline="") as f:
+            rd=csv.reader(f)
+            need(next(rd)==["family","environment","event_or_left","right",*(f"block_{i}" for i in range(32))],
+                 "Wrong platform vote header")
+            entries={}
+            for fields in rd:
+                tag=tuple(fields[:4])
+                if (tag[0]=="replication" and tag[2] in {"contrast","reversal"}):
+                    need(tag not in entries and len(fields)==36 and set(fields[4:])<={"0","1"},
+                         "Unexpected platform votes")
+                    entries[tag]=fields[4:]
+            return entries
+    pair=index(out/"devices/original.csv")
+    need(len(pair)==15 and pair==index(out/"ballots.csv"),"Platform vote disagreement")
+    return 32*len(pair)
+
+
 def audit(root,out,only=()):
     packets=inventory(root)
     have=(*packets,*EXTRA,*NUMERIC)
@@ -166,6 +186,8 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+                    if k=="devices":
+                        args.extend(["--primary",root/"primary-audit.zip","--paths",root/"paths-audit.zip"])
             elif k=="weights":
                 script=root/"weights.py"
                 args=[root/"primary-audit.zip","--out",out/"weights"]
@@ -193,7 +215,8 @@ def audit(root,out,only=()):
             checked[k]={name:match(root/(name+".csv"),target) for name,target in tests.items()}
     reuse=crosscheck(root) if {"primary","paths"}<=set(selected) else None
     linked=link(out) if {"ballots","feedback","multiplicity"}<=set(selected) else None
-    info={"linked_votes":linked,"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
+    device_votes=device_link(out) if {"ballots","devices"}<=set(selected) else None
+    info={"paired_device_votes":device_votes,"linked_votes":linked,"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
           "input_manifest":digest(root/"manifest.json")}
     (out/"verified.json").write_bytes((json.dumps(info,indent=2,sort_keys=True)+"\n").encode())
     print("Verified",len(checked),"readers. Results in",out)

@@ -53,9 +53,11 @@ def components(results,folder,partial):
     if not partial:
         from scripts import build_wave10_intervention_packet as intervention
         from scripts import build_wave10_feedback_packet as feedback
+        from scripts import build_wave10_device_packet as devices
         from scripts import check_wave10_multiplicity as tests
         intervention.build(results,folder/"interventions-audit.zip")
         feedback.build(results,folder/"feedback-audit.zip")
+        devices.build(results,folder/"devices-audit.zip")
         with TemporaryDirectory() as tmp:
             tests.build(archive,Path(tmp),folder/"multiplicity-audit.zip")
 
@@ -104,6 +106,7 @@ def verify(package,partial):
         report=json.loads((root/"checked/verified.json").read_bytes())
         audit.need(report["complete_run"] is (not partial) and report["partial"] is partial and
                    report["linked_votes"]==(None if partial else 6112) and
+                   report["paired_device_votes"]==(None if partial else 480) and
                    set(report["checks"])==set((*audit.inventory(src),*audit.EXTRA,*audit.NUMERIC)),
                    "Unexpected check coverage")
 

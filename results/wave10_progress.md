@@ -689,3 +689,7 @@ The report reads each follow-up only after that cohort has its release receipt. 
 ## 2026-12-20 02:39 China Standard Time · Device and physics comparisons
 
 The report now separates command reconstruction, changed alarm positions with fixed actions, and block votes under a new closed loop. The physics tables separate the selected first excess and its strict-loss subset from fixed period 50. The latter includes excesses introduced as well as removed by each intervention. The 24 Windows checks for the report and host analysis passed using synthetic follow-up records or previously published groups. At 02:38 all 128 stress and refinement jobs of the independent feedback cohort had exited normally. Utility evaluations continued.
+
+## 2026-12-20 02:45 China Standard Time · Device reader
+
+The isolated [CPU comparison reader](../docs/WAVE10_HOST_FEEDBACK.md) passed its identity check, including linkage to 480 original block decisions. The 48 Windows tests include deliberately changed votes, alarms, invalid starts, ties, hashes and near-zero local savings. The 20-reader interim supplement still excludes this new reader until the CPU assignments are complete. Windows produced 33,545,998 bytes with SHA-256 9426812cc4434363a21f8283bc0b38adda03d2093dd4443e3b2dea7eff525703. Linux separately passed the 63 report checks for fc4e6ff. At 02:44 the three GPU cohorts had completed 160 feedback, 169 veto and 150 margin tasks without failed exits.

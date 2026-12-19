@@ -21,6 +21,7 @@ Use one or more names with `--only` to restrict the calculation. Each component 
 | primary | Horizon 500 costs and alarms, paired crossed estimates, independent block frequency and risk |
 | weights | Reweighting by the untreated cost and replacing a positive average by a majority, keeping eligibility fixed |
 | completion | Optimistic bounds for missing costs, including pairwise bounds using the two additional valid prefixes in `prefixes.csv` |
+| devices | Closed-loop CPU replication with the same fits and starts. All 480 original votes must also match the independent ballot reader when both run. The count is in paired_device_votes. |
 | paths | Costs at shorter horizons, stopping the controller, drive changes, signed actions and transfers |
 | ballots | 5,600 binary decisions and affected-start counts from ordered observations in five studies, detailed in BALLOTS.md |
 | majority | Dependence of the observed reversal count on the number of starts and loss margins |
