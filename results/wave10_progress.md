@@ -887,3 +887,9 @@ Added a paired table and independent reader for 33 metrics across 16 task and po
 ## 2026-12-20 07:44 China Standard Time · External review and evidence links
 
 Windows and Linux passed the same 56 order, reporting and reproduction tests. The interim report regenerated with 65 tables and 31 figures. The external brief distinguishes a positive sum of local savings, a veto at each reached state and a one-period change of the equation. A local link check covering the current Wave-10 documents, readers and reports found a broken relative path in the archived copy of the ControlGym protocol. A forwarding page now resolves it without touching the frozen protocol or its checksum. All 1,601 checked local links resolve in this revision.
+
+## 2026-12-20 07:52 China Standard Time · Linear interpolation and a portable intervention
+
+Added a comparison with the linear operator interpolation result of Bousselmi, Hendrickx and Glineur. The affine proof uses their forward Gram inequality. The restriction on histories withdrawn at different times and the resulting strict asymptotic gaps concern the present control comparison.
+
+The [standalone CPU example](../paper/wave10/review/SIMULATION.md) now runs all three privileged experiments on new inputs. A Windows exercise used two starts per comparison, eight decisions and 2,992 one-period advances across the branches. On a shorter independent run every recorded array and each audit agreed exactly with the corresponding research functions. Windows passed 39 tests of the example, release bundle and supplements. Demonstration data are excluded from the studies.

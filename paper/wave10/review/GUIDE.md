@@ -24,10 +24,10 @@ Each of the four inner archives contains its own instructions. Extract them into
 | supplement.zip | Ordered outcomes, uncertainty, failure accounting, validation of reused inputs and finite mathematical examples |
 | crossing.zip | Paired physical interventions at the first higher paid stage and at a fixed time |
 | inputs.zip | Optional regeneration of synthetic data and primary evaluation inputs with PyTorch |
-| example.zip | Optional fitting, feedback control and command replay for a fresh assignment with PyTorch |
+| example.zip | Optional fitting, command replay and closed-loop interventions with PyTorch |
 
 ## Limits
 
 The main command checks the supplied records. It cannot recreate the full simulation history or prove which results were available when a design choice was made. The intervention times are cross-checked between the two exports. Recovering them from all 500 original field states would require the underlying trajectories. More than one solver, timing or test on the same draws still represents one set of draws.
 
-The two optional PyTorch exercises are separate. The first compares input digests and can vary across operating systems and numerical libraries. The second performs a new training exercise. Neither retrains all published policies. SHA256SUMS checks for accidental changes to the files in this distribution. It does not authenticate their origin.
+The two optional PyTorch exercises are separate. The first compares input digests and can vary across operating systems and numerical libraries. The second performs new training and simulations. Use `pulses.py` inside `example.zip` to follow how a privileged choice between commands affects the next observation and later decisions. Neither retrains all published policies. SHA256SUMS checks for accidental changes to the files in this distribution. It does not authenticate their origin.

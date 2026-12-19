@@ -115,23 +115,75 @@ def render():
     return code
 
 
+PULSE_PINS = {
+    "veto":"024e061d5d2a3cba0cb682d02743c0b5442074a7a7f7fd7c91f55ab8ae3cee08",
+    "charge":"046f01d77feb036c620cf886e94181bc1c8cc9a5f8dccc638af5478fa44b7023",
+    "margin":"bb4096bba81041794d0043cf8592516ed6333cf912edb5e8c62848f09b9ccba0",
+    "galerkin":"5a2751b900fdc3a43eb34351885ed46b2880381e13805db238b96d423decaf1b",
+}
+
+
+def pulse_sources():
+    """Ship the actual solver and decision kernels, excluding file and cluster drivers."""
+    raw = {}
+    for key,h in PULSE_PINS.items():
+        p = ROOT/"pde_wm"/("wave10_"+key+".py")
+        body = p.read_bytes().replace(b"\r\n",b"\n")
+        if sha256(body).hexdigest()!=h:
+            raise ValueError("Changed pulse component "+key)
+        raw[key]=body.decode()
+    shared = ("from __future__ import annotations\n\nimport time\nimport torch\n"
+              "import galerkin as spectral\nfrom galerkin import require\n"
+              "from example import hashes, ident, list_finite, tensor_id\n")
+    first = raw["veto"]
+    veto = (shared+"from example import build_env, layout, maps, _sample_forcing_and_noise\n\n"
+            +select(text_of("pde_wm/wave10/common.py"), "environment")+"\n\n\n"
+            +"SOURCES=tuple((511013+137*j,601+2*j) for j in range(32))\n"
+            +between(first,"N, H = 64, 500","def controllers(")+"\n\n\n"
+            +between(first,"def squared(","def run("))
+    margin = (shared+"import veto as source\n\n"+
+              between(raw["margin"],"N,H=16,500","def run("))
+    charge = (shared+"import veto as source\nimport margin as ray\n\n"+
+              between(raw["charge"],"N, H, ENDS, SCALES","def run("))
+    outputs = {}
+    for name,text in (("galerkin",raw["galerkin"]),("veto",veto),("margin",margin),
+                      ("charge",charge),("pulses",(SOURCE/"pulses.py.in").read_text(encoding="utf8"))):
+        if name in ("veto","margin","charge"):
+            line = "    from pde_wm.wave10.telemetry import list_finite\n"
+            if text.count(line)!=1:
+                raise ValueError("Wrong telemetry import in "+name)
+            text=text.replace(line,"")
+        file=name+".py"
+        outputs[file]=clean_text(file,(text.rstrip()+"\n").encode())
+        compile(outputs[file],file,"exec")
+    return outputs
+
+
+def sources():
+    return {"example.py":render(),**pulse_sources(),
+            "README.md":clean_text("README.md",(SOURCE/"SIMULATION.md").read_bytes())}
+
+
 def build(dest,check=False):
     dest.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as d:
         root=Path(d)
         folder=root/"example"
         folder.mkdir()
-        (folder/"example.py").write_bytes(render())
-        (folder/"README.md").write_bytes(clean_text("README.md",(SOURCE/"SIMULATION.md").read_bytes()))
+        files=sources()
+        for name,body in files.items():
+            (folder/name).write_bytes(body)
         z=root/"example.zip"
         write_packet(folder,z)
         with ZipFile(z) as f:
-            if f.namelist()!=["README.md","example.py"] or f.read("example.py")!=render():
+            if sorted(f.namelist())!=sorted(files) or any(f.read(k)!=v for k,v in files.items()):
                 raise ValueError("Archive changed")
         if check:
             for env in ("ks","jets","turb"):
                 subprocess.run([sys.executable,"-I","-B",folder/"example.py","--plant",env,"--out",root/env,"--replay"],
                                cwd=root,check=True)
+            subprocess.run([sys.executable,"-I","-B",folder/"pulses.py","--plant","jets","--panels",
+                            "veto","margin","charge","--out",root/"actions"],cwd=root,check=True)
         z.replace(dest)
     print(dest.name,dest.stat().st_size,sha256(dest.read_bytes()).hexdigest())
 
@@ -139,6 +191,6 @@ def build(dest,check=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,default=ROOT/"output/review/example.zip")
-    p.add_argument("--check",action="store_true",help="Also run all three small demonstrations")
+    p.add_argument("--check",action="store_true",help="Also run the three small primary demonstrations and a Jets intervention check")
     a=p.parse_args()
     build(a.out.resolve(),a.check)

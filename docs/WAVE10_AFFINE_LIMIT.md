@@ -78,7 +78,7 @@ $$
  E_{ij}=\frac1H\sum_{t=1}^{H-1} h_{t+1}
  \langle Q_t^i,(I-L_{t+1}^*L_{t+1})Q_t^j\rangle,\qquad 0\le i,j<m .
 $$
-This matrix is positive semidefinite. Since $Q_{t+1}^{j+1}=L_{t+1}Q_t^j$,
+This matrix is positive semidefinite. This is the usual input and output Gram condition for linear contractions, also a special case of [Bousselmi, Hendrickx and Glineur, Theorem 3.1](https://arxiv.org/pdf/2302.08781#page=6). See the [published article](https://doi.org/10.1137/23M1575391). Since $Q_{t+1}^{j+1}=L_{t+1}Q_t^j$,
 $$
  \langle Q_i,Q_j\rangle-\langle Q_{i+1},Q_{j+1}\rangle=E_{ij}+O(1/H).
 $$

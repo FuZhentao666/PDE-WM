@@ -1,8 +1,8 @@
 # From simulated fields to closed-loop costs
 
-This is a CPU exercise on one fresh draw. No published test case, model file or input dataset is required. It is separate from the numerical audit of the archived outcomes.
+These CPU exercises use fresh draws by default. No published test case, model file or input dataset is required. It is separate from the numerical audit of the archived outcomes.
 
-Use Python 3.11 or 3.12 with CPU PyTorch and NumPy. One tested setup uses torch 2.7.1 and numpy 1.26.4. Extract the two files in this archive and run
+Use Python 3.11 or 3.12 with CPU PyTorch and NumPy. One tested setup uses torch 2.7.1 and numpy 1.26.4. Extract all files in this archive and run
 
 ~~~bash
 python -I example.py --plant ks --out ks-example --replay
@@ -31,7 +31,7 @@ The native computation uses the PyTorch GRU primitive or a stacked FIR history. 
 
 An exact reconstruction shows what information suffices along these histories. It cannot exclude other forms of leakage or validate the differential equation. A different command sequence would also change the next state. This exercise does not evaluate that new feedback loop.
 
-## Two sizes and their interpretation
+## Two sizes for the primary example
 
 | Quantity | Default | With `--study-size` |
 | --- | ---: | ---: |
@@ -43,3 +43,21 @@ An exact reconstruction shows what information suffices along these histories. I
 The optional larger mode can take hours on CPU and uses substantially more memory. The smaller exercise intentionally undertrains the neural readers. Neither mode estimates the publication's multi-dataset statistics. The example uses the same spatial grids, dynamics, observation laws and charge as the main internal experiment. It runs all four readers in one CPU panel, includes local checks for the linear baseline and does not include auxiliary sensor layouts, alternative integrators, history interventions or external tasks. The reported experiments used accelerators and multiple batched panels. Random number implementations and floating-point operations vary across devices. Do not expect identical trained parameters or trajectories across platforms.
 
 The archived analysis recalculates gains from the recorded endpoint costs in double precision and uses its specified fractional tail rule. The native telemetry shown in this demonstration retains its execution-precision gains and the auxiliary worst-ceiling-decile calculation. It is intended to trace the mechanism and accounting. Use the separate audit for inference and tail summaries.
+
+## Exercise the privileged decisions in feedback
+
+In the same folder, run the following short planar example.
+
+~~~bash
+python -I pulses.py --plant jets --panels veto margin charge --out trials
+~~~
+
+Choose `jets` or `turb`. The command trains once, then uses two new starts for eight decisions on the lower grid. The veto and margin comparisons share their input bank. The charge comparison uses a separate bank. The choice on each branch changes its next field, observation and command. At each decision a privileged computation can evaluate alternatives on the current field. A continuation can also use the scheduled future drive. None of these filters is available from the sparse observation alone.
+
+* `veto` compares acting on a single proposal to requiring an immediate saving over zero at that same state. Two additional branches for each of the contrast and full-field proposals stop acting after decision 2 or 4.
+* `margin` tries fractions 0, 1/4, 1/2, 3/4 and 1. The filters require an immediate saving above zero, half the margin or the full margin. A fourth branch also scores a second charge after a zero command. The margin is the energy of the change in the successor plus the effort fee.
+* `charge` keeps the full margin test and compares two rules over two or four periods. Both require all cumulative savings. One also requires each later charge to improve separately. Only the first command executes. Windows shrink near the end.
+
+See `training.json` for the training and parameter digests. Each panel and scheme has a folder with `traces.npz` (arrays loaded with `allow_pickle=False`), `checked.json` (input digests, counts and checks) and `endpoints.csv` (costs by start). Event dates refer to the full run even in rows for an earlier horizon. The short run reports decisions 2, 4 and 8. Cost includes effort once. A zero command from a reached state generally differs from following zero throughout.
+
+Use `--schemes low wide fine` for the three Fourier solvers. The two larger grids are slower. The optional `--study-size` uses full training, 500 decisions, veto cuts at 50 and 250, 64 starts for veto, the first 16 of those for margin and 16 separate starts for charge. To follow the seed assignments of one fitted block, add `--block 0` through `--block 31` to this larger mode. The cost can be hours or longer on CPU. A CPU refit uses different arithmetic from the original accelerator run. The resulting trajectories do not enter the published comparisons. Use the archived audit to check those comparisons.

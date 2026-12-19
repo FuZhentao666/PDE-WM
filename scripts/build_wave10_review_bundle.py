@@ -29,20 +29,25 @@ def inspect_text(folder):
     for name in verify.PACKS:
         with ZipFile(folder/name) as z:
             names = z.namelist()
+            if name == "example.zip":
+                from scripts import build_wave10_example as example
+                canonical = example.sources()
+                audit.need(sorted(names)==sorted(canonical) and all(z.read(k)==v for k,v in canonical.items()),
+                           "Incorrect CPU example sources")
+                continue
             if name == "supplement.zip":
                 expected = (*audit.STATIC, "manifest.json", *(k+"-audit.zip" for k in audit.PACKETS))
             else:
                 expected = {
                     "crossing.zip": ("README.md", "inventory.json", "trials.zip", "interventions.csv", "crossing.py"),
                     "inputs.zip": ("README.md", "inputs.json", "regenerate.py", "precision.py"),
-                    "example.zip": ("README.md", "example.py"),
                 }[name]
             audit.need(sorted(names) == sorted(expected), "Unexpected files in "+name)
             for k in names:
                 if k.endswith((".py", ".md", ".json", ".csv")):
                     body = z.read(k)
                     audit.need(body == main.clean_text(k, body), "Text format changed "+k)
-                    if k.endswith(".py") and k not in ("regenerate.py", "example.py"):
+                    if k.endswith(".py") and k != "regenerate.py":
                         audit.need(body == main.clean_text(k, (main.SOURCE/k).read_bytes()), "Outdated "+k)
     with TemporaryDirectory() as d:
         temp = Path(d)

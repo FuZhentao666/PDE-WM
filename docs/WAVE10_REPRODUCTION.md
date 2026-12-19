@@ -39,12 +39,13 @@ For an intermediate checkout with open experiments, add `--partial` to the relea
 
 ## Trace a fresh block from scratch on CPU
 
-The [standalone exercise](../paper/wave10/review/SIMULATION.md) complements the archived endpoints. Build the two-file ZIP with
+The [standalone exercise](../paper/wave10/review/SIMULATION.md) complements the archived endpoints. Build the standalone archive and run both examples with
 
 ~~~bash
 python scripts/build_wave10_example.py --check
 python -m zipfile -e output/review/example.zip example
 python -I example/example.py --plant ks --out ks-practice --replay
+python -I example/pulses.py --plant jets --panels veto margin charge --out jets-trials
 ~~~
 
 The builder checks LF-normalized digests of 13 source files at 075900e8ea3c4344addde153d12f7dbb782c9d19. It extracts the original simulator, teacher, training computations, FIR normal equations, paired panel loop, telemetry and local cost identities. The CPU driver supplies the data in memory and removes unused projection and sensor branches. The example uses unassigned dataset 17000021 and fit label 2813. A separate test compares the basis, teacher inputs, four sets of trained parameters and complete per-step traces against the project functions. No demonstration draw enters a result table or is used to choose a controller.
@@ -52,6 +53,8 @@ The builder checks LF-normalized digests of 13 source files at 075900e8ea3c4344a
 The optional `--replay` check reconstructs the actions in two precisions. Its additional controller and replay equations come from the current [implementation audit](WAVE10_ACTUATION_AUDIT.md), which is separate from the pinned simulator. The short example exposes the same logic without requiring the original trained weights.
 
 The default uses eight test starts, six updates and 50 decisions. Add `--study-size` for the training and evaluation sizes of a single internal block. The latter can take hours. In either case the four readers run in one CPU batch. Reproduction of the actual assigned experiments on their original execution backends is described under Full simulations below.
+
+The separate `pulses.py` example embeds four additional pinned modules for the Fourier solver and three privileged comparisons. It updates each trajectory from its own executed command. The small version uses two starts, eight decisions and intervention cuts at 2 and 4. The short [trace test](../tests/test_wave10_pulse_example.py) compares every stored array against the original research functions using one start and five decisions. The [instructions](../paper/wave10/review/SIMULATION.md) describe the three schemes and how to choose a study block for a full-size CPU rerun. Reusing an assigned seed does not imply identical arithmetic on a different device.
 
 ## One offline package
 

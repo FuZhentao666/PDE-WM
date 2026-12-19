@@ -1,0 +1,155 @@
+"""Fit the observers, branch the true solver and feed back each accepted action on CPU."""
+from __future__ import annotations
+
+import os
+os.environ.update(CUDA_VISIBLE_DEVICES="", HIP_VISIBLE_DEVICES="", ROCR_VISIBLE_DEVICES="-1")
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+import torch
+
+# Isolated mode excludes the script directory. Import only the adjoining sources.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import example as lib
+import veto
+import margin
+import charge
+
+PANELS = {"veto": veto, "margin": margin, "charge": charge}
+
+
+def training(plant, full, block, all_policies):
+    old = lib.DATASET, lib.LABEL
+    try:
+        if block is not None:
+            lib.DATASET, lib.LABEL = veto.SOURCES[block]
+        return _training(plant, full, all_policies)
+    finally:
+        lib.DATASET, lib.LABEL = old
+
+
+def _training(plant, full, all_policies):
+    n, shards, horizon, updates = (256, 8, 192, 800) if full else (8, 1, 32, 6)
+    pde, meta, train, _, _ = lib.episodes(plant, full)
+    basis = lib.basis_of(train["u"], 48)
+    projection, hessian = lib.maps(pde)
+    samples = [lib.continuations(plant, train, pde, meta, basis, i, n, horizon) for i in range(shards)]
+    fit = {k: torch.cat([s[k] for s in samples]) for k in ("z","work","action","clean","valid")}
+    models = {}
+    for name in (("contrast","state","direct") if all_policies else ("contrast",)):
+        models[name], _ = lib.recurrent(fit, basis.T@projection, hessian, meta["noise_std"], name, updates)
+    if all_policies:
+        models["fir"], _ = lib.fit(fit, meta["noise_std"])
+    proof = dict(dataset=lib.DATASET, label=lib.LABEL, updates=updates, shards=shards,
+                 train=lib.ident(lib.hashes(train)), basis=lib.tensor_id(basis),
+                 teacher=lib.ident(lib.hashes(fit)), valid=int(fit["valid"].sum()),
+                 models={k:lib.ident(lib.hashes(m.state_dict())) for k,m in models.items()})
+    return models, proof, {lib.tensor_id(v) for v in train["u"][:,0]}
+
+
+def bank_for(plant, panel, full, block):
+    fresh = panel == "charge"
+    n, h = ((16 if fresh else 64), 500) if full else (2, 8)
+    if block is None:
+        ds, seed = (631709017, 641709031) if fresh else (611709019, 621709021)
+    else:
+        _, _, ds, seed = (charge.BLOCKS if fresh else veto.BLOCKS)[block]
+    bank, proof = veto.inputs(plant, ds, seed, n=n, horizon=h)
+    if panel=="margin":
+        bank=margin.subset(bank, 16 if full else n)
+    return bank, dict(**proof, seed_initial=ds, retained=len(bank["initial"]))
+
+
+def endpoints(rows, h):
+    zero = rows["zero"]["by_horizon"][str(h)]["cost"]
+    for name, row in rows.items():
+        for i, value in enumerate(row["by_horizon"][str(h)]["cost"]):
+            z = zero[i]
+            valid = value is not None and z is not None and z>0
+            gain = 100*(1-value/z) if valid else None
+            dates = [row[k][i] for k in ("physical","latent","numerical")]
+            yield name, i, h, value, z, gain, *dates
+
+
+def simulate(plant, panel, scheme, models, bank, full):
+    readers = {name:lib.Causal(net) for name,net in models.items()}
+    engine = PANELS[panel]
+    horizon = len(bank["drive"][0])
+    ends = engine.ENDS if full else (2,4,horizon)
+    if engine is veto:
+        cuts = veto.CUTS if full else tuple((j,t) for j in (1,3) for t in (2,4))
+        original = veto.CUTS, veto.LABELS
+        try:
+            veto.CUTS = cuts
+            veto.LABELS = (*veto.LABELS[:11], *(f"{veto.ARMS[j]}_{t}" for j,t in cuts))
+            trace = veto.simulate(bank, plant, scheme, readers, "cpu", verbose=full)
+            findings = veto.audit(trace, ends, cuts)
+        finally:
+            veto.CUTS, veto.LABELS = original
+    else:
+        trace = engine.simulate(bank, plant, scheme, readers["contrast"], "cpu", verbose=full)
+        findings = engine.audit(trace, ends)
+    return trace, findings, ends
+
+
+def run(plant, out, panels, schemes, full=False, block=None):
+    if block is not None and (not full or block not in range(32)):
+        raise ValueError("Use --study-size with a block in 0..31")
+    if len(set(panels))!=len(panels) or len(set(schemes))!=len(schemes):
+        raise ValueError("Choose each panel and scheme once")
+    out.mkdir(parents=True, exist_ok=False)
+    print("Independent CPU execution", plant, "training", flush=True)
+    models, fit, seen = training(plant, full, block, "veto" in panels)
+    meta = dict(plant=plant, block=block, study_size=full, training=fit, device="cpu",
+                torch=str(torch.__version__), numpy=np.__version__, threads=torch.get_num_threads(),
+                panels=panels, schemes=schemes, published_observations=False)
+    (out/"training.json").write_text(json.dumps(meta,indent=2,allow_nan=False)+"\n", encoding="utf8")
+    shared = {}
+    for panel in panels:
+        bank, inputs = bank_for(plant, panel, full, block)
+        group = "fresh" if panel == "charge" else "matched"
+        if group in shared:
+            if inputs["input_id"] != shared[group]:
+                raise ValueError("Mismatched veto and margin inputs")
+        else:
+            if seen.intersection(inputs["starts"]) or len(set(inputs["starts"]))!=len(inputs["starts"]):
+                raise ValueError("Overlapping starts")
+            seen.update(inputs["starts"])
+            shared[group] = inputs["input_id"]
+        for scheme in schemes:
+            folder = out/(panel+"-"+scheme)
+            folder.mkdir()
+            print(panel, scheme, len(bank["initial"]), "starts", flush=True)
+            trace, audit, ends = simulate(plant, panel, scheme, models, bank, full)
+            with (folder/"traces.npz").open("xb") as f:
+                np.savez_compressed(f, **{k:v.numpy() for k,v in trace.items()})
+            with (folder/"endpoints.csv").open("x", encoding="utf8", newline="") as f:
+                writer = csv.writer(f, lineterminator="\n")
+                writer.writerow(("policy","start","horizon","cost","zero","gain",
+                                 "first_physical","first_latent","first_numerical"))
+                for h in ends:
+                    writer.writerows(endpoints(audit["rows"], h))
+            detail = dict(**audit, inputs=inputs, physics=veto.settings(plant,scheme))
+            (folder/"checked.json").write_text(json.dumps(detail,indent=2,allow_nan=False)+"\n", encoding="utf8")
+            print("Checked", audit["periods"], "periods and", audit["solver_branches"], "advances", flush=True)
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plant", choices=("jets","turb"), default="jets")
+    parser.add_argument("--out", type=Path, required=True, help="New folder")
+    parser.add_argument("--panels", choices=PANELS, nargs="+", default=["veto"])
+    parser.add_argument("--schemes", choices=veto.SCHEMES, nargs="+", default=["low"])
+    parser.add_argument("--study-size", action="store_true", help="Full training and 500 decisions, expensive on CPU")
+    parser.add_argument("--block", type=int, help="Reuse seed assignments of one fitted block, 0 through 31")
+    parser.add_argument("--threads", type=int, default=1)
+    args = parser.parse_args()
+    if args.threads < 1:
+        parser.error("Choose a positive number of threads")
+    torch.set_num_threads(args.threads)
+    run(args.plant, args.out, args.panels, args.schemes, args.study_size, args.block)
