@@ -51,12 +51,16 @@ def test_no_silent_replacement(monkeypatch):
 
 def test_example_trace_matches_original_implementation(tmp_path,demo,monkeypatch):
     path=tmp_path/"result"
-    demo.run("ks",path)
+    demo.run("ks",path,replay=True)
     with pytest.raises(FileExistsError):
         demo.run("ks",path)
     record=json.loads((path/"run.json").read_bytes())
     assert record["checks"]["total_local"]==record["checks"]["finite_local"]==1600
     assert record["checks"]["max_absolute_residual"]<1e-12
+    assert record["replay"]["equal"]
+    for rule in record["replay"]["controllers"].values():
+        assert rule["native"]["finite_equal"]==rule["wide"]["jointly_finite"]==400
+        assert rule["wide"]["max_abs"]<1e-5
     with (path/"endpoints.csv").open(encoding="ascii") as f:
         assert Counter(r["horizon"] for r in csv.DictReader(f))=={"20":40,"50":40}
 

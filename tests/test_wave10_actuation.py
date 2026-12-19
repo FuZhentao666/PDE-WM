@@ -152,3 +152,43 @@ def test_terminal_noise_is_verified_but_never_used_by_the_policy():
     for h in (11, 13):
         with pytest.raises(ValueError, match="terminal"):
             incoming_noise(noise, 2, h, 6)
+
+
+def test_receipts_reject_dropped_decisions_and_broken_extrema():
+    from scripts.summarize_wave10_actuation import check_counter, check_plant
+    a = torch.arange(40.).reshape(5, 1, 8)
+    b = a.clone()
+    b[0] = torch.nan
+    b[2] = torch.inf
+    a[2] = torch.inf
+    b[3] += .03
+    controls = differences(b, a)
+    check_counter(controls, 5)
+    for delta in [dict(finite_entries=40), dict(class_changed=0), dict(jointly_finite=4),
+                  dict(nonfinite_equal=0), dict(over_1e4=10), dict(max_abs=.0001),
+                  dict(decisions=6), dict(abs_sum=float("nan"))]:
+        with pytest.raises(ValueError):
+            check_counter({**controls, **delta}, 5)
+    charge = comparison(b, a)
+    check_plant(charge, 40, False)
+    for delta in [dict(different=0), dict(max_abs=0), dict(nan_pairs=10), dict(values=41)]:
+        with pytest.raises(ValueError):
+            check_plant({**charge, **delta}, 40, False)
+    flag = comparison(a.isfinite(), b.isfinite())
+    check_plant(flag, 40, True)
+    with pytest.raises(ValueError):
+        check_plant(charge, 40, True)
+
+
+def test_no_joint_finite_positions_remain_undefined():
+    from scripts.summarize_wave10_actuation import check_counter, check_plant
+    x = torch.full((3, 1, 8), torch.nan)
+    d = differences(x, x)
+    check_counter(d, 3)
+    p = comparison(x, x)
+    check_plant(p, 24, False)
+    assert p["max_abs"] is None and d["max_abs"] is None
+    with pytest.raises(ValueError):
+        check_counter({**d, "max_abs": 0}, 3)
+    with pytest.raises(ValueError):
+        check_plant({**p, "max_abs": 0}, 24, False)

@@ -37,10 +37,12 @@ The [standalone exercise](../paper/wave10/review/SIMULATION.md) complements the 
 ~~~bash
 python scripts/build_wave10_example.py --check
 python -m zipfile -e output/review/example.zip example
-python -I example/example.py --plant ks --out ks-practice
+python -I example/example.py --plant ks --out ks-practice --replay
 ~~~
 
 The builder checks LF-normalized digests of 13 source files at 075900e8ea3c4344addde153d12f7dbb782c9d19. It extracts the original simulator, teacher, training computations, FIR normal equations, paired panel loop, telemetry and local cost identities. The CPU driver supplies the data in memory and removes unused projection and sensor branches. The example uses unassigned dataset 17000021 and fit label 2813. A separate test compares the basis, teacher inputs, four sets of trained parameters and complete per-step traces against the project functions. No demonstration draw enters a result table or is used to choose a controller.
+
+The optional `--replay` check reconstructs the actions in two precisions. Its additional controller and replay equations come from the current [implementation audit](WAVE10_ACTUATION_AUDIT.md), which is separate from the pinned simulator. The short example exposes the same logic without requiring the original trained weights.
 
 The default uses eight test starts, six updates and 50 decisions. Add `--study-size` for the training and evaluation sizes of a single internal block. The latter can take hours. In either case the four readers run in one CPU batch. Reproduction of the actual assigned experiments on their original execution backends is described under Full simulations below.
 

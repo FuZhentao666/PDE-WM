@@ -22,3 +22,23 @@ The roster derived from the ordered public records has canonical SHA-256 `6243da
 ### Technical history
 
 The first file inspection on six panels (dataset 310017, labels 42 and 211 on each task) stopped before replay. It required 500 noise frames but the stored bank includes the terminal sensor frame, giving 501. All input digests agreed. The corrected reader verifies the entire array and passes only times 0 through 499 to the decision check. The study code already indexed those same 500 frames. This was an error in the new audit, with no change to the experiment, assigned jobs or expected digests.
+
+### Host arithmetic check
+
+After verifying the raw files for all 327 panels, we additionally ran the first six entries of the ordered list on the host CPU with accelerators hidden. They use the same first dataset and the same two fit labels that exposed the noise-frame error. Host integration with the logged controls can produce different sensor readings, as seen on KS. The native accelerator check and the explicit binary64 gate comparison remain unchanged. To separate pure arithmetic differences from changed measurements we added a third calculation before starting the accelerator reconstruction. Apply the host's single-precision GRU or FIR to a copy of the **accelerator** readings and the exact same delayed action tensor. Compare all three recommendations to the logged action. The CPU-only integration check is a separate engineering probe on the six panels. It does not contribute any additional primary decisions. All checks reuse the same underlying training and controller experiments.
+
+## Running the check
+
+The public tree reconstructs the assignment from 327 compressed panel records. The file inspection and numerical replay require the original untracked weights, action traces and input files. Use a new workspace. The next lines illustrate a single worker. On several cards, expose only the allocated card to each replay worker and add distinct zero-based `--shard i --shards N`. A restart skips completed receipts for the same assignment on the same platform. Keep host and accelerator output directories separate.
+
+~~~bash
+python scripts/replay_wave10_actuation.py prepare --work /scratch/policy
+python scripts/replay_wave10_actuation.py inspect --work /scratch/policy --private /path/to/study
+python scripts/replay_wave10_actuation.py replay --work /scratch/policy --private /path/to/study --device cuda
+python scripts/replay_wave10_actuation.py prepare --work /scratch/cpu
+python scripts/replay_wave10_actuation.py inspect --work /scratch/cpu --private /path/to/study
+python scripts/replay_wave10_actuation.py replay --work /scratch/cpu --private /path/to/study --device cpu --tasks 0 1 2 3 4 5
+python scripts/summarize_wave10_actuation.py --host /scratch/cpu --accelerator /scratch/policy --out /scratch/comparison
+~~~
+
+Our two runs reused one copy of the verified inspection records. The [summary program](../scripts/summarize_wave10_actuation.py) checks the assignment, every decision denominator, nonfinite counts, threshold ordering, model identity and raw action digests. It retains counts of all differences, even when the affected command is one coordinate on one path. The standalone [CPU example](../paper/wave10/review/SIMULATION.md) embeds the policy equations and the plant replay for exercise on a fresh draw.

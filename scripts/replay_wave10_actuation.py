@@ -232,6 +232,12 @@ def reconstruct(spec, raw, device):
         previous = delayed(logged)
         samples = readings[i]
         by_precision = {"sparse_id": tensor_id(samples), "state_id": info["state_id"]}
+        # Keep the observed and past command tensors fixed while moving the arithmetic.
+        # CPU pilots use their own replayed observations and require no duplicate native pass.
+        if device == "cuda":
+            host_samples, host_previous, host_logged = samples.cpu(), previous.cpu(), logged.cpu()
+            host_cmd = commands(params[arm], arm, host_samples, host_previous, spec["scale"], wide=False)
+            by_precision["host"] = differences(host_cmd, host_logged)
         for name, wide in (("native", False), ("wide", True)):
             predicted = commands(params[arm], arm, samples, previous, spec["scale"], wide=wide)
             by_precision[name] = differences(predicted, logged)

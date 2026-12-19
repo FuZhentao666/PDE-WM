@@ -95,6 +95,12 @@ def render():
         "TELEMETRY":between(code["telemetry"],"MODULES = (","class Spectrum:"),
         "EVO":select(panel,"advance"),
         "LOOP":loop,
+        "EQUATIONS":between((ROOT/"pde_wm/wave10_policy_audit.py").read_text(encoding="utf8"),"LIMITS = (6,"),
+        "PLANT_REPLAY":('PANEL_FIELDS = ("field", "effort", "cost", "cumulative", "physical_flag")\n\n\n' +
+                         select((ROOT/"scripts/replay_wave10_actuation.py").read_text(encoding="utf8"),
+                                "incoming_noise","comparison","play").replace(
+                         "    from pde_wm.wave10_policy_audit import identical_class\n","").replace(
+                         "    from pde_wm.wave10_policy_audit import sample\n",""))
     }
     src=(SOURCE/"simulation.py.in").read_text(encoding="utf-8")
     for k,v in blocks.items():
@@ -124,7 +130,7 @@ def build(dest,check=False):
                 raise ValueError("Archive changed")
         if check:
             for env in ("ks","jets","turb"):
-                subprocess.run([sys.executable,"-I","-B",folder/"example.py","--plant",env,"--out",root/env],
+                subprocess.run([sys.executable,"-I","-B",folder/"example.py","--plant",env,"--out",root/env,"--replay"],
                                cwd=root,check=True)
         z.replace(dest)
     print(dest.name,dest.stat().st_size,sha256(dest.read_bytes()).hexdigest())

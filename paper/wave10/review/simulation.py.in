@@ -210,7 +210,36 @@ def output(out,report,results,traces,work):
     (out/"run.json").write_text(json.dumps(report,allow_nan=False,indent=2)+"\n",encoding="utf8")
 
 
-def run(env,out,full=False):
+# 7. Optional policy check with only sparse samples and past commands.
+# @EQUATIONS@
+
+# @PLANT_REPLAY@
+
+
+@torch.no_grad()
+def replay_decisions(pde,meta,bank,traces,models,scale):
+    n,h=len(bank["initial"]),bank["horizon"]
+    idx=coordinates(meta["spatial_shape"][0],meta["num_sensors"],meta["spatial_dim"])
+    require(torch.equal(idx,layout(meta)), "Sensor indices changed")
+    noise=incoming_noise(bank["noise"],n,h,len(idx))
+    acts=traces["action"]
+    samples,stages=play(pde,bank["initial"],acts,bank["forcing"],noise,idx,list(range(1,len(models)+1)))
+    results=dict(plant={k:comparison(v,traces[k]) for k,v in stages.items()},controllers={})
+    for i,(name,net) in enumerate(models.items(),1):
+        action=acts[i*n:(i+1)*n].transpose(0,1)
+        past=delayed(action)
+        comparisons={}
+        for precision,wide in (("native",False),("wide",True)):
+            reconstructed=commands(net.state_dict(),name,samples[i],past,scale,wide=wide)
+            comparisons[precision]=differences(reconstructed,action)
+        results["controllers"][name]=comparisons
+    results["equal"]=all(d["different"]==0 for d in results["plant"].values()) and all(
+        not r["native"]["finite_different"] and not r["native"]["nonfinite_different"]
+        for r in results["controllers"].values())
+    return results
+
+
+def run(env,out,full=False,replay=False):
     out.mkdir(parents=True,exist_ok=False)
     n,shards,continuation,epochs,horizon=(256,8,192,800,500) if full else (8,1,32,6,50)
     scale=.5 if env=="ks" else .25
@@ -235,7 +264,14 @@ def run(env,out,full=False):
                 valid_frames=int(inputs["valid"].sum()),train_id=ident(hashes(train)),basis_id=tensor_id(basis),
                 teacher_id=ident(hashes(inputs)),models={k:ident(hashes(v.state_dict())) for k,v in models.items()},
                 checks=diagnostics)
+    if replay:
+        report["replay"]=replay_decisions(pde,meta,bank,traces,models,scale)
     output(out,report,results,traces,work)
+    if replay:
+        for name,row in report["replay"]["controllers"].items():
+            print(name,"finite decisions",row["native"]["jointly_finite"],"native equal",
+                  row["native"]["finite_equal"],"wide max error",row["wide"]["max_abs"])
+        require(report["replay"]["equal"], "Value mismatch. See run.json.")
     print("Checked local and cumulative charges",diagnostics,flush=True)
 
 
@@ -244,9 +280,10 @@ if __name__=="__main__":
     parser.add_argument("--plant",choices=SETTINGS,default="ks")
     parser.add_argument("--out",type=Path,required=True,help="New folder for the traces")
     parser.add_argument("--study-size",action="store_true",help="Use the much larger training and evaluation sizes")
+    parser.add_argument("--replay",action="store_true",help="Replay commands and verify the controller equations")
     parser.add_argument("--threads",type=int,default=1)
     args=parser.parse_args()
     if args.threads<1:
         parser.error("Use a positive thread count")
     torch.set_num_threads(args.threads)
-    run(args.plant,args.out,args.study_size)
+    run(args.plant,args.out,args.study_size,args.replay)
