@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","families","joint_family","all_families")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","families","joint_family","all_families","overview")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -369,6 +369,9 @@ class Rebuild:
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out)
             elif suite == "families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
+            elif suite == "overview":
+                self.rebuild((d/"primary.csv",d/"by_seed.csv",fig/"confirmation.png"),
+                             "plot_wave10_confirmation",*base,*out,"--figures",fig)
             elif suite == "integration":
                 self.rebuild(paths(d, "exposure.csv replication_sensitivity.csv events.csv"),
                              "audit_wave10_long_traces", *out, *base)
@@ -382,7 +385,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "families", "joint_family", "all_families"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "families", "joint_family", "all_families", "overview"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 

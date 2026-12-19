@@ -313,3 +313,9 @@ Three closed supplements passed export and an independent rebuild of 31 distinct
 The partial release census includes 7,573 unique jobs. This figure counts only exported records. The large internal, independent KS, feedback and ControlGym block series still have outstanding assignments. The final release census and family-wide sensitivity remain pending.
 
 At 16:01 CST the [reporting plan](../docs/WAVE10_EXECUTION_PLAN.md#reporting-plan-while-the-protected-panels-are-running) fixed the display of all twelve primary contrasts and the three original external questions while those independent panels were still running. The signed replay extends the multiplicity sensitivity to 191 tests. No endpoint, analysis population, implementation or decision rule changed.
+
+## 19 December, 16:17 CST. Original Jets transfer protocol
+
+The [frozen transfer diagnostic](../docs/WAVE10_PERSISTENCE_PROTOCOL.md) addresses a gap in the single-dataset original Jets study, where the zero reference itself had invalid outcomes. The new design uses earlier switching-Jets observers with no changes in their weights or action law. New starts are shared across a phase-by-amplitude intervention at three physical resolutions, with fully online feedback. There are 96 additional assignments, separate from all earlier registrations. No new inferential family or replacement primary estimand is introduced. Three small native-solver and assignment tests passed. No protected outcome was used to select treatments.
+
+The independent manuscript join also passed three artificial tests, including altered denominators and ties. The first Windows suite run had 571 passes and five process errors in historical shell tests. A Git Bash rerun is in progress. The ICML 2027 example compiled with the official template and Tectonic.
