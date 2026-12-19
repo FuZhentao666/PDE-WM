@@ -84,6 +84,14 @@ def external(results,store):
                 add(store,f"control_{env}_{k}",d,c,bad,extra)
 
 
+def squared_error(a,b):
+    if not all(map(ks.valid,a+b)):
+        return None
+    # A libm pow call can round differently across operating systems.
+    diff=(x-y for x,y in zip(a,b,strict=True))
+    return math.fsum(delta*delta for delta in diff)
+
+
 def histories(results,store):
     folder=results/"wave10_archive/ks_blocks"
     meta=json.loads((folder/"manifest.json").read_bytes())
@@ -101,11 +109,7 @@ def histories(results,store):
             if tag[2] in ("whole","carry","zero") and tag[3:]==(-4,-4):
                 cols.extend([m["first_rel_l2"],m["path_rel_l2"]])
             if tag[0]=="linear" and tag[2]=="whole":
-                error=[]
-                for a,b in zip(record["gradient"],truth,strict=True):
-                    error.append(math.fsum((x-y)**2 for x,y in zip(a,b,strict=True)) if
-                                 all(map(ks.valid,a+b)) else None)
-                cols.append(error)
+                cols.append([squared_error(a,b) for a,b in zip(record["gradient"],truth,strict=True)])
         add(store,reader.key(tag),d,*cols)
     for d in ks.PAIRS:
         with gzip.open(folder/f"d{d}.jsonl.gz","rb") as handle:

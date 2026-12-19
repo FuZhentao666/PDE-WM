@@ -170,3 +170,17 @@ def test_link_preserves_original_block_order(tmp_path):
     b.dump(table,target)
     with pytest.raises(ValueError,match="Inconsistent"):
         audit.link(out)
+
+
+def test_serialized_error_uses_rounded_products():
+    from fractions import Fraction
+    from scripts.build_wave10_ballots import squared_error
+    # The rounded differences are squared with ordinary binary64
+    # multiplication before a single accurate sum.
+    x=[.02*i for i in range(48)]
+    y=[.015*(i+1) for i in range(48)]
+    expected=float(sum(Fraction((a-b)*(a-b)) for a,b in zip(x,y)))
+    assert squared_error(x,y)==expected
+    assert squared_error([None],[.2]) is None
+    with pytest.raises(ValueError):
+        squared_error(x,y[:-1])
