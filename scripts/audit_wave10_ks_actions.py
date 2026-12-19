@@ -29,7 +29,37 @@ SEGMENTS = {"initial":(0,), "early":(1,10,19), "middle":(20,49,50,99), "late":(1
 BEHAVIOR = ("whole","carry")
 
 
-def paired(v):
+def check_expansion(estimate,truth,base,error,power,cross,square,roundoff=None):
+    """Verify the floating expansion, checking ill-conditioned sites term by term."""
+    from fractions import Fraction
+    expanded = power+cross+square
+    require(np.isfinite(expanded).all() and np.isfinite(error).all(),"Nonfinite contrast")
+    bad = ~np.isclose(error,expanded,rtol=1.e-9,atol=1.e-10)
+    if roundoff is not None:
+        roundoff.setdefault("rechecked",0)
+        roundoff.setdefault("max_abs",0.)
+        roundoff.setdefault("max_scaled",0.)
+    for i in np.flatnonzero(bad):
+        # Use the exact binary inputs to the contrast computation, never rounded text.
+        y,t,b = (Fraction.from_float(float(a.flat[i])) for a in (estimate,truth,base))
+        m,d = b-t,y-b
+        terms = ((y-t)**2,m**2,2*m*d,d**2)
+        require(terms[0]==sum(terms[1:]),"Exact contrast decomposition failed")
+        for raw,exact in zip((error,power,cross,square),terms):
+            target = float(exact)
+            require(np.isfinite(target) and
+                    abs(float(raw.flat[i])-target)<=8*abs(np.spacing(target)),
+                    "Corrupt contrast term")
+        diff = abs(float(error.flat[i])-float(expanded.flat[i]))
+        scaled = diff/max(1.,float((abs(m)+abs(d))**2))
+        require(scaled<=32*np.finfo(float).eps,"Contrast decomposition failed")
+        if roundoff is not None:
+            roundoff["rechecked"] += 1
+            roundoff["max_abs"] = max(roundoff["max_abs"],diff)
+            roundoff["max_scaled"] = max(roundoff["max_scaled"],scaled)
+
+
+def paired(v,roundoff=None):
     """All raw plan costs are means over the indicated horizon, in physical units."""
     true = v["true_w"]-v["true_c"]
     w = v["whole_w"]-v["whole_c"]
@@ -41,9 +71,8 @@ def paired(v):
     model = base-true
     power = model**2
     e1,e2 = (w-true)**2,(c-true)**2
-    for e,correction in ((e1,fw),(e2,fc)):
-        require(np.allclose(e, power+2*model*correction+correction**2, rtol=1.e-9, atol=1.e-10),
-                "Contrast decomposition failed")
+    for value,e,correction in ((w,e1,fw),(c,e2,fc)):
+        check_expansion(value,true,base,e,power,2*model*correction,correction**2,roundoff)
     return dict(save_one=immediate, save_six=true, delta_rmse=change,
                 change_in_action=v["diff_action"], change_in_gradient_sq=v["gradient_c"]-v["gradient_w"],
                 prefer_c=(true>0).astype(float), tied=(true==0).astype(float),

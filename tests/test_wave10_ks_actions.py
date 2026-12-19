@@ -50,3 +50,22 @@ def test_independent_reduction_keeps_time_and_history_pairing():
     doc["probes"]["carry"][0]["worse_better"]=0.
     with pytest.raises(ValueError,match="Probe identity"):
         audit.tables(({}, {}, []), doc)
+
+
+def test_large_opposite_signed_terms_rechecked_without_changing_the_direct_error():
+    import pytest
+    from scripts.audit_wave10_ks_actions import check_expansion
+    y,t,b = [np.array([x]) for x in (-2.5412120819091797,-1.5390167236328125,83788.1171875)]
+    m,d = b-t,y-b
+    e,p,c,s = (y-t)**2,m*m,2*m*d,d*d
+    assert not np.allclose(e,p+c+s,rtol=1.e-9,atol=1.e-10)
+    original = e.copy()
+    report = {}
+    check_expansion(y,t,b,e,p,c,s,report)
+    assert report["rechecked"]==1 and report["max_scaled"]<1.e-16 and report["max_abs"]>1.e-6
+    np.testing.assert_array_equal(e,original)
+    for slot in range(4):
+        terms = [e,p,c,s]
+        terms[slot] = terms[slot]+1.e-4
+        with pytest.raises(ValueError,match="Corrupt contrast term"):
+            check_expansion(y,t,b,*terms)

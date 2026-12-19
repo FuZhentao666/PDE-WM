@@ -81,7 +81,8 @@ def process(job):
     valid = np.logical_and.reduce([np.isfinite(v) for v in probes.values()])
     # Use a common completeness mask across metrics. Never impute a missing probe or report a survivor mean.
     work = {k:np.where(valid,v,0.) for k,v in probes.items()}
-    stats = {k:np.where(valid,v,np.nan) for k,v in act.paired(work).items()}
+    roundoff = {}
+    stats = {k:np.where(valid,v,np.nan) for k,v in act.paired(work,roundoff).items()}
     bad = int((~valid).sum())
     errors = {}
     missing = int((~np.isfinite(num)).sum()+(~np.isfinite(scale)).sum())
@@ -89,7 +90,7 @@ def process(job):
         cells = history.reduce_paths(history.decompose(num,scale))
         errors = {name:{k:complete_mean(v) for k,v in part.items()} for name,part in cells.items()}
     return raw(dict(meta=meta,identity=identity,errors=errors,missing_history_values=missing,
-                    missing_probes=bad,probes=collapse(stats)))
+                    missing_probes=bad,probes=collapse(stats),roundoff=roundoff))
 
 
 def extract(folder,out,workers):
@@ -151,6 +152,7 @@ def summarize(folder,out):
     digest = hashlib.sha256()
     history_rows,branches = [],[]
     bad,rejected,alarms = 0,0,0
+    audit = dict(rechecked=0,max_abs=0.,max_scaled=0.)
     with gzip.open(out/"branches.jsonl.gz","rb") as f:
         for doc,line in zip(assignments(folder),f,strict=True):
             digest.update(line)
@@ -158,6 +160,12 @@ def summarize(folder,out):
             estimate,decisions = tables(doc,r)
             history_rows.extend(estimate)
             branches.extend(decisions)
+            a = r["roundoff"]
+            require(0<=a["rechecked"]<=4*ex.N*len(act.TIMES) and 0<=a["max_scaled"]<=32*np.finfo(float).eps
+                    and np.isfinite(a["max_abs"]) and a["max_abs"]>=0,"Invalid rounding record")
+            audit["rechecked"] += a["rechecked"]
+            for k in ("max_abs","max_scaled"):
+                audit[k] = max(audit[k],a[k])
             bad += r["missing_probes"]
             rejected += int(r["missing_history_values"]>0)
             alarms += sum(r["identity"]["alarms"])
@@ -170,7 +178,7 @@ def summarize(folder,out):
         write_csv(out/(name+"_blocks.csv"),cells)
         write_csv(out/(name+".csv"),summary)
     info = dict(pairs=512,blocks=32,steps=512*2*ex.N*ex.H,probes=512*2*ex.N*len(act.TIMES),
-                alarms=alarms,missing_probes=bad,incomplete_history_pairs=rejected,B=BOOTSTRAP,seed=DEFAULT_SEED)
+                roundoff=audit,alarms=alarms,missing_probes=bad,incomplete_history_pairs=rejected,B=BOOTSTRAP,seed=DEFAULT_SEED)
     (out/"validation.json").write_bytes(raw(info))
     print(info)
 
