@@ -16,6 +16,8 @@ def test_archive_accepts_theory_subset_and_refuses_reuse(tmp_path):
             for file in (*audit.PACKETS[e],"README.md"):
                 data=(bundle.SOURCE/file).read_bytes().replace(b"\r\n",b"\n") if file.endswith(".py") else b""
                 z.writestr(file,data)
+    for name in audit.DERIVED:
+        (src/name).write_bytes(b"")
     bundle.assemble(bundle.ROOT/"results",src,True)
     out=tmp_path/"verified"
     result=audit.audit(src,out,["ratio"])

@@ -21,11 +21,14 @@ Use one or more names with `--only` to restrict the calculation. Each component 
 | primary | Horizon 500 costs and alarms, paired crossed estimates, independent block frequency and risk |
 | completion | Optimistic bounds for missing costs, including pairwise bounds using the two additional valid prefixes in `prefixes.csv` |
 | paths | Costs at shorter horizons, stopping the controller, drive changes, signed actions and transfers |
+| ballots | 5,600 binary decisions and affected-start counts from ordered observations in five studies, detailed in BALLOTS.md |
 | majority | Dependence of the observed reversal count on the number of starts and loss margins |
 | rotation | Raw control charges for a rotating flow and the paired changes of policy differences |
 | interventions | True successor comparisons, withdrawals, first cost-order reversal, fractions of the command and joint two-period checks |
 | feedback | Feedback through the previous command, poles, effect sizes and independent block counts |
 | multiplicity | Recount of 6,112 block decisions across six families and sensitivity to common failed blocks |
+
+When ballots, feedback and multiplicity run together, the driver aligns the decisions computed from ordered starts with those reconstructed from the signed block summaries. The complete archive requires an exact match for all 6,112 votes and records that number as `linked_votes`.
 
 ## Finite theory checks
 

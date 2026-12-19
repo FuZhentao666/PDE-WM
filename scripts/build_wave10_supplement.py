@@ -65,6 +65,10 @@ def assemble(results,folder,partial):
     for k in (audit.BASE if partial else audit.PACKETS):
         member(folder,k)
     for name in audit.STATIC:
+        if name in audit.DERIVED:
+            if name.endswith(".csv"):
+                clean_text(name,(folder/name).read_bytes())
+            continue
         if name.endswith(".csv"):
             path=archive/("shear" if name=="orientation.csv" else "evidence")/name
         else:
@@ -99,6 +103,7 @@ def verify(package,partial):
         subprocess.run([sys.executable,"-I","-B",src/"audit.py","--out",root/"checked"],cwd=root,check=True)
         report=json.loads((root/"checked/verified.json").read_bytes())
         audit.need(report["complete_run"] is (not partial) and report["partial"] is partial and
+                   report["linked_votes"]==(None if partial else 6112) and
                    set(report["checks"])==set((*audit.inventory(src),*audit.EXTRA,*audit.NUMERIC)),
                    "Unexpected check coverage")
 
@@ -118,6 +123,12 @@ def build(results,out,partial=False,existing=None):
                 shutil.copyfile(existing/name,folder/name)
         else:
             components(results,folder,partial)
+        if existing and all((existing/name).is_file() for name in audit.DERIVED):
+            for name in audit.DERIVED:
+                shutil.copyfile(existing/name,folder/name)
+        else:
+            from scripts.build_wave10_ballots import build as pack_ballots
+            pack_ballots(results,folder)
         assemble(results,folder,partial)
         temp=root/"packed.zip"
         write_packet(folder,temp)

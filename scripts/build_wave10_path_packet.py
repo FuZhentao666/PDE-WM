@@ -26,7 +26,7 @@ READER=ROOT/"paper/wave10/review"
 require=reader.require
 
 
-def withdrawal(results,data):
+def withdrawal(results,data,observe=None):
     configs={}
     for env in reader.TASKS:
         seen=set()
@@ -40,6 +40,8 @@ def withdrawal(results,data):
                 blocks[cfg["ds"]].append(row)
             for d,records in blocks.items():
                 paths,saving,intervals=core.check_batch(env,d,records,seen)
+                if observe is not None:
+                    observe(env,d,paths)
                 for t in reader.CUTS:
                     # The full treatment also has a monitored observer. The
                     # withdrawal program itself just re-executes commands.

@@ -26,9 +26,10 @@ PACKETS={
 BASE=("primary","paths","rotation")
 NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview")
 MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation")
-EXTRA=("completion","majority")
+EXTRA=("completion","majority","ballots")
+DERIVED=("ballot-inputs.npz","assigned.csv")
 ALL=(*PACKETS,*EXTRA,*NUMERIC)
-STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv",
+STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md",*DERIVED,
         *(s+".py" for s in NUMERIC),*(s+".csv" for s in MATCH))
 
 
@@ -113,6 +114,34 @@ def crosscheck(root):
         return shared(p,b)
 
 
+def link(out):
+    """Compare start-derived decisions with decisions from signed block summaries."""
+    header=("family","environment","event_or_left","right")
+    def collect(path,feedback=False):
+        data={}
+        names=("env","event") if feedback else header
+        columns=tuple(str(j) if feedback else f"block_{j}" for j in range(32))
+        with path.open(encoding="ascii",newline="") as f:
+            reader=csv.reader(f)
+            need(tuple(next(reader))==(*names,*columns),"Misaligned vote columns")
+            for r in reader:
+                k=tuple(r[:len(names)])
+                if feedback:
+                    k=("return",*k,"")
+                values=tuple(r[len(names):])
+                need(k not in data and len(values)==32 and set(values)<={"0","1"},"Invalid block votes")
+                data[k]=values
+        return data
+    earlier=collect(out/"ballots.csv")
+    action=collect(out/"feedback/signs.csv",True)
+    joint=collect(out/"multiplicity/votes.csv")
+    need(len(earlier)==175 and len(action)==16 and len(joint)==191 and
+         set(earlier)|set(action)==set(joint),"Incomplete cross-family vote linkage")
+    for k,v in (earlier|action).items():
+        need(joint[k]==v,"Inconsistent derived votes for "+repr(k))
+    return 32*len(joint)
+
+
 def audit(root,out,only=()):
     packets=inventory(root)
     have=(*packets,*EXTRA,*NUMERIC)
@@ -137,6 +166,9 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+            elif k=="ballots":
+                script=root/"ballots.py"
+                args=["--out",out/"ballots.csv"]
             elif k=="completion":
                 script=root/"bounds.py"
                 tests={name:out/(name+".csv") for name in MATCH[:2]}
@@ -156,7 +188,8 @@ def audit(root,out,only=()):
                 subprocess.run([*cmd,script,*args],cwd=work,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
             checked[k]={name:match(root/(name+".csv"),target) for name,target in tests.items()}
     reuse=crosscheck(root) if {"primary","paths"}<=set(selected) else None
-    info={"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
+    linked=link(out) if {"ballots","feedback","multiplicity"}<=set(selected) else None
+    info={"linked_votes":linked,"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
           "input_manifest":digest(root/"manifest.json")}
     (out/"verified.json").write_bytes((json.dumps(info,indent=2,sort_keys=True)+"\n").encode())
     print("Verified",len(checked),"readers. Results in",out)
