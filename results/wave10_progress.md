@@ -329,3 +329,9 @@ The 15 replay and table tests passed. The partial release inventory validated al
 ## 19 December, 16:30 CST. Frozen transfer analysis before inspection
 
 The new extraction code requires all 96 assignments, checks the hash of every input and frozen source, and re-audits all periods against the saved metrics. Public recomputation uses the exact unrounded JSON cost vectors for each start. A missing denominator, a missing controlled score and an alarm are separate quantities. Paired intervention records track both newly failed and rescued starts. The interaction has no single origin or destination, so only its signed difference is reported. Eighteen transfer, replay and reporting tests passed, including missing-denominator and reversed-direction cases. End-to-end checks will follow production.
+
+## 19 December, 16:36 CST. Historical and external contrasts prepared for reporting
+
+Four [evidence tables](wave10_archive/evidence) bind 30 separate archive and CPU reproduction rows, six historical reconstruction rows, all 36 matched fixed-filter contrasts over three horizons, and all nine original ControlGym questions. The historical aggregate alarm rates retain their missing confidence limits. With the pH predictor fixed, Turb gained 4.64 points from the filter change at H20 in development. At H500 the difference was 1.52 points with an interval of −1.19 to 3.84, and both arms lost against zero. This leaves generalization to independent fits open.
+
+Twelve targeted tests passed. The command `python scripts/reproduce_wave10.py --partial --statistics --only evidence` rebuilt four files and checked existing sign ledgers. The full isolated Linux suite is running. No new primary outcome was opened to choose these rows.

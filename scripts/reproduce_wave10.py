@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","families","joint_family","all_families","overview")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","families","joint_family","all_families","overview","evidence")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -171,6 +171,9 @@ class Rebuild:
         r = self.tmp/"results"
         r.mkdir()
         shutil.copyfile(self.source/"wave10_manifest.json", r/"wave10_manifest.json")
+        reference = "wave9_statistical_audit.json"
+        if (self.source/reference).is_file():
+            shutil.copyfile(self.source/reference, r/reference)
         # Every command that may emit a file beside an input sees a private tree.
         shutil.copytree(self.source/"wave10_archive", r/"wave10_archive")
         (r/"wave10_figures").mkdir()
@@ -374,6 +377,9 @@ class Rebuild:
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out)
             elif suite == "families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
+            elif suite == "evidence":
+                self.rebuild(paths(d,"legacy.csv e9.csv frozen.csv external.csv"),
+                             "build_wave10_evidence",*base,*out)
             elif suite == "overview":
                 self.rebuild((d/"primary.csv",d/"by_seed.csv",fig/"confirmation.png"),
                              "plot_wave10_confirmation",*base,*out,"--figures",fig)
