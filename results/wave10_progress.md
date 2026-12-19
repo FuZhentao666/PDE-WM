@@ -715,3 +715,7 @@ Linux passed the 88 tests on the analysis commit. Windows passed 89 offline and 
 ## 2026-12-20 03:27 China Standard Time · Training stream overlap in a development pilot
 
 The eight Turb feedback development fits share 32 training batches. In the archived implementation, the random generator for forcing in batches 0–14 reused the seeds for training index selection and noise in batches 17–31. The [correction plan](../docs/WAVE10_STREAM_REPAIR.md) preserves the original runs, separates the two streams in two different ways and fixes all 16 follow-up assignments before execution. It has no model-selection role. All 89 related tests and the interim 21-reader archive passed on Linux at 76b69f7.
+
+## 2026-12-20 03:30 China Standard Time · Distribution of training epoch streams
+
+Eight training labels in the external block experiment differ by 1,000 from earlier crossed labels. Within a task no two of the 32 new blocks have overlapping epoch seeds. Across studies, however, 472 epoch seeds are repeated. Five of the eight labels overlap the earlier ControlGym round as well as the internal round. This concerns stochastic dynamics fits. Neither the evaluation generator nor the supervised observer uses these seeds. The [sensitivity plan](../docs/WAVE10_CG_EPOCHS.md) commits all 216 technical jobs before any corrected fit. The original thresholds, holdout sets and decisions remain unchanged.
