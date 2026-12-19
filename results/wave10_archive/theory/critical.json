@@ -1,0 +1,14 @@
+{
+  "bounds": 48,
+  "denominator": 1000000000,
+  "price": 0.01,
+  "directly_checked": 10105200,
+  "direct_lost": 183,
+  "direct_ineligible": [
+    32
+  ],
+  "eligible_checked": 10097008,
+  "individual_adverse_on_eligible": 4071012,
+  "ratio_limit": 0.5700917045675982,
+  "grouped_ratio_over_h": 0.5522267046011842
+}

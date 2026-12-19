@@ -262,6 +262,9 @@ class Rebuild:
                              "check_wave10_contraction",*base)
                 self.rebuild((d/"joint_bound.json",d/"joint_bound.csv",d/"joint_turns.csv",fig/"joint_bound.png"),
                              "check_wave10_joint",*base)
+                self.rebuild((d/"critical.json",d/"critical.csv",d/"critical_direct.csv",
+                              d/"critical_grouped.csv",fig/"critical_window.png"),
+                             "check_wave10_critical",*base)
                 self.rebuild((d/"window_bound.json",d/"window_bound.csv",fig/"window_bound.png"),
                              "check_wave10_windows",*base)
                 self.rebuild((d/"flips.json",d/"flip_groups.csv",d/"flip_limit.csv",d/"flip_scaling.csv",

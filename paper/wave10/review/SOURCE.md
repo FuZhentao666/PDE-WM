@@ -38,6 +38,8 @@ For the full collection of offline checks, extract the supplement separately and
 
 To verify the seed assignments separately, extract the input archive and use the instructions alongside `regenerate.py`. This step uses PyTorch and NumPy. The bitwise reference was produced on Linux. The archive also includes a cross-platform precision check.
 
+Run `python -I -S critical.py` for 48 rational enclosures of the limiting cost coefficient for cumulative inspections. In each line the first two integers give the numerator and denominator of the efficiency constant, the next two the normalized length, and the final two the bounds in units of one billionth. This checks the integral equation and does not establish the limiting proof.
+
 Run `python -I -S joint.py` for rational checks of the full-margin comparison at all lengths 2 through 500. It reconstructs the time-dependent greedy schedule and the single-pulse example, tests two sufficient conditions for sharpness, verifies the two minimal lengths that guarantee at most twice the reference cost, and checks the positive root for a single uninspected charge.
 
 Run `python -I -S contraction.py` for fixed steady shears. The two simultaneous trajectories use integer coordinates with a common denominator at each period. The reader checks the exact recovery of equilibrium, pulse signs and the eventual persistence of the losses. These checks apply to a particular family of contracting systems.

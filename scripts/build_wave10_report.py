@@ -894,7 +894,7 @@ def joint_bound(a):
 
 即使只漏掉最后一项，逐期检查也允许增加约 {fmt(value(499,"point_")-1,2,100)}% 的成本。一次动作的例子允许打平，严格改善可逼近相同上确界。第一列数值来自另一组随长度变化的单频系统。直接积分单独核对了 {cert['direct_checks']:,} 个当期或延续代价。该组从长度 152 起不再亏损，但这不是对其他系统的保证。
 
-在非扩张类上，固定价格 ρ，在真实当期最优且每项被检查代价都改善的条件下，若 m 相对 √H 趋于零，最坏代价比除以 H 趋于 1/(1+4ρ)。若 m 相对 √H 趋于无穷，最坏值与无额外当期裕量的最坏上界之比趋于一。两者同阶的过渡区仍未确定最优常数。时间表构造与恒定外力剪切例的假设不同，也未假设 Turb 满足收缩条件。
+在非扩张类上，固定价格 ρ，在真实当期最优且每项被检查代价都改善的条件下，若 m 相对 √H 趋于零，最坏代价比除以 H 趋于 1/(1+4ρ)。若 m 相对 √H 趋于无穷，最坏值与无额外当期裕量的最坏上界之比趋于一。同阶过渡区的逐项检查仍只给出增长量级。下节针对累计检查。时间表构造与恒定外力剪切例的假设不同，也未假设 Turb 满足收缩条件。
 
 [定理、范围与推导](../docs/WAVE10_JOINT_BOUND.md) · [有理数区间](wave10_archive/theory/joint_bound.csv) · [转向检查](wave10_archive/theory/joint_turns.csv) · [独立算术](../paper/wave10/review/joint.py)。
 
@@ -937,6 +937,44 @@ def flips(a):
 ![按零控制成本分组的收益贡献和极限](wave10_figures/sign_aggregation.png)
 
 [有限构造与极限证明](../docs/WAVE10_PHASE_FLIPS.md)｜[数值核查](wave10_archive/theory/flips.json)｜[分组](wave10_archive/theory/flip_groups.csv)｜[二阶矩与相关性](wave10_archive/theory/flip_scaling.csv)。这里的变号外力没有复刻 Jets 或 Turb 的跳变分布。不把该机制当作实际流场的因果解释。"""
+
+
+def critical_window(a):
+    path=a/"theory"
+    cert=read(path/"critical.json")
+    bounds=rows(path/"critical.csv")
+    real=rows(path/"critical_direct.csv")
+    large=rows(path/"critical_grouped.csv")
+    scale=cert["denominator"]
+    keys={(int(r["beta_num"]),int(r["beta_den"]),int(r["length_num"]),int(r["length_den"])):r
+          for r in bounds}
+    require(len(keys)==len(bounds)==cert["bounds"]==48 and scale==10**9 and
+            all(int(r["hi_e9"])-int(r["lo_e9"])==1 for r in bounds),"Transition enclosures")
+    require(len(real)==9 and len(large)==11 and
+            sum(int(r["checked"]) for r in real)==cert["directly_checked"] and
+            sum(int(r["lost"]) for r in real)==cert["direct_lost"] and
+            [int(r["m"]) for r in real if r["eligible"]=="0"]==cert["direct_ineligible"]==[32] and
+            all(int(r["lost"])==0 and float(r["min_scaled_phase_saving"])>0 for r in large),
+            "Missing cumulative violation")
+    display=[]
+    for u,v in [(1,4),(1,2),(1,1),(2,1),(4,1)]:
+        def pair(n,d):
+            r=keys[n,d,u,v]
+            return f"({int(r['lo_e9'])/scale:.9f}, {int(r['hi_e9'])/scale:.9f})"
+        display.append([f"{u/v:g}",pair(1,1),pair(25,26)])
+    return f"""### 检查长度接近总期限的平方根时
+
+设 m/√H 趋向正常数，每次动作都达到真实当期最优，每个较短的窗口累计代价都不增加。对允许共同驱动的非扩张系统，最坏代价比除以 H 有一个确定的极限。检查长度取 √H、动作费下界为零时，分开看两个约束只能得到 1，联合计算得到约 0.585。表中是渐近系数的有理数区间，价格按后继状态位移的范数平方计。
+
+{table(["m/√H 极限","价格下界 0","价格下界 0.01"],display)}
+
+这个上界利用两条轨迹的距离增量，一方面受当前输入代价限制，另一方面受此前动作被撤销后的代价限制。两项先加权再取界。达到它的例子在平面内保持半径并压缩角度，用到非线性零输入映射。等号结论没有推广到线性剪切流、固定系统或逐期检查。
+
+在 9 个有限期限构造上逐步核算 {cert['directly_checked']:,} 个累计窗口。m=32 时有 {cert['direct_lost']} 个不合格，保留该组并标记。其他八组的 {cert['eligible_checked']:,} 个窗口都通过，但其中 {cert['individual_adverse_on_eligible']:,} 个单期收费仍然增加。更大规模的 11 个例子用各阶段的几何和计算，最后一例的比值除以期限为 {cert['grouped_ratio_over_h']:.5f}，相应极限为 {cert['ratio_limit']:.5f}。这些是数学构造，不能解释为独立训练实验或 Turb 的风险估计。
+
+[证明与条件](../docs/WAVE10_CRITICAL_WINDOW.md) · [系数区间](wave10_archive/theory/critical.csv) · [逐步核验](wave10_archive/theory/critical_direct.csv) · [分段计算](wave10_archive/theory/critical_grouped.csv)。
+
+![窗口长度与最坏代价比系数](wave10_figures/critical_window.png)"""
 
 
 def two_step(a):
@@ -1369,7 +1407,7 @@ def report(root,partial):
            primary(a),followups.block_risk(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.margin(a),followups.separation(a),
            ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),followups.epoch_replay(a),followups.multiplicity(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts if s.strip())+"\n",root)
 
 

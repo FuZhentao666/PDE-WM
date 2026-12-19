@@ -11,7 +11,7 @@ No network, accelerator, fitted model or deep learning library is needed for thi
 ## What to look at first
 
 * `checked/tables/primary/primary.csv` gives the original comparisons, including comparisons that went against the learning objective. Risk and interval outputs appear in the same directory. A missing relative gain prevents an ordinary mean. The paired direction test counts a whole refit and its assigned test batch once.
-* `checked/tables/verified.json` records the readers that ran. A full audit runs 28. Inspect `checked/tables/logs` for the exact numerical comparisons. The three vote checks use overlapping evidence. Do not add them to obtain a sample size.
+* `checked/tables/verified.json` records the readers that ran. A full audit runs 29. Inspect `checked/tables/logs` for the exact numerical comparisons. The three vote checks use overlapping evidence. Do not add them to obtain a sample size.
 * `checked/physics.json` reports how many event counts and intervals match and lists errors for the independently integrated examples. These examples check a single physical interval at the supplied state.
 * `checked/result.json` appears only after the selected checks pass. It records agreement on 24,576 policy and start combinations across three solvers. On each combination the verifier matches eligibility, timing and strict loss membership from the history file to the intervention schedule. At the first higher stage it compares the incoming energy difference, both free charges and the chosen charge, including effort. The fixed-time comparison checks scheduling only.
 
