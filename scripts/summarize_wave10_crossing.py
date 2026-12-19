@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import io
+import json
 from pathlib import Path
 import sys
 import zipfile
@@ -14,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pde_wm import wave10_crossing as cr, wave10_veto as s
-from pde_wm.wave10.common import atomic, sha
+from pde_wm.wave10.common import sha
 from pde_wm.wave10.study import write_csv
 from pde_wm.wave10_batch_stats import counts, complete_mean, DEFAULT_SEED, BOOTSTRAP
 from pde_wm.wave10_galerkin import require
@@ -258,7 +259,7 @@ def summarize(folder, parents, out):
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out/"checks.csv", tables)
     write_csv(out/"interventions.csv", rows)
-    atomic(out/"summary.json", report)
+    (out/"summary.json").write_bytes((json.dumps(report, indent=2, allow_nan=False)+"\n").encode())
     print(report, flush=True)
 
 

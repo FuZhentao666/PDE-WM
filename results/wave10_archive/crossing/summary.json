@@ -1,0 +1,15 @@
+{
+  "blocks": 32,
+  "starts_per_block": 64,
+  "paths": 24576,
+  "periods": 38913,
+  "passed": 38913,
+  "batch_reruns": 0,
+  "trials_per_period": 20,
+  "branches_per_trial": 3,
+  "interval_denominator": 2048,
+  "bootstrap": 20000,
+  "seed": 20261217,
+  "events": 576,
+  "groups": 24
+}

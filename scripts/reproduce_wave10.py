@@ -471,6 +471,7 @@ class Rebuild:
                     self.rebuild(paths(a/"crossing","checks.csv interventions.csv summary.json"),
                                  "summarize_wave10_crossing","--input",a/"crossing",
                                  "--parents",d,"--out",a/"crossing")
+                    self.rebuild((fig/"crossing.png",), "plot_wave10_crossing", *base, "--out", fig)
             elif suite == "all_families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out,"--with-signed")
                 self.rebuild(paths(d,"vote_changes.csv shared_failures.csv"),"check_wave10_multiplicity",*base,*out)

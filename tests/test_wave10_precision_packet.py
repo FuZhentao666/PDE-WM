@@ -88,6 +88,16 @@ def test_full_synthetic_study(tmp_path, monkeypatch):
     stats.summarize(tmp_path)
     ref, risk = packet.reference(tmp_path)
     independent, flags = audit.risk(data)
+    from scripts import wave10_report_followups as report
+    from scripts import plot_wave10_precision as plot
+    archive = tmp_path/"jets_precision"
+    archive.mkdir()
+    for file in list(tmp_path.glob("*.csv"))+[tmp_path/"validation.json"]:
+        (archive/file.name).write_bytes(file.read_bytes())
+    assert "81,920" in report.precision(tmp_path)
+    assert "未低于" in report.precision_short(tmp_path)
+    plot.save(plot.render(*plot.read(archive)), tmp_path, "mock")
+    assert (tmp_path/"mock.png").stat().st_size > 10000
     assert risk == independent
     computed = audit.intervals(audit.estimates(data, flags))
     assert len(ref) == len(computed) == 1000

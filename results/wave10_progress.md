@@ -853,3 +853,11 @@ On constructed 320-block arrays, the [isolated reader](../paper/wave10/review/RE
 ## 2026-12-20 07:04 China Standard Time · Expanded reproduction plan
 
 The Windows dry run restored the 32,642 primary jobs, the original 7,470 supplements and all 1,240 follow-ups. The last 640 have separate preparation and evaluation ledgers. The replay checks the input clearance before launching either evaluation pilot. The original integration-step experiments that use higher precision remain in the historical plan. Linux passed 49 checks of the isolated Jets reader and related review materials. The new data are still in preparation.
+
+## 2026-12-20 07:07 China Standard Time · All 192 one-period interventions
+
+The [event-time analysis](../docs/WAVE10_CROSSING_RESULTS.md) covers 38,913 selected periods from the 4,096 existing starts. All reconstructed original charges agreed exactly. Windows and Linux produced identical tables and JSON after using LF on both. An independent reader reproduced 15,552 event counts with intervals. Reintegrating 24 assigned examples using a flux formulation and wider convolution grids gave a maximum absolute discrepancy below 4.62e−14 across 1,440 charges.
+
+For C with a veto on the finest Turb scheme, removing the drive only for the first higher period eliminates 1,375 of 1,413 excess charges on strict loss paths. Removing advection eliminates 132. At fixed period 50, the same drive deletion eliminates 70 but creates 15 excesses. Jets shows first excesses even with zero strict reversals. These results concern a selected period. They supply no long-horizon estimate under a changed equation. The technical inventory now includes 1,090 checks.
+
+After inspecting these marginal results we will examine the eight signs jointly on each start. Test whether retaining the drive determines the sign across all four advection and viscosity settings, and symmetrically check the other two terms. Separately reconstruct the drive-amplitude dependence of the affine single-period comparisons with advection absent, both with and without viscosity. Use all three grids, both policies, both endpoints, both time rules and the original strict intersection. Report ambiguity and missing entries. These are additional descriptive questions on the same records. They do not change the earlier hypotheses.

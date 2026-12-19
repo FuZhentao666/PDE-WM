@@ -138,8 +138,11 @@ def completed_inventory(root,design):
     shear=ledger["follow_up"]["shear"]
     margin=ledger["follow_up"]["margin"]
     charge=ledger["follow_up"]["charge"]
+    jets=ledger["follow_up"]["jets_precision"]
     require(release["jobs"]==32642 and ledger["complete"] and ledger["jobs"]==40112 and
-            extra["jobs"]==192 and shear["jobs"]==24 and ledger["total_including_follow_up"]==40712 and
+            extra["jobs"]==192 and shear["jobs"]==24 and ledger["total_including_follow_up"]==41352 and
+            jets["jobs"]==640 and jets["fresh_starts"]==81920 and jets["independent_blocks"]==320 and
+            jets["upper_limits"]==1 and jets["directional_tests"]==0 and
             charge["jobs"]==192 and charge["fresh_starts"]==1024 and charge["primary_fits"]==64 and
             charge["directional_tests"]==0 and
             margin["jobs"]==margin["veto_parents"]==192 and margin["directional_tests"]==0 and
@@ -151,12 +154,13 @@ def completed_inventory(root,design):
         ("[后续 · veto](wave10_archive/veto/manifest.json)",extra["jobs"],"另外锁定。4,096 个新初态、三套离散化、五个提案源"),
         ("[后续 · shear](wave10_archive/shear/manifest.json)",shear["jobs"],"另行锁定。背景方向、三种初相位、32 条共用测量噪声序列"),
         ("[后续 · margin](wave10_archive/margin/manifest.json)",margin["jobs"],"复用否决实验中预定的 1,024 个初态，改变局部阈值和预见期"),
-        ("[后续 · charge](wave10_archive/charge/manifest.json)",charge["jobs"],"新抽 1,024 个初态，两期、四期逐项或累计检验")]
+        ("[后续 · charge](wave10_archive/charge/manifest.json)",charge["jobs"],"新抽 1,024 个初态，两期、四期逐项或累计检验"),
+        ("[后续 · Jets](wave10_archive/jets_precision/manifest.json)",jets["jobs"],"320 个新数据块，每块重新拟合四个策略并与零控制配对")]
     for k,u in ledger["additional_manifests"].items():
         require(read(root/u["manifest"])["jobs"]==u["jobs"],"Mismatched study inventory")
-        panels.insert(-4,(f"[{k}]({u['manifest']})",u["jobs"],design[k]))
-    require(sum(v for _,v,_ in panels)==40712 and len(panels)==20,"Wrong experiment inventory")
-    return release,ledger,extra,shear,margin,charge,panels
+        panels.insert(-5,(f"[{k}]({u['manifest']})",u["jobs"],design[k]))
+    require(sum(v for _,v,_ in panels)==41352 and len(panels)==21,"Wrong experiment inventory")
+    return release,ledger,extra,shear,margin,charge,jets,panels
 
 
 def setup(root,partial=False):
@@ -178,26 +182,26 @@ def setup(root,partial=False):
         "resolution":"开放环谱截断与物理时钟"}
     if partial:
         return provisional(root,design)+common_design()
-    release,ledger,extra,shear,margin,charge,panels=completed_inventory(root,design)
+    release,ledger,extra,shear,margin,charge,jets,panels=completed_inventory(root,design)
     return f"""## 2　实验口径和实际完成情况
 
-[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)记录了问题、数据边界及查看主结果前的报告决定。[主清单](wave10_manifest.json)与[历史配方](wave10_archive/planning)可以交叉核对。原清单有 40,112 项，其中 CPU 30,509 项、加速器 9,603 项。后续特权干预 192 项、受迫剪切流 24 项、局部阈值与预见期 192 项、逐项与累计检查 192 项，合计 **40,712 项**。计数包括数据、拟合、共享输入和评测。一次任务可以包含多个策略。追加的同轨迹诊断不算新样本。
+[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)记录了问题、数据边界及查看主结果前的报告决定。[主清单](wave10_manifest.json)与[历史配方](wave10_archive/planning)可以交叉核对。原清单有 40,112 项，其中 CPU 30,509 项、加速器 9,603 项。后续特权干预 192 项、受迫剪切流 24 项、局部阈值与预见期 192 项、逐项与累计检查 192 项、Jets 新数据准备和重训评测 640 项，合计 **41,352 项**。计数包括数据、拟合、共享输入和评测。一次任务可以包含多个策略。追加的同轨迹诊断不算新样本。
 
 {table(["归档","任务数","用途"],panels)}
 
-原清单有 {ledger['previous_attempts']} 次前序尝试，涉及 {ledger['jobs_retried']} 个任务。后续干预有 {extra['previous_attempts']+shear['previous_attempts']+margin['previous_attempts']+charge['previous_attempts']} 次前序尝试。原清单可计时进程累计 CPU {fmt(ledger['process_hours']['cpu'],1)} 小时、GPU {fmt(ledger['process_hours']['cuda'],1)} 小时，另有 {ledger['untimed_jobs']} 项缺时长。追加干预计 {fmt(extra['process_hours']+shear['process_hours']+margin['process_hours']+charge['process_hours'],1)} 进程小时。并行进程时间相加会重复统计墙钟时间。任务正常退出与每条轨迹都有效是两项独立要求。"""+common_design()
+原清单有 {ledger['previous_attempts']} 次前序尝试，涉及 {ledger['jobs_retried']} 个任务。后续研究有 {jets['previous_attempts']+extra['previous_attempts']+shear['previous_attempts']+margin['previous_attempts']+charge['previous_attempts']} 次前序尝试。原清单可计时进程累计 CPU {fmt(ledger['process_hours']['cpu'],1)} 小时、GPU {fmt(ledger['process_hours']['cuda'],1)} 小时，另有 {ledger['untimed_jobs']} 项缺时长。Jets 新组单计 CPU {fmt(jets['process_hours']['cpu'],1)} 小时、GPU {fmt(jets['process_hours']['cuda'],1)} 小时。其余追加干预计 {fmt(extra['process_hours']+shear['process_hours']+margin['process_hours']+charge['process_hours'],1)} 进程小时。并行进程时间相加会重复统计墙钟时间。任务正常退出与每条轨迹都有效是两项独立要求。"""+common_design()
 
 
 def provisional(root,design):
     release=read(root/"wave10_manifest.json")
     require(release["jobs"]==32642 and release["status"]=="final" and not release["failed"],"Check core release")
     entries=[["[核心](wave10_manifest.json)",32642,"核心研究含内部交叉 22,187 项及独立复核 3,520 项等"]]
-    for k in (*design,"veto","shear","margin","charge"):
+    for k in (*design,"veto","shear","margin","charge","jets_precision"):
         p=root/"wave10_archive"/k/("step_manifest.json" if k=="failure" else "manifest.json")
         if not p.is_file():
             continue
-        desc={**design,"veto":"逐步特权否决诊断","shear":"受迫剪切流旋转实验","margin":"局部阈值与预见期","charge":"逐项与累计检查"}[k]
-        n=read(p)["jobs"]
+        desc={**design,"veto":"逐步特权否决诊断","shear":"受迫剪切流旋转实验","margin":"局部阈值与预见期","charge":"逐项与累计检查","jets_precision":"Jets 独立风险测量"}[k]
+        n=read(p)["lock"]["jobs"] if k=="jets_precision" else read(p)["jobs"]
         if k=="return" and n<392:
             desc="仅发布先导，独立阶段未纳入"
         entries.append([f"[{k}]({p.relative_to(root).as_posix()})",n,desc])
@@ -1216,7 +1220,7 @@ def completion(a):
 两组都不能仅靠补全这一条异常让 C 胜过 D。独立组 C 对 S 和 FIR 的优势在这个假设下保留，交叉组仍无法定向。独立组 C 相对 D 多付原始代价 {point(cd)}，这里按完整块重采样，不使用零参考。见[前缀](wave10_archive/evidence/prefixes.csv)、[成对界](wave10_archive/evidence/completion_pairs.csv)和[代价配对结果](wave10_archive/replication/comparison_effects.csv)。"""
 
 
-def opening(partial):
+def opening(partial,a):
     state="阶段报告" if partial else "研究报告"
     note=(
         "> 本版只读已发布且可复核的结果。各项补充研究均在全组完成后纳入，已发布数量见第二节。最终反方评分将在论文和附录齐备后提供。"
@@ -1233,7 +1237,7 @@ def opening(partial):
 | 任务 | 锁定结果 | 对研究目标的判定 |
 | --- | --- | --- |
 | KS | C 在 500 期节省 97.23%，八帧线性回归已节省 96.38%。C 在 32 个新块中仅 9 次胜 D | 相对零控制恢复正收益，接近强基线。已知物理控制器进一步缩小学习方法的解释空间 |
-| Jets | C 节省 52.16%，比 S 多 1.41 个百分点。交叉组的 10,240 个组合未见无效代价 | 独立组 C 在多跳变下观察到 0/8,192 次失败。按 32 个拟合块计算，单项 95% 上界为 8.94%，尚不能证明总体风险低于 1%。固定负载另列 |
+| Jets | C 节省 52.16%，比 S 多 1.41 个百分点。交叉组的 10,240 个组合未见无效代价 | 独立组 C 在多跳变下观察到 0/8,192 次失败。32 块的单项 95% 上界为 8.94%。{followups.precision_short(a)}固定负载另列 |
 | Turb | C 的两个 H500 均值都因单条异常而缺失。半步积分时节省 −19.28%。独立组中 31/32 个块多数初态有局部净节省且全程亏损 | 原始方法没有达到长期正收益目标。换传感器和负载先验后的改善单列。仅补全缺失代价也无法让 C 胜过 D |
 | 外部 | 直接反馈 D 在 Burgers 和 Allen–Cahn 改善长期原生代价，ControlGym KS 对零控制缺乏稳定优势 | 能部署到其他离散系统。没有验证通用的结构优势或冻结权重跨系统泛化 |
 
@@ -1412,8 +1416,8 @@ def report(root,partial):
     pending="""## 10　反方评审状态
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
-    parts=[opening(partial),historical(a),scope,followups.technical(a),inputs(a),followups.stream_inventory(a),training(a),followups.dev_replay(a),followups.actuation(a),followups.platform(a),
-           primary(a),followups.block_risk(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
+    parts=[opening(partial,a),historical(a),scope,followups.technical(a),inputs(a),followups.stream_inventory(a),training(a),followups.dev_replay(a),followups.actuation(a),followups.platform(a),
+           primary(a),followups.block_risk(a),followups.precision(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.margin(a),followups.charge(a),followups.separation(a),
            ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),followups.epoch_replay(a),followups.multiplicity(a),
            theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]

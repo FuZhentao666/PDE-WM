@@ -285,3 +285,23 @@ def test_anonymous_reader_source():
     from scripts.build_wave10_crossing_packet import SOURCE, clean_text
     for name in ("crossing.py", "CROSSING.md"):
         assert clean_text(name, (SOURCE/name).read_bytes())
+
+
+def test_published_contrasts_when_available():
+    from pathlib import Path
+    from scripts import plot_wave10_crossing as graph
+    from scripts import wave10_report_followups as sections
+    archive = Path(__file__).resolve().parents[1]/"results/wave10_archive"
+    if not (archive/"crossing/summary.json").is_file():
+        pytest.skip("Requires the complete crossing release")
+    data = graph.read(archive/"crossing")
+    for law, free, paid in (("AV", 1337, 1375), ("VF", 49, 132), ("AF", 42, 86)):
+        for field, number in (("free", free), ("paid", paid)):
+            record = data["turb","fine","contrast_veto","strict",law,field]
+            assert int(record["eligible"]) == 1413
+            assert int(record["clear_removed"]) == number == int(record["clear_reversed"])
+    assert all(r["clock_disagrees"] == r["choice_disagrees"] == "0" for r in data.values())
+    assert all(r["clear_removed"] == r["clear_reversed"] for r in data.values())
+    section = sections.crossing(archive)
+    for text in ("1,375、132、86", "1,337", "896", "414", "另有 15"):
+        assert text in section

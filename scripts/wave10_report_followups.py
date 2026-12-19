@@ -522,6 +522,14 @@ def crossing(a):
     def peak(suffix):
         return max((float(r[k]) for r in checks for k in r if k.endswith(suffix) and r[k]),default=None)
     linear,inviscid=peak("_linear_max"),peak("_inviscid_max")
+    def matched(time, law, field="paid", task="turb"):
+        return grid[task,"fine","contrast_veto",time,law,field]
+    r=matched("strict","AV")
+    fixed=matched("50","AV")
+    removed="、".join(f'{int(matched("strict",law)["clear_removed"]):,}' for law in ("AV","VF","AF"))
+    free=matched("strict","AV","free")
+    jets_n=matched("first","AV",task="jets")["eligible"]
+    jets_strict=matched("strict","AV",task="jets")["eligible"]
     return f"""### 在同一对入场状态上逐项改变方程
 
 [一期物理干预](../docs/WAVE10_CROSSING_PROTOCOL.md)从已记录的控制历史和未控历史恢复两个场，保持原提案不变，改变平流、黏性或外力。每次分别计算未控场自由演化的代价、受控历史不再施加动作的代价，以及受控历史施加原提案并计费的代价。然后重新比较给定动作和零动作，允许执行选择改变。每种设置都从相同的两个入场状态出发。
@@ -537,6 +545,10 @@ def crossing(a):
 固定第 50 期不根据代价顺序选样。下面按同一设置的原步长报告，不加符号容差。新否决和新接受均以原提案为准，是否超额另行计算。
 
 {table(["任务","提案","干预","入选","无效","原超额","消失","新增","现超额","新否决","新接受"],clock)}
+
+**首次超支与固定期回答不同问题。** 以 42 阶半步的 Turb、C 为例，{int(r["eligible"]):,} 次严格反转中，去掉外力、平流或黏性后首次实际超支分别消失 {removed} 次。按全部 2,048 个指定起点计，严格反转且去外力消除首次超支的比例（%）为 {fraction(r,"clear_removed")}。对受控场不再施加动作时，去掉外力消除了 {int(free["clear_removed"]):,} 个自由演化超额。这部分变化独立于当期提案是否获准。第 50 期原有 {fixed["full_positive"]} 个实际超支，去外力使其中 {fixed["removed"]} 个消失，另有 {fixed["introduced"]} 个出现。Jets 的 C 有 {jets_n} 个首次超支，其中 {jets_strict} 个满足长期严格反转。
+
+![指定时点删除一项物理机制对单期超支的影响](wave10_figures/crossing.png)
 
 去掉平流后与逐模精确积分的最大代价差为 {linear if linear is not None else '—'}。仅保留平流时自由演化的最大守恒偏差为 {inviscid if inviscid is not None else '—'}。这些干预只解释已到达状态上的下一期，不能识别另一套方程下运行 500 期的闭环收益。首次超额与严格反转都有事后筛选。[所有组合和区间](wave10_archive/crossing/interventions.csv) · [误差及缺失](wave10_archive/crossing/checks.csv)。"""
 
@@ -942,7 +954,7 @@ def technical(a):
         data.append([label,("CPU" if r["device"]=="cpu" else "加速卡"),r["jobs"],fmt(r["seconds"]/3600,3)])
     return f"""### 单列复核成本
 
-下列 1,744 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 40,712 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
+下列 1,744 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,352 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
 
 {table(["用途","设备","项数","进程小时"],data)}
 
@@ -1017,6 +1029,72 @@ def multiplicity(a):
 内部复核和上一动作反馈共用训练标签，另外四组各有自己的标签集合。共同校准、求解器缺陷和更改实验设计可能同时影响很多标签。这个敏感性分析无法为这些风险估计概率，也不能消除看到早期结果后再设计后续实验造成的选择影响。检验通过数不衡量控制器的总体胜率或效应大小。[逐项判定与翻转数](wave10_archive/all_families/vote_changes.csv) · [共用标签的最坏情形](wave10_archive/all_families/shared_failures.csv)。"""
 
 
+
+def precision_short(a):
+    where = a/"jets_precision/validation.json"
+    if not where.is_file():
+        return "仅凭这组证据无法判断风险是否低于 1%。"
+    p = read(where)["precision"]
+    status = "低于" if p["below_one_percent"] else "未低于"
+    return (f"新抽 320 块后，五策略联合失败 {p['failures']:,}/81,920，"
+            f"单侧 95% 上界 {p['upper95']*100:.4f}%，{status} 1%。")
+
+
+def precision(a):
+    folder = a/"jets_precision"
+    if not (folder/"validation.json").is_file():
+        return ""
+    report = read(folder/"validation.json")
+    p = report["precision"]
+    require((report["assignments"], report["blocks"], report["starts"], report["bootstrap_draws"],
+             report["bootstrap_seed"], report["new_pairwise_tests"]) == (640,320,81920,20000,20261217,0)
+            and p["blocks"] == 320 and p["starts"] == 81920 and p["alpha"] == .05 and
+            report["periods"] == (320-report["numerical_aborts"])*640000, "Unverified Jets study")
+    counts = lookup(rows(folder/"counts.csv"), "horizon arm")
+    policy = lookup(rows(folder/"policy.csv"), "horizon arm metric")
+    paired = lookup(rows(folder/"paired.csv"), "horizon left right metric")
+    require(len(counts)==30 and len(policy)==350 and len(paired)==650 and
+            all(v["blocks"]=="320" for v in (*counts.values(), *policy.values(), *paired.values())),
+            "Incomplete precision summary")
+    times = ["20","50","100","200","500"]
+    names = ("zero","contrast","state","direct","fir","union")
+    data, effects = [], []
+    for name in names:
+        label = "任一策略" if name=="union" else NAMES[name]
+        last = counts["500",name]
+        data.append([label, *(counts[h,name]["failure"] for h in times),
+                     *(last[k] for k in ("failure_blocks","physical","latent","nonfinite","unavailable"))])
+        if name != "union":
+            line = [point(policy["500",name,k]) for k in ("cost","gain","cvar10")]
+            adverse = point(policy["500",name,"adverse"],2,100)
+            delta = "—" if name == "contrast" else point(paired["500","contrast",name,"gain_pp"])
+            effects.append([label,*line,adverse,delta])
+    group = [r for r in rows(folder/"risk_blocks.csv") if r["arm"]=="union" and r["horizon"]=="500"]
+    x = [int(r["failure"]) for r in group]
+    prod = math.prod(256-y for y in x)
+    require(len(x) == 320 and [int(g["block"]) for g in group]==list(range(320)) and
+            sum(x)==p["failures"]==int(last["failure"]) and sum(y>0 for y in x)==p["affected"] and
+            str(prod)==p["ordered_survivor_product"] and
+            p["below_one_percent"]==(prod*100**320>20*(256*99)**320), "Wrong decision on the union")
+    return f"""### 新数据上的 Jets 联合失败率
+
+**{precision_short(a)}** [追加方案](../docs/WAVE10_JETS_PRECISION.md)看过原组结果后另行锁定，没有复用那 32 个拟合块。在同一多跳变模拟器、相同观测和标称时钟下，每块重新生成训练数据，重训 C、S、D，重新拟合 FIR。把四个策略和零控制放进同一批次。清查了全部 337,920 条新初态指纹及早先的 76,488 个指纹。相同起点有多项报警也只计一次。因数值问题无法执行的整块有 {report['numerical_aborts']} 个，每个整块按 256 次失败计。
+
+下表前五列数值是各期末前至少失败一次的起点数，分母均为 81,920。其余列统计到 500 期。各类报警可能重叠。收益不可用也计作失败，有限代价照常进入总计。
+
+{table(["策略","20","50","100","200","500","涉及块","物理","潜态","非有限","收益不可用"],data)}
+
+唯一带置信保证的量是第 500 期五策略的联合失败风险。设每块失败比例为 $X_b$，上界为 $1-(0.05\\prod_b(1-X_b))^{{1/320}}$。它允许块内任意相关，在各块独立的假设下也覆盖每个单独策略的边际风险。这里按块均匀抽取一个起点。整块出现任意一次报警的概率、原 pH 控制器、其他求解器和其他扰动不在保证内。
+
+第 500 期的收益和尾部按每块 256 条路径计算后等权平均。最差十分之一使用小数权重。方括号是 20,000 次整块重采样的描述性区间，最后一列是 C 减该行策略。没有给原来的 191 项方向比较增加检验。
+
+{table(["策略","代价","收益 %","最差十分之一 %","负收益或无效 %","C 差值（百分点）"],effects)}
+
+![新拟合的失败风险、长期收益与配对差](wave10_figures/jets_precision.png)
+
+[统计摘要](wave10_archive/jets_precision/validation.json) · [首次报警](wave10_archive/jets_precision/first.csv) · [逐块计数](wave10_archive/jets_precision/risk_blocks.csv) · [逐块代价和尾部](wave10_archive/jets_precision/policy_blocks.csv) · [全部配对](wave10_archive/jets_precision/paired.csv) · [独立复核](../paper/wave10/review/REFITS.md)。"""
+
+
 def block_risk(a):
     data=lookup(rows(a/"evidence/block_risk.csv"),"env arm")
     require(len(data)==15,"Wrong number of risk targets")
@@ -1037,6 +1115,6 @@ def block_risk(a):
 
 {table(["环境","每策略失败数","涉及块数","实测 %","单项上界 %","15 项同时上界 %"],body)}
 
-**Jets 达到样本内目标，未证明重新拟合后的失败率低于 1%。** 每块 256 条路径共享拟合。假设 1% 的训练块会让全部起点失败，其余块全部成功，则 32 个独立块完全无失败的概率仍有 72.50%。在不约束块内相关性的情况下，若全为零失败，单项 95% 上界要低于 1% 至少需 299 个独立块。这个结论针对每个块均匀抽一个起点的边际风险。
+**原始 32 块中 Jets 达到样本内目标，仅凭这组数据无法证明重新拟合后的失败率低于 1%。** 每块 256 条路径共享拟合。假设 1% 的训练块会让全部起点失败，其余块全部成功，则 32 个独立块完全无失败的概率仍有 72.50%。在不约束块内相关性的情况下，若全为零失败，单项 95% 上界要低于 1% 至少需 299 个独立块。这个结论针对每个块均匀抽一个起点的边际风险。
 
 上界由各块无失败路径比例的乘积计算，允许块间风险不同。另一个问题是整块胜出的检验功效。若块胜出概率均为 75%，32 块中至少 26 次胜出的概率只有 27.79%。胜出概率为 85% 时才达到 80.53%。未过门槛不足以说明两个策略等效。[推导、适用条件和功效](../docs/WAVE10_BLOCK_RISK.md) · [全部 15 项](wave10_archive/evidence/block_risk.csv)。"""
