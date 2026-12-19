@@ -421,3 +421,9 @@ A clean Linux copy also rebuilt 57 products across eight suites including the ea
 A reporting error was found in [the internal note](../docs/WAVE10_INTERNAL_RESULTS.md). Extending Jets control from 50 to 250 saves **19.70** points in total. The previously quoted 19.42 points were the downstream component alone. The immediate contribution is 0.28. The underlying withdrawal file and all tests are unchanged.
 
 A fresh Linux checkout rebuilt 27 diagnostics including all synthetic comparisons after the platform fixes, then all eight independent ControlGym products at d4f2efe. The English draft compiles at six main pages before including the outstanding interventions.
+
+## 19 December, 18:59 CST. A single-probe greedy controller
+
+[Analytic result, proof and examples](../docs/WAVE10_GREEDY.md). For an unforced positive self-adjoint strict contraction and one actuator with strictly positive effort weight, a sufficiently long finite evaluation guarantees the exact one-step minimizer is no worse than zero for all initial states exactly when at most two rates are active. Every fixed finite horizon of at least two admits some two-rate failure. The infinite cost is always weakly lower. One two-mode example loses from 245 through 1,030 (−3.795% at 500). Another with three modes loses from two onward and ties in the infinite sum. Both fit the box and use a single exact point observation on a shear subspace. This statement does not apply to general forced, noisy or saturated control.
+
+Twenty-four tests passed. Separate, nonlinear RK4 calculations on two spatial grids agreed on all 1,200 and ten tested signs, respectively. The remaining tails are certified analytically. Earlier experiments, their denominators and their directional families are unchanged.

@@ -160,3 +160,7 @@
 [Bertsekas，European Journal of Control 2005，第 4 节](https://www.mit.edu/~dimitrib/ADP-MPC.pdf#page=11)给出从基础策略的后续代价构造 rollout 改进的条件。[Fazel 等，ICML 2018，补充材料引理 10](https://proceedings.mlr.press/v80/fazel18a/fazel18a-supp.pdf#page=2)给出线性二次控制器之间的代价差分解。本文把逐步局部检查和含基础策略后续代价的比较分开。前缀代价相减再求和是已有原理。局部检查失败无法反驳完整的策略改进定理。
 
 两个二次不等式之间的蕴含关系也可以通过 [Pólik 与 Terlaky，SIAM Review 2007](https://doi.org/10.1137/S003614450444614X)综述的 S 引理研究，应用时需要处理严格可行性。本文[逐期保证的精确范围](WAVE10_STAGE_BOUND.md)直接在动作像空间上证明充要条件，给出有界后继场和固定节省裕量下可以达到的损失上界，并将其化为二维剪切流的共频条件。这个形式可用于检验“每一步都更便宜”的论断。不能据一次定向检索声称该判据首创。
+
+## 2026-12-19 补核｜单步反馈和评测时域
+
+[Hinze，SIAM J. Control Optim. 44，564–583，2005](https://doi.org/10.1137/S036301290241246X)已研究非定常 Navier–Stokes 的瞬时闭环控制及其稳定化作用。[Köhler、Zeilinger 和 Grüne，IEEE TAC 68(10)，2023](https://arxiv.org/abs/2110.11021)在可检测和指数可镇定等条件下分析较长预测时域带来的稳定与相对无限时域最优代价的性能保证。[本项目的计算](WAVE10_GREEDY.md)始终使用一步预测。改变的是同一策略运行后的计分期限。对照为不施加控制，且无外力的自由演化本来就严格收缩。瞬时控制、完成平方、热半群与 Lyapunov 级数均是已有工具，不能用作首创主张。
