@@ -675,3 +675,9 @@ The separation replay and the original margin suite passed 30 Windows tests. A s
 The [one-period separation proof](../docs/WAVE10_EXPANSION.md) now covers arbitrary fixed phases, viscosity from zero through 0.01 and two nested amplitude ranges. At amplitudes up to two, the initial unit distance exceeds 1.01625 after 0.05 and 1.0325 after 0.1. The rational reader checks the residual through degree eight. The independent full FFT solver computed 24 examples, with disagreement across the three numerical schemes below 2.1e−12. The exact result concerns the continuum and exact-time projections. The constructed states have no assumed prevalence under feedback.
 
 The replay implementation at 7321af6 passed 49 tests on Linux. Windows passed 42 checks for the analytical example, paired histories, anonymous audit and reproduction, plus 10 report tests. Both KS and Jets host pilots finished, with the two Turb panels still running.
+
+## 2026-12-20 02:25 China Standard Time · Paired separation ledger
+
+The public export code is ready to reduce the paired free-state histories only after the [full parent audit](../docs/WAVE10_SEPARATION_REPLAY.md). The small trajectory test reproduced the cost and distance identities within 2.3e−15 and 1.4e−17 respectively. The synthetic all-assignment exercise checked 24,576 path records, all 48 groups, the censoring codes, timing ties, equality failures and 38,400,000 expected energy checks. Windows passed 24 export and reproduction tests. These are implementation checks.
+
+Windows and Linux independently built the 20-reader packet for 18a96e5. Both archives contain 33,545,680 bytes, with SHA-256 dfc800a03108d54bc98e1d3fa479f15a0429d50ca49fc5467ce58aea8b8e2b51. Linux passed all 52 focused tests. At 02:24 the three remaining GPU panels had completed 156 feedback, 166 veto and 147 margin assignments, without failed exits.
