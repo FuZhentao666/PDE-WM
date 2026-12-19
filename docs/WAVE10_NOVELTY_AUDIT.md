@@ -79,3 +79,7 @@
 ## 2026-12-19 · One projection and an entire control sequence
 
 The fixed-horizon factor in [the transport comparison](WAVE10_TRANSPORT_BOUND.md) coincides with the Kantorovich constant for endpoints 1 and H. The static, single-projection part is classical. See [Pronzato, Wynn and Zhigljavsky (2005)](https://doi.org/10.1016/j.laa.2005.03.022). The claim proposed for review is the uniform upper bound for a whole sequence of greedy decisions on arbitrary linear contractions and its sharpness even on advected shear. The constructive proof uses a decomposition by when the untreated trajectory loses energy. The denominator is cost at zero command. Work on [prediction in online control](https://proceedings.neurips.cc/paper_files/paper/2020/file/155fa09596c7e18e50b58eb7e0c6ccb4-Paper.pdf) addresses comparison with an informed optimizer. The search does not exclude independent prior derivations of either control bound.
+
+## 预测长度与计分期限
+
+[单频受迫剪切流](WAVE10_PREVIEW.md)把多个常见混淆从一个算例中同时去掉。控制器得到真模型和恒定驱动，积分可以精确完成，长期损失无需高频、大动作、急剧衰减的零控制分母或估计漂移。值得审查的是在一族逐渐接近无耗散的系统上，预测长度与计分期限联动的显式极限，以及各有限规划的区间核算。终端线性罚项、滚动规划的边界效应与稳态操作已经有[已知研究](WAVE10_RELATED_WORK.md)。不能宣称首次发现短规划的局限，或把这一族系统的平方根尺度推广为一般 MPC 定律。仍需与奇异摄动、线性二次最优控制和 turnpike 文献中的其他表述对照。

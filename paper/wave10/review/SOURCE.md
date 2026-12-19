@@ -23,3 +23,5 @@ Run `python -I -S ratio.py` to check the bracket for the uniform excess-cost con
 Run `python -I -S transport.py` to verify rational finite-horizon weight inequalities and the nearly extremal normal cyclic shifts. The limit calculation uses the first free successor as input. Every positive-parameter instance is invertible. These calculations complement the proof and are separate from the spatial Fourier comparison.
 
 Run `python -I -S margins.py` for the intermediate-margin cases, nonlinear evolution and a fixed-price greedy example. It verifies the small rational quadratic forms, evaluates both trajectories of each nonlinear example and reports absolute costs as well as the ratio in the fixed-price case.
+
+For the steady forced shear run `python -I -S preview.py`. It uses rational greedy trajectories, exact integer elimination of each planning problem and intervals with outward rounding. It checks all 500 prediction horizons, their commands, the sign change of the cumulative comparison and the bounded-error statements. These finite calculations do not prove an asymptotic law.

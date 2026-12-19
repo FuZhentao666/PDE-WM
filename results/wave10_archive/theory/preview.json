@@ -1,0 +1,118 @@
+{
+  "first_loss": 20,
+  "first_ratio": 0.02157255687846281,
+  "ratio": 182.76625623599696,
+  "greedy": 5087.0349097368635,
+  "untreated": 27.833556448014278,
+  "min_abs_command": 0.004010222312685167,
+  "max_abs_command": 0.5596979763652622,
+  "min_local": 8.201760328550562e-06,
+  "strict_steps": 500,
+  "low": "182.766256235996964582691411",
+  "high": "182.766256235996964582691412",
+  "robust": [
+    {
+      "radius": "1/1000",
+      "effective_error": "1/1000",
+      "ratio_lower": "180.412981239",
+      "command_upper": "0.582385050"
+    },
+    {
+      "radius": "1/10",
+      "effective_error": "1/100",
+      "ratio_lower": "99.461733714",
+      "command_upper": "0.807479991"
+    }
+  ],
+  "horizon": 500,
+  "plans": 500,
+  "planned_upper": "0.8742641346",
+  "best": 50,
+  "first_below": 43,
+  "execute_entire_plan": 0.9776478899227352,
+  "max_executed_upper": "0.5596979764",
+  "planning": {
+    "dense_horizons": [
+      1,
+      2,
+      4,
+      10,
+      20,
+      42,
+      43,
+      50,
+      100,
+      500
+    ],
+    "dense_error": 3.067518461463692e-12,
+    "max_planned_command": 0.5596979763652683,
+    "terminal_max_first_action": 3.0010716134398763e-16,
+    "planned_commands": 62625000
+  },
+  "grids": [
+    {
+      "grid": 16,
+      "steps": 4,
+      "command_tol": 1e-09,
+      "zero_tol": 2e-12,
+      "greedy_tol": 2e-05,
+      "ratio_tol": 6e-07
+    },
+    {
+      "grid": 16,
+      "steps": 8,
+      "command_tol": 6.25e-11,
+      "zero_tol": 2e-12,
+      "greedy_tol": 1.25e-06,
+      "ratio_tol": 3.75e-08
+    },
+    {
+      "grid": 16,
+      "steps": 16,
+      "command_tol": 3.90625e-12,
+      "zero_tol": 2e-12,
+      "greedy_tol": 7.8125e-08,
+      "ratio_tol": 2.34375e-09
+    },
+    {
+      "grid": 16,
+      "steps": 32,
+      "command_tol": 2.44140625e-13,
+      "zero_tol": 2e-12,
+      "greedy_tol": 4.8828125e-09,
+      "ratio_tol": 1.46484375e-10
+    },
+    {
+      "grid": 32,
+      "steps": 4,
+      "command_tol": 1e-09,
+      "zero_tol": 2e-12,
+      "greedy_tol": 2e-05,
+      "ratio_tol": 6e-07
+    },
+    {
+      "grid": 32,
+      "steps": 8,
+      "command_tol": 6.25e-11,
+      "zero_tol": 2e-12,
+      "greedy_tol": 1.25e-06,
+      "ratio_tol": 3.75e-08
+    },
+    {
+      "grid": 32,
+      "steps": 16,
+      "command_tol": 3.90625e-12,
+      "zero_tol": 2e-12,
+      "greedy_tol": 7.8125e-08,
+      "ratio_tol": 2.34375e-09
+    },
+    {
+      "grid": 32,
+      "steps": 32,
+      "command_tol": 2.44140625e-13,
+      "zero_tol": 2e-12,
+      "greedy_tol": 4.8828125e-09,
+      "ratio_tol": 1.46484375e-10
+    }
+  ]
+}

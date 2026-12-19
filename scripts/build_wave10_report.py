@@ -778,6 +778,39 @@ def local_margin(a):
 **只把线性映射放宽到不扩张的非线性映射，H500 的上界几乎翻倍。** 三维分段线性例子只需要一个测量坐标和一个限幅执行器。固定动作费系数为 0.01 时，真贪心策略仅第一步动作非零，累计代价 {p['greedy']['value']:.4f}，零控制 {p['untreated']['value']:.4f}，比值 {float(factor):.4f}。这一例子排除了积分和训练误差。上界还允许显式计入局部条件的不足量，未证明这些附加项的系数最优。受外力驱动的 Jets 和 Turb 不满足这里的统一假设。对它们只能直接检验局部阈值的效果。[中间阈值、证明与构造](../docs/WAVE10_LOCAL_MARGIN.md) · [有理数复核](wave10_archive/theory/margins.json)。"""
 
 
+def preview(a):
+    from fractions import Fraction
+    cert=read(a/"theory/preview.json")
+    plans=rows(a/"theory/preview.csv")
+    path=rows(a/"theory/preview_paths.csv")
+    growing=rows(a/"theory/preview_scaling.csv")
+    require(len(path)==len(plans)==cert["strict_steps"]==500 and len(growing)==56 and
+            cert["first_loss"]==20 and cert["first_below"]==43 and cert["best"]==50 and
+            Fraction(cert["planned_upper"])<1 and cert["planning"]["planned_commands"]==62625000 and
+            all((Fraction(r["ratio_lower"])>1 if j<=42 else Fraction(r["ratio_upper"])<1)
+                and int(r["lookahead"])==j for j,r in enumerate(plans,1)) and
+            all(float(r["local"])>0 and (float(r["ratio1"])>1)==(j>=20) for j,r in enumerate(path,1)),
+            "Incorrect preview signs or feasibility")
+    effects=[]
+    for m in (1,2,4,10,20,42,43,50,500):
+        ratio=float(plans[m-1]["ratio_lower"])
+        effects.append([m,fmt(ratio,6),fmt(100*(1-ratio),5) if m<500 else "正，低于 4×10⁻¹⁹",
+                        fmt(plans[m-1]["max_planned"],5)])
+    return f"""### 单频受迫剪切流需要预测多远
+
+取一个空间频率、单一执行器和恒定外力。零控制让流场保持在平衡点。控制器知道全部动力学和外力，计算未来 m 期真实代价的最优解，只执行首个动作，每期重新计划。末端不加额外代价，临近计分结束时也保持预测长度。单步策略只看一个无噪声测点就能真最优，多步规划给定真状态。
+
+**单步最优第一期节省 {100*(1-cert['first_ratio']):.2f}%，每一步相对当前状态的零动作都严格节省，却从第 20 期起累计亏损。** H500 总代价 {cert['greedy']:.4f}，不施加控制为 {cert['untreated']:.4f}。原本抵消正弦外力的是余弦分量的输运。控制器反复压低这个分量，让正弦模态逐渐积累。自由演化和单步最优闭环的线性部分都严格收缩。初态和标量读数各容许 0.001 范围的误差时，仍逐步节省，代价比超过 180。
+
+{table(["每次预测期数 m","H500 代价比","收益 (%)","规划中动作幅度最大值"],effects)}
+
+固定这个系统检查 m 从 1 到 500 的全部整数。预见 43 期首次超过零控制，50 期的滚动规划表现最好。预测 500 期时，反复重算所得的极小正收益在双精度下难以辨认。若只求解一次、按原计划执行 500 期，收益为 {100*(1-cert['execute_entire_plan']):.4f}%。表中幅度取浮点值。全部 6,262.5 万个计划动作另经区间核算，保守上界 {cert['planned_upper']}，故加单位限幅不改变有限例中的解。16 和 32 点空间网格各用四种子步数重算了单步控制。
+
+对这族系统，让黏性、平流速度和外力随计分期限 H 改变。固定任一 m，总代价比渐近为正数 Cₘ 乘以 H。若 m 发散但比 √H 增长慢，比值渐近为 H/(4m²)。取 m/√H → c > 0，比值趋于 coth²(2c)。这些极限适用于无约束精确滚动优化。实验比较里没有用它们选择超参数。均衡点已知时，加上线性末端项可精确还原跟踪代价，从均衡点起最优解就是零动作。这一思路在经济型 MPC 中已有先例。[定理、已知背景与证明](../docs/WAVE10_PREVIEW.md) · [所有预测长度](wave10_archive/theory/preview.csv) · [轨迹](wave10_archive/theory/preview_paths.csv) · [变化尺度](wave10_archive/theory/preview_scaling.csv) · [区间核算](wave10_archive/theory/preview.json)。
+
+![恒定受迫剪切流上的预测长度、收益和极限](wave10_figures/preview.png)"""
+
+
 def forced(a):
     proof=read(a/"theory/forced.json")
     exact=rows(a/"theory/forced.csv")
@@ -994,6 +1027,7 @@ python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefix
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/margins.py
+python -I -S paper/wave10/review/preview.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
@@ -1036,7 +1070,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 
