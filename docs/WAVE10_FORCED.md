@@ -145,8 +145,11 @@ This example deliberately uses one aligned sensor, one invariant mode, exact tim
 ## Reproduction
 
 ~~~bash
+python -I -S paper/wave10/review/check_shear.py
 python scripts/check_wave10_forced.py
 python -m pytest -q tests/test_wave10_forced.py
 ~~~
+
+The first command needs only the Python standard library. This [separate proof check](../paper/wave10/review/check_shear.py) advances the controlled state itself at a precision of one billionth, retains a lower bound on effort and uses a direct endpoint minimizer for the causal check. Its two covers use 1,324 and 2,209 leaves, respectively. Both give the same strict comparison to 15%.
 
 The [implementation](../pde_wm/wave10_forced.py), [summary and rational upper bounds](../results/wave10_archive/theory/forced.json), [known-drive trajectories](../results/wave10_archive/theory/forced.csv) and [unknown-drive envelopes](../results/wave10_archive/theory/forced_causal.csv) are provided. CSV values round exact quantities for display. Every sign and interval decision in the analytic example uses integers or fractions. Spatial checks have their own tolerances. Related work includes [reference governors, predictive filters and safe baseline improvement](WAVE10_RELATED_WORK.md).

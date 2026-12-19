@@ -1,0 +1,11 @@
+# Manuscript source
+
+The master is `paper.tex`. All referenced table bodies, vector exhibits and the bibliography are included. This archive rebuilds the document from those inputs. It does not regenerate the empirical estimates from simulation.
+
+1. Obtain the [official 2027 style archive](https://icml.cc/media/icml-2027/styles/icml2027.zip). The version used has SHA-256 `c0e73471172b87e63511fb402efa7aa705fe485942c206648d670304a63d8f31`.
+2. Install Tectonic (tested with 0.17) and Python 3.10 or newer. Tectonic may fetch missing TeX packages on first use.
+3. From the extracted directory run `python -I -S rebuild.py /path/to/icml2027.zip`. This verifies the input hashes and creates `recompiled.pdf`. Output names can be changed with `--out`. To edit the source directly, copy the five style files listed in `rebuild.py` alongside `paper.tex` and use `tectonic paper.tex`.
+
+The supplied SHA-256 list checks file integrity. It does not authenticate the sender. The conference style is supplied separately by the conference. PDF metadata and file hashes can differ between TeX installations.
+
+For an independent arithmetic check of the shear examples, run `python -I -S check_shear.py`. It requires no additional software, data or network access. It uses rational and integer operations, solves the policy cost equation directly, and checks an entire continuum of fixed feedback gains and action caps. It covers the stated examples and assumptions only.

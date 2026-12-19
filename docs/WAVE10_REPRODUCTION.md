@@ -34,6 +34,8 @@ The packets are an audit of endpoint-level arithmetic. They omit simulator outpu
 
 ## Analytic examples
 
+A second, independent [integer and fraction reader](../paper/wave10/review/check_shear.py) runs with only the standard library. It advances the controlled state directly, solves the infinite cost equation by rational elimination, and checks all fixed proportional controllers using directed bounds that include a lower bound on effort. It reads no stored gains. Run `python -I -S paper/wave10/review/check_shear.py`. The commands below also check physical fields.
+
 ```bash
 python scripts/check_wave10_forced.py
 python scripts/check_wave10_greedy.py
