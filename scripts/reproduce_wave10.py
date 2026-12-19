@@ -455,8 +455,9 @@ class Rebuild:
                 self.rebuild(tuple(d/name for name in [*extra,"window_validation.json"]),"summarize_wave10_windows",*out)
                 self.rebuild((fig/"margin.png",),"plot_wave10_margin",*base,"--out",fig)
                 if (a/"separation/manifest.json").is_file():
-                    self.rebuild(paths(a/"separation","blocks.csv paired.csv counts.csv timing.csv validation.json"),
+                    self.rebuild(paths(a/"separation","blocks.csv paired.csv counts.csv timing.csv order_blocks.csv validation.json"),
                                  "summarize_wave10_separation","--out",a/"separation")
+                    self.rebuild((fig/"separation.png",),"plot_wave10_separation",*base,"--out",fig)
             elif suite == "shear":
                 self.rebuild(paths(d,"policy.csv paired.csv audits.csv validation.json"),script,*out)
                 self.rebuild((d/"orientation.csv",),"check_wave10_rotation",*out)

@@ -125,6 +125,23 @@ def test_all_starts(tmp_path):
     assert distances.examples(batch,series)==48
     check=list(distances.estimates(batch,5))
     distances.compare(folder/"paired.csv",check)
+    assert sum(r[1]=="all" for r in check)==16*33
+    assert len(tables["order_blocks"])==512
+    from scripts import plot_wave10_separation as plot
+    matrix=plot.matrix(folder)
+    assert (matrix["jets","loss"][:,1]==512).all()
+    assert (matrix["turb","stage"][:,1]==512).all()
+    top=tmp_path/"wave10_archive"/"separation"
+    top.mkdir(parents=True)
+    compute.write_csv(top/"paired.csv",tables["paired"])
+    plot.draw(tmp_path,tmp_path)
+    assert (tmp_path/"separation.png").stat().st_size>10000
+    row=next(r for r in tables["paired"] if r["scheme"]=="all" and r["metric"]=="loss_same")
+    row["mean"]=.5
+    compute.write_csv(top/"paired.csv",tables["paired"])
+    with pytest.raises(ValueError,match="partition"):
+        plot.matrix(top)
+    row["mean"]=1.
     series["free"][0,0,0,0]+=.25
     with pytest.raises(ValueError):
         distances.examples(batch,series)
@@ -180,3 +197,36 @@ def test_distance_reader_censored_and_missing():
     book["first_guard"][0,2]=-1
     with pytest.raises(ValueError,match="range"):
         review.measures(book,True)
+
+def test_all_order_triples_with_censoring_missing_and_ties():
+    from itertools import product
+    from paper.wave10.review import distances
+
+    # Each cell is (first excess, first guard), -1 censored and -2 missing.
+    options=((3,4),(3,3),(4,3),(3,-1),(-1,3),(-1,-1),(-2,-2))
+    triples=list(product(range(len(options)),repeat=3))
+    x=np.array([[options[j] for j in cell] for cell in triples]).transpose(1,2,0)
+    record=s.compute(trajectory(n=len(triples)),clean(n=len(triples)),6)
+    data={k:np.repeat(a,3,axis=0) for k,a in record.items()}
+    data["first_stage"]=data["first_loss"]=x[:,0]
+    data["first_guard"]=data["first_growth"]=x[:,1]
+    data["unavailable"]=x[:,1]==-2
+    data["lost"]=x[:,0]>0
+    raw={key:s.events({k:v[i] for k,v in data.items()},1)
+         for i,key in enumerate(distances.SCHEMES)}
+    verified=distances.intersection(data,True)
+    observed=compute.joint_events(raw)
+    assert set(observed)==set(verified) and len(observed)==33
+    for key,value in observed.items():
+        assert np.array_equal(value,verified[key]),key
+    assert observed["unavailable"].sum()==7**3-6**3
+    assert observed["loss_mixed"].sum()==6**3-6
+    assert observed["stage_final_prior_or_alone"].sum()==2**3
+    assert observed["loss_final_mixed"].sum()==4**3-2**3-2
+    assert observed["lost_no_growth"].sum()==1
+    i=triples.index((0,3,0))
+    assert observed["stage_final_prior_or_alone"][i] and observed["stage_mixed"][i]
+    assert not observed["stage_final_mixed"][i]
+    del raw["wide"]
+    with pytest.raises(ValueError,match="Missing paired"):
+        compute.joint_events(raw)

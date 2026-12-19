@@ -879,3 +879,7 @@ Linux independently matched the expanded event packet byte for byte and regenera
 Before inspecting paired distance outcomes, specify an [additional timing comparison](../docs/WAVE10_ORDER_COMPARISON.md) on the assigned starts. We know the parent policy outcomes. Compare first higher charge and first cumulative loss separately against first guarded growth. Preserve ties, censoring, mixed orders and unavailable paths. This adds no independent starts.
 
 Linux also passed all 69 tests of the critical transition, affine case and supplement. The Linux interim archive used 22 readers. An initial attempt on each platform used an invalid name for an interim archive and was rejected before writing it. Repeating with the required partial suffix resolved the packaging error. The revised manuscript compiled from its isolated source package with identical extracted text on all 86 pages.
+
+## 2026-12-20 07:40 China Standard Time · Ordering checks before release
+
+Added a paired table and independent reader for 33 metrics across 16 task and policy combinations, retaining the order of starts within each of the 32 complete blocks. Synthetic tests checked all 343 possible triples of order, censoring, tie and unavailable status. Windows passed 56 checks covering the new figure, replay, analysis and report. Both platforms also produced the same interim supplement with SHA-256 `a75a7bcce043df3fc3caf1716982b4f0c9875dedf676b940850d660f1d91e44a`.

@@ -177,15 +177,55 @@ def measures(d,full):
     return out
 
 
+def intersection(d,full):
+    """Compare order labels at each original start, using all schemes at once."""
+    good = np.logical_not(d["unavailable"]).all(axis=0)
+    g = d["first_guard"]
+    f = d["lost"]
+    r = d["first_growth"]
+    F = good & f.all(0)
+    D, B, U, E = (d[k] for k in ("distance","separation","pulse","effort"))
+    active = full & ((B == 0) | ((D>B) & (U>0)))
+    with np.errstate(invalid="ignore"):
+        easy = (B == 0) | (D*B*U <= (D-B)*(D*U+(D+B)*E))
+    flags = dict(unavailable=~good, lost=F, guard=good & (g>0).all(0),
+                 guard_no_loss=good & ((g>0) & ~f).all(0),
+                 lost_no_guard=F & (g==-1).all(0), lost_no_growth=F & (r==-1).all(0),
+                 aggregate_contracts=good & (D>B).all(0),
+                 applicable=good & active.all(0), useful=good & (active & easy).all(0))
+    for kind in ("stage","loss"):
+        when = d["first_"+kind]
+        # Labels 0 through 2 compare observed events. Labels 3 through 5 preserve censoring.
+        order = np.where(when<0, np.where(g>0,4,5),
+                         np.where(g<0,3,1+np.sign(when-g)))
+        same = np.equal(order,order[:1]).all(0)
+        prefix = kind+"_"
+        for j,suffix in enumerate(("earlier","same","later","alone","guard_only","neither")):
+            flags[prefix+suffix] = good & same & (order[0]==j)
+        flags[prefix+"mixed"] = good & ~same
+        earlier = good & ((order==0)|(order==3)).all(0)
+        flags[prefix+"prior_or_alone"] = earlier
+        # At every final loss there must be a first excess of each type.
+        need(np.all((when>0)|~f), "Final loss without first excess")
+        reduced = np.where(order==3,0,order)
+        for j,suffix in enumerate(("prior_or_alone","same","later")):
+            flags[prefix+"final_"+suffix] = F & (reduced==j).all(0)
+        flags[prefix+"final_mixed"] = F & (reduced!=reduced[:1]).any(0)
+    return flags
+
+
 def estimates(data,draws=20000):
     rng=np.random.Generator(np.random.PCG64(20261217))
     ids=rng.integers(32,size=(draws,32))
     weights=np.stack([(ids==j).sum(1) for j in range(32)],1).astype(float)/32
     for task,e in enumerate(TASKS):
-        for scheme,name in enumerate(SCHEMES):
+        for scheme,name in enumerate((*SCHEMES,"all")):
             for arm,rule in enumerate(RULES):
-                d={k:v[scheme,:,task,arm] for k,v in data.items()}
-                numbers=measures(d,rule.endswith(("_full","_continuation")))
+                full = rule.endswith(("_full","_continuation"))
+                if name=="all":
+                    numbers=intersection({k:v[:,:,task,arm] for k,v in data.items()},full)
+                else:
+                    numbers=measures({k:v[scheme,:,task,arm] for k,v in data.items()},full)
                 block=np.stack([v.mean(1) for v in numbers.values()])
                 missing=np.count_nonzero(~np.isfinite(block),axis=1)
                 sample=np.einsum("ij,kj->ki",weights,block,optimize=False)

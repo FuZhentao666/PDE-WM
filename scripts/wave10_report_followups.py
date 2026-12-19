@@ -437,7 +437,7 @@ def separation(a):
     counts=lookup(rows(folder/"counts.csv"),"env scheme arm")
     pars=series(folder,"paired","env scheme arm")
     require(len(counts)==48 and all(int(r["starts"])==512 for r in counts.values()),"Wrong distance table")
-    dates,work=[],[]
+    dates,work,joint=[],[],[]
     for e in FLOWS:
         for name in SOURCES:
             for mode in ("local","half","full","continuation"):
@@ -448,6 +448,14 @@ def separation(a):
                 require(cols[1]<=cols[0]<=512 and cols[3]+cols[4]<=cols[2],"Changed timing sets")
                 full=mode in ("full","continuation")
                 dates.append([*row,*cols, r["applicable"] if full else "—",r["useful"] if full else "—"])
+                def n(metric):
+                    return count(pars(e,"all",k[2],metric),512)
+                for event in ("stage","loss"):
+                    require(n("lost")==sum(n(event+"_final_"+i) for i in
+                                ("prior_or_alone","same","later","mixed")),"Inconsistent loss orders")
+                joint.append([*row,n("lost"),n("stage_final_prior_or_alone"),n("loss_final_prior_or_alone"),
+                              n("loss_final_same"),n("loss_final_later"),n("loss_final_mixed"),
+                              n("guard_no_loss"),n("unavailable")])
                 terms=[pars(*k,v+"_pct") for v in ("transport","viscous","defect","injection",
                                                   "separation","alignment","saving","net")]
                 equal_sum(terms[4],*terms[:4])
@@ -467,7 +475,17 @@ def separation(a):
 
 {table(["任务","提案","规则","输运","黏性","积分余项","注入","距离","对齐","即时节省","超额 %"],work)}
 
-两式未归一化的最大绝对闭合误差依次为 {fmt(doc['distance_error'],6)} 和 {fmt(doc['cost_error'],6)}。[各设置及区间](wave10_archive/separation/paired.csv) · [首次时刻](wave10_archive/separation/timing.csv) · [复核与定义](../docs/WAVE10_SEPARATION_REPLAY.md)。"""
+两式未归一化的最大绝对闭合误差依次为 {fmt(doc['distance_error'],6)} 和 {fmt(doc['cost_error'],6)}。[各设置及区间](wave10_archive/separation/paired.csv) · [首次时刻](wave10_archive/separation/timing.csv) · [复核与定义](../docs/WAVE10_SEPARATION_REPLAY.md)。
+
+#### 同一起点上的次序能否跨离散化保持
+
+[补充分析](../docs/WAVE10_ORDER_COMPARISON.md)在已知上游控制结果、尚未读取距离回放结果时确定。下表的“三者均亏”要求同一起点在三种设置下期末均亏。随后五列只计这些起点。“先单期超支”和“先累计超支”要求每种设置的相应超支都早于首次稳健扩张，或超支后直到末期仍未观察到扩张。累计超支列与同时、先扩张、次序不一四列合计为三者均亏。另列出三种设置均有稳健扩张且期末均未亏的起点。每行仍是 512 个起点。该先后关系无法证明因果。
+
+{table(["任务","提案","规则","三者均亏","先单期超支","先累计超支","同时","先扩张","次序不一","扩张但未亏","缺失"],joint)}
+
+![三种离散化下首次超支与稳健扩张的次序](wave10_figures/separation.png)
+
+图中使用全部起点，分别列出仅有一种事件与两者都没有的情况，不合并未观测到的事件。[逐块次序](wave10_archive/separation/order_blocks.csv) · [全部区间](wave10_archive/separation/paired.csv)。"""
 
 
 def drive_signs(a):

@@ -34,9 +34,56 @@ def values(x,gamma):
     return dict(**row,**raw,**percent), events, extra
 
 
+def joint_events(by_scheme):
+    """Intersect on the original start index within each fitted block."""
+    schemes = ("low","wide","fine")
+    lg.need(set(by_scheme) == set(schemes), "Missing paired scheme")
+
+    def get(key):
+        return np.stack([by_scheme[name][key] for name in schemes])
+
+    ok = ~get("unavailable").any(0)
+    guard, lost = get("guard"), get("lost")
+    both = ok & lost.all(0)
+    out = dict(unavailable=~ok, lost=both, guard=ok & guard.all(0),
+               guard_no_loss=ok & (guard & ~lost).all(0),
+               lost_no_guard=both & ~guard.any(0),
+               lost_no_growth=both & ~get("growth").any(0))
+    for key in ("aggregate_contracts", "applicable", "useful"):
+        out[key] = ok & get(key).all(0)
+    for kind in ("stage","loss"):
+        prefix = kind+"_"
+        total = np.zeros_like(ok, dtype=int)
+        for name in ("earlier","same","later","alone","guard_only","neither"):
+            q = ok & get(prefix+name).all(0)
+            total += q
+            out[prefix+name] = q
+        lg.need((total<=1).all(), "Overlapping first event orders")
+        out[prefix+"mixed"] = ok & (total==0)
+        prior = (get(prefix+"earlier") | get(prefix+"alone")).all(0)
+        out[prefix+"prior_or_alone"] = ok & prior
+        out[prefix+"final_prior_or_alone"] = both & prior
+        out[prefix+"final_same"] = both & out[prefix+"same"]
+        out[prefix+"final_later"] = both & out[prefix+"later"]
+        out[prefix+"final_mixed"] = both & ~(prior | out[prefix+"same"] | out[prefix+"later"])
+    return out
+
+
+def joint_rows(groups):
+    rows = []
+    for (env,arm,ds), parts in sorted(groups.items()):
+        events = joint_events(parts)
+        lg.need(all(v.shape==(16,) and v.dtype==np.bool_ for v in events.values()), "Bad start indices")
+        rows.append(dict(env=env,scheme="all",arm=arm,dataset=ds,
+                         **{k:float(v.mean()) for k,v in events.items()}))
+    lg.need(len(rows)==2*8*32, "Missing block in order comparison")
+    return rows
+
+
 def summary(jobs,data,info,bootstrap=BOOTSTRAP):
     rows=[]
     timing={}
+    grouped={}
     checks=[]
     for i,job in enumerate(jobs):
         cfg=job["configuration"]
@@ -46,6 +93,9 @@ def summary(jobs,data,info,bootstrap=BOOTSTRAP):
             head=dict(zip(FIELDS,key))
             x={k:v[i,j] for k,v in data.items()}
             row,events,extra=values(x,m.GAMMA[j])
+            cell=grouped.setdefault((cfg['env'],arm,ds),{})
+            lg.need(cfg['scheme'] not in cell, 'Repeated paired scheme')
+            cell[cfg['scheme']]=events
             rows.append(dict(**head,dataset=ds,fit=cfg["seed"],train_ds=cfg["train_ds"],**row))
             if key not in timing:
                 timing[key]=dict(dates={k:[] for k in lg.FIRST},events={k:0 for k in events},
@@ -64,6 +114,8 @@ def summary(jobs,data,info,bootstrap=BOOTSTRAP):
     lg.need(len(rows)==192*8 and len(timing)==48,"Incomplete study")
     metrics=list(rows[0])[6:]
     stats=aggregate(rows,FIELDS,EXPECTED,metrics,B=bootstrap)
+    order=joint_rows(grouped)
+    stats.extend(aggregate(order,FIELDS,EXPECTED,list(order[0])[4:],B=bootstrap))
     logs=[]
     for combo,r in sorted(timing.items()):
         key=dict(zip(FIELDS,combo))
@@ -90,7 +142,7 @@ def summary(jobs,data,info,bootstrap=BOOTSTRAP):
                 unavailable=sum(r["unavailable"] for r in checks),
                 **{k:max((r[k+"_max"] for r in checks if r[k+"_max"] is not None),default=None)
                    for k in CLOSURE})
-    return dict(blocks=rows,paired=stats,counts=checks,timing=logs),status
+    return dict(blocks=rows,paired=stats,counts=checks,timing=logs,order_blocks=order),status
 
 
 def main(folder,parents,veto):
