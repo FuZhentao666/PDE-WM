@@ -80,7 +80,7 @@ def test_paired_percentiles_and_publication():
     with pytest.raises(ValueError): study.check_original(result,pub)
 
 
-def test_shift_across_cutoff():
+def test_shift_across_cutoff(tmp_path):
     changes, arms = [], []
     for e in study.TASKS:
         for i,(d,k) in enumerate(study.BLOCKS):
@@ -97,3 +97,13 @@ def test_shift_across_cutoff():
     table, flags = study.summaries(changes,arms)
     assert len(table)==len(flags)==15 and all(r["threshold_changed"]==1 and
              r["gpu_only"]==1 and r["cpu_only"]==0 and r["delta_low"]==1 for r in table)
+    from scripts.wave10_report_followups import host_feedback
+    import json
+    folder=tmp_path/"host_feedback"
+    folder.mkdir()
+    study.write_csv(folder/"paired.csv",table)
+    study.write_csv(folder/"alarms.csv",flags)
+    meta=dict(jobs=192,starts=24576,paired_decisions=480,primary_decisions=384,original_threshold=26,
+              bootstrap_blocks=32,bootstrap_repeats=20000,seed=20261217,rule_changes=15,wins_gained=0,wins_lost=15)
+    (folder/"audit.json").write_text(json.dumps(meta),encoding="ascii")
+    assert "15 项跨越门槛" in host_feedback(tmp_path)

@@ -331,3 +331,205 @@ def separation(a):
 {table(["任务","提案","规则","输运","黏性","积分余项","注入","距离","对齐","即时节省","超额 %"],work)}
 
 两式未归一化的最大绝对闭合误差依次为 {fmt(doc['distance_error'],6)} 和 {fmt(doc['cost_error'],6)}。[各设置及区间](wave10_archive/separation/paired.csv) · [首次时刻](wave10_archive/separation/timing.csv) · [复核与定义](../docs/WAVE10_SEPARATION_REPLAY.md)。"""
+
+
+def crossing(a):
+    folder=a/"crossing"
+    if not (folder/"summary.json").is_file():
+        return ""
+    v=read(folder/"summary.json")
+    require((v["blocks"],v["starts_per_block"],v["paths"],v["trials_per_period"],v["branches_per_trial"],
+             v["interval_denominator"],v["bootstrap"],v["seed"],v["events"],v["groups"])==
+            (32,64,24576,20,3,2048,20000,20261217,576,24),"Incomplete physics replay")
+    grid=lookup(rows(folder/"interventions.csv"),"env scheme policy timing law endpoint")
+    checks=rows(folder/"checks.csv")
+    require(len(grid)==576 and len(checks)==24 and sum(int(r["passed"]) for r in checks)==v["passed"]
+            and sum(int(r["selected"]) for r in checks)==v["periods"],"Incorrect physics replay sizes")
+    def at(r,k):return int(r[k])
+    for r in grid.values():
+        require(at(r,"assigned")==2048>=at(r,"eligible")==at(r,"valid")+at(r,"invalid") and
+                at(r,"eligible")==at(r,"both")+at(r,"invalid_pair") and
+                at(r,"full_positive")==at(r,"removed")+at(r,"persisted") and
+                at(r,"positive")==at(r,"introduced")+at(r,"persisted") and
+                at(r,"clear_reversed")<=at(r,"clear_removed")<=at(r,"clear_full")<=at(r,"full_positive"),
+                "Unpaired sign inventory")
+    switches={"AV":"去外力","VF":"去平流","AF":"去黏性","A":"仅平流","V":"仅黏性","F":"仅外力","none":"全去","AVF":"完整"}
+    def fraction(r,k):
+        q={k:int(r[k])/2048,k+"_lo":r[k+"_lo"],k+"_hi":r[k+"_hi"]}
+        return ci(q,k,1,100)
+    overview,detail,clock=[],[],[]
+    for e in FLOWS:
+        for src in SOURCES:
+            arm=src+"_veto"
+            title=[NAMES[e],LABELS[src]]
+            def get(time,law,kind="paid",mode="fine"):return grid[e,mode,arm,time,law,kind]
+            for s in SCHEMES:
+                ref=get("first","AVF",mode=s)
+                strict=get("strict","AVF",mode=s)
+                require(at(strict,"eligible")<=at(ref,"eligible"),"Wrong first-stage intersection")
+                counts=[]
+                for time in ("first","strict"):
+                    for law in ("AV","VF"):
+                        rr=[get(time,law,k,s) for k in ("free","paid")]
+                        require(rr[0]["eligible"]==rr[1]["eligible"],"Inconsistent endpoints")
+                        counts.append(" / ".join(r["clear_removed"] for r in rr))
+                overview.append([*title,SCHEME_NAMES[s],ref["eligible"],strict["eligible"],*counts])
+            for law,label in switches.items():
+                x=get("strict",law)
+                detail.append([*title,label,x["both"],x["clear_full"],x["clear_removed"],x["clear_reversed"],
+                               x["clear_persisted"],x["near"],x["clock_disagrees"],fraction(x,"clear_removed")])
+                if law in ("AV","VF","AF"):
+                    t=get("50",law)
+                    clock.append([*title,label,t["eligible"],t["invalid"],t["full_positive"],t["removed"],
+                                  t["introduced"],t["positive"],t["new_veto"],t["new_accept"]])
+    def peak(suffix):
+        return max((float(r[k]) for r in checks for k in r if k.endswith(suffix) and r[k]),default=None)
+    linear,inviscid=peak("_linear_max"),peak("_inviscid_max")
+    return f"""### 在同一对入场状态上逐项改变方程
+
+[一期物理干预](../docs/WAVE10_CROSSING_PROTOCOL.md)从已记录的控制历史和未控历史恢复两个场，保持原提案不变，改变平流、黏性或外力。每次分别计算未控场自由演化的代价、受控历史不再施加动作的代价，以及受控历史施加原提案并计费的代价。然后重新比较给定动作和零动作，允许执行选择改变。每种设置都从相同的两个入场状态出发。
+
+沿用 4,096 个初态。24,576 条策略与离散化组合产生 {v['periods']:,} 次时点选择，其中 {v['passed']:,} 次通过原始状态与代价核查。分别选择首次实际付费超过全程未控的阶段和固定第 50 期。两者可能重合。“严格”只保留原历史满足长期严格反转的首次超额阶段。下表每格的两个数字依次为无动作、重新否决后的超额稳健消失数。稳健消失要求完整方程在原步长和减半步长下均超出容差，干预后两者都不再超出。每个计数的分母均为 2,048，未入选者不计为消失。
+
+{table(["任务","提案","设置","首次","严格","首次去外力","首次去平流","严格去外力","严格去平流"],overview)}
+
+以下是 42 阶半步下严格反转子集重新否决后的结果。“有效”要求两套步长下完整方程和干预方程均可比较。“变负”是稳健消失中两套都低于负容差的子集。“维持”要求干预前后都稳健超额。“近零”指干预后两者都在容差内。“符号分歧”指干预后两个步长对是否严格大于零的判断不同。各列有重叠。“消失 %”以全部指定初态为分母。
+
+{table(["任务","提案","保留或删除","有效","原超额","消失","变负","维持","近零","符号分歧","消失 %"],detail)}
+
+固定第 50 期不根据代价顺序选样。下面按同一设置的原步长报告，不加符号容差。新否决和新接受均以原提案为准，是否超额另行计算。
+
+{table(["任务","提案","干预","入选","无效","原超额","消失","新增","现超额","新否决","新接受"],clock)}
+
+去掉平流后与逐模精确积分的最大代价差为 {linear if linear is not None else '—'}。仅保留平流时自由演化的最大守恒偏差为 {inviscid if inviscid is not None else '—'}。这些干预只解释已到达状态上的下一期，不能识别另一套方程下运行 500 期的闭环收益。首次超额与严格反转都有事后筛选。[所有组合和区间](wave10_archive/crossing/interventions.csv) · [误差及缺失](wave10_archive/crossing/checks.csv)。"""
+
+
+INTERNAL=("ks",*FLOWS)
+BASELINES=("zero","state","direct","fir")
+
+
+def host_feedback(a):
+    path=a/"host_feedback"
+    if not (path/"audit.json").is_file():
+        return ""
+    stats=read(path/"audit.json")
+    require((stats["jobs"],stats["starts"],stats["paired_decisions"],stats["primary_decisions"],
+             stats["original_threshold"],stats["bootstrap_blocks"],stats["bootstrap_repeats"],stats["seed"])==
+            (192,24576,480,384,26,32,20000,20261217),"Incomplete host feedback audit")
+    records=lookup(rows(path/"paired.csv"),"environment left right")
+    arms=lookup(rows(path/"alarms.csv"),"environment arm")
+    require(len(records)==len(arms)==15,"Missing host comparisons")
+    comparisons,alarms=[],[]
+    changes,won,lost=0,0,0
+    for e in INTERNAL:
+        for arm in (*BASELINES,"majority"):
+            rev=arm=="majority"
+            r=records[e,"reversal" if rev else "contrast",arm]
+            gpu,host,x,y,d=[int(r[k]) for k in ("gpu_wins","cpu_wins","gpu_only","cpu_only","threshold_changed")]
+            require(0<=gpu-x==host-y<=min(gpu,host) and gpu+y<=32 and d==int((gpu>=26)!=(host>=26)) and
+                    r["unit"]==("proportion" if rev else "pp"),"Unpaired CPU and accelerator results")
+            changes+=d
+            won+=y
+            lost+=x
+            desc="多数反转" if rev else "C 减 "+NAMES[arm]
+            comparisons.append([NAMES[e],desc,gpu,host,x,y,"是" if d else "否",r["sign_changed"],
+                                r["compared"],ci(r,"delta",3,100 if rev else 1,("_low","_high"))])
+        for name in ("zero","contrast","state","direct","fir"):
+            z=arms[e,name]
+            flags=[int(z[k]) for k in ("gpu_bad","cpu_bad","new_bad","lost_bad")]
+            require(int(z["starts"])==8192 and flags[0]+flags[2]==flags[1]+flags[3],
+                    "Changed alarm or validity accounting")
+            alarms.append([NAMES[e],NAMES[name],z["identical_actions"],z["sign_changed"],
+                           z["undefined_gpu"],z["undefined_cpu"],*flags])
+    require((changes,won,lost)==(stats["rule_changes"],stats["wins_gained"],stats["wins_lost"]),
+            "Wrong total number of flips")
+    return f"""### 换成 CPU 后，闭环反馈是否改变原决策
+
+[平台复核](../docs/WAVE10_HOST_FEEDBACK.md)重新运行 192 个原始批次，使用同一组输入与权重，保留各自完整的批量结构。每一步根据 CPU 演化出来的状态重新观测、计算和执行动作。三个任务共用原有 24,576 个初态。对照原加速器结果，重新算 12 个主比较和 3 个多数反转事件。每项仍有 32 个配对块，按原门槛 26 票检查。这里重放了 {stats['paired_decisions']} 个判断，CPU 新增 {won} 票、失去 {lost} 票，{changes} 项跨越门槛。它们不增加原有独立样本或检验数。
+
+原列与 CPU 列是整块合格次数，单侧两列对应只在一个平台成立的块。“符号变化”按可比较初态计，包括从零变为非零或相反。多数反转对应每个初态是否同时有正的一步总节省和负的长期收益。末列为 CPU 减原平台的平均配对差，每个任务的前四行按收益百分点，多数反转按初态比例的百分点。区间以块重采样，缺失时不补值。
+
+{table(["任务","比较","原","CPU","仅原","仅 CPU","跨门槛","符号变化","可比","平均差 pp"],comparisons)}
+
+下表逐策略列出 32 个块中动作数组摘要完全相同的数量，其余各列按 8,192 个初态计。收益异号包括零。异常包含收益不可用或指定报警。新增与消失按两平台各自的联合异常集合求差，一个初态的报警时间改变不必然改变这个集合。零控制自身的有效收益恒为零。
+
+{table(["任务","策略","同动作块","收益异号","原缺失","CPU 缺失","原异常","CPU 异常","新增","消失"],alarms)}
+
+[区组票数](wave10_archive/host_feedback/blocks.csv) · [逐策略异常](wave10_archive/host_feedback/arm_blocks.csv) · [复核记录](wave10_archive/host_feedback/audit.json)。结果只涉及本次两种计算路径的对比。同一平台上复原命令、跨平台逐轨迹一致和原统计判定稳定是三个不同要求。"""
+
+
+def scientific(x):
+    return "—" if x in (None,"") else f"{float(x):.2e}"
+
+
+def actuation(a):
+    path=a/"actuation"
+    if not (path/"audit.json").is_file():
+        return ""
+    primary,secondary="accelerator_plant","host_plant"
+    meta=read(path/"audit.json")["observations"]
+    commands=lookup(rows(path/"commands.csv"),"plant env arm precision")
+    fields=lookup(rows(path/"plant.csv"),"plant env quantity")
+    require(len(commands)==60 and len(fields)==30 and set(meta)=={primary,secondary},"Replay group missing")
+    costs,actions=[],[]
+    for source,location in ((primary,"原平台"),(secondary,"CPU 先导")):
+        v=meta[source]
+        target=(327,759,159232000,97152000) if source==primary else (6,12,3072000,1536000)
+        require((v["jobs"],v["policies"],v["charges"],v["decisions"])==target,"Wrong audit scope")
+        for e in INTERNAL:
+            line=[location,NAMES[e]]
+            group=[fields[source,e,k] for k in ("field","effort","cost","cumulative","physical_flag")]
+            require(len({x["values"] for x in group})==1,"Mismatched replay ledgers")
+            costs.append([*line,group[0]["values"],*(x["different"] for x in group),
+                          group[3]["nonfinite"],group[3]["class_changed"],scientific(group[3]["max_abs"])])
+            if source!=primary:
+                continue
+            for arm in ("contrast","state","direct","fir"):
+                r,h,w=(commands[source,e,arm,mode] for mode in ("native","host","wide"))
+                require(int(r["decisions"])==int(r["fits"])*256*500 and
+                        int(r["finite_equal"])+int(r["finite_different"])+int(r["nonfinite_equal"])+
+                        int(r["nonfinite_different"])==int(r["decisions"]),"Unaccounted command")
+                actions.append([NAMES[e],NAMES[arm],r["fits"],r["equal_digests"],r["finite_equal"],
+                                r["finite_different"],r["nonfinite_equal"],r["nonfinite_different"],
+                                scientific(r["max_abs"]),h["over_1e6"],w["over_1e6"]])
+        require(sum(int(r["values"]) for (m,e,k),r in fields.items() if m==source and k=="field")==v["charges"]
+                and sum(int(r["decisions"]) for (m,e,k,mode),r in commands.items()
+                        if m==source and mode=="native")==v["decisions"],"Incorrect sum of command or cost counts")
+    return f"""### 从原始测量和权重重新计算动作
+
+[执行审计](../docs/WAVE10_ACTUATION_AUDIT.md)读入 327 个原批次的稀疏观测配置、外力、初值、噪声、权重及实际动作。保持原批量大小和顺序，固定执行记录中的动作，重建含噪观测和延迟动作输入。对 759 个主策略拟合重新算出 97,152,000 个八维动作。这里只核对已访问历史上的映射，重新算出的命令没有替换原控制输入。
+
+“同摘要”按完整动作数组计。随后四列把每个动作分到互斥的四类，即全部有限且相等、全部有限且不同、含非有限值且逐项一致、含非有限值且不同。同位置的 NaN 和同号无穷分别视为一致。最大差取有限坐标对的绝对误差。最后两列将同一组加速器传感器读数分别送入 CPU 单精度和显式双精度读出，统计任一有限坐标差超过 10⁻⁶ 的动作数。
+
+{table(["任务","策略","拟合","同摘要","有限同","有限异","非有限同","非有限异","最大差","CPU 超限","双精度超限"],actions)}
+
+逐期成本核查包括零动作和同批其他策略。原平台每个量有 159,232,000 个记录位置。另取名单开头六个批次，在 CPU 上固定动作重新积分。下表前五列差异均按策略、初态和时刻的组合计。累计代价非有限位置及非有限类别变化另列，末列为累计代价在有限位置的最大绝对差。
+
+{table(["积分","任务","位置","场项差","费用差","当期差","累计差","报警差","累计非有限","类别差","最大差"],costs)}
+
+[动作逐组核查](wave10_archive/actuation/commands.csv) · [成本逐组核查](wave10_archive/actuation/plant.csv) · [原始计数](wave10_archive/actuation/replay.json.gz)。同平台的一致性检验复用原积分器，不能排除两次运行共有的实现错误。"""
+
+
+def platform(a):
+    path=a/"actuation"
+    if not (path/"platform.json").is_file():
+        return ""
+    union=read(path/"platform.json")
+    data=[]
+    for e in INTERNAL:
+        stats=union[e]
+        field=stats["field_1pct"]
+        alarm=stats["alarm_changed"]
+        invalid=stats["invalid_changed"]
+        for item in (field,alarm,invalid):
+            require(0<=item["starts"]<=256 and item["starts"]<=item["slots"]<=500*item["starts"],
+                    "Incorrect union of mask entries")
+        data.append([NAMES[e],field["starts"],fmt(field["median_first"],1),alarm["slots"],alarm["starts"],
+                     fmt(alarm["first"],0),fmt(alarm["median_first"],1),invalid["slots"],invalid["starts"]])
+    return f"""### 固定动作跨平台回放时，多少条初态的报警改变
+
+六批先导中每个任务的两批共用同一组 256 个初态。下表在同一初态和时刻上对所有策略取并集，包括非主策略。场项差超过原值绝对值与 1 中较大者的 1% 记为超限。报警差与累计代价非有限状态差均比较两台设备在同一时刻的指示量。时点数按初态与时刻计，轨迹数按不同初态计。时刻的中位数只使用确有差异的初态。
+
+{table(["任务","场超限轨迹","首次中位","报警差时点","报警差轨迹","最早报警差","首次中位","无效差时点","无效差轨迹"],data)}
+
+这些先导由任务顺序决定，不能外推到整个样本。[逐策略统计](wave10_archive/actuation/platform.csv) · [逐初态记录](wave10_archive/actuation/differences.csv)。"""

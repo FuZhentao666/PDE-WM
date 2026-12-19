@@ -685,3 +685,7 @@ Windows and Linux independently built the 20-reader packet for 18a96e5. Both arc
 ## 2026-12-20 02:35 China Standard Time · Conditional report sections
 
 The report reads each follow-up only after that cohort has its release receipt. Synthetic checks exercised all 192 veto panels, a matched set of margin and pulse ledgers, the full separation table, and 16 feedback events with constructed votes. All six checks passed, including deliberate damage to the event ledger. No unreleased result was inspected. The 16-event and 101-event corrections require at least 25 and 26 of 32 votes, respectively. The latter family includes the 16 events.
+
+## 2026-12-20 02:39 China Standard Time · Device and physics comparisons
+
+The report now separates command reconstruction, changed alarm positions with fixed actions, and block votes under a new closed loop. The physics tables separate the selected first excess and its strict-loss subset from fixed period 50. The latter includes excesses introduced as well as removed by each intervention. The 24 Windows checks for the report and host analysis passed using synthetic follow-up records or previously published groups. At 02:38 all 128 stress and refinement jobs of the independent feedback cohort had exited normally. Utility evaluations continued.
