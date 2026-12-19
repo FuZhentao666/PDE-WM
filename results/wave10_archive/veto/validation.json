@@ -1,0 +1,12 @@
+{
+  "jobs": 192,
+  "blocks_per_task": 32,
+  "original_starts": 4096,
+  "periods": 92160000,
+  "solver_advances": 153600000,
+  "verified_veto_decisions": 30720000,
+  "new_tests": 0,
+  "earlier_attempts": 0,
+  "bootstrap_seed": 20261217,
+  "bootstrap_draws": 20000
+}

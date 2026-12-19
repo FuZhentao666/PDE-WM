@@ -186,7 +186,7 @@ def veto(a):
                 if mode=="fine":
                     gains.append([NAMES[e],LABELS[rule],point(policy(e,mode,"500",rule,"gain")),
                                   point(total),point(pair(e,mode,"500",b,rule,"gain_pp")),
-                                  fmt(one["mean"]),fmt(later["mean"]),fmt(stage(*arm,"accepted")["mean"],1,100),
+                                  fmt(one["mean"]),fmt(later["mean"]),fmt(stage(*arm,"accepted")["mean"],2,100),
                                   count(policy(*arm,"failure"),2048)])
             certificates.append([NAMES[e],LABELS[rule],*vetoed,common,missing,
                                  point(agreement(e,"500",b,"strict_rate"),1,100),
@@ -203,6 +203,46 @@ def veto(a):
                 equal_sum(withdrawal(*k,"gain"),*parts)
                 prefixes.append([NAMES[e],LABELS[rule],SCHEME_NAMES[mode],n,count(order(*k,"clear"),2048),
                                  f"{ext} / {vis} / {both}",*(fmt(x["mean"]) for x in parts)])
+    work=series(folder,"work","env scheme arm")
+    solver=series(folder,"solver","env horizon arm left right")
+    balance=[]
+    for e in FLOWS:
+        for r in SOURCES:
+            b=r+"_veto"
+            terms=[work(e,"fine",b,k+"_pp") for k in ("external","control","viscous","effort","residual")]
+            equal_sum(work(e,"fine",b,"gain"),*terms)
+            balance.append([NAMES[e],LABELS[r],*[fmt(x["mean"],2 if j<3 else 8) for j,x in enumerate(terms)],
+                            fmt(work(e,"fine",b,"absolute_residual_pp")["mean"],8),
+                            fmt(work(e,"fine",b,"gain")["mean"])])
+    change=solver("turb","500","contrast_veto","fine","wide","switched")
+    detail=("","","")
+    if (folder/"manifest.json").is_file():
+        require(read(folder/"manifest.json")["jobs"]==192,"Incomplete veto release")
+        require(count(change,2048)==432 and all(count(stage(e,m,"500",k+s,"trial_invalid"),2048)==0 and
+                count(policy(e,m,"500",k+s,"failure"),2048)==0
+                for e in FLOWS for k in regimes for m in SCHEMES for s in ("","_veto")),
+                "Veto outcome or numerical integrity changed")
+        fine="turb","fine","500"
+        checked=("contrast","state","direct","fir")
+        require(all(float(policy(*fine,r,"gain")["mean"])<float(policy(*fine,r+"_veto","gain")["mean"])<0
+                    for r in checked) and
+                [count(agreement("turb","500",r+"_veto","strict_rate"),2048) for r in regimes]==
+                [1089,5,1624,910,1672] and
+                all(count(stage("jets",m,"500",r+"_veto","strict"),2048)==0
+                    for r in regimes for m in SCHEMES) and
+                count(agreement("turb","500","contrast_veto","majority"),32)==20 and
+                count(stage(*fine,"oracle_veto","accepted"),1024000)==1024000-196 and
+                [count(stage("turb",m,"500","contrast_veto","strict"),2048)
+                 for m in ("wide","fine")]==[1435,1413],"Different veto results")
+        for r,expected in (("contrast_veto",[-1,-1,-1]),("oracle_veto",[-1,1,1])):
+            require(all(sign*float(withdrawal("turb","fine",r,k)["mean"])>0
+                        for k,sign in zip(("prefix","middle","late"),expected,strict=True)),
+                    "Different withdrawal signs")
+        detail=(
+            f'在高分辨率半步下，否决改善了 Turb 的四种稀疏读出，但改善后平均收益仍全为负。C 的局部节省合计 0.25 个百分点，后续损失为 8.16 个百分点。全场提案在相同动作约束和否决规则下获益 16.46%，在 1,024,000 个决策中仅 196 个提案被拒。三种离散化下均未发现无效试算或末期失败。这说明数值告警和当期误选都不足以解释全部损失。全场读出无法在稀疏传感器条件下直接部署。',
+            f'Turb 中 1,089 个 C 起点在三次计算里都严格反转，超过半数的块有 20 个。S 和 FIR 的共同反转更普遍。全场提案的交集仅有 5 个起点，说明这一现象也可能出现在没有当前场估计误差的轨迹上。Jets 五种提案在三次计算中均无严格反转。对 Turb 的 C 而言，42 阶的两种时间步虽然反转总数只差 22，但有 {count(change,2048)} 个起点的收益符号分类改变，占 {point(change,2,100)}%。这些结果无法保证单条湍流轨迹随网格收敛。',
+            f'Turb 的 C 三次延长都造成损失。全场读出只执行前 50 期也会亏损，继续控制到 250 和 500 期才扭转方向。',
+        )
     return f"""### 每一步都否决昂贵动作，长期结果怎样
 
 在[预定的独立求解器](../docs/WAVE10_VETO_PROTOCOL.md)中，每期从同一状态分别模拟候选动作和零动作。否决器能看到真实后继代价和当前隐藏外力，反馈历史接收实际执行的动作。它是特权诊断。全场提案将真实场代入名义目标，也不能代表已求得当前或长期最优动作。
@@ -211,9 +251,13 @@ def veto(a):
 
 {table(["任务","提案","原收益 %","否决后 %","配对差 pp","即时 pp","后续 pp","接受 %","报警或无效数"],gains)}
 
+{detail[0]}
+
 严格反转须满足三条条件，每一期动作都不比同一状态的零动作贵，累计即时节省严格为正，全程却比从未控制更贵。下面前三列计数各以 2,048 个初态为分母。“三者都有”按初态求交集。“缺失”是至少一种离散化无法比较的初态数。只有三者均完整且共同反转超过半数的块才计入末列。比例区间以 32 个完整配对块为单位，属于描述性分析。
 
 {table(["任务","提案","21 阶","42 阶","42 阶半步","三者都有","缺失","交集 %","多数块数"],certificates)}
+
+{detail[1]}
 
 ![每期严格检查与长期反转](wave10_figures/veto.png)
 
@@ -221,7 +265,13 @@ def veto(a):
 
 {table(["任务","提案","设置","严格数","稳健数","外 / 黏 / 两者","0→50","50→250","250→500"],prefixes)}
 
-最后三列为逐次延长控制前缀对 H500 收益的影响，单位为百分点。[首期顺序](../docs/WAVE10_STAGE_ORDER.md) · [区组](wave10_archive/veto/policy_blocks.csv) · [全部对照](wave10_archive/veto/paired.csv) · [撤控](wave10_archive/veto/withdrawal.csv) · [时刻分布](wave10_archive/veto/first_counts.csv) · [总做功](wave10_archive/veto/work.csv)。"""
+最后三列为逐次延长控制前缀对 H500 收益的影响，单位为百分点。{detail[2]}
+
+下表按 501−t 加权第 t 期的涡量能量增量，列出 42 阶半步中未控轨迹减去否决策略的各项贡献，除以同一起点的未控总成本，单位为百分点。动作费仅扣一次。绝对余项把两条轨迹每一期的余项分别取绝对值后加权相加，再按相同分母归一化并平均，用于核对闭合误差。大幅相抵的做功项不能当作删去某项后的因果效应。
+
+{table(["任务","提案","外力","控制做功","黏性","动作费","余项","绝对余项","总收益"],balance)}
+
+[首期顺序](../docs/WAVE10_STAGE_ORDER.md) · [区组](wave10_archive/veto/policy_blocks.csv) · [全部对照](wave10_archive/veto/paired.csv) · [撤控](wave10_archive/veto/withdrawal.csv) · [时刻分布](wave10_archive/veto/first_counts.csv) · [总做功](wave10_archive/veto/work.csv)。"""
 
 
 def margin(a):
