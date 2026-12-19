@@ -407,3 +407,9 @@ Linux at f77fda5 rebuilt 72 products and the associated audits over nine suites.
 ## 19 December, 18:32 CST. Rebuilding across operating systems
 
 Two clean Linux executions gave identical hashes for three synthetic tests that differ numerically from their Windows CPU versions. [Both fixtures and the observed differences](wave10_archive/runtime/README.md) are preserved. The CPU builds also differ at the seventh significant digit of an actuator Gram entry. Recomputing both sets of ceilings on all 1,810,499 finite E4 transitions changed no alert, time or count. CSV arrays now receive the same elementwise checks as JSON arrays. The numerical tolerance for empirical comparisons is unchanged. Seventeen regression tests passed. The first Windows check rebuilt 18 diagnostic products. Six more Linux suites through signed replay rebuilt 39 products.
+
+## 19 December, 18:38 CST. Independent external replication
+
+All 2,112 [ControlGym assignments](../docs/WAVE10_CG_RESULTS.md) completed without a retry. Ten tests passed. An independent standard-library implementation recovered all 1,728 block events. Seventeen of 54 directions cleared the original family threshold. On Burgers the direct observer D beat the half-gain linear comparator in 29/32 blocks. It lost all 32 on Allen–Cahn. On external KS it won 28/32 against that comparator while averaging −0.34% against zero, with a descriptive 95% interval [−3.11, 1.99]. The Free and low-rank Free KS gains remain unavailable, with 30 and 34 invalid trajectory costs. The expanded alarm definition changes two directional counts and no passing result.
+
+A clean Linux copy also rebuilt 57 products across eight suites including the earlier ControlGym study, and 65 more across phase, the return pilot, substep, flux and development suites. These are comparisons of archived statistics. The full release and final return study still require separate checks.

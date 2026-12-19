@@ -290,6 +290,7 @@ class Rebuild:
                 names = "policy_blocks.csv paired_blocks.csv policy.csv paired.csv events.csv sign_tests.csv summary.json.gz"
                 self.rebuild(paths(d, names), script, *out)
                 run("check_wave10_cg_signs", *out)
+                self.rebuild((fig/"cg_blocks.png",), "plot_wave10_cg_blocks", *base, "--out", fig)
             elif suite == "phase":
                 law = a/"phase_law"
                 self.rebuild(paths(law,"lag.csv verification.json"), "verify_wave10_phase_law",
