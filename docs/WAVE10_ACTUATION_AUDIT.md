@@ -42,3 +42,15 @@ python scripts/summarize_wave10_actuation.py --host /scratch/cpu --accelerator /
 ~~~
 
 Our two runs reused one copy of the verified inspection records. The [summary program](../scripts/summarize_wave10_actuation.py) checks the assignment, every decision denominator, nonfinite counts, threshold ordering, model identity and raw action digests. It retains counts of all differences, even when the affected command is one coordinate on one path. The standalone [CPU example](../paper/wave10/review/SIMULATION.md) embeds the policy equations and the plant replay for exercise on a fresh draw.
+
+### Follow-up on platform differences
+
+The CPU pilot on the Turb panel containing FIR and two filter comparisons flagged 2,211 different alarm positions out of 512,000. Knowing that total is insufficient to tell a late failure on one path from discrepancies distributed over many histories. We therefore repeat the same six host runs with additional masks. This is a retrospective check prompted by the differences, including in KS. The comparison of primary actions on the original accelerator still uses the unchanged implementation.
+
+The [additional pass](../scripts/diagnose_wave10_platform.py) requires the same original records and repeats the host replay with its original batch. Before saving additional masks it must reproduce the host observations and inferred actions by digest and match the earlier counts of deviations, signed infinities and NaNs. We record the first discrepant alarm, new or disappearing alarms, nonfinite cumulative costs, any charge difference and finite field discrepancies above 0.000001, 0.001 and 0.01 times the larger of one and the magnitude of the original field cost. For a recalculated command the last unit is instead absolute action magnitude. Use all arms of the original batch for the physical fields, but only C, S, D and FIR for command reconstruction. The extra comparisons cannot be counted as new runs of the feedback policies, since every recorded action remains fixed.
+
+~~~bash
+python scripts/diagnose_wave10_platform.py --host /scratch/cpu --private /path/to/study --out /scratch/masks --index 0
+~~~
+
+Repeat for indices 1 through 5. The masks contain 500 decisions per path, with booleans packed from the least significant bit of each byte. The last four bits are padding.
