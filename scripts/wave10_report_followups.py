@@ -631,3 +631,139 @@ def stream_inventory(a):
 {table(["任务","比较方","参照","原胜数","仅 5 块","全部 8 块"],table_rows)}
 
 两组技术复算保留原始结果，不增加独立样本、正式检验或原研究作业数。[种子清单](wave10_archive/streams/generator_ranges.csv) · [修正清单](wave10_archive/streams/generator_repaired.csv) · [逐轮配对](wave10_archive/streams/epoch_overlaps.csv) · [54 个方向的范围](wave10_archive/streams/exposed_votes.csv)。"""
+
+
+def epoch_replay(a):
+    d=a/"cg_epochs"
+    if not (d/"summary.json").exists():
+        return ""
+    meta=read(d/"summary.json")
+    require((meta["jobs"],meta["train"],meta["eval"],meta["original_votes"],meta["original_threshold"],
+             meta["draws"],meta["seed"],meta["added_tests"])==(216,96,120,1728,26,20000,20261217,0),
+             "Incomplete epoch check")
+    labels={**NAMES,"ph.fixed":"固定增益 pH","lowrank":"低秩"}
+    decisions=lookup(rows(d/"decisions.csv"),"env first second")
+    pairs=lookup(rows(d/"paired.csv"),"env arm horizon objective scope metric")
+    require(len(decisions)==54 and len(pairs)==1320,"Incomplete external comparisons")
+    x=y=flips=added=lost=0
+    moves=[]
+    for (e,left,right),r in decisions.items():
+        n,m,g,l,lo,hi=(int(r[k]) for k in ("original","revised","gained","lost","low","high"))
+        require(n+g-l==m and lo<=m<=hi and lo<=n<=hi and
+                ((m>=26)!=(n>=26))==bool(int(r["threshold_changed"])),"Incompatible counts")
+        x+=n>=26
+        y+=m>=26
+        flips+=(m>=26)!=(n>=26)
+        added+=g
+        lost+=l
+        if g+l or lo<26<=hi:
+            moves.append([NAMES[e],labels[left],labels[right],n,g,l,m,"是" if (n>=26)!=(m>=26) else "否"])
+    require((x,y,flips,added,lost)==tuple(meta[k] for k in ("original","revised","changed","gained","lost")),
+            "Wrong revised decisions")
+    def diff(r):
+        return ci(r,"change",3,suffix=("_low","_high"))
+    panel=[]
+    for e in ("cg_burgers","cg_ac","cg_ks"):
+        for name in meta["arms"]:
+            def pick(obj,scope,k):
+                return pairs[e,name,"100",obj,scope,k]
+            z=pick("project","affected","gain")
+            panel.append([NAMES[e],labels[name],fmt(z["original"]),fmt(z["revised"]),diff(z),
+                          diff(pick("project","all","gain")),diff(pick("native","affected","gain")),
+                          fmt(pick("project","affected","adverse")["change"],3,100)])
+    return f"""### 更换重叠的训练轮次后
+
+对所有受影响的训练配置重新拟合。96 个拟合和 120 个控制评测共用原数据、初始化、验证准则、控制预算和测试输入。只改变每个受影响训练的前 59 个轮次种子。其余块和方法沿用原结果。按原 26 票门槛，原先有 {x}/54 个方向达到门槛，复算后有 {y}/54 个。其中 {flips} 个方向改变判定。1,728 个逐块方向中增加 {added} 票、失去 {lost} 票。下表列出票数具有理论跨线可能或实际发生过投票变化的全部方向。
+
+{table(["任务","比较方","参照","原票数","增加","失去","复算票数","判定变化"],moves)}
+
+下表为 H100。原收益和复算收益针对 8 个受影响块，以项目成本计算。收益差为复算减原结果，单位为百分点。方括号为整块配对重采样的 95% 逐项区间。32 块统计包括 24 个原样复用的块。原生目标单列，最后一列是 8 个受影响块中不良率的百分点变化。
+
+{table(["任务","控制器","原收益","复算收益","8 块收益差","32 块收益差","8 块原生差","不良率差"],panel)}
+
+本次复算没有独立的新测试初态，保留原投票作为预先指定的分析。差值同时含有随机改变训练顺序的影响。[216 项记录](wave10_archive/cg_epochs/ledger.csv) · [逐块成本和风险](wave10_archive/cg_epochs/by_block.csv) · [全部 H20、H100 区间](wave10_archive/cg_epochs/paired.csv) · [逐票核对](wave10_archive/cg_epochs/events.csv) · [全部判定](wave10_archive/cg_epochs/decisions.csv)。"""
+
+
+def dev_replay(a):
+    d=a/"dev_streams"
+    if not (d/"summary.json").exists():
+        return ""
+    meta=read(d/"summary.json")
+    require((meta["jobs"],meta["original"],meta["starts"],meta["methods"],meta["draws"],meta["seed"],
+             meta["blocks"],meta["added_tests"])==(16,8,32,8,20000,20261217,1,0),
+            "Incomplete development sensitivity")
+    names="objective coverage scale horizon rule metric"
+    stats,delta,switch=[lookup(rows(d/(f+".csv")),names) for f in ("endpoints","changes","discordance")]
+    require((len(stats),len(delta),len(switch))==(5760,3840,2240),"Incomplete stream summaries")
+    for key,x in delta.items():
+        y,z=stats[key],stats[(*key[:4],"original",key[-1])]
+        if not y["estimate"] or not z["estimate"]:
+            require(not x["estimate"],"Filled missing contrast")
+        else:
+            require(math.isclose(float(x["estimate"]),float(y["estimate"])-float(z["estimate"]),
+                                 rel_tol=2.e-8,abs_tol=1.e-10),"Unpaired change")
+        if key in switch:
+            count=switch[key]
+            require(int(count["original"])+int(count["new"])==int(count["revised"])+int(count["resolved"]) and
+                    abs(32*float(x["estimate"])-int(count["new"])+int(count["resolved"]))<1.e-10,
+                    "Unpaired development counts")
+    def interval(r):
+        return ci(r,"estimate",2,suffix=("_low","_high"))
+    table_rows=[]
+    summaries=[]
+    for (rule,name) in (("drive","外力"),("sample","抽样和噪声")):
+        subset=[k for k in delta if k[3]=="500" and k[4]==rule and k[5]=="gain"]
+        require(len(subset)==32,"Missing H500 arm")
+        changes=[float(delta[k]["estimate"]) for k in subset if delta[k]["estimate"]]
+        alarms=[switch[(*k[:-1],"failure")] for k in subset]
+        n=sum(int(z["new"]) for z in alarms)
+        r=sum(int(z["resolved"]) for z in alarms)
+        span=fmt(min(changes))+" 至 "+fmt(max(changes)) if changes else "无可用差值"
+        summaries.append(f"仅改变{name}的 32 个配置中有 {len(changes)} 个可计算 H500 收益差，范围为 {span} 个百分点。按配置与初态计，新增 {n} 条失败，消失 {r} 条。")
+        for k in subset:
+            if k[2]!="0.5":
+                continue
+            g=k[:-1]
+            orig=stats[(*k[:4],"original","gain")]
+            c=delta[(*g,"cvar10")]
+            risk=delta[(*g,"adverse")]
+            table_rows.append([name,k[0],k[1],fmt(orig["estimate"]),interval(delta[k]),
+                               interval(c),fmt(risk["estimate"],2,100)])
+    return f"""### Turb 开发筛选对改变训练批次的敏感性
+
+复用开发数据 42 和训练标签 101，在 32 个共同起点上比较 8 种估计器、4 档部署幅度和 5 个期限。外力修正只换前 15 批的外力，抽样修正只换末 15 批的训练样本索引及噪声。两种方案各保留 64 次原始分配中的 49 次。{"".join(summaries)}
+
+下表统一使用训练时的幅度 0.5。列出 H500 平均收益、收益差、最差 10% 条件均值差和不良率差。差值均为复算减原结果，以百分点计。区间只在同一组 32 个起点上配对重采样，不能表示重新训练的不确定性。配置之间共享初态，失败总数不代表不同初态数。
+
+{table(["改变项","目标","覆盖方案","原收益","收益差","尾部差","不良率差"],table_rows)}
+
+[执行记录](wave10_archive/dev_streams/ledger.csv) · [全部配置](wave10_archive/dev_streams/endpoints.csv) · [全部差和区间](wave10_archive/dev_streams/changes.csv) · [首次事件](wave10_archive/dev_streams/first_events.csv) · [事件变化](wave10_archive/dev_streams/discordance.csv)。"""
+
+
+def technical(a):
+    path=a/"checks/summary.json"
+    if not path.exists():
+        return ""
+    record=read(path)
+    devices=record["devices"]
+    groups=record["groups"]
+    require(record["complete"] and record["new_independent_tests"]==0 and
+            (record["checks"],devices["cpu"]["jobs"],devices["cuda"]["jobs"])==(1744,1017,727),
+            "Technical assignment error")
+    names={"inspection":"输入、权重、动作及成本核对","mask":"先导逐步差异定位",
+           "host_pilot":"固定命令 CPU 先导","actuation":"原设备逐步重放",
+           "independent_host":"独立块在 CPU 重新闭环","crossed_fixed":"交叉组 CPU 固定命令",
+           "crossed_online":"交叉组 CPU 重新闭环","cg_epochs":"外部训练轮次修正",
+           "dev_streams":"Turb 开发流修正","crossing":"首次超支与固定时刻干预","separation":"场距离与自由演化"}
+    require(set(names)==set(groups),"Missing technical costs")
+    data=[]
+    for name,label in names.items():
+        r=groups[name]
+        data.append([label,("CPU" if r["device"]=="cpu" else "加速卡"),r["jobs"],fmt(r["seconds"]/3600,3)])
+    return f"""### 单列复核成本
+
+下列 1,744 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 40,520 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
+
+{table(["用途","设备","项数","进程小时"],data)}
+
+同卡并行时会重复计算经过的时间，进程小时不能换算成独享卡时、费用或能耗。首轮 6 个输入检查因噪声帧数校验错误而中止，修正后检查全部 501 帧，控制器按时间只接收前 500 帧。失败尝试没有计入这些时长。[计时范围](../docs/WAVE10_TECHNICAL_INDEX.md) · [逐项记录](wave10_archive/checks/assignments.csv) · [历史检查与失败](wave10_archive/checks/inspections.json)。"""

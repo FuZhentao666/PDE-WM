@@ -524,6 +524,7 @@ def suites(root, partial, only):
 
 def audit(root, tmp, partial):
     run("index_wave10_release", "--results", root, *(["--partial"] if partial else []))
+    run("index_wave10_technical", "--results", root, *(["--partial"] if partial else []))
     check_cg(root)
     a = root/"wave10_archive"
     if not partial or (a/"replication/independent_checks.json").is_file():

@@ -1,0 +1,47 @@
+"""Technical replays do not add to the evidence denominator."""
+from pathlib import Path
+from collections import Counter
+
+import pytest
+
+from scripts import index_wave10_technical as t
+
+
+def test_real_inspections():
+    a=Path(__file__).resolve().parents[1]/"results/wave10_archive"
+    rows=t.inspect(a)
+    info,ledger=t.summary(rows,True)
+    assert info["devices"]["cpu"]["jobs"]==333
+    assert info["groups"]["inspection"]["recorded_prior_failures"]==6
+    assert info["groups"]["mask"]["seconds"]==pytest.approx(9820.2)
+    assert not info["complete"]
+    assert len(ledger.splitlines())==334
+    with pytest.raises(ValueError):
+        t.summary(rows)
+
+
+def example():
+    return [t.row(k,f"a{i}",t.MASKS[i] if k=="mask" else t.PINS[k],"test",1.,{"id":i})
+            for k,n in t.SIZES.items() for i in range(n)]
+
+
+def test_record_counts_and_no_new_tests():
+    rows=example()
+    idx,body=t.summary(rows)
+    assert idx["complete"] and idx["new_independent_tests"]==0
+    assert idx["checks"]==len(rows)==1744
+    assert Counter(x["device"] for x in rows)=={"cuda":727,"cpu":1017}
+    for k in idx["devices"]:
+        record=idx["devices"][k]
+        assert record["process_hours"]==pytest.approx(record["jobs"]/3600.)
+    assert body==t.summary(rows)[1]
+    with pytest.raises(ValueError):
+        t.summary(rows[1:]+rows[-1:])
+    with pytest.raises(ValueError):
+        t.summary(rows[:-1],True)
+
+
+def test_bad_receipt():
+    for code,seconds in [(t.PILOT,0),(t.PILOT,float("nan")),("123",1)]:
+        with pytest.raises(ValueError):
+            t.row("inspection","x",code,"test",seconds,{})

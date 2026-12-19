@@ -1361,10 +1361,10 @@ def report(root,partial):
     pending="""## 10　反方评审状态
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
-    parts=[opening(partial),historical(a),scope,inputs(a),followups.stream_inventory(a),training(a),followups.actuation(a),followups.platform(a),
+    parts=[opening(partial),historical(a),scope,followups.technical(a),inputs(a),followups.stream_inventory(a),training(a),followups.dev_replay(a),followups.actuation(a),followups.platform(a),
            primary(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.margin(a),followups.separation(a),
-           ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),
+           ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),followups.epoch_replay(a),
            theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts if s.strip())+"\n",root)
 

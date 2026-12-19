@@ -743,3 +743,9 @@ The Linux checkout at 7219119 reconstructed the interim report exactly and passe
 ## 2026-12-20 04:03 China Standard Time · Windows shell selection
 
 The earlier Windows Bash failures were reproducible with bare executable names even when Git Bash came first on PATH. An explicit lookup of the same executable worked. The historical resource dispatcher now resolves Bash before launch. The scheduler test passes the path for the temporary GPU assignment as a quoted argument and uses the same three jobs, scan sequence and assertions. Four syntax checks and the scheduler test all passed in Windows. No launch policy, GPU assignment criterion, training or plant code changed. Linux passed the same 45 sensitivity and archive tests as Windows at 30a717e.
+
+## 2026-12-20 04:12 China Standard Time · Separate audit workload
+
+Linux passed all 1,230 tests and 147 subtests at 5219900. Windows passed all 15 historical launcher tests in their own process. A fresh Windows archive of that revision lacks the Git history for the source export test, which passed separately in the full repository. The initial in-place run on an earlier revision had 1,219 passes, one report mismatch while updating the generated report and five historical Bash failures.
+
+The [technical inventory](../docs/WAVE10_TECHNICAL_INDEX.md) separates 11 groups from the original study ledger. The first 327 file checks and six mask replays take 2.736 recorded CPU process-hours in total. The shared inspection receipts matched byte for byte on both replay paths. The inventory also retains the six pre-correction input mismatches. The first crossing of the 75-minute logging warning on two fixed-command CPU jobs was checked against actual process time. One subsequently closed cleanly. A lack of intermediate output in the fixed replay is not by itself a reason to rerun the pilot. The new report and inventory checks passed 38 focused Windows tests.
