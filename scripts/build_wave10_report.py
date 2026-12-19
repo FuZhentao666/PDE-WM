@@ -847,6 +847,42 @@ def rollout(a):
 ![逐次比较和累计代价的分离](wave10_figures/rollout.png)"""
 
 
+def window_bound(a):
+    cert=read(a/"theory/window_bound.json")
+    rows_all=rows(a/"theory/window_bound.csv")
+    require(len(rows_all)==cert["intervals"]==643 and
+            sum(bool(r["reflection"]) for r in rows_all)==cert["trajectories"]==637,
+            "Incomplete window certificate")
+    subset={int(r["m"]):r for r in rows_all if r["H"]=="500" and r["q_squared"]=="1"}
+    require(set(subset)==set(range(1,501)),"Missing integer comparison lengths")
+    data=[]
+    for m in (1,2,28,29,100,250,278,445,499,500):
+        r=subset[m]
+        low,high=(int(r[k])/int(r["denominator"]) for k in ("floor","ceiling"))
+        require(low-1.e-8<=float(r["reflection"])<=high+1.e-8 and high-low<=1.1e-8,"Wrong sharp factor")
+        data.append([m,r["blocks"],r["last"],fmt((low+high)/2,5),fmt(min(500.,high),5)])
+    for cap,first in ((5,278),(2,445),(1.1,499)):
+        require(next(m for m in sorted(subset) if int(subset[m]["ceiling"])<=cap*10**8)==first,
+                "Wrong guarantee threshold")
+    checked=[r for r in cert["nonlinear"] if r["screen"]]
+    require(sum(r["paths"] for r in cert["nonlinear"])==1152 and sum(r["paths"] for r in checked)==576
+            and sum(r["worse_charge"] for r in checked)==5779 and not any(r["worse_prefix"] for r in checked),
+            "Wrong coverage in nonlinear examples")
+    return f"""### 检查到多长才能控制最坏损失？
+
+对同一外力序列，假设每期的零输入转移不会放大任意两条轨迹之间的距离。仍然只试当前一个动作，之后两边都置零。若从每个决策点开始，长度 1 至 m 的每种累计代价都不高于零动作，最坏比值可以精确计算。靠近终点只检查剩余期限内的长度。下表总期限为 500，分段只用于证明，与统计中的训练块无关。
+
+{table(["比较长度 m","段数","末段长度","最坏代价比","另加全部当期裕量后的上界"],data)}
+
+**保证代价至多为零控制的两倍，最短要检查到第 445 期。** 要把比值上限降至 1.1 则需 499 期。检查长度恰为总期限的一半时，最坏代价比为 5.82843。这里的保证针对满足这些假设的全部路径，实际系统可能在更短的比较下已经受益。只在最长窗口比较一次不够，一个六步例子在每次三期比较或末段比较都打平，实际比值却为 161/27。
+
+证明对照从头不控制和只撤掉最近 m 个动作两种轨迹，把问题化成带权三角矩阵的谱范数。总期限可被 m 整除时恢复已知余切范数，末段不足 m 时最后一个权重必须减小。一般路径还可用实测差额作带符号修正。一维反射能达到界，允许正动作费趋零时可任意接近。加上全部当期裕量后，最坏增长量级恰为 min(H, (H/m)²)，上一节的恒定外力剪切给出匹配下界。最后一列只给有限期限的上界，没有证明其逐项最优。
+
+独立整数计算覆盖 643 组。637 组另用反射轨迹复核，余下 6 组的奇异向量数值不稳定，保留矩阵和整数检查。1,152 条非线性合成轨迹检验带符号公式，其中一半轨迹要求所有较短比较累计非负，仍出现 5,779 个动作使某个单期更贵。真实湍流未验证这里的非扩张前提。[定理与证明](../docs/WAVE10_WINDOW_BOUND.md) · [整数区间和构造](wave10_archive/theory/window_bound.csv) · [非线性核算](wave10_archive/theory/window_bound.json)。
+
+![有限比较窗口的最坏代价](wave10_figures/window_bound.png)"""
+
+
 def preview(a):
     from fractions import Fraction
     cert=read(a/"theory/preview.json")
@@ -1103,6 +1139,7 @@ python -I -S paper/wave10/review/margins.py
 python -I -S paper/wave10/review/preview.py
 python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
+python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
@@ -1145,7 +1182,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 

@@ -1,0 +1,272 @@
+{
+  "intervals": 643,
+  "trajectories": 637,
+  "effort_price": 1e-09,
+  "shrink": 1e-08,
+  "nonlinear": [
+    {
+      "H": 17,
+      "m": 2,
+      "q": 1.0,
+      "screen": true,
+      "paths": 48,
+      "commands": 673,
+      "worse_charge": 148,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 17,
+      "m": 3,
+      "q": 1.0,
+      "screen": true,
+      "paths": 48,
+      "commands": 621,
+      "worse_charge": 249,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 3,
+      "q": 1.0,
+      "screen": true,
+      "paths": 48,
+      "commands": 673,
+      "worse_charge": 281,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 7,
+      "q": 1.0,
+      "screen": true,
+      "paths": 48,
+      "commands": 586,
+      "worse_charge": 432,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 45,
+      "m": 19,
+      "q": 1.0,
+      "screen": true,
+      "paths": 48,
+      "commands": 1461,
+      "worse_charge": 1322,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 16,
+      "m": 16,
+      "q": 1.0,
+      "screen": true,
+      "paths": 48,
+      "commands": 536,
+      "worse_charge": 404,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 17,
+      "m": 2,
+      "q": 0.95,
+      "screen": true,
+      "paths": 48,
+      "commands": 676,
+      "worse_charge": 158,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 17,
+      "m": 3,
+      "q": 0.95,
+      "screen": true,
+      "paths": 48,
+      "commands": 625,
+      "worse_charge": 266,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 3,
+      "q": 0.95,
+      "screen": true,
+      "paths": 48,
+      "commands": 675,
+      "worse_charge": 295,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 7,
+      "q": 0.95,
+      "screen": true,
+      "paths": 48,
+      "commands": 597,
+      "worse_charge": 450,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 45,
+      "m": 19,
+      "q": 0.95,
+      "screen": true,
+      "paths": 48,
+      "commands": 1489,
+      "worse_charge": 1355,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 16,
+      "m": 16,
+      "q": 0.95,
+      "screen": true,
+      "paths": 48,
+      "commands": 548,
+      "worse_charge": 419,
+      "worse_prefix": 0,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 17,
+      "m": 2,
+      "q": 1.0,
+      "screen": false,
+      "paths": 48,
+      "commands": 636,
+      "worse_charge": 222,
+      "worse_prefix": 131,
+      "negative_weighted_sum": 1
+    },
+    {
+      "H": 17,
+      "m": 3,
+      "q": 1.0,
+      "screen": false,
+      "paths": 48,
+      "commands": 640,
+      "worse_charge": 340,
+      "worse_prefix": 167,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 3,
+      "q": 1.0,
+      "screen": false,
+      "paths": 48,
+      "commands": 675,
+      "worse_charge": 362,
+      "worse_prefix": 182,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 7,
+      "q": 1.0,
+      "screen": false,
+      "paths": 48,
+      "commands": 687,
+      "worse_charge": 550,
+      "worse_prefix": 224,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 45,
+      "m": 19,
+      "q": 1.0,
+      "screen": false,
+      "paths": 48,
+      "commands": 1704,
+      "worse_charge": 1590,
+      "worse_prefix": 570,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 16,
+      "m": 16,
+      "q": 1.0,
+      "screen": false,
+      "paths": 48,
+      "commands": 635,
+      "worse_charge": 524,
+      "worse_prefix": 204,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 17,
+      "m": 2,
+      "q": 0.95,
+      "screen": false,
+      "paths": 48,
+      "commands": 636,
+      "worse_charge": 231,
+      "worse_prefix": 129,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 17,
+      "m": 3,
+      "q": 0.95,
+      "screen": false,
+      "paths": 48,
+      "commands": 640,
+      "worse_charge": 343,
+      "worse_prefix": 169,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 3,
+      "q": 0.95,
+      "screen": false,
+      "paths": 48,
+      "commands": 675,
+      "worse_charge": 371,
+      "worse_prefix": 183,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 18,
+      "m": 7,
+      "q": 0.95,
+      "screen": false,
+      "paths": 48,
+      "commands": 687,
+      "worse_charge": 559,
+      "worse_prefix": 223,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 45,
+      "m": 19,
+      "q": 0.95,
+      "screen": false,
+      "paths": 48,
+      "commands": 1704,
+      "worse_charge": 1590,
+      "worse_prefix": 553,
+      "negative_weighted_sum": 0
+    },
+    {
+      "H": 16,
+      "m": 16,
+      "q": 0.95,
+      "screen": false,
+      "paths": 48,
+      "commands": 635,
+      "worse_charge": 529,
+      "worse_prefix": 201,
+      "negative_weighted_sum": 0
+    }
+  ]
+}

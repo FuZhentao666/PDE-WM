@@ -29,3 +29,5 @@ For the steady forced shear run `python -I -S preview.py`. It uses rational gree
 Run `python -I -S driven.py` to verify the twelve finite worst-case ratio brackets under common forcing. The code uses floating point to propose a pair of rational thresholds and checks the signs and optimal directions by integer arithmetic. This routine needs no external packages.
 
 Run `python -I -S rollout.py` to check both steady equilibria under trial commands followed by zeros. It checks signs and derivatives for 250,500 pairs of decision times and lengths, as well as bounds on the cost ratios. This policy optimizes one trial command subject to the full immediate margin. Multi-command plans are treated separately by `preview.py`.
+
+Run `python -I -S windows.py` for the sharp finite pulse-window constants. The reader uses integer principal minors for 643 combinations of horizon, window and squared Lipschitz factor. It also checks a six-period failure if only the longest available comparison is required.

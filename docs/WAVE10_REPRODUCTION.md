@@ -113,13 +113,14 @@ python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 ~~~
 
-For [transport](WAVE10_TRANSPORT_BOUND.md), [local margins](WAVE10_LOCAL_MARGIN.md), [arbitrary common forcing](WAVE10_DRIVEN_BOUND.md), [truncated comparisons](WAVE10_ROLLOUT.md) and [steady preview](WAVE10_PREVIEW.md) run the following independent checks. The last calculation covers all 500 integer plan lengths. Neither these examples nor their schedules are random draws from a fitted population.
+For [transport](WAVE10_TRANSPORT_BOUND.md), [local margins](WAVE10_LOCAL_MARGIN.md), [arbitrary common forcing](WAVE10_DRIVEN_BOUND.md), [truncated comparisons](WAVE10_ROLLOUT.md), [finite window bounds](WAVE10_WINDOW_BOUND.md) and [steady preview](WAVE10_PREVIEW.md) run the following independent checks. The last calculation covers all 500 integer plan lengths. Neither these examples nor their schedules are random draws from a fitted population.
 
 ~~~bash
 python -I -S paper/wave10/review/transport.py
 python -I -S paper/wave10/review/margins.py
 python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
+python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/preview.py
 ~~~
 
