@@ -111,3 +111,133 @@ def test_combining_the_last_inspection_with_the_prefixes():
     assert np.allclose(a*alpha-c*c/B, a*a/U, rtol=1.e-11, atol=1.e-14)
     assert np.allclose(b*b*(1/B+1/U), 4*(1/A-alpha)*f*f, rtol=1.e-10, atol=1.e-13)
     assert np.max(f) < 1.
+
+
+def test_pointwise_coefficient_sandwich():
+    from scipy.integrate import quad
+    from scripts.check_wave10_critical import coefficient as cumulative
+    for n, d, x, y, lo, hi, before, after in critical.pointwise():
+        beta, length, c, upper = n/d, x/y, lo/1e5, hi/1e5
+
+        def explicit(u):
+            v = u*u
+            return c*beta*(3*v-2)/(beta**2*v*(2-v)**2+c*v*v*(v-1)/length**2)
+
+        def final(u):
+            v = u*u
+            return (upper*beta*2*(3*v+2*u*v-2)
+                    / (4*beta**2*v*(2-v)**2+upper*v*(v-1)*(u+2)**2/length**2))
+        ta = c/beta+quad(explicit, 1., sqrt(2.), epsabs=1e-13)[0]
+        tb = upper/beta+quad(final, 1., sqrt(2.), epsabs=1e-13)[0]
+        assert ta <= float(before) < 1 < float(after) <= tb
+        assert max(float(before)-ta, tb-float(after)) < 1.5e-6
+        assert c < upper < cumulative(length, beta)
+    with pytest.raises(ValueError):
+        critical.curve_time_upper(F(1), F(0))
+
+
+def _gram_construction(x, alpha, m):
+    """Inner products of q(0),...,q(1-1/m), v, Z, from the integral kernel."""
+    K = x**3/(2-x*x)
+    U2 = K*x
+    a = 1/(1+U2/K**2)
+    lam = U2/(2*a)
+    t = np.arange(m)/m
+    def integral_kernel(s):
+        return (s+np.expm1(-lam*s)/lam)/lam
+    lag = abs(t[:, None]-t[None, :])
+    gram = np.empty((m+2, m+2))
+    gram[:m, :m] = 1-U2*integral_kernel(lag)
+    gram[-2, :-2] = U2*(np.expm1(-lam*t)/lam-sqrt(2*lam*(1-a))*integral_kernel(t))
+    gram[-1, :-2] = alpha*((K-x)/2-K*t)
+    gram[-2, -2] = 2*U2
+    gram[-1, -2] = alpha*(K+U2)
+    gram[-1, -1] = alpha**2*(K*K/U2+(K*K+U2)**2/(4*K*K))
+    gram[:-1, -1] = gram[-1, :-1]
+    gram[:-2, -2] = gram[-2, :-2]
+    g = 2*alpha*K
+    A = x*(2-x*x)/alpha
+    assert np.isclose(A*(g-A*gram[-1, -1]), x**4*(x*x-1))
+    assert np.all(gram[-2, :m] <= U2*np.expm1(-lam*t)/lam+1.e-14)
+    values, vectors = np.linalg.eigh(gram)
+    assert values.min() > -1e-11
+    coords = vectors*np.sqrt(np.maximum(0., values))
+    assert np.max(abs(coords@coords.T-gram)) < 1e-9
+    return np.pad(coords, ((0, 0), (0, 3))), g
+
+
+@pytest.mark.parametrize("x", [1.01, 1.15, 1.295, 1.36])
+@pytest.mark.parametrize("alpha", [1., 26/25])
+def test_realize_separate_savings_by_an_actual_greedy_pulse(x, alpha):
+    from scipy.optimize import brentq
+    m, tau = 128, .01
+    coords, g = _gram_construction(x, alpha, m)
+    gp = .7*g
+    v, Z = coords[-2], coords[-1]/sqrt(1-tau)
+    b = np.exp(-gp/(2*m*m))
+    phase = np.r_[-2, np.arange(m)]/m
+
+    def directions(B):
+        p = coords[0]+v/m
+        p[-3] = B/m
+        u = sqrt(1-tau)*np.vstack((p/np.linalg.norm(p), coords[:-2]))
+        u[:, -2:] = sqrt(tau)*np.column_stack((np.cos(phase), np.sin(phase)))
+        return u
+
+    def boundary(B):
+        u = directions(B)
+        diff = u[0]-b*u[1]
+        return 2*m*(Z@diff)-m*m*(1-b*b+alpha*(diff@diff))
+
+    B = brentq(boundary, 0., sqrt(2*g+1))
+    U = directions(B)
+    gram = U@U.T
+    assert np.allclose(np.diag(gram), 1.)
+    assert np.min(gram[1:, 1:]-gram[:-1, :-1]) > -2.e-12
+    assert np.min(gram[1, 2:]-gram[0, 1:-1]) > 0.
+    # The command moves the free successor in the negative gap direction.
+    z = Z/m
+    before = z-b*U[1]
+    r = U[0]-b*U[1]
+    size = np.linalg.norm(r)
+    rho = (alpha-1)/4
+    exact = before@(r/size)/(1+2*rho)
+    assert 0 < size < 1 and exact == pytest.approx(size, abs=1.e-10)
+    for j in range(m):
+        ref = z*b**(-j)
+        tested = ref-U[j]
+        untreated = ref-b*U[j+1]
+        effort = rho*size**2 if j == 0 else 0.
+        saving = .5*(untreated@untreated-tested@tested)-effort
+        assert saving > 0.
+        if j == 0:
+            assert saving == pytest.approx(.5*size**2+effort, abs=1.e-10)
+
+
+@pytest.mark.parametrize("alpha", [.4, 1., 1.04, 2.])
+def test_three_comparisons_weighted_square_identity(alpha):
+    from scipy.optimize import brentq
+    rng = np.random.default_rng(912)
+    for eta in [.01, .25, .5, .99]:
+        x = brentq(lambda t: 2*t*(2-t*t)/(1+t)-eta, 1., sqrt(2.))
+        r, A = 1/x, eta/alpha
+        U, B = A*r*r, A*(1-r*r)
+        a, c = eta*r*r*(1+r)/2, eta*r*(1-r*r)/2
+        b = 1-a-c
+        assert min(a, b, c, U, B) > 0.
+        assert a*alpha == pytest.approx(a*a/U+c*c/B)
+        target = (x-1)*(x+2)**2*x*x/(1+x)
+        assert A*b*b*(1/U+1/B) == pytest.approx(target, abs=1.e-12)
+        grid = np.linspace(.5, .99999, 1001)
+        assert np.min((1-eta*(grid**2+grid)/2)**2/(grid**2*(1-grid**2))) >= target-1.e-12
+        for _ in range(5):
+            p, q, v, w, z = rng.normal(size=(5, 11))
+            p, q = p/np.linalg.norm(p), q/np.linalg.norm(q)
+            v, w = v-p*(p@v), w-q*(q@w)
+            g = rng.normal()
+            slack = (a*(2*(z@v)-alpha*(v@v)-g)+b*(2*(z@(p-q))-g)+c*(2*(z@w)-g))
+            gap = b*b*(1/U+1/B)-(g-A*(z@z))
+            sq1 = z-(a*v+b*p)/U
+            sq2 = z-(c*w-b*q)/B
+            rhs = U*(sq1@sq1)+B*(sq2@sq2)+c*c/B*((v@v)-(w@w))+slack
+            assert gap == pytest.approx(rhs, abs=1.e-10)

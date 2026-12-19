@@ -266,3 +266,7 @@ $$
  P=(2-v^2)^2(4+4v)^2+a(v^2-1)(v^2+4v+2)^2 .
 $$
 On each of 256 equal rational subintervals from 1 through $1414213562/10^9<\sqrt2$, the integral is at least $(\int N)^2/\int NP$ by Cauchy–Schwarz. Direct polynomial integration followed by rounding each quotient down in units of $10^{-29}$ gives $\mathcal T_+(9/16)>1.000013$ at $\beta=l=1$ and $\mathcal T_+(549/1000)>1.00036$ at $\beta=25/26,l=1$. The omitted strip has positive integral. These two strict tests are included in the same integer reader.
+
+### Checking every individual charge
+
+The [separate-charge limit](WAVE10_SEPARATE_LIMIT.md) uses the entire sequence of erased histories. It characterizes the sharp coefficient for that stronger rule and gives strict two-sided enclosures. Its realization permits the dimension to grow. The upper bound proved above for checking the last charge alone does not require all those tests.

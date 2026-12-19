@@ -823,3 +823,9 @@ All six separate state-distance replay pilots passed and the remaining 186 assig
 ## 2026-12-20 06:20 China Standard Time · Pinned reproduction plan
 
 The dry run recovered 32,642 core jobs in 138 groups from 37 revisions, the 7,470 supplemental assignments and four subsequent ledgers of 192, 24, 192 and 192 jobs. Use `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge`. The final count of 40,712 includes the pending charge comparison. The interim report still counts only 40,520 released assignments. The statistical families and the 1,744 separately indexed technical checks are unchanged. The six charge pilots must complete before the remaining 186 jobs. All 108 inventory, reproduction and related Windows checks and 59 targeted Linux tests passed.
+
+## 2026-12-20 06:27 China Standard Time · Pointwise inspection at the critical scale
+
+The [separate-charge proof](../docs/WAVE10_SEPARATE_LIMIT.md) characterizes the sharp limit by an optimization over unit-vector curves. The argument passes from the Gram matrices of erased histories to a curve, and realizes feasible curves using finite-dimensional maps with a scalar actuator. Requiring a nonexpansive free step remains essential. The [rational checks](../paper/wave10/review/critical.py) bracket the resulting coefficient at six settings. With full margin, zero effort floor and normalized length one, the limit lies strictly between 0.53735 and 0.56188. The cumulative limit is about 0.58457. These coefficients do not bound the observed turbulence experiments.
+
+All 32 Windows tests of the critical regime passed. In particular the tests compare actual charged greedy pulses with the freely continued alternatives, and check the square completion for the new upper bound. The interim report rebuild matched exactly. Linux completed the 40,712-assignment dry run and 108 inventory checks. The paired charge pilot and the two replays remain in flight.

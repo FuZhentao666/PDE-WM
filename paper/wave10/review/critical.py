@@ -1,4 +1,4 @@
-"""Enclose the critical cumulative-window coefficient using integer polynomial bounds."""
+"""Enclose critical-window coefficients with integer and rational polynomial bounds."""
 from fractions import Fraction as F
 from math import ceil
 
@@ -115,7 +115,74 @@ def last_charge(c, beta, length=F(1), panels=256):
     return c/beta*(1+F(total,GRID))
 
 
+def curve_time_upper(c, beta, length=F(1), panels=2048):
+    """Chord upper bound for the explicit feasible family in the separate-charge rule."""
+    if min(c,beta,length,panels) <= 0:
+        raise ValueError("Positive parameters required")
+    endpoint = F(1414213562374,10**12)
+    if endpoint**2 <= 2:
+        raise ArithmeticError("Endpoint fails to cover the square root")
+    step = (endpoint-1)/panels
+    # Integrate n=3*x^2-2 and n*D exactly on each piece, where
+    # D = beta^2*x^2*(2-x^2)^2+(c/length^2)*x^4*(x^2-1).
+    b, p = beta**2, c/length**2
+    coeffs = product([-2,0,3], [0,0,4*b,0,-4*b-p,0,b+p])
+    left = F(1)
+    old = area(coeffs,left)
+    total = 0
+    for j in range(1,panels+1):
+        right = 1+j*step
+        new = area(coeffs,right)
+        dmin = b*(right*max(0,2-right**2))**2+p*left**4*(left**2-1)
+        dmax = b*max((left*(2-left**2))**2,(right*(2-right**2))**2)+p*right**4*(right**2-1)
+        if dmin<=0:
+            raise ArithmeticError("Refine the mesh")
+        mass = right**3-left**3-2*step
+        total += ceil(GRID*((dmin+dmax)*mass-(new-old))/(dmin*dmax))
+        left,old = right,new
+    return c/beta+c*beta*F(total,GRID)
+
+
+def separate_time_lower(c, beta, length=F(1), panels=1024):
+    """Optimize a three-inequality bound and integrate below the comparison time."""
+    if min(c, beta, length, panels) <= 0:
+        raise ValueError("Positive parameters required")
+    end = F(1414213562, 10**9)
+    if end**2 >= 2:
+        raise ArithmeticError("Lower endpoint overshoots the square root")
+    numerator = [-4,0,6,4]
+    pure = product([0,0,4*beta**2],[2,0,-1],[2,0,-1])
+    mixed = product([0,0,c/length**2],[-1,0,1],[2,1],[2,1])
+    denominator = [p+q for p,q in zip(pure,mixed,strict=True)]
+    weighted = product(numerator,denominator)
+    left = area(numerator,1),area(weighted,1)
+    total = 0
+    for j in range(1,panels+1):
+        z = 1+(end-1)*j/panels
+        right = area(numerator,z),area(weighted,z)
+        quotient = (right[0]-left[0])**2/(right[1]-left[1])
+        total += (quotient.numerator*GRID)//quotient.denominator
+        left = right
+    return c/beta+c*beta*F(total,GRID)
+
+
+SEPARATE = ((1,1,1,2,77575,80043), (1,1,1,1,53735,56188),
+            (1,1,2,1,26232,27226), (25,26,1,2,75092,77444),
+            (25,26,1,1,52428,54813), (25,26,2,1,25883,26878))
+
+
+def pointwise():
+    for n,d,x,y,lo,hi in SEPARATE:
+        beta,length = F(n,d),F(x,y)
+        earlier = curve_time_upper(F(lo,100000),beta,length)
+        later = separate_time_lower(F(hi,100000),beta,length,panels=1024)
+        if not earlier < 1 < later:
+            raise ArithmeticError("Separate inspections are not bracketed")
+        yield (n,d,x,y,lo,hi,earlier,later)
+
+
 if __name__ == "__main__":
+    list(pointwise())
     for target, beta, threshold in ((F(9,16), F(1), F(1000013, 10**6)),
                                     (F(549,1000), F(25,26), F(100036, 10**5))):
         if last_charge(target, beta) <= threshold:
