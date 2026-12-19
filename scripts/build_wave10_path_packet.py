@@ -9,13 +9,14 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZipFile
 
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import check_wave10_signs as core
+from scripts.wave10_review_storage import write_arrays,write_packet
 from scripts.export_wave10_persistence import records as schedules
 from scripts.export_wave10_signed_replay import records as replays
 from paper.wave10.review import paths as reader
@@ -158,19 +159,14 @@ def build(results,out):
             require(not any(s in src.lower() for s in (b"github.",b"users/",b"users\\",b"@gmail",b"bw-worker")),
                     "Potentially identifying metadata")
             (folder/target).write_bytes(src)
-        np.savez_compressed(folder/"paths.npz",**samples)
+        write_arrays(folder/"paths.npz",samples)
         reader.save(folder/"published.csv",original)
         info={f:sha256((folder/f).read_bytes()).hexdigest() for f in ("published.csv","paths.npz")}
         (folder/"checks.json").write_bytes((json.dumps(info,indent=2)+"\n").encode())
         reader.audit(folder)
         out.parent.mkdir(parents=True,exist_ok=True)
         tmp=out.with_suffix(".zip.preparing")
-        with ZipFile(tmp,"w") as z:
-            for file in sorted(folder.iterdir()):
-                meta=ZipInfo(file.name,(2000,1,1,0,0,0))
-                meta.create_system=3
-                meta.external_attr=0o100644<<16
-                z.writestr(meta,file.read_bytes(),compress_type=ZIP_DEFLATED)
+        write_packet(folder,tmp)
         with ZipFile(tmp) as z:
             require(z.testzip() is None and len(z.namelist())==5,"Incomplete bundle")
         tmp.replace(out)

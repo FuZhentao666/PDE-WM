@@ -14,6 +14,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import wave10_report_tables as book
+from scripts.wave10_review_storage import write_arrays,write_packet
 from pde_wm.wave10.records import read_records
 from paper.wave10.review import recompute as check
 
@@ -110,7 +111,7 @@ def pack(results,out):
             require(not any(t in raw.lower() for t in (b"github.",b"users/",b"users\\",b"@gmail")),
                     "Review files contain identifying paths")
             (dst/name).write_bytes(raw)
-        np.savez_compressed(dst/"outcomes.npz",**arrays)
+        write_arrays(dst/"outcomes.npz",arrays)
         check.write(dst/"reference.csv",expected)
         meta={"columns":["cost","first_physical","first_nonfinite","first_latent"],
               "datasets":book.DATASETS,"training":book.TRAIN,"blocks":book.BLOCKS,"starts_per_block":256,
@@ -127,12 +128,7 @@ def pack(results,out):
                 book.close(row[a],q[b],"Independent risk summary")
         out.parent.mkdir(parents=True,exist_ok=True)
         tmp=out.with_suffix(".zip.preparing")
-        with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED) as z:
-            for p in sorted(dst.iterdir()):
-                data=zipfile.ZipInfo(p.name,(2000,1,1,0,0,0))
-                data.create_system=3
-                data.external_attr=0o100644<<16
-                z.writestr(data,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+        write_packet(dst,tmp)
         with zipfile.ZipFile(tmp) as z:
             require(z.testzip() is None and len(z.namelist())==5,"Packet failure")
         tmp.replace(out)

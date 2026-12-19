@@ -1,0 +1,52 @@
+# How to reproduce the control comparisons
+
+Use a full Git clone at the release revision. The default working directory for every command here is the repository root. No simulator weights, machine paths or network sign-in are needed to check the offline tables.
+
+## Which question do you want to check?
+
+| Question | Starting point | Scope |
+|---|---|---|
+| Do the 12 primary effects and risks follow from the endpoints? | [Small reader](../paper/wave10/review/README.md) | NumPy only once the packet has been built |
+| Do withdrawal, phase changes and signed replay have the stated effects? | [Intervention reader](../paper/wave10/review/PATHS.md) | NumPy only, with all assigned starts |
+| Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
+| Can I regenerate the statistics? | `python scripts/reproduce_wave10.py --statistics --workers 8` | Checks the ledgers first, then rebuilds the supported tables and figures in a temporary directory |
+| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto` | Full Git history, no dispatch |
+| Can I regenerate training and simulation traces? | [Simulation replay](WAVE10_SIMULATION_REPLAY.md) | Dedicated Linux storage, CPU, ROCm and a compatible accelerator set |
+
+For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
+
+## Build both offline packets
+
+The build step reads the approved public records in the full checkout. Use the project Python environment, with PyTorch, NumPy, SciPy and Matplotlib available. On Windows CPU the original environment used Python 3.12.7, PyTorch 2.7.1+cpu, NumPy 1.26.4, SciPy 1.13.1 and Matplotlib 3.9.2. The offline readers need only Python and NumPy. Each zip is self-contained.
+
+```bash
+python scripts/build_wave10_review_packet.py
+python scripts/build_wave10_path_packet.py
+python -m zipfile -e output/review/primary-audit.zip output/review/primary
+python -m zipfile -e output/review/paths-audit.zip output/review/paths
+python -I output/review/primary/recompute.py --out output/review/checked
+python -I output/review/paths/paths.py --out output/review/checked
+```
+
+The first packet includes all H500 costs for the registered primary comparison, first alarm times, and a reader implementing paired resampling and exact sign counts. The second includes shorter prefixes, withdrawal effects, matched loading schedules, native and transferred command pairs, and 554 published summary rows including 13 directional votes. A block is the independently sampled unit for the block studies. Multiple observations, fits and time horizons are not independent replications. The readers use no serialized Python objects. Both check hashes after extraction. File ordering, permissions, operating system flags and timestamps are normalized. Compression libraries can still change container bytes.
+
+The packets are an audit of endpoint-level arithmetic. They omit simulator outputs between endpoints, model weights and the histories used to fit the controllers. They cannot prove freedom from leakage or validate simulated physics. Those questions require the split, implementation and provenance checks in the full checkout.
+
+## Analytic examples
+
+```bash
+python scripts/check_wave10_greedy.py
+python scripts/check_wave10_stage_bound.py
+python scripts/verify_wave10_threshold.py --output .tmp/threshold.json
+python -m pytest -q tests/test_wave10_greedy.py tests/test_wave10_stage_bound.py
+```
+
+The first two commands regenerate their public JSON and figures. To leave the checkout untouched, supply `--results` and a scratch directory to each. [One-step minimization](WAVE10_GREEDY.md), [arbitrary local improvement](WAVE10_STAGE_BOUND.md) and the [latent two-mode transition](WAVE10_THRESHOLD.md) answer different questions. No synthetic example contributes extra statistical power.
+
+## Full simulations
+
+```bash
+python scripts/reproduce_wave10.py --simulate --run-root /scratch/pde-run --cards 0 1 2 3 4 5 6 7 --workers 24
+```
+
+Use only allocated cards and a fresh directory. Repeat with `--resume` for an identical interrupted assignment. Install a compatible ROCm build of PyTorch and the [official ControlGym dependencies](WAVE10_EXTERNAL.md) before starting. The historical and supplemental programs use pinned Git trees. A new run can differ numerically with hardware, package versions or random libraries. Regenerating the plan or replaying the statistical calculations does not demonstrate bitwise reproducibility of retraining. A fresh simulation writes separate raw records, never substitutes new results into the published estimates and never adds sample size to earlier tests.

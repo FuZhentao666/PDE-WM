@@ -1,5 +1,7 @@
 # Replaying the Wave 10 simulations
 
+For the complete simulation plan, including the subsequent 192 [privileged branch diagnostics](WAVE10_VETO_PROTOCOL.md), run `python scripts/replay_wave10_supplements.py --with-core --with-veto`. Add `--execute` and the separate run directory, worker count and allocated cards for execution, or use [the one-command wrapper](WAVE10_REPRODUCTION.md). The original 32,642 + 7,470 assignment sets below remain unchanged. The optional follow-up reuses the original fit identities but verifies new starts. Only the follow-up extends the job count to 40,304.
+
 [The replay command](../scripts/replay_wave10_simulations.py) rebuilds data, checkpoints and trajectories on one host. It takes the original configurations from the published manifest and record shards. It uses no archived weights, scores or trajectory values to select jobs. Computing statistics from the public records alone does not require this run.
 
 ## Plan and launch

@@ -77,3 +77,28 @@ def test_signed_intersection_requires_matching_trajectories():
         d["sign_jets_4_"+s][:,:13,4]=92.
     d["sign_jets_4_zero"][5,0,5]=79
     assert list(p.signed(d,"jets","own"))[-1]["wins"]==31
+
+
+def test_packets_preserve_raw_floats_and_canonical_headers(tmp_path):
+    from scripts.wave10_review_storage import write_arrays,write_packet
+    import zipfile
+    source=tmp_path/"source"
+    source.mkdir()
+    arrays={"b":np.array([1.,np.nan,-0.],dtype="<f8"),"A":np.array([3],dtype="<i4")}
+    path=source/"z.npz"
+    write_arrays(path,arrays)
+    x=path.read_bytes()
+    write_arrays(path,dict(reversed(list(arrays.items()))))
+    assert path.read_bytes()==x
+    with np.load(path,allow_pickle=False) as d:
+        for k,v in arrays.items():
+            assert d[k].tobytes()==v.tobytes()
+    (source/"README.md").write_bytes(b"test")
+    packet=tmp_path/"test.zip"
+    write_packet(source,packet)
+    for f,entries in [(packet,["README.md","z.npz"]),(path,["A.npy","b.npy"])]:
+        with zipfile.ZipFile(f) as z:
+            assert z.namelist()==entries
+            assert all(v.create_system==3 and v.date_time==(2000,1,1,0,0,0) for v in z.infolist())
+    with pytest.raises(ValueError):
+        write_arrays(tmp_path/"bad.npz",{"../array":np.zeros(1)})
