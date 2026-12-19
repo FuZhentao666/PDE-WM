@@ -1,0 +1,252 @@
+"""Simulate, fit and score a fresh paired block on CPU without reading external data."""
+from __future__ import annotations
+
+import os
+os.environ.update(CUDA_VISIBLE_DEVICES="",HIP_VISIBLE_DEVICES="",ROCR_VISIBLE_DEVICES="-1")
+
+from abc import ABC, abstractmethod
+import argparse
+from collections import Counter
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+import time
+from typing import Dict,Tuple
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+DATASET=17_000_021
+LABEL=2813
+# historical name, short episodes, training horizon, sensors, sensor sd, validation count
+SETTINGS={
+    "ks":("ks1d_burnin",400,20,8,.02,32),
+    "jets":("ns2d_jets_switch",256,16,36,.02,32),
+    "turb":("ns2d_turb_switch",400,16,16,.03,64),
+}
+
+
+# 1. Periodic plants and sparse observations.
+# @PLANTS@
+
+
+# 2. Initial episodes, independent forcing and paired observation noise.
+# @EPISODES@
+
+
+# @DRAW@
+
+
+# @HELPERS@
+
+
+def episodes(env,full):
+    name,count,h,s,sigma,val=SETTINGS[env]
+    n=count if full else 32
+    torch.manual_seed(DATASET)
+    pde=build_env(name,**({} if env=="ks" else {"resolution":64}))
+    settings=dict(horizon=h,device=torch.device("cpu"),num_sensors=s,noise_std=sigma,
+                  burnin_steps=40 if env=="ks" else 0)
+    train=collect_trajectories(pde,n,**settings)
+    # Keep the order of draws of the original generation protocol. These
+    # auxiliary perturbations and validation data do not enter the fits.
+    pairs=max(1,int(round(n*h*.05))//2)
+    short=max(1,(n*h-2*pairs)//h)
+    fp=train.get("forcing_params")
+    collect_rademacher_perturbations(pde,train["u"][:short],train["a"][:short],
+                                    pairs,torch.device("cpu"),
+                                    forcing_params_pool=fp[:short] if fp is not None else None)
+    collect_trajectories(pde,val if full else 4,**settings)
+    state=torch.random.get_rng_state().clone()
+    meta=dict(env=name,spatial_dim=pde.spatial_dim,spatial_shape=train["u"].shape[3:],
+              num_sensors=s,noise_std=sigma)
+    return pde,meta,train,settings,state
+
+
+def evaluation(pde,meta,settings,state,train,n,horizon):
+    # No evaluation field or exogenous realization exists during fitting.
+    with torch.random.fork_rng(devices=[]):
+        torch.random.set_rng_state(state)
+        test=collect_trajectories(pde,n,include_eval_masks=True,**settings)
+    init=test["u"][:,0].clone()
+    starts=[tensor_id(x) for x in torch.cat([train["u"][:,0],init])]
+    if len(set(starts))!=len(starts):
+        raise ValueError("Duplicate training or evaluation start")
+    seed=740000+DATASET
+    fp,noise=_sample_forcing_and_noise(pde,meta["env"],n,horizon,meta["noise_std"],
+                                       meta["num_sensors"],"multi_jump",torch.device("cpu"),seed)
+    data=dict(initial=init,forcing=fp,noise=noise,mask=torch.ones_like(noise))
+    signature=ident(hashes(data))
+    return dict(**data,meta=meta,horizon=horizon,param=None,pair_id=signature,input_id=signature,
+                offset=0,eval_seed=seed,dt=pde.dt,substeps=pde.substeps,period=pde.dt*pde.substeps)
+
+
+# 3. The training-only spatial basis and privileged simulation teacher.
+def basis_of(u_train,latent_dim):
+    torch.manual_seed(20301)
+    with torch.no_grad():
+# @POD@
+        return d_basis.float().cpu()
+
+
+@torch.no_grad()
+def continuations(env,train,pde,meta,basis,shard,n,horizon):
+    device="cpu"
+    ds=DATASET
+    seed=5_000_000+100*ds+shard
+    proj,_=maps(pde)
+    idx,u,fp,schedule,feedback,rnd=_streams(env,ds,train,pde,seed,n,horizon)
+    default,shifted=layout(meta),layout(meta,"shifted")
+# @TEACH@
+    return payload
+
+
+# 4. All four observers see exactly the same training population.
+# @MODELS@
+
+
+# @LINEAR@
+
+
+def recurrent(observations,w,hess,noise,objective,updates):
+    data=observations.copy()
+    coverage="extended"
+    seed=LABEL
+    device="cpu"
+# @FIT@
+    start,progress=0,[]
+# @UPDATES@
+    return net.eval().requires_grad_(False),progress[-1]
+
+
+# 5. The same exogenous inputs, distinct closed-loop fields, one extra
+# zero-action successor from each reached state after the commands are chosen.
+# @WORK@
+
+
+# @TELEMETRY@
+
+
+# @EVO@
+
+
+@torch.no_grad()
+def panel(pde,bank,basis,models,scale):
+    n=len(bank["initial"])
+    horizon=bank["horizon"]
+    proj,_=maps(pde)
+    device="cpu"
+    arms=[(name,"extended",scale,"history") for name in models]
+    labels=["zero",*models]
+    match_cpu=False
+    work_audit=True
+    audit=WorkAudit(pde,[scale]*(n*len(arms)),device)
+    decomposition={}
+    controller=[Causal(model) for model in models.values()]
+    sensors_at=layout(bank["meta"])
+# @LOOP@
+    work={k:torch.stack(v,1).cpu() for k,v in decomposition.items()}
+    bank["zero"]=tracks["field"][:n]
+    results={}
+    for i,label in enumerate(labels):
+        t={k:x[i*n:(i+1)*n] for k,x in tracks.items()}
+        if not i:
+            for k in ("latent_flag","rel_l2","control_error"):
+                del t[k]
+        results[label]=summarize(t,bank)
+    return tracks,work,results
+
+
+# 6. Verify accounting on every recorded step before writing any results.
+def verify(traces,work,n):
+    cost=traces["field"]+traces["effort"]
+    if not torch.allclose(cost,traces["cost"],atol=0.,rtol=0.,equal_nan=True):
+        raise ValueError("Step charges disagree")
+    if traces["action"][:n].count_nonzero() or traces["effort"][:n].count_nonzero():
+        raise ValueError("Nonzero untreated command")
+    total=torch.zeros(len(cost))
+    for j,charge in enumerate(cost.unbind(1)):
+        total+=charge
+        if not torch.allclose(total,traces["cumulative"][:,j],atol=0.,rtol=0.,equal_nan=True):
+            raise ValueError("Cumulative charges disagree")
+    pieces=sum(work[k] for k in ("magnitude","clipping","estimation","drift","response"))
+    valid=torch.isfinite(work["saving"])
+    if not torch.allclose(pieces[valid],work["saving"][valid],atol=1e-10,rtol=1e-9):
+        raise ValueError("Local accounting failed")
+    return {"finite_local":int(valid.sum()),"total_local":valid.numel(),
+            "max_absolute_residual":float(work["absolute_residual"][valid].max()) if valid.any() else None}
+
+
+def output(out,report,results,traces,work):
+    with (out/"endpoints.csv").open("x",newline="",encoding="ascii") as f:
+        w=csv.writer(f,lineterminator="\n")
+        w.writerow(("policy","start","horizon","cost","zero","gain","physical","latent","nonfinite",
+                    "local_saving","reversal"))
+        n=report["test_starts"]
+        for j,(name,t) in enumerate(results.items()):
+            for h,r in t["by_horizon"].items():
+                for i in range(n):
+                    g=r["gain"][i]
+                    first=[t[k][i] if t[k] is not None else None for k in
+                           ("first_physical","first_latent","first_nonfinite")]
+                    saving=reverse=None
+                    if j:
+                        s=work["saving"][(j-1)*n+i,:int(h)]
+                        if s.isfinite().all():
+                            saving=math.fsum(s.tolist())
+                            if g is not None:
+                                reverse=int(g<0. and saving>0.)
+                    w.writerow((name,i,h,r["raw_cost"][i],r["zero_cost"][i],g,*first,saving,reverse))
+            row=t["by_horizon"][str(report["horizon"])]
+            print(name,"mean gain",row["mean_gain"],"invalid gains",row["n_nonfinite"])
+    with (out/"traces.npz").open("xb") as f:
+        np.savez_compressed(f,**{k:v.numpy() for k,v in traces.items()},
+                            **{"local_"+k:v.numpy() for k,v in work.items()})
+    report["diagnostics"]=results
+    (out/"run.json").write_text(json.dumps(report,allow_nan=False,indent=2)+"\n",encoding="utf8")
+
+
+def run(env,out,full=False):
+    out.mkdir(parents=True,exist_ok=False)
+    n,shards,continuation,epochs,horizon=(256,8,192,800,500) if full else (8,1,32,6,50)
+    scale=.5 if env=="ks" else .25
+    print("New example only",env,"study size" if full else "small",flush=True)
+    pde,meta,train,settings,state=episodes(env,full)
+    basis=basis_of(train["u"],32 if env=="ks" else 48)
+    proj,hess=maps(pde)
+    data=[continuations(env,train,pde,meta,basis,i,n,continuation) for i in range(shards)]
+    inputs={k:torch.cat([x[k] for x in data]) for k in ("z","work","action","clean","valid")}
+    print("Training targets",int(inputs["valid"].sum()),"/",inputs["valid"].numel(),flush=True)
+    models,quality={},{}
+    for k in ("contrast","state","direct"):
+        models[k],quality[k]=recurrent(inputs,basis.T@proj,hess,meta["noise_std"],k,epochs)
+    models["fir"],quality["fir"]=fit(inputs,meta["noise_std"])
+    bank=evaluation(pde,meta,settings,state,train,n,horizon)
+    traces,work,results=panel(pde,bank,basis,models,scale)
+    diagnostics=verify(traces,work,n)
+    report=dict(example_only=True,plant=env,study_size=full,train_episodes=len(train["u"]),shards=shards,
+                test_starts=n,horizon=horizon,continuation=continuation,updates=epochs,scale=scale,
+                torch=str(torch.__version__),numpy=np.__version__,device="cpu",threads=torch.get_num_threads(),
+                dataset=DATASET,label=LABEL,training=quality,policies=list(results),input_id=bank["input_id"],
+                valid_frames=int(inputs["valid"].sum()),train_id=ident(hashes(train)),basis_id=tensor_id(basis),
+                teacher_id=ident(hashes(inputs)),models={k:ident(hashes(v.state_dict())) for k,v in models.items()},
+                checks=diagnostics)
+    output(out,report,results,traces,work)
+    print("Checked local and cumulative charges",diagnostics,flush=True)
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plant",choices=SETTINGS,default="ks")
+    parser.add_argument("--out",type=Path,required=True,help="New folder for the traces")
+    parser.add_argument("--study-size",action="store_true",help="Use the much larger training and evaluation sizes")
+    parser.add_argument("--threads",type=int,default=1)
+    args=parser.parse_args()
+    if args.threads<1:
+        parser.error("Use a positive thread count")
+    torch.set_num_threads(args.threads)
+    run(args.plant,args.out,args.study_size)

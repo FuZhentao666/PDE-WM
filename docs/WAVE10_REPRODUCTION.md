@@ -30,6 +30,20 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 
 For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
 
+## Trace a fresh block from scratch on CPU
+
+The [standalone exercise](../paper/wave10/review/SIMULATION.md) complements the archived endpoints. Build the two-file ZIP with
+
+~~~bash
+python scripts/build_wave10_example.py --check
+python -m zipfile -e output/review/example.zip example
+python -I example/example.py --plant ks --out ks-practice
+~~~
+
+The builder checks LF-normalized digests of 13 source files at 075900e8ea3c4344addde153d12f7dbb782c9d19. It extracts the original simulator, teacher, training computations, FIR normal equations, paired panel loop, telemetry and local cost identities. The CPU driver supplies the data in memory and removes unused projection and sensor branches. The example uses unassigned dataset 17000021 and fit label 2813. A separate test compares the basis, teacher inputs, four sets of trained parameters and complete per-step traces against the project functions. No demonstration draw enters a result table or is used to choose a controller.
+
+The default uses eight test starts, six updates and 50 decisions. Add `--study-size` for the training and evaluation sizes of a single internal block. The latter can take hours. In either case the four readers run in one CPU batch. Reproduction of the actual assigned experiments on their original execution backends is described under Full simulations below.
+
 ## One offline package
 
 From a complete release, build and validate the combined archive in a fresh temporary directory with
