@@ -35,7 +35,7 @@
 | 固定无外力、逐期真最优 | [谱条件](WAVE10_GREEDY.md) · [固定系统的逐期结论](WAVE10_HORIZONS.md) · [单文件核算](../paper/wave10/review/check_shear.py) | 正自伴收缩、单输入、无约束。两个和三个衰减率的反例分别说明暂时退化与每个有限期都可能退化 |
 | 引入输运后上限怎样变化 | [固定期限紧界与剪切构造](WAVE10_TRANSPORT_BOUND.md) · [有理数证明核对](../paper/wave10/review/transport.py) · [代价曲线](../results/wave10_archive/theory/transport.csv) | 无外力非扩张线性转移，允许动作限幅。逐期最优比值上确界 (H+1)²/(4H)。专用传感器和高频输入，不能解释湍流中的发生率 |
 | 局部优化的最坏亏损有多大 | [统一常数](WAVE10_RATIO.md) · [精确边界](../results/wave10_archive/theory/ratio.json) · [有限轨迹](../results/wave10_archive/theory/ratio.csv) | 自伴非扩张、无外力、逐期无约束真最优。与零控制比较。上确界跨系统和期限，不能约束一般受迫系统 |
-| 受迫、有界输入 | [多步判据](WAVE10_FORCED.md) · [旋转实验方案](WAVE10_SHEAR_PROTOCOL.md) | 单模剪切流的阈值、噪声界和连续增益比较均有指定信息集。非线性横向背景会破坏该不变子空间 |
+| 受迫、有界输入 | [多步判据](WAVE10_FORCED.md) · [旋转实验方案](WAVE10_SHEAR_PROTOCOL.md) · [三求解器与去平流结果](WAVE10_SHEAR_RESULTS.md) | 单模剪切流的阈值、噪声界和连续增益比较均有指定信息集。非线性横向背景会破坏该不变子空间 |
 
 ## 复核顺序
 

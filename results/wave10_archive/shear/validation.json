@@ -1,0 +1,14 @@
+{
+  "jobs": 24,
+  "earlier_attempts": 0,
+  "solver_periods": 8856000,
+  "policy": 13920,
+  "paired": 17680,
+  "rotations": 3,
+  "noise_histories": 32,
+  "noise_seed": 181083031,
+  "bootstrap": 20000,
+  "seed": 20261217,
+  "resampling_unit": "entire measurement noise history",
+  "directional_tests": 0
+}

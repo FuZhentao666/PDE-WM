@@ -245,7 +245,7 @@ def provisional(root,design):
         entries.append([f"[{k}]({p.relative_to(root).as_posix()})",n,desc])
     return f"""## 2　实验口径和实际完成情况
 
-[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)保留了数据边界及报告选择。当前可读取的清单共列 **{sum(v for _,v,_ in entries):,} 项**。计数包括训练、评测和共享输入。尚未发布的运行不计入此数。独立反馈、逐步否决与剪切流的最终判读及总清单以完整报告为准。
+[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)保留了数据边界及报告选择。当前可读取的清单共列 **{sum(v for _,v,_ in entries):,} 项**。计数包括训练、评测和共享输入。尚未发布的运行不计入此数。完整总清单以各批次结束后的报告为准。
 
 {table(["已发布清单","任务数","用途"],entries)}"""
 
@@ -839,7 +839,7 @@ def completion(a):
 def opening(partial):
     state="阶段报告" if partial else "研究报告"
     note=(
-        "> 本版只读已发布且可复核的结果。上一动作独立复核、逐步否决和剪切流的补充结果按各自协议整组纳入。涉及尚未公开的记录、完整检验族及最终反方评分的判断暂缓。"
+        "> 本版只读已发布且可复核的结果。剪切流补充实验已整组纳入。上一动作独立复核和逐步否决仍按各自协议整组发布。涉及尚未公开的记录、完整检验族及最终反方评分的判断暂缓。"
         if partial else
         "> 本版包含原始确认、单列的后续诊断及独立模拟复审。所有确认性结论以各自锁定的比较及失败规则为准。")
     return f"""# Wave-10 {state}｜部分观测 PDE 控制中，单步节省何时伴随长期损失
@@ -860,6 +860,46 @@ def opening(partial):
 C 和 S 都从观测历史预测低维状态，C 额外关注动作方向的二次代价，S 只拟合状态。D 直接预测控制坐标。FIR 是有限历史线性回归。四者使用相同的限幅与任务内固定缩放。pH 是独立的耗散动力学与模型预测控制方案。C、S、D 的比较不直接测量 pH 的贡献。
 
 **读数方法。** 正收益表示相同起点下比零控制少付代价。两种方法的收益差按百分点给出。胜出次数以独立重训的整块为单位。估计均值、通过频率检验、出现报警和模型传播有界分别回答不同问题。所有表都保留负值与不可计算项。补充阅读可从[协议与结果索引](../docs/WAVE10_CLAIM_MAP.md)、[失效诊断](../docs/WAVE10_FAILURE_DIAGNOSIS.md)或[复现说明](../docs/WAVE10_REPRODUCTION.md)进入。"""
+
+
+def shear(a):
+    meta=read(a/"shear/validation.json")
+    audit=rows(a/"shear/audits.csv")
+    policy=lookup((r for r in rows(a/"shear/policy.csv") if r["horizon"]=="500" and r["phase"]=="mean"),
+                  "scheme axis amplitude info rule")
+    panel=rows(a/"shear/orientation.csv")
+    effects=lookup((r for r in panel if r["info"]=="noisy" and r["rule"]=="reset"),
+                   "scheme amplitude horizon")
+    require(meta["solver_periods"]==8856000 and meta["jobs"]==len(audit)==24 and
+            meta["directional_tests"]==0 and len(panel)==1080 and len(effects)==45 and
+            len(policy)==696 and not any(int(r[k]) for r in audit for k in ("monitor","nonfinite","physical")),
+            "Check shear panels")
+    rows_out=[]
+    for amp,label in (("0.0625","1/16"),("0.25","1/4"),("1.0","1")):
+        t=effects["fine",amp,"500"]
+        refs=[policy["stokes","transverse",amp,"noisy",name] for name in ("reset","plan")]
+        off=float(refs[0]["gain"])-float(refs[1]["gain"])
+        require(abs(off-float(t["parallel"]))<1.e-9,"Check the suppressed-advection control")
+        rows_out.append([label,fmt(t["parallel"],3),fmt(t["transverse"],3),
+                         fmt(t["change"],3)+f' [{fmt(t["lo"],3)}, {fmt(t["hi"],3)}]',
+                         fmt(effects["low",amp,"500"]["change"],3),
+                         fmt(effects["wide",amp,"500"]["change"],3),fmt(off,3)])
+    r=effects["fine","0.25","500"]
+    arms=[policy["fine","transverse","0.25","noisy",key] for key in ("reset","plan")]
+    sig=sum(float(t["transverse"])>0 for t in effects.values())
+    return f"""### 旋转背景流会改变重置和规划的排序吗
+
+[事先锁定的对照](../docs/WAVE10_SHEAR_PROTOCOL.md)在同一位置观测涡量。将平衡背景流与维持它的外力一起旋转，初始能量、控制形状与执行器约束固定。七条规则均先空转三期，每期的控制代价系数为 0.01。三步规划精确求解标量模型的有限时域二次问题。只在平行背景上，受控模态与外界的非线性平流耦合恒为零。24 项共 {meta["solver_periods"]:,} 个计分周期，未见告警。
+
+下表是有噪单点读数下，普通重置减三步规划在第 500 期的收益差，单位为百分点。变化量是横向减平行。细网格每边 128 点，谱截断 42，每期 80 步。宽谱使用 40 步。粗网格每边 64 点、截断 21、每期 40 步。关掉平流采用粗网格、横向背景。先按各初相位的零控制代价归一化，再等权平均。配对百分位区间来自 32 条完整测量噪声历史的 20,000 次重采样。三种相位与不同求解器不增加独立样本数。
+
+{table(["背景幅值","平行","横向","变化与区间","粗网格变化","宽谱变化","关掉平流"],rows_out)}
+
+幅值 1/4 时，横向背景使普通重置与规划的收益分别为 {ci(arms[0],"gain")}% 和 {ci(arms[1],"gain")}%。最差一成均值为 {fmt(arms[0]["cvar10"])}% 和 {fmt(arms[1]["cvar10"])}%。旋转前后原始节省差改变 {fmt(r["saving_change"],3)}。传播位移残差在上述收益差变化中贡献 {fmt(r["transport"],3)} 个百分点，其余项部分抵消。这是两条实际路径上的代数分解。不能把某一项等同于单一物理原因。
+
+切换背景后，五个期限、三种幅值和三套求解器中，普通重置在 {sig}/45 个横向均值中超过规划。幅值 1 时，重置与普通裁剪的差约为 −0.009 个百分点，区间跨零。无噪声、幅值 1 时，重置相对规划的符号也随空间分辨率改变。七条规则和信息条件事先指定，强调这对策略及其交互差属于事后分析，没有新增方向检验。[完整解释](../docs/WAVE10_SHEAR_RESULTS.md) · [逐相位结果](wave10_archive/shear/policy.csv) · [配对差](wave10_archive/shear/paired.csv) · [全部交互差](wave10_archive/shear/orientation.csv) · [数值审计](wave10_archive/shear/audits.csv)。
+
+![同能量平行背景与横向背景的策略比较](wave10_figures/shear.png)"""
 
 
 def limitations():
@@ -968,7 +1008,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 

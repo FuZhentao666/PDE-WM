@@ -418,6 +418,7 @@ class Rebuild:
                 self.rebuild((fig/"resolution.png",),"plot_wave10_resolution",*base,"--out",fig)
             elif suite == "shear":
                 self.rebuild(paths(d,"policy.csv paired.csv audits.csv validation.json"),script,*out)
+                self.rebuild((d/"orientation.csv",),"check_wave10_rotation",*out)
                 self.rebuild((fig/"shear.png",),"plot_wave10_shear",*base,"--out",fig)
             elif suite == "veto":
                 names = [k+ext+".csv" for k in ("policy","stage","paired","withdrawal","work","order","witness","agreement","solver")
