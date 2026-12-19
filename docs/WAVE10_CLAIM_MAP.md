@@ -6,6 +6,7 @@
 
 | 问题与范围 | 可重算的证据 | 判读限制 |
 | --- | --- | --- |
+| 早期开发策略是否受训练随机数复用影响 | [两种修正](WAVE10_STREAM_REPAIR.md) · [全部收益](../results/wave10_archive/dev_streams/endpoints.csv) · [配对差](../results/wave10_archive/dev_streams/changes.csv) | 三套训练安排在 H20 与 H500 都有符号反转。每个配置只有一次拟合，换批次的效应与随机数复用的效应不可分离 |
 | 每次训练与评测的输入能否从种子复原 | [核对范围](WAVE10_INPUT_REPLAY.md) · [111 项指纹](../results/wave10_archive/evidence/input_digests.csv) · [跨平台偏差](../results/wave10_archive/evidence/input_precision.json) | 主比较的 37 组输入在每个环境内核对。共同代码缺陷、结果驱动的研究决策和随机流相关性须另查 |
 | 默认阵列能否长期节省代价 | [锁定方案](WAVE10_INTERNAL_PREREGISTRATION.md) · [十二项主比较](../results/wave10_archive/internal/primary.csv) · [逐训练标签](../results/wave10_archive/internal/by_seed.csv) · [逐数据集](../results/wave10_archive/internal/by_dataset.csv) | H500 为主。每任务每个随机策略有 1,280 个不同起点。八次训练共享这些起点。FIR 只拟合五次 |
 | 模型训练是否遵守各自的数据预算 | [训练处置](WAVE10_METHOD_DESIGN.md) · [有效监督行数](../results/wave10_archive/evidence/teacher_counts.csv) · [759 个模型](../results/wave10_archive/evidence/primary_fits.csv) | 8 个分片共用训练起点池，屏蔽仅在训练失效后生效。与只用短轨迹的控制器不能作等数据量比较 |
@@ -40,6 +41,7 @@
 | 在同一外力下允许任意平移 | [精确最坏界](WAVE10_DRIVEN_BOUND.md) · [整数复核](../paper/wave10/review/driven.py) · [实现轨迹](../results/wave10_archive/theory/driven.csv) | 针对两条轨迹的自由演化距离有界。最坏构造用一次四分之一转向，使用当期外力。弱阈值最坏控制不必单步最优 |
 | 每步真最优后，逐期检查与累计检查有何区别 | [联合条件与精确门槛](WAVE10_JOINT_BOUND.md) · [逐长度区间](../results/wave10_archive/theory/joint_bound.csv) · [整数复核](../paper/wave10/review/joint.py) | H500、给定价格与收缩界下，保证代价至多两倍分别需要 444 和 445 期。构造允许输运与驱动随时间变化。非扩张类逐项检查的过渡尺度最优常数未定 |
 | 检查长度约为期限平方根时，累计检查最多允许多少损失 | [过渡尺度定理](WAVE10_CRITICAL_WINDOW.md) · [48 组整数界](../results/wave10_archive/theory/critical.csv) · [逐步计算](../results/wave10_archive/theory/critical_direct.csv) | 平面非线性零动作映射达到渐近系数。构造允许单期变差。长度 32 的短例违反 183 个累计检查，不能用作达到下界的例子 |
+| 同时检查完整窗口的末期能否收紧渐近系数 | [末期比较证明](WAVE10_CRITICAL_WINDOW.md#separate-charges-give-strictly-better-asymptotic-protection) · [有理数下界](../paper/wave10/review/critical.py) | 在非扩张假设和正的当期裕量下严格收紧。零价格、完整裕量、归一化长度 1 时上界小于 9/16。是否能达到新上界尚未确定 |
 | 给定收缩率、恒定驱动，一步真最优的长期损失能多大 | [一致锐界](WAVE10_FIXED_DRIVE.md) · [五组整数证书](../results/wave10_archive/theory/fixed_drive.json) · [独立积分](../scripts/check_wave10_contraction.py) | 同一强迫剪切流可趋近上界。特定初态下逐项通过 267 期，累计通过 483 期，反复控制第 710 期首次转亏。这个锐界不能直接用于实验流场 |
 | 黏性涡量方程的一期零动作演化是否全局非扩张 | [解析反例](WAVE10_EXPANSION.md) · [有理数余项](../paper/wave10/review/expansion.py) · [独立数值结果](../results/wave10_archive/theory/expansion.csv) | 对任意固定相位均有光滑初态反例。它不决定已访问状态之间的距离变化，也不等于数值稳定或反馈收益的判断 |
 | 通过多个长度的局部核算后最多亏多少 | [精确窗口上界](WAVE10_WINDOW_BOUND.md) · [整数消元](../paper/wave10/review/windows.py) · [643 组界](../results/wave10_archive/theory/window_bound.csv) | 在共同外力下自由演化满足给定的 Lipschitz 条件。每个较短长度累计非负即可。反射紧例的动作费趋零。全裕量另有达到量级的下界 |

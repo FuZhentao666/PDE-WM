@@ -17,14 +17,14 @@ def integral(a):
         return F(1,2), F(1,2)
     p, q = a.numerator, a.denominator
     lo = hi = 0
-    todo = [(1, 2)]
-    while todo:
-        j, n = todo.pop()
+    panels = [(1, 2)]
+    while panels:
+        j, n = panels.pop()
         # v=(j+x)/n, -1<=x<=1. Denominator after multiplication by q n^2.
         d = 4*q-p
         A, B, C = p*n*n+d*j*j, 2*d*j, d
         if 2*(abs(B)+abs(C)) > A:
-            todo.extend(((2*j-1, 2*n), (2*j+1, 2*n)))
+            panels.extend(((2*j-1, 2*n), (2*j+1, 2*n)))
             continue
         # Coefficients of A/(A+B x+C x^2), rounded down in units of 1/GRID.
         # The coefficient error stays below 2 units by induction.
@@ -76,6 +76,49 @@ def rows():
                        lo_e9=l, hi_e9=r)
 
 
+def product(*polys):
+    out = [1]
+    for p in polys:
+        result = [0]*(len(out)+len(p)-1)
+        for j, v in enumerate(out):
+            for k, w in enumerate(p):
+                result[j+k] += v*w
+        out = result
+    return out
+
+
+def area(poly, x):
+    v = 0
+    for i in range(len(poly)-1, -1, -1):
+        v = (v+F(poly[i], i+1))*x
+    return v
+
+
+def last_charge(c, beta, length=F(1), panels=256):
+    """Lower bound for the comparison time with the last charge checked separately."""
+    a = 4*c/(length*beta)**2
+    g, h, j = [4,4], [2,4,1], [2,0,-1]
+    numer = product([0, 2], g, g)
+    pure, mixed = product(j,j,g,g), product([-a,0,a], h,h)
+    weighted = product(numer, [x+y for x,y in zip(pure, mixed)])
+    endpoint = F(1414213562, 10**9)
+    if endpoint**2 >= 2:
+        raise ArithmeticError("Endpoint above the square root")
+    prev = area(numer, 1), area(weighted, 1)
+    total = 0
+    for i in range(1, panels+1):
+        z = 1+(endpoint-1)*i/panels
+        right = area(numer, z), area(weighted, z)
+        term = (right[0]-prev[0])**2/(right[1]-prev[1])
+        total += (term.numerator*GRID)//term.denominator
+        prev = right
+    return c/beta*(1+F(total,GRID))
+
+
 if __name__ == "__main__":
+    for target, beta, threshold in ((F(9,16), F(1), F(1000013, 10**6)),
+                                    (F(549,1000), F(25,26), F(100036, 10**5))):
+        if last_charge(target, beta) <= threshold:
+            raise ArithmeticError("Missing strict improvement for the final charge")
     for row in rows():
         print(*row.values())

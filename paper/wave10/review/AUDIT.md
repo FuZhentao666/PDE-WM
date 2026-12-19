@@ -52,7 +52,7 @@ These fifteen readers use only the Python standard library. They verify concrete
 | contraction | Five fixed, forced systems, their uniform factors, pulse lengths and reversals from two different starts |
 | two_step | 3,992 exact positivity checks plus examples for two inspections. Keep two_step.csv, two_optima.csv and two_turns.csv beside the program. |
 | expansion | A smooth pair violating global nonexpansiveness in both driven flow equations |
-| critical | Integral bounds for 48 limiting constants when the number of verified periods grows as the square root of the horizon |
+| critical | Integral bounds for 48 limiting constants when the number of verified periods grows as the square root of the horizon, plus two strict improvements with the final charge checked separately |
 | joint | Integer enclosures for 499 scheduled systems, exact results near the last decision and two factor-of-two thresholds |
 | flips | Exact sign counts and cost bounds on all 32,768 load histories, with a separate numerical evaluation of limiting formulas |
 | preview | Replanning all future commands on a steady shear, including the 500 finite plan lengths |

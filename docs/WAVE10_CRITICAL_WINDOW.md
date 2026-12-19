@@ -194,3 +194,75 @@ python -I -S paper/wave10/review/critical.py
 python scripts/check_wave10_critical.py
 python -m pytest -q tests/test_wave10_critical.py
 ~~~
+
+## Separate charges give strictly better asymptotic protection
+
+Even at the square-root scale, the distinction between checking the cumulative saving and checking each individual charge has a provable effect on the leading coefficient. It suffices to check just **one additional charge per full-length comparison**. Keep every cumulative test. For each pulse that has $m$ periods available, also require that its last inspected charge by itself not increase.
+
+Let
+$$
+ f(\eta)=1-\frac{\eta}{4(1+\sqrt{2-\eta})},\qquad
+ \mathcal T_+(C)=\frac C\beta+
+ C\int_0^\beta\frac{dA}{A^2+4C(1-A/\beta) f(A/\beta)^2/l^2}.
+$$
+Let $C_+$ be the root $\mathcal T_+(C_+)=1$. If $W_+$ is the worst ratio with the extra constraint and $W_{\rm pt}$ checks every charge separately, then
+$$
+ \limsup W_{\rm pt}/H\le\limsup W_+/H\le C_+< C .
+$$
+The strict inequality follows since $0<f(\eta)<1$ on $0<\eta\le1$ and the same monotonicity argument applies to both integrals. We do not claim sharpness for $C_+$. At $l=1$ and $\beta=1$ it is less than $9/16=0.5625$, compared with the sharp cumulative coefficient above $0.58457$. For $\beta=25/26$ it is below $0.549$, against a cumulative coefficient above $0.57009$.
+
+### What the last charge controls
+
+Use $Q_t^j$ for the gap to the path omitting the last $j$ commands, so $Q_t^0=D_t$, $Q_t^m=Q_t$ and $Q_t^j=0$ for $t\le j$. Write $V_t=Q_t^{m-1}-Q_t$, $q_t=Q_t/m$ and $E_t=\|Q_t^{m-1}\|^2-\|Q_t\|^2$. At $m\ge2$, the last inspected charge has no effort term. The extra condition and nonexpansion give
+$$
+ E_t\le2\langle z_t,V_t\rangle,\quad
+ \|V_t\|\le\|r_{t-m+1}\|,\quad
+ 2\langle Q_t,V_t\rangle=E_t-\|V_t\|^2,
+$$
+where earlier displacements are zero. The same inequalities hold trivially for $t<m$.
+
+For any nonnegative Lipschitz weight $h$ with $h(1)=0$, now without a monotonicity assumption,
+$$
+ \sum h_t E_t\ge\sum h_t\Delta_t-o(1).
+$$
+Indeed $\|Q_t\|\le\|Q_{t-1}^{m-1}\|$ by applying a free step. Therefore the left side is at least $\sum_{t<H}(h_t-h_{t+1})\|Q_t^{m-1}\|^2$. To replace these squared norms by $d_t^2$, the unweighted deadline inequality at $H$ gives $\sum(d_t^2-\|Q_t\|^2)=O(\sqrt H)$ by Cauchy–Schwarz and the uniform bound on distances. This also bounds the sum with $Q^{m-1}$ from above by the same order. Moreover the positive excesses of $\|Q_t^{m-1}\|^2$ over $d_t^2$ sum to at most $(m-1)\sum|\Delta_t|$ by nonexpansion. Thus the sum of absolute differences is $O(\sqrt H+m)$, which costs $o(1)$ after weighting by successive changes of $h$.
+
+For a bounded nonnegative Lipschitz function $\nu$ use the same argument with $h\nu$ and the identity for $2\langle Q_t,V_t\rangle$. The weighted sum of $E_t$ is bounded below and $\sum\|V_t\|^2=O(1)$. Hence
+$$
+ \sum h_t\Delta_t\le 2\sum h_t\langle z_t+\nu_t q_t,V_t\rangle +o(1). \tag{8}
+$$
+If the erased gap is antiparallel to the reference, the new vector can be made smaller by a positive choice of the scalar weight. This lets the last charge tighten the earlier bound.
+
+### Combining three bounds
+
+Use the backwards equation (5) with $C'>C_+$, multiplying its second term by $f(A/\beta)^2$. Keep $A=\min(\beta,C'/P)$, $\eta=A/\beta$. At each sampled date use
+$$
+ r=(2-\eta)^{-1/2},\quad
+ a=\eta r^2(1+r)/2,\quad c=\eta r(1-r^2)/2,\quad b=1-a-c,
+ \qquad U=A r^2,\quad B=A(1-r^2),\quad \nu=b/B .
+$$
+These scalar weights are unrelated to the vector displacement $r_t$. Use continuous extensions at $\eta=1$, where $a=1$, $b=c=B=0$ and $\nu=7/(4\beta)$. All weights are Lipschitz since $P$ is bounded and $A$ stays positive. In particular $b=2(1-r^2) f(\eta)$ decreases with $\eta$, so $P b$ is nonincreasing.
+
+Use (2) with weight $P a$. In the deadline argument leading to (3), keep the inner products and the last gap $q_t$ without applying Cauchy–Schwarz. With weight $P b$ this bounds the increment by $2\langle z_t,D_t/m-q_t\rangle$ in the weighted sum up to $o(1)$. Use (8) with weight $P c$. Suppressing subscripts on the scalar coefficients, the terms involving $q_t$ and $V_t$ obey
+$$
+ -2b\langle z_t,q_t\rangle + 2c\langle z_t+\nu q_t,V_t\rangle
+ \le B\|z_t\|^2+b\nu\|q_t\|^2+(c^2/B)\|V_t\|^2 .
+$$
+Take $c^2/B=0$ at the endpoint. After summing with weight $P$ the two squared norms on the right can be replaced for an upper bound by $d_t^2/m^2$ and $\|r_t\|^2$ respectively, up to $o(1)$. This uses the bounds at the shifted indices $t-m$ and $t-m+1$, Lipschitz weights, $m/H\to0$, $\sum d_t^2/m^2=O(1)$ and $\sum\|r_t\|^2=O(1)$.
+
+The identity $a\alpha-c^2/B=a^2/U$ allows completion of a square with $w'_t=z_t-(a/U)r_t$. Replace $z_t$ by $w'_t$ in $2b\langle z_t,D_t/m\rangle$ at total cost $o(1)$ as for (3). Bound the resulting product by $U\|w'_t\|^2+(b^2/U)d_t^2/m^2$. The squared $w'_t$ terms cancel. The final bound is
+$$
+ \sum P_t\Delta_t \le
+ \sum P_t\left[A_t\|z_t\|^2+
+ 4(1/A_t-1/\beta)f(A_t/\beta)^2 d_t^2/m^2\right]+o(1),
+$$
+because $U+B=A$ and $b^2(1/U+1/B)=4(1/A-1/\beta)f(\eta)^2$ by continuity. Finish with the modified equation (5) as before.
+
+### Rational verification of the strict examples
+
+Put $a=4C/(l^2\beta^2)$ and $v=\sqrt{2-A/\beta}$. Then $\mathcal T_+(C)=(C/\beta)(1+\int_1^{\sqrt2} N(v)/P(v)\,dv)$ with
+$$
+ N=2v(4+4v)^2,\qquad
+ P=(2-v^2)^2(4+4v)^2+a(v^2-1)(v^2+4v+2)^2 .
+$$
+On each of 256 equal rational subintervals from 1 through $1414213562/10^9<\sqrt2$, the integral is at least $(\int N)^2/\int NP$ by Cauchy–Schwarz. Direct polynomial integration followed by rounding each quotient down in units of $10^{-29}$ gives $\mathcal T_+(9/16)>1.000013$ at $\beta=l=1$ and $\mathcal T_+(549/1000)>1.00036$ at $\beta=25/26,l=1$. The omitted strip has positive integral. These two strict tests are included in the same integer reader.

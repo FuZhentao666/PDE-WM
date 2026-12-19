@@ -80,3 +80,34 @@ def test_aggregate_arithmetic_resolves_more_phases():
     assert .5 < results[-1]["ratio_over_h"] < results[-1]["limit"]
     with pytest.raises(ValueError):
         c.design(8)
+
+
+def test_final_charge_separates_limiting_constants():
+    from scipy.integrate import quad
+    for beta, bound, lower in ((F(1), F(9, 16), 1.000013), (F(25, 26), F(549, 1000), 1.00036)):
+        def ratio(a):
+            r = a/float(beta)
+            w = 1-r/(4*(1+sqrt(2-r)))
+            return float(bound)/(a*a+4*float(bound)*(1-r)*w*w)
+        time = float(bound/beta)+quad(ratio, 0., float(beta), epsabs=1.e-13)[0]
+        cert = critical.last_charge(bound, beta)
+        assert lower < float(cert) < time < float(cert)+1.e-6
+        assert critical.lifetime(bound, F(1), beta)[1] < 1
+
+
+def test_combining_the_last_inspection_with_the_prefixes():
+    beta = 25/26
+    alpha = 1/beta
+    eta = np.linspace(.0001, .9999, 10000)
+    r = 1/np.sqrt(2-eta)
+    A = beta*eta
+    a = eta*r*r*(1+r)/2
+    c = eta*r*(1-r*r)/2
+    b = 1-a-c
+    U, B = A*r*r, A*(1-r*r)
+    f = 1-eta/(4*(1+np.sqrt(2-eta)))
+    assert np.all(b > 0.) and np.all(np.diff(b) < 0)
+    assert np.allclose(b, 2*(1-r*r)*f, rtol=1.e-11, atol=1.e-14)
+    assert np.allclose(a*alpha-c*c/B, a*a/U, rtol=1.e-11, atol=1.e-14)
+    assert np.allclose(b*b*(1/B+1/U), 4*(1/A-alpha)*f*f, rtol=1.e-10, atol=1.e-13)
+    assert np.max(f) < 1.

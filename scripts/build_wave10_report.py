@@ -968,7 +968,9 @@ def critical_window(a):
 
 {table(["m/√H 极限","价格下界 0","价格下界 0.01"],display)}
 
-这个上界利用两条轨迹的距离增量，一方面受当前输入代价限制，另一方面受此前动作被撤销后的代价限制。两项先加权再取界。达到它的例子在平面内保持半径并压缩角度，用到非线性零输入映射。等号结论没有推广到线性剪切流、固定系统或逐期检查。
+这个上界利用两条轨迹的距离增量，一方面受当前输入代价限制，另一方面受此前动作被撤销后的代价限制。两项先加权再取界。达到它的例子在平面内保持半径并压缩角度，用到非线性零输入映射。等号结论没有推广到线性剪切流或固定系统。
+
+如果保留累计检查，并对每个完整窗口单独核对末期代价，最坏渐近系数就能严格收紧。归一化长度为 1 时，价格下界为零的系数上界小于 9/16，价格下界为 0.01 时小于 0.549。另一个[有理数计算](../paper/wave10/review/critical.py)按 256 个区间积分，验证了两处严格不等式。逐期检查同样享有收紧后的保证，但能否达到该上界仍未知。实际湍流的零动作演化未必非扩张。
 
 在 9 个有限期限构造上逐步核算 {cert['directly_checked']:,} 个累计窗口。m=32 时有 {cert['direct_lost']} 个不合格，保留该组并标记。其他八组的 {cert['eligible_checked']:,} 个窗口都通过，但其中 {cert['individual_adverse_on_eligible']:,} 个单期收费仍然增加。更大规模的 11 个例子用各阶段的几何和计算，最后一例的比值除以期限为 {cert['grouped_ratio_over_h']:.5f}，相应极限为 {cert['ratio_limit']:.5f}。这些是数学构造，不能解释为独立训练实验或 Turb 的风险估计。
 
@@ -1360,6 +1362,7 @@ python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
+python -I -S paper/wave10/review/critical.py
 python -I -S paper/wave10/review/contraction.py
 python -I -S paper/wave10/review/expansion.py
 python -I -S paper/wave10/review/flips.py
