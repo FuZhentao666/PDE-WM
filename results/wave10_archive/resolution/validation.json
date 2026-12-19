@@ -1,0 +1,10 @@
+{
+  "earlier_attempts": 0,
+  "blocks_per_task": 32,
+  "starts_per_block": 64,
+  "new_starts": 0,
+  "new_tests": 0,
+  "solver_periods": 30720000,
+  "bootstrap": 20000,
+  "seed": 20261217
+}

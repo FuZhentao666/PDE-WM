@@ -431,3 +431,9 @@ Twenty-four tests passed. Separate, nonlinear RK4 calculations on two spatial gr
 ## 19 December, 19:04 CST. Offline reproduction
 
 The Linux clone at 8826f2a rebuilt twelve theory products and passed all 29 new checks. The independently generated intervention packet had the same 116 raw NumPy arrays and identical reference CSV on Linux and Windows. Its old ZIP headers and sort order were platform-dependent. The [offline builders](../docs/WAVE10_REPRODUCTION.md) now normalize both. Six packet regression tests passed. Fresh local builds passed isolated reader runs for all twelve primary comparisons, all primary risk rows and the 554 intervention rows. The calculation requires only NumPy after extraction.
+
+## 19 December, 19:15 CST. Independent integration and spatial resolution
+
+A clean clone at cbe1f9c produced byte-identical primary and path review bundles under Linux and Windows. The SHA-256 digests begin with e1d733d4ae23 and 17932fc2dc17. Both readers passed.
+
+All 192 [resolution assignments](../docs/WAVE10_RESOLUTION_RESULTS.md) closed before release. The preflight, parent links and command comparisons passed. There were no retries, missing scores or numerical or physical alarms. Changing RK4 cutoff from 21 to 42 at fixed step changes the Turb original H500 count from 444 to 445 of 2,048. This net change of one hides 328 lost and 329 new hits. Only 17 starts clear both sign thresholds across all five schemes. The same exercise with transferred commands yields 27. The earlier signed study keeps its full sample and original four tests. The new comparisons are descriptive and add no starts.
