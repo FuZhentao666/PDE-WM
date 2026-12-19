@@ -46,7 +46,7 @@ def fixture():
 
 
 def test_schema_and_identity():
-    assert len(audit.ALL) == 30
+    assert len(audit.ALL) == 31
     for arm in verify.ARMS:
         layout = iv.layout("veto", arm)
         assert {k: list(layout[k]) for k in verify.FIELDS} == verify.FIELDS

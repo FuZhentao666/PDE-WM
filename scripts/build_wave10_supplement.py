@@ -51,6 +51,7 @@ def components(results,folder,partial):
     rot.compare(list(rot.ro.contrasts(fields)),archive/"shear")
     rot.packet(folder/"rotation-audit.zip",fields)
     if not partial:
+        from scripts import build_wave10_precision_packet as refits
         from scripts import build_wave10_charge_packet as charges
         from scripts import build_wave10_intervention_packet as intervention
         from scripts import build_wave10_distance_packet as distances
@@ -59,6 +60,7 @@ def components(results,folder,partial):
         from scripts import build_wave10_replay_packet as replay
         from scripts import build_wave10_seed_packet as seeds
         from scripts import check_wave10_multiplicity as tests
+        refits.build(results,folder/"refits-audit.zip")
         charges.build(results,folder/"charges-audit.zip")
         intervention.build(results,folder/"interventions-audit.zip")
         distances.build(results,folder/"interventions-audit.zip",folder/"distances-audit.zip")

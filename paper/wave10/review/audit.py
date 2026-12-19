@@ -23,6 +23,7 @@ PACKETS={
     "devices":("devices.py","cpu.npz","blocks.csv","arm_blocks.csv","paired.csv","alarms.csv","inventory.json"),
     "rotation":("rotation.py","rotation.npy"),
     "distances":("distances.py","distances.npz","paired.csv"),
+    "refits":("refits.py","panels.npz","reference.csv","risk.json","inventory.json"),
     "charges":("charges.py","panel.npz","reference.csv","inventory.json"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
     "feedback":("feedback.py","feedback.npz","costs.csv","poles.csv","signs.csv","tests.csv","inventory.json"),

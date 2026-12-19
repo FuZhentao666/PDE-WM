@@ -1,0 +1,234 @@
+"""Check the five-policy union and all paired descriptive estimates for fresh Jets refits."""
+from __future__ import annotations
+
+import argparse
+import csv
+from hashlib import sha256
+from itertools import combinations
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+POLICIES = ("zero", "contrast", "state", "direct", "fir")
+EVENTS = ("physical", "latent", "nonfinite", "unavailable", "failure")
+HORIZONS = (20, 50, 100, 200, 500)
+ASSIGNED = [[17150033+1103*i, 130019+37*i] for i in range(320)]
+SPLITS = {"train_100": 256, "val_id": 32, "test_id": 256, "test_ood": 256, "test_drift": 256}
+DESIGN = {"costs": ((320, 5, 5, 256, 4), "<f4"), "first": ((320, 5, 256, 4), "<i2"),
+          "code": ((320, 5, 256), "|u1"), "aborted": ((320,), "|u1"),
+          "earlier": ((76488, 32), "|u1"), "initial": ((320, 1056, 32), "|u1")}
+HEADER = ("table", "horizon", "left", "right", "metric", "mean", "ci_low", "ci_high")
+
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def verify(data):
+    need(set(data) == set(DESIGN), "Unexpected field")
+    for k, (shape, dtype) in DESIGN.items():
+        arr = data[k]
+        need(arr.shape == shape and arr.dtype.str == dtype, "Wrong size or type for "+k)
+    merged = np.concatenate([data["earlier"], data["initial"].reshape(-1, 32)])
+    need(len(np.unique(merged.view("V32"))) == 414408, "Reused inputs")
+    a = data["first"]
+    m = data["code"]
+    abort = data["aborted"] == 1
+    need(np.all((a == -1) | ((a > 0) & (a <= 500))) and np.all(a[:, 0, :, 1] == -1) and
+         np.array_equal(m != 0, a[..., 2] != -1) and np.isin(m, [0, 3, 6, 7, 8]).all(), "Impossible alarm")
+    cost = data["costs"]
+    need((data["aborted"] <= 1).all() and np.isnan(cost[abort]).all() and
+         (a[abort, ..., 3] == 1).all() and (a[abort, ..., :3] == -1).all(), "Bad training failure")
+    need(not np.isinf(cost).any() and not (cost[..., :3] < 0).any() and
+         not (np.diff(cost[..., 0], axis=2) < 0).any() and
+         (cost[~abort, 0, ..., 2] == 0).all(), "Invalid charges")
+    paid, state, fee, recorded = np.moveaxis(cost, -1, 0)
+    finite = np.isfinite(paid)
+    need(np.allclose(paid[finite], state[finite]+fee[finite], rtol=5.e-5, atol=1.e-7), "Component error")
+    zero = paid[:, :1]
+    with np.errstate(all="ignore"):
+        relative = (zero-paid)/np.maximum(zero, np.float32(1.e-6))*np.float32(100)
+    relative[~np.isfinite(relative) | ~(zero > 0)] = np.nan
+    need(np.array_equal(relative, recorded, equal_nan=True), "Gain mismatch")
+    active = (a[:, :, None] > 0) & (a[:, :, None] <= np.array(HORIZONS)[None, None, :, None, None])
+    need((np.isfinite(recorded) | active[..., 3]).all() and
+         (finite | active[..., 0] | abort[:, None, None, None]).all(), "Undeclared missing values")
+    return active
+
+
+def bound(counts):
+    """Compute nearest 20-place decimal and strict decision by integer root bisection."""
+    need(len(counts) == 320 and all(type(x) is int and 0 <= x <= 256 for x in counts), "Incomplete counts")
+    numerator = math.prod(256-x for x in counts)
+    denominator = 20*256**320
+    scale = 10**20
+    lo, hi = 0, scale
+    while hi-lo > 1:
+        guess = (lo+hi)//2
+        if (scale-guess)**320*denominator <= numerator*scale**320:
+            hi = guess
+        else:
+            lo = guess
+    delta = (2*scale-lo-hi)**320*denominator - numerator*(2*scale)**320
+    nearest = hi if delta > 0 or (delta == 0 and lo % 2) else lo
+    result = f"{nearest//scale}.{nearest%scale:020d}"
+    return dict(observed=sum(counts)/81920, starts=81920, blocks=320, alpha=.05,
+                failures=sum(counts), affected=sum(x > 0 for x in counts),
+                below_one_percent=numerator*100**320 > denominator*99**320,
+                rounded_20=result, upper95=float(result), ordered_survivor_product=str(numerator))
+
+
+def risk(data):
+    events = verify(data)
+    all_events = np.concatenate((events, events.any(1, keepdims=True)), axis=1)
+    all_events = np.concatenate((all_events, all_events.any(-1, keepdims=True)), axis=-1)
+    counts = all_events.sum(3)
+    labels = (*POLICIES, "union")
+    totals, first = [], []
+    for t, h in enumerate(HORIZONS):
+        for j, label in enumerate(labels):
+            entry = dict(arm=label, horizon=h, starts=81920, blocks=320)
+            for l, name in enumerate(EVENTS):
+                c = counts[:, j, t, l]
+                entry[name] = int(c.sum())
+                entry[name+"_blocks"] = int(np.count_nonzero(c))
+            totals.append(entry)
+    for j, label in enumerate(labels):
+        for l, name in enumerate(EVENTS):
+            x = data["first"]
+            x = x if label == "union" else x[:, j:j+1]
+            x = x if name == "failure" else x[..., l:l+1]
+            initial = np.where(x < 0, 501, x).min(axis=(1, 3))
+            ticks, freq = np.unique(np.where(initial == 501, -1, initial), return_counts=True)
+            first.extend(dict(arm=label, alarm=name, first_tick=int(t), starts=int(n))
+                         for t, n in zip(ticks, freq, strict=True))
+    grouped = counts[:, -1, -1, -1].tolist()
+    return dict(counts=totals, first=first, per_block=grouped, precision=bound(grouped)), all_events[:, :5]
+
+
+def tails(g):
+    # Each 256-start block contributes 25 whole starts and 0.6 of the next.
+    ordered = np.sort(g, axis=-1)
+    complete = np.isfinite(g).all(-1)
+    v = (ordered[..., :25].sum(-1)+.6*ordered[..., 25])/25.6
+    return np.where(complete, ordered[..., :26].mean(-1), np.nan), np.where(complete, v, np.nan)
+
+
+def estimates(data, flags):
+    table = {}
+    values = {}
+    zero = data["costs"][:, 0, ..., 0].astype(float)
+
+    def emit(kind, a, b, fields):
+        for name, v in fields.items():
+            need(v.shape == (320, 5), "Wrong block axis")
+            for h, block in zip(HORIZONS, v.T, strict=True):
+                table[kind, str(h), a, b, name] = block
+
+    for i, arm in enumerate(POLICIES):
+        paid, state, effort, saved = np.moveaxis(data["costs"][:, i].astype(float), -1, 0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            gain = np.where(np.isfinite(saved), 100*((zero-paid)/zero), np.nan)
+        invalid = ~np.isfinite(gain)
+        masks = dict(zip(EVENTS, np.moveaxis(flags[:, i], -1, 0), strict=True))
+        metrics = {k: y.mean(-1) for k, y in dict(cost=paid, state=state, effort=effort, gain=gain,
+                  zero=zero, invalid=invalid, adverse=(gain < 0) | invalid, **masks).items()}
+        metrics["worst10"], metrics["cvar10"] = tails(gain)
+        emit("policy", arm, "", metrics)
+        values[arm] = (paid, gain, masks["failure"], metrics)
+    for a, b in combinations((*POLICIES[1:], "zero"), 2):
+        pa, ga, fa, ma = values[a]
+        pb, gb, fb, mb = values[b]
+        delta = ga-gb
+        valid = np.isfinite(delta)
+        win = ((delta > 0) & valid).mean(-1)
+        worst, cvar = tails(delta)
+        changes = {k+"_change": ma[k]-mb[k] for k in ("adverse", "failure", "worst10", "cvar10")}
+        emit("paired", a, b, dict(gain_pp=delta.mean(-1), savings=(pb-pa).mean(-1),
+             cost_change=(pa-pb).mean(-1), win=np.where(valid.all(-1), win, np.nan),
+             strict_win_all=win, invalid=(~valid).mean(-1), alarm_union=(fa | fb).mean(-1),
+             worst10_delta=worst, cvar10_delta=cvar, **changes))
+    need(len(table) == 1000, "Incomplete paired estimates")
+    return table
+
+def intervals(blocks):
+    generator = np.random.Generator(np.random.PCG64(20261217))
+    draw = generator.integers(0, 320, (20000, 320))
+    weights = np.zeros((20000, 320), dtype=np.float64)
+    np.add.at(weights, (np.arange(len(draw))[:, None], draw), 1)
+    del draw
+    keys = sorted(blocks)
+    x = np.stack([blocks[k] for k in keys])
+    valid = np.isfinite(x).all(-1)
+    output = {k: (None, None, None) for k in keys}
+    if not valid.any():
+        return output
+    unique, index = np.unique(x[valid], axis=0, return_inverse=True)
+    limits = np.empty((len(unique), 2))
+    for i in range(0, len(unique), 64):
+        sample = np.einsum("ij,kj->ki", weights, unique[i:i+64], optimize=False)/320
+        limits[i:i+64] = np.percentile(sample, (2.5, 97.5), axis=1).T
+    for i, j in zip(np.flatnonzero(valid), index.reshape(-1), strict=True):
+        output[keys[i]] = tuple(map(float, (x[i].mean(), *limits[j])))
+    return output
+
+
+def dump(path, values):
+    with path.open("x", newline="", encoding="ascii") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(HEADER)
+        for k in sorted(values):
+            writer.writerow((*k, *values[k]))
+
+
+def compare(path, values):
+    todo = set(values)
+    with path.open(newline="", encoding="ascii") as f:
+        lines = csv.reader(f)
+        need(tuple(next(lines)) == HEADER, "Missing labels")
+        for line in lines:
+            k = tuple(line[:-3])
+            need(k in todo, "Repeated or unexpected result")
+            todo.remove(k)
+            for actual, ref in zip(values[k], line[-3:], strict=True):
+                need((actual is None and not ref) or
+                     (actual is not None and ref and math.isfinite(float(ref)) and
+                      math.isclose(actual, float(ref), rel_tol=1.e-10, abs_tol=1.e-10)), "Mismatch at "+str(k))
+    need(not todo, "Missing estimate")
+
+
+def metadata(path):
+    hashes = {k: sha256((path/k).read_bytes()).hexdigest() for k in ("panels.npz", "risk.json", "reference.csv")}
+    return dict(assignment=ASSIGNED, arms=list(POLICIES), horizons=list(HORIZONS), events=list(EVENTS[:-1]),
+                charges=["paid", "state", "effort", "gain"], splits=list(SPLITS), sizes=SPLITS, sha256=hashes)
+
+
+def main(path, out=None):
+    need(json.loads((path/"inventory.json").read_bytes()) == metadata(path), "Unexpected packet")
+    with np.load(path/"panels.npz", allow_pickle=False) as z:
+        need(len(z.files) == len(DESIGN), "Duplicate arrays")
+        data = {k: z[k] for k in z.files}
+    reference = json.loads((path/"risk.json").read_bytes())
+    actual, indicators = risk(data)
+    limit = actual["precision"]
+    need(abs(limit["upper95"]-reference["precision"]["upper95"]) < 1.e-15, "Wrong upper limit")
+    reference["precision"]["upper95"] = limit["upper95"]
+    need(reference == actual, "Event counts, first times or confidence bound changed")
+    values = intervals(estimates(data, indicators))
+    compare(path/"reference.csv", values)
+    if out:
+        out.mkdir(exist_ok=False, parents=True)
+        dump(out/"recomputed.csv", values)
+        (out/"risk.json").write_bytes((json.dumps(actual, indent=2)+"\n").encode())
+    print("Verified", len(values), "paired and single-policy summaries with 20000 draws")
+    print("Failed starts", limit["failures"], "of 81920. Blocks affected", limit["affected"], "of 320")
+    print("Upper 95% limit", limit["rounded_20"], "strictly below 1%", limit["below_one_percent"])
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out", type=Path)
+    main(Path(__file__).resolve().parent, cli.parse_args().out)

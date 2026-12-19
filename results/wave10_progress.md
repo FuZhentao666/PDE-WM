@@ -845,3 +845,7 @@ The [new protocol](../docs/WAVE10_JETS_PRECISION.md) fixes 320 fresh datasets an
 The [assignment receipt](wave10_archive/planning/jets_precision_lock.json) pins the 640 jobs to `23c9c78`. Both initial preparation jobs finished and the other 318 entered the CPU queue. Evaluation is locked until all initial fields clear the comparison against earlier inputs. No new effectiveness or failure result is available.
 
 A rehearsal on previously recorded Jets and Turb runs verified 1,280,000 ordered charges plus their prefix costs and first alarms. Synthetic tests cover coincident alarms, a failed training block, unavailable references, changed fees and the integer comparison with one percent. The new [exporter](../scripts/export_wave10_precision.py) and [summary](../scripts/summarize_wave10_precision.py) each accept the published earlier certificates for an isolated reproduction.
+
+## 2026-12-20 06:57 China Standard Time · Second implementation of the precision check
+
+On constructed 320-block arrays, the [isolated reader](../paper/wave10/review/REFITS.md) reproduced the marginal and paired counts, timing histograms, 1,000 descriptive estimates and 20,000-draw percentile intervals. Its integer root search agreed with the decimal calculation to 20 decimal places. The tests include a fit that fails, the same start alarming twice and a repeated initial field. These are synthetic checks only. The complete supplement now requires twelve empirical packets and 31 readers.

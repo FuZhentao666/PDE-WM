@@ -23,6 +23,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Do the feedback signs and fixed-observation roots agree? | [Feedback reader](../paper/wave10/review/FEEDBACK.md) | H500, both stress panels, utility, 16 tests |
 | How do seven fixed rules respond to a change in orientation? | [Orientation reader](../paper/wave10/review/ROTATION.md) | NumPy, all 24 shear assignments |
 | Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
+| What does a clean batch tell us after refitting? | [Fresh Jets study](../paper/wave10/review/REFITS.md) | Paired union across five policies, exact decision threshold, 320 blocks |
 | What changes if each future charge must improve? | [Fresh tests](../paper/wave10/review/CHARGES.md) | Paired selectors, new starts, solver intersections, all five horizons |
 | What risk can zero failures exclude after retraining? | [Block risk](WAVE10_BLOCK_RISK.md) | The five primary rules in each task with one-sided limits from the 32 independent blocks |
 | Do outcomes change under alternate training draws? | [ControlGym analysis](WAVE10_CG_EPOCHS.md) and [development schedule](WAVE10_STREAM_REPAIR.md) | Original and revised training share the designated inputs |
@@ -64,7 +65,7 @@ python -I output/review/review-materials/verify.py --out output/review/checks --
 
 The first command builds four deterministic archives in a temporary directory, checks their membership and attribution, unpacks the assembled ZIP and reruns the review command in isolation before publishing the bundle. The last two commands show how to repeat the check elsewhere. With separately generated `supplement.zip`, `crossing.zip`, `inputs.zip` and `example.zip` available, `--existing output/review` on the builder packs these exact copies and repeats verification. The [review guide](../paper/wave10/review/GUIDE.md) explains the quick mode, full calculation and two optional PyTorch exercises.
 
-The full command uses Python and NumPy for 30 readers, 15,552 counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+The full command uses Python and NumPy for 31 readers, 15,552 counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
 
 ### Build the statistical and theory archive alone
 
@@ -74,7 +75,7 @@ Use
 python scripts/build_wave10_supplement.py
 ~~~
 
-The builder reads the published records, creates all eleven component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects fifteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+The builder reads the published records, creates all twelve component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects fifteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
 
 ~~~bash
 python -m zipfile -e output/review/supplement.zip output/review/offline
