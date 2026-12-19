@@ -681,3 +681,7 @@ The replay implementation at 7321af6 passed 49 tests on Linux. Windows passed 42
 The public export code is ready to reduce the paired free-state histories only after the [full parent audit](../docs/WAVE10_SEPARATION_REPLAY.md). The small trajectory test reproduced the cost and distance identities within 2.3e−15 and 1.4e−17 respectively. The synthetic all-assignment exercise checked 24,576 path records, all 48 groups, the censoring codes, timing ties, equality failures and 38,400,000 expected energy checks. Windows passed 24 export and reproduction tests. These are implementation checks.
 
 Windows and Linux independently built the 20-reader packet for 18a96e5. Both archives contain 33,545,680 bytes, with SHA-256 dfc800a03108d54bc98e1d3fa479f15a0429d50ca49fc5467ce58aea8b8e2b51. Linux passed all 52 focused tests. At 02:24 the three remaining GPU panels had completed 156 feedback, 166 veto and 147 margin assignments, without failed exits.
+
+## 2026-12-20 02:35 China Standard Time · Conditional report sections
+
+The report reads each follow-up only after that cohort has its release receipt. Synthetic checks exercised all 192 veto panels, a matched set of margin and pulse ledgers, the full separation table, and 16 feedback events with constructed votes. All six checks passed, including deliberate damage to the event ledger. No unreleased result was inspected. The 16-event and 101-event corrections require at least 25 and 26 of 32 votes, respectively. The latter family includes the 16 events.

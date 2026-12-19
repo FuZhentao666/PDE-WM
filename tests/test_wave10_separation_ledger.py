@@ -112,6 +112,14 @@ def test_all_starts(tmp_path):
     assert len(tables["counts"])==48 and meta["exact_checks"]==38400000
     assert all(v["lost"]==512 and v["first_guard_median"]==2 for v in tables["counts"])
     assert all(v["mean"]==1 and v["ci_low"]==1 for v in tables["paired"] if v["metric"]=="lost")
+    import json
+    from scripts.wave10_report_followups import separation
+    folder=tmp_path/"separation"
+    folder.mkdir()
+    for table,records in tables.items():
+        compute.write_csv(folder/(table+".csv"),records)
+    (folder/"validation.json").write_text(json.dumps(meta),encoding="ascii")
+    assert "38,400,000" in separation(tmp_path)
     idx["free"][0,0,0,0]+=1.
     with pytest.raises(ValueError):
         export.check_examples(idx,raw)

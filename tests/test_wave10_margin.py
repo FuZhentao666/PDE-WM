@@ -260,6 +260,7 @@ def test_synthetic_full_inventory(monkeypatch,tmp_path):
     import json
     import numpy as np
     from scripts import summarize_wave10_margin as m,plot_wave10_margin as plot
+    from scripts import summarize_wave10_windows as w, wave10_report_followups as report
     def sample(folder):
         for i,c in enumerate(jobs.tasks()):
             rows={}
@@ -275,7 +276,15 @@ def test_synthetic_full_inventory(monkeypatch,tmp_path):
                     if j-1 in s.FULL:
                         row["next_bad"]=ok
                         d.update(changed=[h-1]*16,regret=[.1]*16,improvement=[.2]*16)
-            yield dict(configuration=c,metrics=dict(rows=rows,periods=72000,solver_branches=487680),
+            pulse={}
+            for name in w.pulse.ARMS:
+                pulse[name]={}
+                for h in s.ENDS:
+                    now=rows[name]["by_horizon"][str(h)]
+                    data=pulse[name][str(h)]={k:[0]*16 for k in w.pulse.FIELDS}
+                    data["two"]=now["instant"]
+                    data["drop"]=[h-now["cost"][0]-now["instant"][0]]*16
+            yield dict(configuration=c,windows=pulse,metrics=dict(rows=rows,periods=72000,solver_branches=487680),
                        earlier_attempts=[],verified=dict(commands=64000,fractions=320000,continuations=159680))
     out=tmp_path/"wave10_archive/margin"
     out.mkdir(parents=True)
@@ -291,6 +300,10 @@ def test_synthetic_full_inventory(monkeypatch,tmp_path):
             return list(csv.DictReader(stream))
     assert len(read("paired_blocks"))==192*5*24
     assert all(float(r["mean"])==1. for r in read("future") if r["metric"]=="disagreement")
+    assert report.margin(out.parent)==""
+    monkeypatch.setattr(w,"aggregate",m.aggregate)
+    w.summarize(out)
+    assert "93,634,560" in report.margin(out.parent)
     values=plot.extract(out)
     assert values["turb","contrast_full","all","reversal"][0]==0.
     assert values["jets","oracle_full","all","reversal"][0]==1.

@@ -13,45 +13,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.build_wave10_evidence import TASKS, ENVS, HEADS, read, rows, single, require
 
-NAMES={"ks":"KS","jets":"Jets","turb":"Turb","cg_burgers":"Burgers","cg_ac":"Allen–Cahn",
-       "cg_ks":"ControlGym KS","ph":"pH","linear":"Linear","free":"Free","gru":"GRU",
-       "half.contrast":"C","half.direct":"D","half.state":"S","half.adaptive_linear":"半幅 Linear",
-       "zero":"零控制","contrast":"C","direct":"D","state":"S","fir":"FIR","load_filter":"负载滤波"}
-NA="—"
-
-
-def fmt(x,n=2,mult=1.):
-    if x is None or x=="":
-        return NA
-    v=float(x)*mult
-    require(math.isfinite(v),"Nonfinite number in a published table")
-    if v==0:
-        return "0"
-    if abs(v)>=1.e5 or abs(v)<.5*10**(-n):
-        return f"{v:.2g}"
-    return f"{v:.{n}f}"
-
-
-def ci(r,k,n=2,mult=1.,suffix=("_lo","_hi")):
-    x,a,b=(r[k+t] for t in ("",*suffix))
-    if a in (None,"") or b in (None,""):
-        require(a in (None,"") and b in (None,""),"One-sided missing interval")
-        return fmt(x,n,mult)
-    require(x not in (None,"") and float(a)<=float(b),"Invalid interval")
-    return f"{fmt(x,n,mult)} [{fmt(a,n,mult)}, {fmt(b,n,mult)}]"
-
-
-def table(head,data):
-    def line(r):
-        require(len(r)==len(head) and not any("|" in str(v) or "\n" in str(v) for v in r),"Bad table")
-        return "| "+" | ".join(str(v) for v in r)+" |"
-    require(bool(data),"Empty evidence table")
-    def align(i):
-        if not i:
-            return "---"
-        prose=sum(bool(re.search(r"[\u4e00-\u9fff]{3,}",str(r[i]))) for r in data)
-        return "---" if prose>=len(data)*.5 else "---:"
-    return "\n".join([line(head),line([align(i) for i in range(len(head))]),*(line(r) for r in data)])
+from scripts.wave10_report_format import NAMES, NA, fmt, ci, table, point, lookup
+from scripts import wave10_report_followups as followups
 
 
 def historical(a):
@@ -165,19 +128,6 @@ def mechanism(a):
 {table(["系统与模型","1","2","5","6","10","20","40"],budget_rows)}
 
 Turb 的 pH 在两端预算下，平均预测代价从 2.408 降至 2.262，实际首步代价从 14.10 升至 15.07。KS 的收益方向相反。独立预算还改变学习率和访问的状态，不能据此断言在每个固定状态上发生优化器利用误差。[同一优化路径](wave10_archive/decision/optimizer_paths.svg)和[重新闭环的各预算](wave10_archive/planners/budget_paths.csv)分别记录两个问题。规划器附加动作费、平滑项、信赖域、协方差惩罚、锚点混合和经典回退均在四类动力学上筛选。最终评测始终按原目标付费。[配对效应](wave10_archive/planners/pairs.csv)和[交互项](wave10_archive/planners/interactions.csv)防止把通用规划改进计入结构贡献。"""
-
-
-def point(z,n=2,mult=1.):
-    return ci(dict(p=z["mean"],p_lo=z["ci_low"],p_hi=z["ci_high"]),"p",n,mult)
-
-
-def lookup(data,fields):
-    result={}
-    for r in data:
-        key=tuple(r[k] for k in fields.split())
-        require(key not in result,"Duplicate observation")
-        result[key]=r
-    return result
 
 
 def completed_inventory(root,design):
@@ -1188,7 +1138,7 @@ def completion(a):
 def opening(partial):
     state="阶段报告" if partial else "研究报告"
     note=(
-        "> 本版只读已发布且可复核的结果。剪切流补充实验已整组纳入。上一动作独立复核和逐步否决仍按各自协议整组发布。涉及尚未公开的记录、完整检验族及最终反方评分的判断暂缓。"
+        "> 本版只读已发布且可复核的结果。各项补充研究均在全组完成后纳入，已发布数量见第二节。最终反方评分将在论文和附录齐备后提供。"
         if partial else
         "> 本版包含原始确认、单列的后续诊断及独立模拟复审。所有确认性结论以各自锁定的比较及失败规则为准。")
     return f"""# Wave-10 {state}｜部分观测 PDE 控制中，单步节省何时伴随长期损失
@@ -1377,9 +1327,10 @@ def report(root,partial):
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,inputs(a),training(a),primary(a),completion(a),weighting(a),mechanism(a),
-           ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
+           ablations(a),continuation(a),margins(a),followups.veto(a),followups.margin(a),followups.separation(a),
+           ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),
            theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
-    return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
+    return validate("\n\n".join(s.strip() for s in parts if s.strip())+"\n",root)
 
 
 def main():

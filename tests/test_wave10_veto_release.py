@@ -11,9 +11,9 @@ from scripts import export_wave10_veto as ex
 from scripts import summarize_wave10_veto as stats
 
 
-def ledger():
+def ledger(n=2):
     # A synthetic cost ledger, with a better immediate score and a dearer continuation.
-    n,h = 2,s.H
+    h = s.H
     energy = torch.ones(25,n,h,dtype=torch.double)
     energy[1:21:2,:,0] = .9
     energy[1:21:2,:,1:] = 2.
@@ -125,3 +125,21 @@ def test_untreated_work_identity_is_checked_on_all_steps():
     v["work"][4,0,240,0] += .5
     with pytest.raises(ValueError,match="Untreated work gap"):
         ex.verify_local(v)
+
+
+def test_full_veto_report(tmp_path,monkeypatch):
+    from scripts.wave10_report_followups import veto
+    out=tmp_path/"veto"
+    out.mkdir()
+    trace=ledger(n=64)
+    metrics=s.audit(trace)
+    checks=ex.verify_local(trace)
+    def sample(folder):
+        for c in ex.reg.tasks():
+            yield dict(configuration=c,metrics=metrics,checks=checks,earlier_attempts=[])
+    original=stats.aggregate
+    monkeypatch.setattr(stats,"aggregate",lambda *args:original(*args,B=19))
+    monkeypatch.setattr(ex,"records",sample)
+    stats.summarize(out)
+    result=veto(tmp_path)
+    assert "30,720,000" in result and "2048 / 0 / 0" in result
