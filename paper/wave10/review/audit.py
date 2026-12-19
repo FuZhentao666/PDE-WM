@@ -18,6 +18,8 @@ PACKETS={
     "primary":("recompute.py","inventory.json","outcomes.npz","reference.csv"),
     "paths":("paths.py","checks.json","paths.npz","published.csv"),
     "replay":("replay.py","charges.npz","endpoints.csv","discordance.csv","differences.csv","inventory.json"),
+    "seeds":("seeds.py","trials.npz","endpoints.csv","changes.csv","first_events.csv","discordance.csv",
+             "decisions.csv","events.csv","paired.csv"),
     "devices":("devices.py","cpu.npz","blocks.csv","arm_blocks.csv","paired.csv","alarms.csv","inventory.json"),
     "rotation":("rotation.py","rotation.npy"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
@@ -163,6 +165,25 @@ def device_link(out):
     return 32*len(pair)
 
 
+def seed_link(out):
+    """Check the original voting stream before comparing the alternate schedule."""
+    with (out/"ballots.csv").open(encoding="ascii",newline="") as f:
+        original={}
+        for r in csv.DictReader(f):
+            if r["family"]=="cg_blocks":
+                key=r["environment"],r["event_or_left"],r["right"]
+                need(key not in original,"Duplicate original block")
+                original[key]=[r["block_"+str(i)] for i in range(32)]
+    need(len(original)==54,"Missing external block")
+    with (out/"seeds/votes.csv").open(encoding="ascii",newline="") as f:
+        for r in csv.DictReader(f):
+            key=r["env"],r["first"],r["second"]
+            row=[r["original_"+str(i)] for i in range(32)]
+            need(set(row)<={"0","1"} and original.pop(key,None)==row,"Original block votes diverge")
+    need(not original,"Absent external direction")
+    return 1728
+
+
 def audit(root,out,only=()):
     packets=inventory(root)
     have=(*packets,*EXTRA,*NUMERIC)
@@ -187,6 +208,8 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+                    if k=="seeds":
+                        args.extend(["--ballots",root/"ballot-inputs.npz"])
                     if k in ("devices","replay"):
                         args.extend(["--primary",root/"primary-audit.zip"])
                     if k=="devices":
@@ -219,7 +242,8 @@ def audit(root,out,only=()):
     reuse=crosscheck(root) if {"primary","paths"}<=set(selected) else None
     linked=link(out) if {"ballots","feedback","multiplicity"}<=set(selected) else None
     device_votes=device_link(out) if {"ballots","devices"}<=set(selected) else None
-    info={"paired_device_votes":device_votes,"linked_votes":linked,"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
+    seed_votes=seed_link(out) if {"ballots","seeds"}<=set(selected) else None
+    info={"paired_stream_votes":seed_votes,"paired_device_votes":device_votes,"linked_votes":linked,"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
           "input_manifest":digest(root/"manifest.json")}
     (out/"verified.json").write_bytes((json.dumps(info,indent=2,sort_keys=True)+"\n").encode())
     print("Verified",len(checked),"readers. Results in",out)
