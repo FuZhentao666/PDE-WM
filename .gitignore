@@ -12,6 +12,8 @@ external/
 # Temp & local caches
 .tmp/
 /tmp/pdfs/
+/output/pdf/
+/output/review/
 .cache/
 __pycache__/
 *.py[cod]

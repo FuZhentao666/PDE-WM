@@ -68,3 +68,17 @@ def test_matrix_join_preserves_singleton_fits_and_checks_alignment():
     x["metrics"]["rows"]["zero"]["by_horizon"]["500"]["zero_cost"][3]=5.
     with pytest.raises(ValueError,match="denominator"):
         packet.collect([x])
+
+
+def test_undefined_reference_retains_start_and_matches_only_the_same_position():
+    from scripts import build_wave10_review_packet as packet
+    zero = [1.] * 256
+    zero[118] = None
+    r = dict(first_latent=None, first_physical=[-1]*256, first_nonfinite=[-1]*256,
+             by_horizon={"500": dict(raw_cost=zero[:], zero_cost=zero[:])})
+    r["first_nonfinite"][118] = 462
+    x = packet.numbers(r, zero, False)
+    assert x.shape == (256, 4) and x.dtype == np.float64
+    assert np.isnan(x[118, 0]) and x[118, 2] == 462
+    with pytest.raises(ValueError, match="denominator"):
+        packet.numbers(r, zero[1:] + [1.], False)

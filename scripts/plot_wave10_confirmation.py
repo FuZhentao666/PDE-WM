@@ -10,18 +10,12 @@ sys.path.insert(0, str(ROOT))
 from scripts.plot_wave10_step import BLUE, GRAY, INK, OCHRE, RED, STROKE, TEAL, save, style
 from scripts.wave10_report_tables import FLOWS, ARMS, REFS, Study, panel, overview, export_overview, num
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator
-from matplotlib.lines import Line2D
 
-
-def interval(ax, y, values, color, marker):
+def interval(values, digits):
     value, lo, hi = map(num, values)
     if None in (value, lo, hi):
-        ax.text(.02,y,"unavailable",color=RED,size=8,transform=ax.get_yaxis_transform(),
-                va="center",ha="left")
-        return
-    ax.plot([lo,hi],[y,y],lw=2.2,color=color,zorder=2,solid_capstyle="round")
-    ax.plot(value,y,marker=marker,color=color,mec="white",mew=.6,ms=6,zorder=3)
+        return "N/A"
+    return f"{value:+.{digits}f}  [{lo:.{digits}f}, {hi:.{digits}f}]".replace("-", "−")
 
 
 def draw(study, out):
@@ -40,21 +34,36 @@ def draw(study, out):
         fig.text(x,.831,label,weight="bold",size=10.1)
     for i, (e, name) in enumerate(FLOWS.items()):
         a, b, c = [fig.add_subplot(grid[i,j]) for j in range(3)]
-        a.axvline(0.,color=INK,lw=.9,ls=(0,(4,3)),zorder=1)
-        a.grid(axis="x",color=STROKE)
+
         a.set_ylim(3.55,-.55)
-        a.set_yticks(range(4),[f"C vs {ARMS[r]}" for r in REFS])
-        a.xaxis.set_major_locator(MaxNLocator(nbins=5,min_n_ticks=3))
-        a.tick_params(axis="y",length=0)
-        a.margins(x=.09)
+        a.set_xlim(0,1)
+        a.axis("off")
         a.text(-.161,1.054,name,transform=a.transAxes,fontsize=11.5,weight="bold")
+        a.text(.226,1.054,"Crossed",transform=a.transAxes,size=9.2,weight="bold",ha="center",color=BLUE)
+        a.text(.746,1.054,"Refitted blocks",transform=a.transAxes,size=9.2,weight="bold",ha="center",color=OCHRE)
+        items=[t for t in table if t["env"]==e]
+        missing=all(num(t[k]) is None for t in items for k in ("delta_gain_pp","independent_gain_pp"))
+        if missing:
+            a.axhspan(-.35,3.4,color="#faf2eb",zorder=-1)
+            for y,txt,bold in [(0.35,"Both unconditional differences are unavailable.",True),
+                               (1.46,"Crossed panel    /    One C trajectory was invalid.",False),
+                               (2.57,"Refitted blocks    /    One zero trajectory was invalid.",False)]:
+                a.text(.034,y,txt,fontsize=8.65,weight="bold" if bold else "normal",
+                       color=RED if bold else INK,va="center")
         b.set_ylim(3.55,-.55)
         b.set_xlim(0,46)
         b.axis("off")
         b.axvline(25.5,ymin=.044,ymax=.965,color=INK,ls=":",lw=1.1,zorder=3)
-        for j, r in enumerate(t for t in table if t["env"] == e):
-            interval(a,j-.16,(r["delta_gain_pp"],r["delta_gain_pp_lo"],r["delta_gain_pp_hi"]),BLUE,"o")
-            interval(a,j+.16,(r["independent_gain_pp"],r["independent_lo"],r["independent_hi"]),OCHRE,"D")
+
+        for j,r in enumerate(items):
+            a.text(-.013,j,"C vs "+ARMS[r["reference"]],ha="right",va="center",size=8.6,color=GRAY)
+            if not missing:
+                if j%2==0:
+                    a.axhspan(j-.45,j+.45,color="#f0f5f8",zorder=-1)
+                digits=3 if e=="ks" and j else 2
+                for x,col,triple in [(.226,BLUE,("delta_gain_pp","delta_gain_pp_lo","delta_gain_pp_hi")),
+                                      (.746,OCHRE,("independent_gain_pp","independent_lo","independent_hi"))]:
+                    a.text(x,j,interval([r[q] for q in triple],digits),ha="center",va="center",size=8.3,color=col)
             w = r["wins"]
             b.barh(j,32,height=.29,color=STROKE)
             b.barh(j,w,height=.29,color=TEAL if w>=26 else GRAY)
@@ -75,10 +84,10 @@ def draw(study, out):
                 z = num(g[key])
                 value = "N/A" if z is None else f"{mult*z:.2f}%"
                 c.text(x,j,value,va="center",ha="right",size=8.6,color=RED if z is None else INK)
-    handles = [Line2D([],[],color=k,marker=m,ms=5,lw=1.5,label=name)
-               for k,m,name in [(BLUE,"o","5 datasets × 8 training labels"),(OCHRE,"D","32 refitted blocks")]]
-    fig.legend(handles=handles,ncol=2,frameon=False,loc="lower left",bbox_to_anchor=(.02,.054),fontsize=9)
-    fig.text(.466,.079,"A valid win needs positive mean gain difference and no relevant alarm on all 256 starts.",
+
+    fig.text(.027,.079,"Crossed panel    /    5 datasets × 8 training labels     ·     Block panel    /    32 independent refits",
+             color=GRAY,fontsize=8.4)
+    fig.text(.57,.079,"A valid win requires improvement and no alarms across all 256 starts.",
              color=GRAY,fontsize=8.4)
     fig.text(.027,.028,"The dotted count threshold marks 26/32 wins in the original 53-test family. Each fixed rule has one fit per dataset. A missing value is shown as N/A.",
              color=GRAY,fontsize=8.35)

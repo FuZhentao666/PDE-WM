@@ -26,7 +26,7 @@ SCALING={"ks":.5,"turb":.25,"jets":.25}
 
 def numbers(row,zero,latent):
     group=row["by_horizon"]["500"]
-    require(np.array_equal(zero,np.asarray(group["zero_cost"],float),equal_nan=True),
+    require(np.array_equal(np.asarray(zero,float),np.asarray(group["zero_cost"],float),equal_nan=True),
             "Changed untreated denominator")
     require((row["first_latent"] is not None)==latent,"Unexpected latent monitor")
     a=np.column_stack([np.asarray(group["raw_cost"],float),row["first_physical"],row["first_nonfinite"],

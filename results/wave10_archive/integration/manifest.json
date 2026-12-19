@@ -1,0 +1,10 @@
+{
+  "source": {
+    "git_commit": "075900e8ea3c4344addde153d12f7dbb782c9d19",
+    "source_sha256": "c605cc07341aa9b4049ce90cd17429eb053e6b1306609ad19282f543d8bdf2cd",
+    "protocol_sha256": "17d51641161de7e1bc1775c57de0d9bd52f5726656e2bfc124db6aba7ca34011",
+    "config_sha256": "ed22b409e1779c1c493f79f7ad6942049be5d23b257ee8863bedf43ef0ef0ad9"
+  },
+  "jobs": 14709,
+  "sha256": "ccbe0f8f1f4c7f83516c0960644ed88029ca8849c9a37e1c52acf0178ac96e19"
+}
