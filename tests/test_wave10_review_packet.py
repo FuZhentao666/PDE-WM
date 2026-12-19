@@ -1,0 +1,70 @@
+"""A second implementation checks both randomization axes and fixed control reuse."""
+import numpy as np
+import pytest
+from paper.wave10.review import recompute as review
+from pde_wm.wave10.statistics import _replicates
+
+
+def test_independent_resampling_matches_archived_method():
+    x=np.random.default_rng(27).normal(size=(5,8,256))
+    x+=np.arange(8)[None,:,None]*10+np.arange(5)[:,None,None]*5
+    values=_replicates(x[...,None],[],513,review.SEED)[:,0]
+    assert np.allclose(review.bootstrap(x,513),np.quantile(values,[.025,.975,.025/12,1-.025/12]),
+                       atol=1.e-12,rtol=0.)
+    x[4,7,255]=np.nan
+    assert review.bootstrap(x,513)==(None,)*4
+
+
+def test_tie_invalid_and_untreated_alarm_are_all_nonwins():
+    shape=(32,1,256)
+    reference=np.ones(shape)
+    bad=np.zeros(shape,bool)
+    test=(reference*.5,np.full(shape,50.),bad.copy())
+    test[1][8]=0.
+    test[1][11,0,17]=np.nan
+    test[2][7,0,116]=True
+    banks={"contrast":test,"zero":(reference,np.zeros(shape),bad.copy()),
+           "fir":(reference,np.zeros(shape),bad.copy())}
+    banks["zero"][2][18,0,42]=True
+    test[2][11,0,17]=True
+    res=review.decisions(banks,"fir")
+    assert res["wins"]==28 and res["failed_blocks"]==3 and res["independent_gain_pp"] is None
+    with pytest.raises(ValueError):
+        review.parse(np.ones((5,8,256,4)),"cross","fir")
+
+
+def test_matrix_join_preserves_singleton_fits_and_checks_alignment():
+    from scripts import build_wave10_review_packet as packet
+    def rows():
+        field=[-1]*256
+        for e in review.ENVS:
+            for which in packet.PHASES:
+                cross=which=="internal_gpu_main"
+                data=packet.book.DATASETS if cross else dict(packet.book.BLOCKS)
+                for d in data:
+                    fits=packet.book.TRAIN if cross else (dict(packet.book.BLOCKS)[d],)
+                    for t in (*fits,42):
+                        arms=[[name,"extended",packet.SCALING[e],"history"] for name in
+                              (("fir",) if t==42 else packet.VARIABLE)]
+                        cfg=dict(env=e,ds=d,seed=t,device="cuda",kind="panel",horizon=500,n=256,refine=1,
+                                 schedule="stationary" if e=="ks" else "multi_jump",intensity=1.,
+                                 preregistration=dict(phase=which),arms=arms)
+                        key=f"{e}_{d}"
+                        m=dict(input_id=key,zero_id=key,coordinate_id=e,observer={},rows={})
+                        for k in ["zero",*["_".join(map(str,j)) for j in arms]]:
+                            m["observer"][k]=dict(seed=t)
+                            c=[1. if k=="zero" else .9]*256
+                            m["rows"][k]=dict(first_physical=field,first_nonfinite=field,
+                                first_latent=None if k=="zero" else field,input_id=key,pair_id=key,evaluation_seed=7,
+                                by_horizon={"500":dict(raw_cost=c,zero_cost=[1.]*256)})
+                        yield dict(metrics=m,configuration=cfg)
+    data=packet.collect(rows())
+    assert data["cross_ks_fir"].shape==(5,1,256,4)
+    assert data["cross_turb_contrast"].shape==(5,8,256,4)
+    assert data["block_jets_state"].shape==(32,1,256,4)
+    x,y=next(rows()),next(rows())
+    with pytest.raises(ValueError,match="Repeated"):
+        packet.collect([x,y])
+    x["metrics"]["rows"]["zero"]["by_horizon"]["500"]["zero_cost"][3]=5.
+    with pytest.raises(ValueError,match="denominator"):
+        packet.collect([x])
