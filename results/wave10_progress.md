@@ -669,3 +669,9 @@ At 8cb6fc3 the Linux suite also passed all 60 platform checks. The [distance pro
 ## 2026-12-20 02:12 China Standard Time · A direct sign check for the transport term
 
 The separation replay and the original margin suite passed 30 Windows tests. A short synthetic trajectory reproduced all ten quantities with both FFT batch shapes. The trigonometric sign test uses a common field −sin(x) sin(2y), adding and subtracting half of cos(x)+cos(2y). The derivative of half the squared distance at the initial pair is 3/8 − 5/(2 Re). Direct Fourier differences and velocity against the reference gradient give the same positive transfer. In all four unforced numerical examples both energies decreased over one period while the separation increased. The planned replay of recorded decisions still depends on final parent publication.
+
+## 2026-12-20 02:19 China Standard Time · A smooth pair over the full physical period
+
+The [one-period separation proof](../docs/WAVE10_EXPANSION.md) now covers arbitrary fixed phases, viscosity from zero through 0.01 and two nested amplitude ranges. At amplitudes up to two, the initial unit distance exceeds 1.01625 after 0.05 and 1.0325 after 0.1. The rational reader checks the residual through degree eight. The independent full FFT solver computed 24 examples, with disagreement across the three numerical schemes below 2.1e−12. The exact result concerns the continuum and exact-time projections. The constructed states have no assumed prevalence under feedback.
+
+The replay implementation at 7321af6 passed 49 tests on Linux. Windows passed 42 checks for the analytical example, paired histories, anonymous audit and reproduction, plus 10 report tests. Both KS and Jets host pilots finished, with the two Turb panels still running.

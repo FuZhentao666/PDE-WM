@@ -217,3 +217,8 @@
 
 - [Yu 与 Bertsekas，Mathematics of Operations Research 35(2), 306–329 (2010)](https://doi.org/10.1287/moor.1100.0441) 研究投影线性方程的误差估计。[原文式 (4)](https://web.mit.edu/dimitrib/www/errbound_MOR.pdf#page=2)回顾正交投影和收缩映射的经典平方根系数。在无动作费和无约束的线性特例，串联时间上的真贪心更新恰好产生投影方程。[本文证明](WAVE10_FIXED_DRIVE.md)说明如何据此得到代价比，并给出正价格、非线性零输入演化及较弱局部条件下的精确上界。
 - [Chaffey、Forni 与 Sepulchre](https://arxiv.org/abs/2103.13971)用二维几何处理增量增益与扇形条件。[Goel 与 Hassibi](https://arxiv.org/abs/2107.13657)研究相对知晓未来的离线最优控制器的竞争比。本文固定零动作作比较基准，询问只知道局部节省能够推出什么。最坏值通过一个固定频率、固定驱动和一只点探头实现。几何表示、投影收缩估计和比较代价的思想均为已有工具。
+
+### 两条涡量轨迹之间的距离
+
+- [Boffetta 与 Musacchio，Physics of Fluids 13, 1060 (2001)](https://doi.org/10.1063/1.1350877) 研究二维逆能量级联中的可预测性与误差增长。[Fraternale 等，Physical Review E 97, 063102 (2018)](https://doi.org/10.1103/PhysRevE.97.063102)给出剪切流扰动涡量增长的条件。有限时间的分离现象已有充分先例。
+- [Morosi、Pernici 与 Pizzocchero，Hyperbolic Problems, 847–855 (2014)](https://air.unimi.it/handle/2434/252649)介绍 Euler 和 Navier–Stokes 方程近似解的后验估计，并对时间多项式给出计算机代数验证。[本文的具体检验](WAVE10_EXPANSION.md)在二维涡量范数中使用四阶多项式，给出任意常值相位、给定黏性区间和实验物理时长的显式下界。一个不满足全局假设的初态对不能代表实际闭环所遇到的状态分布。

@@ -226,3 +226,13 @@ python -m pytest -q tests/test_wave10_contraction.py
 ~~~
 
 The [integer reader](../paper/wave10/review/contraction.py) follows both trajectories without floating point and checks the infinite tail for the controlled starts. The second program reconstructs two starts, the held input and the point sensor. It also compares 180 finite examples against the finite and uniform bounds. Read the [argument](WAVE10_FIXED_DRIVE.md) for the distinction between the last successful lookahead and the first cumulative loss. This check is included in the theory group of the reproduction script.
+
+### Testing a contraction premise in the switching-flow equation
+
+~~~bash
+python -I -S paper/wave10/review/expansion.py
+python scripts/check_wave10_expansion.py
+python -m pytest -q tests/test_wave10_expansion.py tests/test_wave10_separation.py
+~~~
+
+The first reader checks the finite rational bounds in the [two-field proof](WAVE10_EXPANSION.md). The second forms a full complex Fourier series for the velocity flux and checks the polynomial residual after translation. The tests compare the simulated charge against the original velocity-gradient implementation. These examples use explicit sine and cosine states, independently of all randomized inputs.

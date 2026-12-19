@@ -256,6 +256,7 @@ class Rebuild:
                 self.rebuild((d/"driven.json",d/"driven.csv"),"check_wave10_driven",*base)
                 self.rebuild((d/"rollout.json",d/"rollout_windows.csv",d/"rollout_paths.csv",fig/"rollout.png"),
                              "check_wave10_rollout",*base)
+                self.rebuild((d/"expansion.json",d/"expansion.csv"),"check_wave10_expansion",*base)
                 self.rebuild((d/"fixed_drive.json",d/"fixed_cases.csv",d/"fixed_paths.csv",fig/"fixed_drive.png"),
                              "check_wave10_contraction",*base)
                 self.rebuild((d/"joint_bound.json",d/"joint_bound.csv",d/"joint_turns.csv",fig/"joint_bound.png"),

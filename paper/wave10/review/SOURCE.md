@@ -41,3 +41,5 @@ To verify the seed assignments separately, extract the input archive and use the
 Run `python -I -S joint.py` for rational checks of the full-margin comparison at all lengths 2 through 500. It reconstructs the time-dependent greedy schedule and the single-pulse example, tests two sufficient conditions for sharpness, verifies the two minimal lengths that guarantee at most twice the reference cost, and checks the positive root for a single uninspected charge.
 
 Run `python -I -S contraction.py` for fixed steady shears. The two simultaneous trajectories use integer coordinates with a common denominator at each period. The reader checks the exact recovery of equilibrium, pulse signs and the eventual persistence of the losses. These checks apply to a particular family of contracting systems.
+
+Run `python -I -S expansion.py` to verify a two-field distance lower bound for one period under a common sinusoidal load. The reader forms real Fourier coefficients of a degree-four polynomial in time and bounds its residual through degree eight using rational arithmetic. This is separate from the timing of any measured loss in feedback.

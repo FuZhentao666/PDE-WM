@@ -1036,6 +1036,37 @@ $$
 ![固定参数下两种初始化及三个转折点](wave10_figures/fixed_drive.png)"""
 
 
+def expansion(a):
+    from fractions import Fraction
+    cert=read(a/"theory/expansion.json")
+    data=rows(a/"theory/expansion.csv")
+    require(len(data)==cert["examples"]==24 and
+            [Fraction(z["slope"]) for z in cert["proof"]]==[Fraction(13,40),Fraction(3,10)]
+            and all(float(r["distance"])>float(r["lower"]) for r in data),
+            "Two-field lower bound changed")
+    table_rows=[]
+    for e in ("jets","turb"):
+        row=[e.title()]
+        for a0 in (0.,1.5,2.,-3.):
+            values={r["scheme"]:float(r["distance"]) for r in data
+                    if r["env"]==e and float(r["amplitude"])==a0}
+            require(set(values)=={"low","wide","fine"} and len({fmt(x,6) for x in values.values()})==1,
+                    "Unexpected rounding difference between the three schemes")
+            row.append(fmt(values["low"],6))
+        table_rows.append(row)
+    return f"""### 黏性是否足以保证两条轨迹靠拢
+
+即使每条轨迹各自都耗散，两条轨迹的距离仍可增长。取二维周期涡量场，以 −sin(x) sin(2y) 为中心，分别加减 (cos(x) + cos(2y))/2。两条轨迹的初始均方根距离为 1，各自的初始涡量平方均值的一半为 1/4。平移坐标即可匹配常值外力的两个相位。
+
+当黏度在 0 至 0.01 之间，且共同外力的幅度绝对值不超过 2 时，经过任意 0 至 0.1 之间的正时间 t，这对初态的距离严格大于 1 + 13t/40。幅度上限放宽至 3 时，下界为 1 + 3t/10。证明以四阶时间多项式包住轨迹误差，逐项计算到八阶的余项。结论覆盖光滑解与方形频率截断至少为 10 的精确时间演化。
+
+{table(["物理周期","幅度 0","幅度 1.5","幅度 2","幅度 −3"],table_rows)}
+
+表中为独立计算的周期末距离。每项均用三组空间和时间设置，六位小数一致。此例直接否定全局非扩张假设。能否在具体反馈路径上使用较弱的不等式，还要对实际访问的状态配对检查。解析解的证明没有给出反馈失效率，也没有给数值积分器提供全局精度保证。
+
+[傅里叶推导](../docs/WAVE10_EXPANSION.md) · [有理数余项](wave10_archive/theory/expansion.json) · [24 次积分](wave10_archive/theory/expansion.csv) · [实测路径的检查方案](../docs/WAVE10_SEPARATION_PROTOCOL.md)"""
+
+
 def preview(a):
     from fractions import Fraction
     cert=read(a/"theory/preview.json")
@@ -1303,6 +1334,7 @@ python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
 python -I -S paper/wave10/review/contraction.py
+python -I -S paper/wave10/review/expansion.py
 python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
@@ -1346,7 +1378,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,inputs(a),training(a),primary(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),fixed_system(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 

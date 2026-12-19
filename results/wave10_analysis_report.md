@@ -765,6 +765,21 @@ $$
 
 ![固定参数下两种初始化及三个转折点](wave10_figures/fixed_drive.png)
 
+### 黏性是否足以保证两条轨迹靠拢
+
+即使每条轨迹各自都耗散，两条轨迹的距离仍可增长。取二维周期涡量场，以 −sin(x) sin(2y) 为中心，分别加减 (cos(x) + cos(2y))/2。两条轨迹的初始均方根距离为 1，各自的初始涡量平方均值的一半为 1/4。平移坐标即可匹配常值外力的两个相位。
+
+当黏度在 0 至 0.01 之间，且共同外力的幅度绝对值不超过 2 时，经过任意 0 至 0.1 之间的正时间 t，这对初态的距离严格大于 1 + 13t/40。幅度上限放宽至 3 时，下界为 1 + 3t/10。证明以四阶时间多项式包住轨迹误差，逐项计算到八阶的余项。结论覆盖光滑解与方形频率截断至少为 10 的精确时间演化。
+
+| 物理周期 | 幅度 0 | 幅度 1.5 | 幅度 2 | 幅度 −3 |
+| --- | ---: | ---: | ---: | ---: |
+| Jets | 1.017640 | 1.017740 | 1.017818 | 1.018041 |
+| Turb | 1.037955 | 1.039536 | 1.040764 | 1.044265 |
+
+表中为独立计算的周期末距离。每项均用三组空间和时间设置，六位小数一致。此例直接否定全局非扩张假设。能否在具体反馈路径上使用较弱的不等式，还要对实际访问的状态配对检查。解析解的证明没有给出反馈失效率，也没有给数值积分器提供全局精度保证。
+
+[傅里叶推导](../docs/WAVE10_EXPANSION.md) · [有理数余项](wave10_archive/theory/expansion.json) · [24 次积分](wave10_archive/theory/expansion.csv) · [实测路径的检查方案](../docs/WAVE10_SEPARATION_PROTOCOL.md)
+
 ### 单频受迫剪切流需要预测多远
 
 取一个空间频率、单一执行器和恒定外力。零控制让流场保持在平衡点。控制器知道全部动力学和外力，计算未来 m 期真实代价的最优解，只执行首个动作，每期重新计划。末端不加额外代价，临近计分结束时也保持预测长度。单步策略只看一个无噪声测点就能真最优，多步规划给定真状态。
@@ -915,6 +930,7 @@ python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
 python -I -S paper/wave10/review/contraction.py
+python -I -S paper/wave10/review/expansion.py
 python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
