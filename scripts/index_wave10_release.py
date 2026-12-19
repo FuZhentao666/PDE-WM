@@ -51,7 +51,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto"):
+    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -141,6 +141,37 @@ def follow_up(results,main_ids,fits):
                 directional_tests=0)
 
 
+def rotation(results,main_ids):
+    """Track independent simulations of the constructed field, without additional tests."""
+    archive=results/"wave10_archive"
+    folder=archive/"shear"
+    path=folder/"manifest.json"
+    doc=load(path)
+    receipt=load(archive/"planning/shear_lock.json")
+    require(doc["lock"]==receipt and (receipt["git_commit"],receipt["source_sha256"])==aux.SHEAR,
+            "Incorrect shear receipt")
+    times,attempts,seen=Counter(),{},set()
+    configs=[]
+    for tag in ("low","wide","fine","stokes"):
+        name=tag+".jsonl.gz"
+        for r in entries(folder,name,specifications(archive,"shear",doc)[name]):
+            add(r,seen,"shear",times,attempts)
+            c=r["configuration"]
+            require(r["device"]=="cuda" and c["scheme"]==tag and
+                    all(r[k]==receipt[k] for k in ("git_commit","source_sha256")) and
+                    r["training_seed"] is None and r["checkpoint"] is None and
+                    c["evaluation"]==r["evaluation_seed"]==181083031,"Changed numerical experiment")
+            configs.append(c)
+    payload=json.dumps(configs,sort_keys=True,allow_nan=False,separators=(",",":")).encode()
+    require(len(doc["shards"])==4 and len(seen)==doc["jobs"]==receipt["jobs"]==24 and
+            not seen.intersection(main_ids) and all(key.startswith("shear_") for key in seen) and
+            hashlib.sha256(payload).hexdigest()==receipt["config_sha256"],"Wrong shear assignments")
+    return dict(manifest=path.relative_to(results).as_posix(),jobs=len(seen),device="cuda",
+                ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(),previous_attempts=sum(attempts.values()),
+                manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),process_hours=round(times["cuda"]/3600,4),
+                directional_tests=0,paired_noise_histories=32)
+
+
 def index(results,partial=False):
     main=load(results/"wave10_manifest.json")
     a=results/"wave10_archive"
@@ -225,6 +256,8 @@ def index(results,partial=False):
     extra={}
     if not partial or (a/"veto/manifest.json").is_file():
         extra["veto"]=follow_up(results,seen,frozen)
+    if not partial or (a/"shear/manifest.json").is_file():
+        extra["shear"]=rotation(results,seen)
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
                 core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),

@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","resolution","veto","families","joint_family","all_families","overview","evidence")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","resolution","veto","shear","families","joint_family","all_families","overview","evidence")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -412,6 +412,9 @@ class Rebuild:
                 names += ["projection.csv","validation.json"]
                 self.rebuild(tuple(d/name for name in names),script,*out)
                 self.rebuild((fig/"resolution.png",),"plot_wave10_resolution",*base,"--out",fig)
+            elif suite == "shear":
+                self.rebuild(paths(d,"policy.csv paired.csv audits.csv validation.json"),script,*out)
+                self.rebuild((fig/"shear.png",),"plot_wave10_shear",*base,"--out",fig)
             elif suite == "veto":
                 names = [k+ext+".csv" for k in ("policy","stage","paired","withdrawal","work","order","witness","agreement","solver")
                          for ext in ("","_blocks")]
@@ -443,7 +446,7 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "persistence", "resolution", "veto", "families", "joint_family", "all_families", "overview"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "persistence", "resolution", "veto", "shear", "families", "joint_family", "all_families", "overview"}
     return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
 
 
@@ -468,6 +471,8 @@ def audit(root, tmp, partial):
         run("export_wave10_persistence","--out",a/"persistence","--verify")
     if not partial or (a/"resolution/manifest.json").is_file():
         run("export_wave10_resolution","--out",a/"resolution","--verify")
+    if not partial or (a/"shear/manifest.json").is_file():
+        run("export_wave10_shear","--out",a/"shear","--verify")
     if not partial or (a/"veto/manifest.json").is_file():
         run("export_wave10_veto","--out",a/"veto","--verify")
     pilot = partial and read(a/"return/manifest.json")["jobs"] == 8
@@ -495,7 +500,7 @@ def main(argv=None):
     if args.simulate:
         if args.partial or not args.run_root or not args.cards or min(args.cards) < 0 or len(set(args.cards)) != len(args.cards):
             p.error("Full simulation requires a separate run root, a final archive and distinct nonnegative card IDs")
-        run("replay_wave10_supplements", "--results", root, "--with-core", "--with-veto", "--execute",
+        run("replay_wave10_supplements", "--results", root, "--with-core", "--with-veto", "--with-shear", "--execute",
             "--run-root", args.run_root.resolve(), "--slots", args.workers, "--cards", *args.cards,
             *(["--resume"] if args.resume else []))
         return

@@ -80,13 +80,14 @@ VERSIONS["resolution"]=("e188561db6545dcb4ca64ef1208ad2ade438fc65","b10edfab97f6
 SERIES["resolution"]=("resolution","resolution/jobs",[("",192)])
 # Preserve the original ledger and its fingerprint. The later study has a separate receipt.
 FOLLOWUP=("59dbe0b00d0edb15bbca687d787563331d2de01f","7b578e967bc0a098fea04cb8bdc10700b99b6b3cd8fe24b22a5e8a4b9e522500")
-SOURCES=dict(VERSIONS,veto=FOLLOWUP)
-BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]))
+SHEAR=("b1ea54466e3d0fb0cbd7cdce34669450e4c89cff","3ea8ce13198f6c4e62cafe87109580d8597b739e6a6acf904302b7ebf952d6f5")
+SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR)
+BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]),shear=("shear","shear/jobs",[("",24)]))
 COUNT=7470
 EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto")}
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
-DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md"))
+DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md","docs/WAVE10_SHEAR_PROTOCOL.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -99,12 +100,12 @@ m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
 if k=="phase":
     m.check_pins()
-if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto"):
+if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto","shear"):
     m.verify_pins()
 if k=="cg_blocks":
     m.verify()
 def jobs():
-    if k in ("signed_replay","persistence","resolution","veto"):
+    if k in ("signed_replay","persistence","resolution","veto","shear"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
         return [list(m.tasks(phase)) for phase in m.PHASES]
@@ -275,6 +276,16 @@ def veto_plan():
     return batch,files
 
 
+def shear_plan():
+    files=pinned_tree("shear")
+    with tempfile.TemporaryDirectory(prefix="w10_shear_") as temp:
+        batch,=check("shear",Path(temp).resolve(),files)
+    ids={v["experiment_id"] for v in batch["jobs"]}
+    require(len(ids)==24 and batch["device"]=="cuda","Missing shear rotation")
+    print("Additional rotation diagnostics",len(ids),SHEAR[0][:7],flush=True)
+    return batch,files
+
+
 def serialize(groups):
     check_assignment(groups)
     return b"".join(core.canonical(group) for group in groups)
@@ -306,15 +317,16 @@ def verify_jobs(root,group):
                 and all(v[k]==w for k,w in group["source"].items()),f"Changed or incomplete job {d.name}")
 
 
-def execute(root,groups,sources,slots,cards,resume,followup=None):
+def execute(root,groups,sources,slots,cards,resume,followups=()):
     require(not root.is_relative_to(ROOT) and (root/"groups.jsonl").is_file(),"Run the main replay first")
     require(slots>=1 and cards and min(cards)>=0 and len(cards)==len(set(cards)),"Allocate distinct cards")
     for p in ("groups.jsonl","aux_sources","auxiliary.jsonl","attempts_auxiliary.jsonl",
               *(group["folder"] for group in groups)):
         name=root/p
         require(name.resolve()==name,"Unexpected redirection")
-    if followup:
-        for p in ("veto.jsonl",followup["folder"]):
+    for followup in followups:
+        require(followup["series"] in ("veto","shear"),"Unregistered supplement")
+        for p in (followup["series"]+".jsonl",followup["folder"]):
             require((root/p).resolve()==root/p,"Unexpected follow-up redirection")
     cards=cards[:slots]
     devices(root,cards)
@@ -335,11 +347,11 @@ def execute(root,groups,sources,slots,cards,resume,followup=None):
         else:
             with proof.open("xb") as f:
                 f.write(payload)
-        if followup:
-            extra=root/"veto.jsonl"
+        for followup in followups:
+            extra=root/(followup["series"]+".jsonl")
             raw=core.canonical(followup)
             if extra.exists():
-                require(resume and extra.read_bytes()==raw,"Different veto assignment on resume")
+                require(resume and extra.read_bytes()==raw,"Different diagnostic assignment on resume")
             else:
                 with extra.open("xb") as f:
                     f.write(raw)
@@ -378,6 +390,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute",action="store_true")
     parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-shear",action="store_true",help="Also recover the 24 forced shear diagnostics")
     parser.add_argument("--with-veto",action="store_true",help="Also recover the 192 subsequent numerical diagnostics")
     parser.add_argument("--with-core",action="store_true",help="Plan or replay all 32,642 primary jobs first")
     parser.add_argument("--run-root",type=Path)
@@ -392,9 +405,13 @@ def main():
     if not args.execute and args.resume:
         parser.error("Use --execute to resume")
     groups,sources=plan()
-    followup=None
+    followups=[]
     if args.with_veto:
         followup,sources[FOLLOWUP[0]]=veto_plan()
+        followups.append(followup)
+    if args.with_shear:
+        followup,sources[SHEAR[0]]=shear_plan()
+        followups.append(followup)
     if args.write_plan:
         data=serialize(groups)
         with args.write_plan.open("xb") as f, gzip.GzipFile(filename="",mode="wb",fileobj=f,mtime=0) as dst:
@@ -409,7 +426,7 @@ def main():
                 cli.append("--resume")
         core.main(cli)
     if args.execute:
-        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume,followup)
+        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume,followups)
 
 
 if __name__=="__main__":
