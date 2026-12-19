@@ -1038,7 +1038,8 @@ def route():
 
 
 def reproduction(partial):
-    extra="" if partial else "python scripts/build_wave10_intervention_packet.py\n"
+    extra=("" if partial else "python scripts/build_wave10_feedback_packet.py\n"
+                              "python scripts/build_wave10_intervention_packet.py\n")
     flag=" --partial" if partial else ""
     return f"""## 12　复现实验与统计
 

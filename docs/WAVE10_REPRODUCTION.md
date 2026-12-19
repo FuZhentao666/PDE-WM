@@ -20,6 +20,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 |---|---|---|
 | Do the 12 primary effects and risks follow from the endpoints? | [Small reader](../paper/wave10/review/README.md) | NumPy only once the packet has been built |
 | Do withdrawal, phase changes and signed replay have the stated effects? | [Intervention reader](../paper/wave10/review/PATHS.md) | NumPy only, with all assigned starts |
+| Do the feedback signs and fixed-observation roots agree? | [Feedback reader](../paper/wave10/review/FEEDBACK.md) | H500, both stress panels, utility, 16 tests |
 | How do seven fixed rules respond to a change in orientation? | [Orientation reader](../paper/wave10/review/ROTATION.md) | NumPy, all 24 shear assignments |
 | Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
 | Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
@@ -45,6 +46,16 @@ python -I output/review/paths/paths.py --out output/review/checked
 The first packet includes all H500 costs for the registered primary comparison, first alarm times, and a reader implementing paired resampling and exact sign counts. The second includes shorter prefixes, withdrawal effects, matched loading schedules, native and transferred command pairs, and 554 published summary rows including 13 directional votes. A block is the independently sampled unit for the block studies. Multiple observations, fits and time horizons are not independent replications. The readers use no serialized Python objects. Both check hashes after extraction. File ordering, permissions, operating system flags and timestamps are normalized. Compression libraries can still change container bytes.
 
 The packets are an audit of endpoint-level arithmetic. They omit simulator outputs between endpoints, model weights and the histories used to fit the controllers. They cannot prove freedom from leakage or validate simulated physics. Those questions require the split, implementation and provenance checks in the full checkout.
+
+### Previous-action feedback
+
+At a checkout with the full feedback release, the following checks require the independent assignments. The CPU reader constructs a separate row-history matrix in chronological order and computes its eigenvalues. It verifies terminal costs, entry times, the 512 assigned block decisions and all 16 exact test counts. It uses the supplied times to check precedence. It cannot infer them from endpoint costs. At a pilot-only checkout the builder accepts `--pilot` to check the earlier summaries and coefficients without publishing a packet.
+
+~~~bash
+python scripts/build_wave10_feedback_packet.py
+python -m zipfile -e output/review/feedback-audit.zip output/review/feedback
+python -I output/review/feedback/feedback.py --out output/review/check-feedback
+~~~
 
 ### Orientation and privileged choices
 
