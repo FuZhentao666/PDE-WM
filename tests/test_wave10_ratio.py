@@ -51,7 +51,11 @@ def test_ratio_reached_analytically_and_physical_solution():
     certificate=ratio.verify()
     assert certificate["supremum_excess_pct"][0]=="29.84256075256391"
     assert float(certificate["heat"][-1]["excess_pct_above"])>29.84256075
-    grid=spatial(256,500)
+    assert certificate["certified_horizons"]==[1,2000]
+    assert certificate["excess_interval"]==[208,1202] and certificate["all_strict_local"]
+    grid=spatial(256,2000)
+    assert np.all(grid[:,3]!=0)
+    assert np.array_equal(np.flatnonzero(grid[:,-1]>0)+1,np.arange(208,1203))
     _,nu,b,x=plant()
     rates=np.exp(-nu*np.array([1,106**2]))
     z=x.copy()

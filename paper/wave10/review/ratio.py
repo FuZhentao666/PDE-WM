@@ -62,7 +62,7 @@ def lower(n,rho=F(1,100)):
     return numerator/denominator
 
 
-def direct_h500():
+def direct_h500(*,full=False):
     """Independent two-rate recursion using rational intervals throughout.
 
     State coordinates are divided by the signed effective actuator coefficients.
@@ -93,7 +93,7 @@ def direct_h500():
         for _ in range(499):
             u=add(const(1),prod(sq(a),u))
         return inv(u)
-    h=500
+    h=2000 if full else 500
     r=F(1,100)
     t=F(1,25)
     q=1-t
@@ -107,18 +107,26 @@ def direct_h500():
     def simulate(active):
         x,y=first
         cost=const(0)
+        history=[]
         for _ in range(h):
             if active:
                 cmd=mult(-1/sigma,add(mult(t,x),mult(q,y)))
+                check(cmd[1]<0 or cmd[0]>0,"Exact local sign undecided")
                 u=add(mult(1-t/sigma,x),mult(-q/sigma,y))
                 v=add(mult(-t/sigma,x),mult(1-q/sigma,y))
                 cost=add(cost,add(charge(u,v),mult(2*r,sq(cmd))))
             else:
                 u,v=x,y
                 cost=add(cost,charge(u,v))
+            history.append(cost)
             x,y=prod(a,u),prod(d,v)
-        return cost
-    return prod(simulate(True),inv(simulate(False)))
+        return history
+    controlled=simulate(True)
+    reference=simulate(False)
+    if full:
+        for step,(c,z) in enumerate(zip(controlled,reference),1):
+            check(c[0]>z[1] if 208<=step<=1202 else c[1]<z[0],"Finite crossing changed")
+    return prod(controlled[499],inv(reference[499]))
 
 
 def decimal(q,upper=False,digits=14):
@@ -130,7 +138,7 @@ def decimal(q,upper=False,digits=14):
 def verify():
     low,high=excess()
     check(F(".298425607525639")<low<high<F(".298425607525640"),"Extremal excess")
-    a,b=direct_h500()
+    a,b=direct_h500(full=True)
     check(F("1.26")<a<b<1+low and b-a<F(1,10**20),"500-period certificate")
     data=[]
     for n in (3,4,8,16,32,64,100,1000,10000,1000000):
@@ -138,7 +146,8 @@ def verify():
         check(1<value<1+low,"Invalid family bound")
         data.append(dict(n=n,periods=n**4,frequency=n**3,excess_pct_above=decimal(100*(value-1))))
     check(value>F("1.29842560752"),"Family has not approached the claimed constant")
-    return dict(supremum_excess_pct=[decimal(100*low),decimal(100*high,True)],
+    return dict(certified_horizons=[1,2000],excess_interval=[208,1202],all_strict_local=True,
+                supremum_excess_pct=[decimal(100*low),decimal(100*high,True)],
                 h500_excess_pct=[decimal(100*(a-1)),decimal(100*(b-1),True)],heat=data)
 
 
@@ -146,5 +155,7 @@ if __name__=="__main__":
     report=verify()
     print("Worst-case excess, percent",*report["supremum_excess_pct"])
     print("500 decisions, percent",*report["h500_excess_pct"])
+    print("Strict local savings over",*report["certified_horizons"])
+    print("Strict cumulative loss over",*report["excess_interval"])
     for r in report["heat"]:
         print(r["n"],r["excess_pct_above"])

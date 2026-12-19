@@ -1,4 +1,13 @@
 {
+  "certified_horizons": [
+    1,
+    2000
+  ],
+  "excess_interval": [
+    208,
+    1202
+  ],
+  "all_strict_local": true,
   "supremum_excess_pct": [
     "29.84256075256391",
     "29.84256075256392"
