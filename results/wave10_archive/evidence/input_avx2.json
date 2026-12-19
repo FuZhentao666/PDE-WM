@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "ks_310017": {
+      "changed": [],
+      "receipt": "24ac49b6625ff49cdd06ef4592f3c12bfd990b1cd66362b4de9649c3591a2756"
+    }
+  },
+  "complete": false,
+  "cpu": "AVX2",
+  "matched": true,
+  "numpy": "1.26.4",
+  "regenerated": 1,
+  "starts": {
+    "jets": 0,
+    "ks": 944,
+    "turb": 0
+  },
+  "torch": "2.7.1"
+}

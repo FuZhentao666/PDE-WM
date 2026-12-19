@@ -451,6 +451,8 @@ class Rebuild:
             elif suite == "families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
             elif suite == "evidence":
+                self.rebuild((d/"input_digests.csv",),"build_wave10_input_packet",*base,*out,
+                             "--verify",d/"input_replay.json")
                 self.rebuild(paths(d,"legacy.csv e9.csv frozen.csv external.csv"),
                              "build_wave10_evidence",*base,*out)
                 self.rebuild(paths(d,"completion.csv prefixes.csv completion_pairs.csv"),"check_wave10_completion",*base,*out)

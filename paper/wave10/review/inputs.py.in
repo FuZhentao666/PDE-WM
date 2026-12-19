@@ -1,0 +1,126 @@
+# Regenerate training and test inputs without any fitted policy.
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
+
+
+SEEDS=(310017,310019,310031,310043,310049,*(511013+137*j for j in range(32)))
+
+
+def need(condition,text):
+    if not condition:
+        raise ValueError(text)
+
+
+def streams(env,ds,pde,meta,train,initial):
+    fp,noise=_sample_forcing_and_noise(pde,meta["env"],256,500,meta["noise_std"],
+                                      meta["num_sensors"],"stationary" if env=="ks" else "multi_jump",
+                                      torch.device("cpu"),740000+ds)
+    fields=hashes(dict(initial=initial,noise=noise,forcing=fp,mask=torch.ones_like(noise)))
+    teachers=[]
+    for j in range(8):
+        seed=5_000_000+100*ds+j
+        indices,u,fp,_,feedback,rnd=_streams(env,ds,train,pde,seed,256,192)
+        need(torch.equal(u,train["u"][indices,0]),"Mismatched training start")
+        teachers.append(ident(hashes(dict(indices=indices,forcing=fp,feedback=feedback,exploration=rnd))))
+    return fields,teachers
+
+
+def simulate(pair):
+    env,ds=pair
+    name,n,h,s,sigma,val=SETTINGS[env]
+    torch.set_num_threads(1)
+    torch.manual_seed(ds)
+    pde=build_env(name,**({} if env=="ks" else {"resolution":64}))
+    cfg=dict(horizon=h,device=torch.device("cpu"),num_sensors=s,noise_std=sigma,
+             burnin_steps=40 if env=="ks" else 0)
+    sizes={}
+    starts={}
+    fields={}
+    all_ids=[]
+    def measure(key,v):
+        first=v["u"][:,0]
+        sizes[key]=len(first)
+        ids=[tensor_id(x) for x in first]
+        starts[key]=dict(tensor=tensor_id(first),ordered=ident(ids))
+        all_ids.extend(ids)
+        fields[key]=ident(hashes(v))
+    train=collect_trajectories(pde,n,**cfg)
+    measure("train_100",train)
+    count=max(1,int(round(n*h*.05))//2)
+    short=max(1,(n*h-2*count)//h)
+    fo=train.get("forcing_params")
+    collect_rademacher_perturbations(pde,train["u"][:short],train["a"][:short],count,torch.device("cpu"),
+                                    forcing_params_pool=fo[:short] if fo is not None else None)
+    measure("val_id",collect_trajectories(pde,val,**cfg))
+    def test(key,param=None,mode="jump"):
+        data=collect_trajectories(pde,256,include_eval_masks=True,forcing_mode=mode,param_override=param,**cfg)
+        measure(key,data)
+        return data["u"][:,0].clone()
+    init=test("test_id")
+    test("test_ood",{"ks":.121,"jets":250.,"turb":2000.}[env])
+    if env!="ks":
+        test("test_drift",mode="drift")
+    bank,teachers=streams(env,ds,pde,dict(env=name,num_sensors=s,noise_std=sigma),train,init)
+    need(len(set(all_ids))==len(all_ids),"Input collision")
+    return dict(env=env,dataset=ds,sizes=sizes,starts=starts,fields=fields,bank=bank,
+                input_id=ident(bank),teachers=teachers),all_ids
+
+
+def compare(expected,actual):
+    errors=[]
+    def walk(key,x,y):
+        if isinstance(x,dict) and isinstance(y,dict) and x.keys()==y.keys():
+            for k in x:
+                walk(key+"."+str(k),x[k],y[k])
+        elif isinstance(x,list) and isinstance(y,list) and len(x)==len(y):
+            for j,(u,v) in enumerate(zip(x,y)):
+                walk(key+"."+str(j),u,v)
+        elif x!=y:
+            errors.append(key[1:])
+    walk("",expected,actual)
+    return errors
+
+
+def execute(pairs,rows,dest,workers):
+    need(len(set(pairs))==len(pairs) and pairs and 0<workers<=len(pairs),"Unavailable assignments")
+    dest.mkdir(parents=True,exist_ok=False)
+    seen={k:set() for k in SETTINGS}
+    finished={}
+    args={"max_workers":workers,"mp_context":multiprocessing.get_context("spawn")}
+    with ProcessPoolExecutor(**args) as pool:
+        work=pool.map(simulate,pairs) if workers>1 else map(simulate,pairs)
+        for (env,ds),(receipt,ids) in zip(pairs,work,strict=True):
+            key=f"{env}_{ds}"
+            errors=compare(rows[env,ds],receipt)
+            if seen[env].intersection(ids):
+                errors.append("reused_start")
+            seen[env].update(ids)
+            print(key,len(ids),"starts",errors or "matched",flush=True)
+            finished[key]=dict(receipt=ident(receipt),changed=errors)
+            (dest/(key+".json")).write_bytes((json.dumps(receipt,indent=2,sort_keys=True)+"\n").encode())
+    meta=dict(torch=str(torch.__version__),numpy=np.__version__,cpu=torch.backends.cpu.get_cpu_capability(),
+              regenerated=len(pairs),starts={e:len(v) for e,v in seen.items()},checks=finished,
+              complete=len(pairs)==len(rows),matched=not any(x["changed"] for x in finished.values()))
+    (dest/"summary.json").write_bytes((json.dumps(meta,indent=2,sort_keys=True)+"\n").encode())
+    need(meta["matched"],"One or more numerical inputs differ. See summary.json.")
+    print(meta["regenerated"],"assignments matched",meta["starts"])
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description="Regenerate synthetic inputs from their seeds on CPU")
+    parser.add_argument("--out",type=Path,required=True,help="New output directory")
+    parser.add_argument("--plant",choices=SETTINGS)
+    parser.add_argument("--dataset",type=int,choices=SEEDS)
+    parser.add_argument("--all",action="store_true",help="All 111 combinations")
+    parser.add_argument("--workers",type=int,default=1)
+    args=parser.parse_args()
+    if args.all and (args.plant or args.dataset):
+        parser.error("Choose --all or restrict to one plant and dataset")
+    root=Path(__file__).resolve().parent
+    source=json.loads((root/"inputs.json").read_bytes())
+    records={(r["env"],r["dataset"]):r for r in source}
+    need(len(source)==len(records)==111 and set(records)=={(e,d) for e in SETTINGS for d in SEEDS},
+         "Incomplete input ledger")
+    picked=[(e,d) for d in SEEDS for e in ("turb","jets","ks")] if args.all else [
+        (args.plant or "ks",args.dataset or SEEDS[0])]
+    execute(picked,records,args.out.resolve(),args.workers)

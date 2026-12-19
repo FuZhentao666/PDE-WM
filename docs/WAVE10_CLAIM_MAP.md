@@ -6,6 +6,7 @@
 
 | 问题与范围 | 可重算的证据 | 判读限制 |
 | --- | --- | --- |
+| 每次训练与评测的输入能否从种子复原 | [核对范围](WAVE10_INPUT_REPLAY.md) · [111 项指纹](../results/wave10_archive/evidence/input_digests.csv) · [跨平台偏差](../results/wave10_archive/evidence/input_precision.json) | 主比较的 37 组输入在每个环境内核对。共同代码缺陷、结果驱动的研究决策和随机流相关性须另查 |
 | 默认阵列能否长期节省代价 | [锁定方案](WAVE10_INTERNAL_PREREGISTRATION.md) · [十二项主比较](../results/wave10_archive/internal/primary.csv) · [逐训练标签](../results/wave10_archive/internal/by_seed.csv) · [逐数据集](../results/wave10_archive/internal/by_dataset.csv) | H500 为主。每任务每个随机策略有 1,280 个不同起点。八次训练共享这些起点。FIR 只拟合五次 |
 | 模型训练是否遵守各自的数据预算 | [训练处置](WAVE10_METHOD_DESIGN.md) · [有效监督行数](../results/wave10_archive/evidence/teacher_counts.csv) · [759 个模型](../results/wave10_archive/evidence/primary_fits.csv) | 8 个分片共用训练起点池，屏蔽仅在训练失效后生效。与只用短轨迹的控制器不能作等数据量比较 |
 | C 额外强调控制方向是否有益 | [独立配对](../results/wave10_archive/replication/comparison_blocks.csv) · [完整块判决](../results/wave10_archive/replication/batch_events.csv) · [53 项检验](../results/wave10_archive/replication/sign_tests.csv) | 只有 C 与 S 隔离训练损失。胜率门槛针对每块 256 个起点的合格事件。C 对 D 三项都不通过 |
@@ -38,6 +39,7 @@
 | 逐次只试一个动作，之后都置零 | [任意次线性比较长度的反例](WAVE10_ROLLOUT.md) · [独立整数复核](../paper/wave10/review/rollout.py) · [逐长度节省与差额](../results/wave10_archive/theory/rollout_windows.csv) | 允许系统随总期限变化。强制单步裕量后贪心在每次短比较中仍最优。比较到终点则恢复策略改进保证。与同时优化多期动作有别 |
 | 固定预测长度何时不够 | [受迫剪切流与预测期极限](WAVE10_PREVIEW.md) · [整数与区间核算](../paper/wave10/review/preview.py) · [全部 500 种长度](../results/wave10_archive/theory/preview.csv) | 受力恒定，系统参数随计分期限变化。长预测给定真状态。有限算例的单位动作限制不活跃。没有证明湍流中的通用预测长度 |
 | 局部余量和非线性会怎样改变界 | [一般推导](WAVE10_LOCAL_MARGIN.md) · [精确分数](../paper/wave10/review/margins.py) · [实验方案](WAVE10_MARGIN_PROTOCOL.md) | 要求实际后继满足条件。限制范数、限制任意两条轨迹的距离和线性是不同要求。受驱基准仅检验局部规则 |
+| 逐期获利且过半起点获利时，平均收益能否为负 | [随机相位构造](WAVE10_PHASE_FLIPS.md) · [完整枚举](../results/wave10_archive/theory/flips.json) · [独立读取](../paper/wave10/review/flips.py) | 等概率的 32,768 条有限外力路径，严格局部改进。其尾界针对指定分布下的重新抽样 |
 | 引入输运后上限怎样变化 | [固定期限紧界与剪切构造](WAVE10_TRANSPORT_BOUND.md) · [有理数证明核对](../paper/wave10/review/transport.py) · [代价曲线](../results/wave10_archive/theory/transport.csv) | 无外力非扩张线性转移，允许动作限幅。逐期最优比值上确界 (H+1)²/(4H)。专用传感器和高频输入，不能解释湍流中的发生率 |
 | 局部优化的最坏亏损有多大 | [统一常数](WAVE10_RATIO.md) · [精确边界](../results/wave10_archive/theory/ratio.json) · [有限轨迹](../results/wave10_archive/theory/ratio.csv) | 自伴非扩张、无外力、逐期无约束真最优。与零控制比较。上确界跨系统和期限，不能约束一般受迫系统 |
 | 受迫、有界输入 | [多步判据](WAVE10_FORCED.md) · [旋转实验方案](WAVE10_SHEAR_PROTOCOL.md) · [三求解器与去平流结果](WAVE10_SHEAR_RESULTS.md) | 单模剪切流的阈值、噪声界和连续增益比较均有指定信息集。非线性横向背景会破坏该不变子空间 |

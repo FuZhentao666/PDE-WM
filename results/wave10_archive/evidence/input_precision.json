@@ -1,0 +1,226 @@
+{
+  "comparison": {
+    "evaluation_noise": {
+      "changed": 9122,
+      "entries": 1026048,
+      "max_absolute": 7.450580596923828e-09,
+      "relative_l2": 8.78679753784173e-09
+    },
+    "normal_draw": {
+      "changed": 10082,
+      "entries": 1026048,
+      "max_absolute": 2.384185791015625e-07,
+      "relative_l2": 8.092953561457845e-09
+    },
+    "normal_state": {
+      "changed": 0,
+      "entries": 5056,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "rng_after_train": {
+      "changed": 0,
+      "entries": 5056,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_exploration_0": {
+      "changed": 3042,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.570943158829655e-09
+    },
+    "teacher_exploration_1": {
+      "changed": 3178,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.708172890150127e-09
+    },
+    "teacher_exploration_2": {
+      "changed": 3001,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.363142287490381e-09
+    },
+    "teacher_exploration_3": {
+      "changed": 3005,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.696331911102763e-09
+    },
+    "teacher_exploration_4": {
+      "changed": 3015,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.383474092572201e-09
+    },
+    "teacher_exploration_5": {
+      "changed": 3020,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.570011427526516e-09
+    },
+    "teacher_exploration_6": {
+      "changed": 2967,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.56418711973753e-09
+    },
+    "teacher_exploration_7": {
+      "changed": 3072,
+      "entries": 393216,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 8.481837924360916e-09
+    },
+    "teacher_feedback_0": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_1": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_2": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_3": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_4": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_5": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_6": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_feedback_7": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_0": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_1": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_2": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_3": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_4": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_5": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_6": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "teacher_indices_7": {
+      "changed": 0,
+      "entries": 256,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "train_action": {
+      "changed": 318,
+      "entries": 64000,
+      "max_absolute": 1.1920928955078125e-07,
+      "relative_l2": 4.8538510571004965e-09
+    },
+    "train_field": {
+      "changed": 263915,
+      "entries": 1075200,
+      "max_absolute": 1.138448715209961e-05,
+      "relative_l2": 3.7317444731182717e-07
+    },
+    "train_initial": {
+      "changed": 0,
+      "entries": 51200,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "train_observation": {
+      "changed": 16468,
+      "entries": 67200,
+      "max_absolute": 6.9141387939453125e-06,
+      "relative_l2": 3.60778060436138e-07
+    },
+    "uniform_draw": {
+      "changed": 0,
+      "entries": 1026048,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    },
+    "uniform_state": {
+      "changed": 0,
+      "entries": 5056,
+      "max_absolute": 0.0,
+      "relative_l2": 0.0
+    }
+  },
+  "local": {
+    "code": "0a8777cfdabffbb1d86811a98b5067d3b0b89ef63a31f8406e37415295ea731f",
+    "cpu": "AVX2",
+    "fields": "3d5e289ec5df115c80d0381e7975c02918e7b436fc0b368d98c074d8dc0cd32e",
+    "noise": "8a6ffe0002a720892ae04ba11c872aacfb4ad6e139dc08805bb31351aff7399f",
+    "numpy": "1.26.4",
+    "seed": 310017,
+    "torch": "2.7.1+cpu"
+  },
+  "reference": {
+    "code": "0a8777cfdabffbb1d86811a98b5067d3b0b89ef63a31f8406e37415295ea731f",
+    "cpu": "AVX512",
+    "fields": "4554c89c71d3d83c9df753b625ea7908d7888a0d61b0cfda36380918c9732a9d",
+    "noise": "4d50411182e3f2998b46289fd391c30751a6c13978ac94cd249c59808d0a4d34",
+    "numpy": "1.26.4",
+    "seed": 310017,
+    "torch": "2.7.1"
+  }
+}

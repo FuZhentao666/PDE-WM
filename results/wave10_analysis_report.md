@@ -111,6 +111,12 @@ C 和 S 都从观测历史预测低维状态，C 额外关注动作方向的二�
 
 Worst10 取最差的向上取整 10% 初态。CVaR10 按边界初态的分数权重精确取最低 10%。先在规定的初态组内算尾部再平均。缺失无条件量用“—”表示，负收益或无效的联合比例保留全部分母。只有比较所需的所有路径都有效且无指定报警、块均值差严格为正，才计一次合格胜出。平局和异常都计为未胜出。正式检验针对整块成功概率超过一半。该检验与总体平均收益是不同问题。
 
+### 从锁定的种子复原主实验输入
+
+对每个环境的 5 份交叉数据和 32 个新块，从头生成全部短期数据、评测输入与 8 批教师的外生输入。Linux 上 [111 项逐组核对](wave10_archive/evidence/input_replay.json)均与[原始指纹](wave10_archive/evidence/input_digests.csv)逐位一致。518 个划分共 119,584 个初态，同一环境内未发现完全重复的初态。主实验实际使用 28,416 个不同起点，关联 327 次控制器评测。同一批初态上的多次训练保持配对。
+
+KS 数据 310017 在 Linux 改用 [AVX2](wave10_archive/evidence/input_avx2.json) 后依然通过。[Windows 原样重放](wave10_archive/evidence/input_windows.json)未通过，944 个初态一致，评测噪声却有 9,122/1,026,048 项不同，最大绝对偏差 7.45e-09，训练场相对 L2 偏差 3.73e-07。[逐数组对照](wave10_archive/evidence/input_precision.json)发现均匀随机数相同，正态随机数已不同。[复原程序](../docs/WAVE10_INPUT_REPLAY.md)保留严格判据。此项不重训模型，也未重新模拟教师的全部未来轨迹。共用实现可能掩盖共同错误，指纹本身无法证明随机流独立或测试信息从未影响研究决策。
+
 ### 训练代价、无效后缀和模型去向
 
 每份数据的额外监督由八个 256 轨迹分片组成。每条轨迹 192 次推进，加上初始帧有 193 个状态标签。只在单个分片内无放回抽取，分片间起点会重用。五类行为使用有噪声的真场反馈，另三类使用开环动作。C、S、D、FIR 共享同一批训练续跑。真场反馈只负责生成训练轨迹。部署时网络输入是测量、掩码、相邻可见读数差与已执行动作。
@@ -844,6 +850,7 @@ python scripts/build_wave10_example.py --check
 
 ~~~bash
 python scripts/build_wave10_report.py --partial --check
+python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
 python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip

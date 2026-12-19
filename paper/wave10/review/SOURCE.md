@@ -31,3 +31,9 @@ Run `python -I -S driven.py` to verify the twelve finite worst-case ratio bracke
 Run `python -I -S rollout.py` to check both steady equilibria under trial commands followed by zeros. It checks signs and derivatives for 250,500 pairs of decision times and lengths, as well as bounds on the cost ratios. This policy optimizes one trial command subject to the full immediate margin. Multi-command plans are treated separately by `preview.py`.
 
 Run `python -I -S windows.py` for the sharp finite pulse-window constants. The reader uses integer principal minors for 643 combinations of horizon, window and squared Lipschitz factor. It also checks a six-period failure if only the longest available comparison is required.
+
+Run `python -I -S flips.py` for the population of 32,768 random sign histories and its finite probability bound. The final line evaluates separate asymptotic formulas. For the empirical sensitivity to weighting, use `python -I weights.py primary-audit.zip --out weighting` with NumPy installed. The `primary-audit.zip` file is part of the offline supplement.
+
+For the full collection of offline checks, extract the supplement separately and use its `audit.py` driver. A separate example archive provides a fresh CPU simulation and training exercise. Its unassigned inputs do not enter the reported studies.
+
+To verify the seed assignments separately, extract the input archive and use the instructions alongside `regenerate.py`. This step uses PyTorch and NumPy. The bitwise reference was produced on Linux. The archive also includes a cross-platform precision check.

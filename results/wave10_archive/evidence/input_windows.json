@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "ks_310017": {
+      "changed": [
+        "bank.noise",
+        "fields.test_id",
+        "fields.test_ood",
+        "fields.train_100",
+        "fields.val_id",
+        "input_id",
+        "teachers.0",
+        "teachers.1",
+        "teachers.2",
+        "teachers.3",
+        "teachers.4",
+        "teachers.5",
+        "teachers.6",
+        "teachers.7"
+      ],
+      "receipt": "9d2aaeff479b7aad0516c9d6c1e536fc5ad5dbc08cb9e821c954408d7b4ec3c1"
+    }
+  },
+  "complete": false,
+  "cpu": "AVX2",
+  "matched": false,
+  "numpy": "1.26.4",
+  "regenerated": 1,
+  "starts": {
+    "jets": 0,
+    "ks": 944,
+    "turb": 0
+  },
+  "torch": "2.7.1+cpu"
+}

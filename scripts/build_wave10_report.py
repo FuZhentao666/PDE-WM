@@ -272,6 +272,35 @@ def common_design():
 Worst10 取最差的向上取整 10% 初态。CVaR10 按边界初态的分数权重精确取最低 10%。先在规定的初态组内算尾部再平均。缺失无条件量用“—”表示，负收益或无效的联合比例保留全部分母。只有比较所需的所有路径都有效且无指定报警、块均值差严格为正，才计一次合格胜出。平局和异常都计为未胜出。正式检验针对整块成功概率超过一半。该检验与总体平均收益是不同问题。"""
 
 
+def inputs(a):
+    d=a/"evidence"
+    ref=rows(d/"input_digests.csv")
+    replay,avx,win,precision=[read(d/("input_"+s+".json")) for s in ("replay","avx2","windows","precision")]
+    checks={f"{r['env']}_{r['dataset']}":dict(changed=[],receipt=r["reference"]) for r in ref}
+    count=lambda k:sum(int(r[k]) for r in ref)
+    require(len(checks)==len(ref)==replay["regenerated"]==111 and len({r["input_id"] for r in ref})==111 and
+            replay["complete"] is True and replay["matched"] is True and replay["checks"]==checks and
+            (count("splits"),count("starts"),count("panels"))==(518,119584,327),"Incomplete primary input replay")
+    for env in ("ks","jets","turb"):
+        subset=[r for r in ref if r["env"]==env]
+        require(len(subset)==37 and sum(int(r["starts"]) for r in subset)==replay["starts"][env],
+                "Wrong task coverage")
+    key="ks_310017"
+    require(avx["cpu"]=="AVX2" and avx["checks"]=={key:checks[key]} and avx["matched"] is True and
+            win["matched"] is False and win["starts"]==avx["starts"]==dict(ks=944,jets=0,turb=0) and
+            "bank.noise" in win["checks"][key]["changed"] and
+            precision["local"]["code"]==precision["reference"]["code"],"Platform checks changed")
+    q=precision["comparison"]
+    n,f=q["evaluation_noise"],q["train_field"]
+    require(len(q)==34 and q["uniform_draw"]["changed"]==q["train_initial"]["changed"]==0 and
+            (n["changed"],n["entries"])==(9122,1026048) and f["changed"]>0,"Precision comparison changed")
+    return f"""### 从锁定的种子复原主实验输入
+
+对每个环境的 5 份交叉数据和 32 个新块，从头生成全部短期数据、评测输入与 8 批教师的外生输入。Linux 上 [111 项逐组核对](wave10_archive/evidence/input_replay.json)均与[原始指纹](wave10_archive/evidence/input_digests.csv)逐位一致。{count('splits')} 个划分共 {count('starts'):,} 个初态，同一环境内未发现完全重复的初态。主实验实际使用 {len(ref)*256:,} 个不同起点，关联 {count('panels')} 次控制器评测。同一批初态上的多次训练保持配对。
+
+KS 数据 310017 在 Linux 改用 [AVX2](wave10_archive/evidence/input_avx2.json) 后依然通过。[Windows 原样重放](wave10_archive/evidence/input_windows.json)未通过，944 个初态一致，评测噪声却有 {n['changed']:,}/{n['entries']:,} 项不同，最大绝对偏差 {n['max_absolute']:.3g}，训练场相对 L2 偏差 {f['relative_l2']:.3g}。[逐数组对照](wave10_archive/evidence/input_precision.json)发现均匀随机数相同，正态随机数已不同。[复原程序](../docs/WAVE10_INPUT_REPLAY.md)保留严格判据。此项不重训模型，也未重新模拟教师的全部未来轨迹。共用实现可能掩盖共同错误，指纹本身无法证明随机流独立或测试信息从未影响研究决策。"""
+
+
 def training(a):
     runs=rows(a/"evidence/teacher_counts.csv")
     models=rows(a/"evidence/primary_fits.csv")
@@ -1174,6 +1203,7 @@ python scripts/build_wave10_example.py --check
 
 ~~~bash
 python scripts/build_wave10_report.py{flag} --check
+python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
 python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip
@@ -1226,7 +1256,7 @@ def report(root,partial):
     pending="""## 10　反方评审状态
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
-    parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),weighting(a),mechanism(a),
+    parts=[opening(partial),historical(a),scope,inputs(a),training(a),primary(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
            theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)

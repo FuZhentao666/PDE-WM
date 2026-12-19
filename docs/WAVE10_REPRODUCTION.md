@@ -168,6 +168,18 @@ python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/preview.py
 ~~~
 
+## Reconstruct the primary input arrays
+
+Use [the seed replay](WAVE10_INPUT_REPLAY.md) to separate the test of the assigned inputs from retraining. The following commands check all archived receipts, create an anonymous program and run one assignment. Use a fresh extraction and output folder.
+
+~~~bash
+python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip
+python -m zipfile -e output/review/inputs.zip regeneration
+python -I regeneration/regenerate.py --out replay-ks
+~~~
+
+For a new check of all 111 assignments, run `python -I regeneration/regenerate.py --all --workers 4 --out replay-all` and then `python scripts/build_wave10_input_packet.py --verify replay-all/summary.json`. The numerical reference is bitwise. The first KS assignment shows a documented difference between the Linux and Windows builds. A Windows replay can therefore return a nonzero status even when the offline statistics agree. See the [precision diagnostic](../paper/wave10/review/INPUTS.md) to localize such differences.
+
 ## Full simulations
 
 ```bash
