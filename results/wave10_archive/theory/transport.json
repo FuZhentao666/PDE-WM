@@ -1,0 +1,95 @@
+{
+  "form_checks": 7860,
+  "epsilon": "1/10000000",
+  "price": "1/10000000",
+  "cases": [
+    {
+      "horizon": 1,
+      "sharp": "1",
+      "cyclic_ratio": [
+        "1.0000000000",
+        "1.0000000000"
+      ]
+    },
+    {
+      "horizon": 2,
+      "sharp": "9/8",
+      "cyclic_ratio": [
+        "1.1249999291",
+        "1.1249999292"
+      ]
+    },
+    {
+      "horizon": 3,
+      "sharp": "4/3",
+      "cyclic_ratio": [
+        "1.3333331000",
+        "1.3333331001"
+      ]
+    },
+    {
+      "horizon": 4,
+      "sharp": "25/16",
+      "cyclic_ratio": [
+        "1.5624995387",
+        "1.5624995388"
+      ]
+    },
+    {
+      "horizon": 8,
+      "sharp": "81/32",
+      "cyclic_ratio": [
+        "2.5312480774",
+        "2.5312480775"
+      ]
+    },
+    {
+      "horizon": 20,
+      "sharp": "441/80",
+      "cyclic_ratio": [
+        "5.5124888047",
+        "5.5124888048"
+      ]
+    },
+    {
+      "horizon": 50,
+      "sharp": "2601/200",
+      "cyclic_ratio": [
+        "13.0049340668",
+        "13.0049340669"
+      ]
+    },
+    {
+      "horizon": 100,
+      "sharp": "10201/400",
+      "cyclic_ratio": [
+        "25.5022428224",
+        "25.5022428225"
+      ]
+    },
+    {
+      "horizon": 500,
+      "sharp": "251001/2000",
+      "cyclic_ratio": [
+        "125.4942130334",
+        "125.4942130335"
+      ]
+    }
+  ],
+  "spatial": {
+    "periods": 500,
+    "grids": [
+      65536,
+      131072
+    ],
+    "price": 0.01,
+    "fast_frequency": 32000,
+    "odd_frequencies": 250,
+    "viscosity": 4.497236509753995e-09,
+    "drift": 0.006283185307179587,
+    "fast_decay": 0.01,
+    "held_rms": 143.64841548239278,
+    "matching_ratio_tol": 1e-08,
+    "matching_command_cost_tol": 1e-12
+  }
+}

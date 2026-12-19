@@ -75,3 +75,7 @@
 ## 负结果的量级
 
 [有限期额外代价的统一上界](WAVE10_RATIO.md)给出一个可证伪的定量命题。即使执行器数量不受限、转移允许负特征值，只要自伴且不扩张，精确无约束贪心控制相对不施加控制的最坏额外代价不超过 29.842561%。在均值为零的两频剪切流族上可任意逼近。统一常数的分子分母、非扩张假设、无外力条件、后继状态收费和控制器信息缺一不可。在某个固定 H 上是否有更小的最优常数仍未确定。不可用它约束一般部分观测策略或解释真实 Turb 损失的数值大小。
+
+## 2026-12-19 · One projection and an entire control sequence
+
+The fixed-horizon factor in [the transport comparison](WAVE10_TRANSPORT_BOUND.md) coincides with the Kantorovich constant for endpoints 1 and H. The static, single-projection part is classical. See [Pronzato, Wynn and Zhigljavsky (2005)](https://doi.org/10.1016/j.laa.2005.03.022). The claim proposed for review is the uniform upper bound for a whole sequence of greedy decisions on arbitrary linear contractions and its sharpness even on advected shear. The constructive proof uses a decomposition by when the untreated trajectory loses energy. The denominator is cost at zero command. Work on [prediction in online control](https://proceedings.neurips.cc/paper_files/paper/2020/file/155fa09596c7e18e50b58eb7e0c6ccb4-Paper.pdf) addresses comparison with an informed optimizer. The search does not exclude independent prior derivations of either control bound.

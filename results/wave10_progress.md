@@ -485,3 +485,7 @@ For unforced self-adjoint nonexpansive systems with unrestricted true one-step m
 ## 2026-12-19 20:40 China Standard Time · Finite-horizon checks
 
 Outward-rounded rational intervals now certify the sign at every prefix through 2,000 for the fixed two-mode illustration. The one-step improvement is always strict. Cumulative control loses at exactly 208 through 1,202 within the checked range. The initial condition is fixed throughout. The 256-point Fourier replay agrees at every prefix. All 20 ratio and report tests passed. Worker1 has completed 91 of 192 return jobs, 98 of 192 veto jobs and 18 of 24 shear jobs without a job failure. No interim treatment results were used.
+
+## 2026-12-19 20:51 China Standard Time · Sharp finite-horizon bound with transport
+
+For unforced nonexpansive linear maps, exact radial optimality and nonnegative quadratic effort imply a worst-case ratio of (H+1)²/(4H) to untreated cost. A dissipation decomposition covers all stages including clipped control. The classical single-projection Kantorovich factor also bounds the full sequence. An invertible cyclic example at positive price reaches 125.4942 at H500. A separate high-frequency advected shear gives 102.4758, compared with untreated cost 0.00005009. A full-field calculation and point measurements on two grids agree. The report now contains 30 tables and 14 figures. All 71 transport, ratio, reproduction and report tests passed. The distinct interacting shear study finished all 24 assignments without job failure and passed export. The other two experiments remain sealed.

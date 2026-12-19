@@ -727,9 +727,28 @@ def ratio(a):
 
 **相对零控制的统一上确界为 {hi:.8f}%。** 假定没有外力，状态转移自伴且不扩张，按后继状态的二次代价加正定动作费计分，每步都精确选择无约束最优动作。允许多输入和负特征值。用折扣因子 1 − 1/H 构造两种策略均可比较的几何级数，再控制有限和与贴现和的谱比值。最大额外比例为 ξ exp(−ξ)，其中 ξ 是 exp(ξ) = 1 + ξ + ξ² 的唯一正根。
 
-由两个剪切频率、一个执行器和一个对齐的无噪声测点即可逼近此界。逼近过程中随系统改变计分期限。另一个固定算例使用频率 1 与 106。第 20 期节省 {early:.2f}%，到 500 期多付 {ex:.4f}%，第 2,000 期又有收益。256 和 512 点的物理空间计算与 500 期有理数区间核算一致。图 B 的大规模点由解析不等式得到，无需运行相应长度的仿真。[证明](../docs/WAVE10_RATIO.md)、[数值界](wave10_archive/theory/ratio.json)、[逐期重放](wave10_archive/theory/ratio.csv)。本结论不限制受迫流场、任意学习策略或一般有界输入下的损失。
+由两个剪切频率、一个执行器和一个对齐的无噪声测点即可逼近此界。逼近过程中随系统改变计分期限。另一个固定算例使用频率 1 与 106。第 20 期节省 {early:.2f}%，到 500 期多付 {ex:.4f}%，第 2,000 期又有收益。有理数区间逐期确认前 2,000 次局部节省均严格为正，累计损失只出现在第 208 至 1,202 期。256 和 512 点的物理空间计算与 500 期有理数区间核算一致。图 B 的大规模点由解析不等式得到，无需运行相应长度的仿真。[证明](../docs/WAVE10_RATIO.md)、[数值界](wave10_archive/theory/ratio.json)、[逐期重放](wave10_archive/theory/ratio.csv)。本结论不限制受迫流场、任意学习策略或一般有界输入下的损失。
 
 ![逐步真最优的有限期额外成本和最坏界](wave10_figures/ratio.png)"""
+
+
+def transport(a):
+    cert=read(a/"theory/transport.json")
+    curve=lookup(rows(a/"theory/transport.csv"),"horizon")
+    end=curve["500",]
+    upper=float(end["upper"])
+    ratio=float(end["ratio"])
+    require(len(curve)==500 and upper==125.5005 and 102.47<ratio<102.48 and
+            cert["form_checks"]==7860 and cert["spatial"]["grids"]==[65536,131072] and
+            all(0<float(r["ratio"])<=float(r["upper"]) for r in curve.values()),
+            "Check transport bound or spatial replay")
+    return f"""### 输运会把最坏相对代价推到多高
+
+**只要求无外力线性转移不扩张时，第 H 期的精确最坏代价比为 (H+1)²/(4H)。** 这个上确界允许系统随 H 改变。证明按零控制下能量在未来各期的耗散量加权，允许转移随时间变化、动作限幅和沿任意方向的一维精确优化。只检查当期是否节省时，上确界放宽到 H。对每个 H，单输入、固定正规严格收缩系统在动作费趋于零时可逼近前一个界。固定正的动作费和单位输入时，例子仍给出随 H 线性增长的下界。
+
+H500 的上界为 {upper:.4f} 倍，带均匀横向流速的黏性剪切算例第一步节省 {100*(1-float(curve["1",]["ratio"])):.2f}%，累计代价达到零控制的 **{ratio:.2f} 倍**。绝对值为 {float(end["greedy"]):.7f} 和 {float(end["untreated"]):.8f}。分母很小，波数高达 32,000，施力形状的均方根约为 144。单点传感器按模态对齐。两个空间网格重放了全部 500 期。去掉横向输运、保留真实单步最优动作并改用全场信息时，固定单步输入响应得到 {float(end["no_drift_sampled"]):.6f} 倍，固定物理施力形状得到 {float(end["no_drift_held"]):.6f} 倍。零控制代价在这些比较中保持一致。此构造没有估计湍流中此类情形的发生率。[证明与假设](../docs/WAVE10_TRANSPORT_BOUND.md)、[代价序列](wave10_archive/theory/transport.csv)、[有理数复核](wave10_archive/theory/transport.json)。
+
+![剪切输运下的累计代价比](wave10_figures/transport_bound.png)"""
 
 
 def forced(a):
@@ -909,6 +928,7 @@ python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
+python -I -S paper/wave10/review/transport.py
 python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear
 ~~~
 
@@ -948,7 +968,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),forced(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 
