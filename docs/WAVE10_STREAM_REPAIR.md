@@ -22,3 +22,16 @@ For each correction repeat the original direct feedback variants policy1, policy
 Read the effects only when the full assignment has been accounted for. Preserve every invalid cost, alarm and loss. Compare all three assignments by method and scale at 20, 50, 100, 200 and 500 periods. Show raw cost, mean gain, lower-tail gain, adverse fraction, time of first failure, and gain and risk differences against the original. Report descriptive intervals using 20,000 paired draws over the 32 starts and seed 20261217. No interval describes variability over training. Missing required costs invalidate unconditional averages. There is no directional test.
 
 Only a single training label is available. These interventions also change random draws. Any observed sensitivity therefore combines changes in dependence with ordinary sensitivity to training samples. Neither comparison estimates the effect of dependence alone. Do not promote a variant or revise a registered test from these results. The 16 corrections belong to a separate development ledger and are excluded from the 40,520 assigned study jobs.
+
+## Reproduction on the original inputs
+
+Use a source export of 536d8e4 containing pde_wm and scripts, the original study root with its data and job receipts, and the correction driver's own version. The preparation step runs without accelerator visibility. Execute the pilot commands separately on two cards. Once those receipts pass, run the last command on eight distinct devices, using a different slot from 0 through 7 for each. All processes share one output directory. Each process should see only its assigned accelerator.
+
+~~~bash
+python scripts/replay_wave10_dev_streams.py --frozen "$ORIGINAL" --revision "$DRIVER" --out "$OUT" --prepare
+python scripts/replay_wave10_dev_streams.py --frozen "$ORIGINAL" --revision "$DRIVER" --out "$OUT" --pilot --shard 0 2
+python scripts/replay_wave10_dev_streams.py --frozen "$ORIGINAL" --revision "$DRIVER" --out "$OUT" --pilot --shard 1 2
+python scripts/replay_wave10_dev_streams.py --frozen "$ORIGINAL" --revision "$DRIVER" --out "$OUT" --shard "$SLOT" 8
+~~~
+
+The driver replaces only the training input provider and the storage of the terminal observer. The pilot covers the one-period truncation and the scratch model, with one of the two stream changes on each. Pilot tasks remain in the full design. A successful training checkpoint survives a subsequent evaluation exception. The private folder retains attempts, PIDs, actual batch calls, models and full traces.
