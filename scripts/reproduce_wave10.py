@@ -322,6 +322,9 @@ class Rebuild:
                 self.rebuild(paths(d, PANEL+" by_run.csv "+files), script, *out, *base, *extra)
                 if suite == "substeps":
                     self.rebuild((fig/"substep_arithmetic.png",),"plot_wave10_substeps",*base,"--out",fig)
+                else:
+                    self.rebuild((d/"work_signs.csv",fig/"flux_signs.png"),"audit_wave10_flux_signs",
+                                 *base,*out,"--figures",fig)
             elif suite == "development":
                 self.rebuild(paths(d, PANEL+" power.csv"), "summarize_wave10_groups", *base, *out, *extra)
                 mde = a/"planning/observer_mde.csv"
@@ -359,6 +362,7 @@ class Rebuild:
                 names += ["events.csv","sign_tests.csv","validation.json"]
                 self.rebuild(tuple(d/name for name in names),script,*out)
                 run("check_wave10_signed_replay",*out)
+                self.rebuild((fig/"signed_replay.png",),"plot_wave10_signed_replay",*base,"--out",fig)
             elif suite == "all_families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out,"--with-signed")
             elif suite == "joint_family":

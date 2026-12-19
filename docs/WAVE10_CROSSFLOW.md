@@ -44,3 +44,18 @@ Three observations distinguish the mechanisms.
 - **Descriptive agreement depends on the surrogate.** In Turb the sign of the pure-input linear replay matches the full recorded saving at 42/42 positions, versus 22/42 with recorded commands in the same linear plant. In Jets those counts are 39 and 42. Agreement of the interaction with the full recorded sign on these examples has a built-in dependence. The interaction explicitly contains the observed full-system result. It is unsuitable as a prospective predictor. The [load-proxy law](WAVE10_PHASE_LAW.md) is a separate calculation.
 
 These comparisons condition on commands collected in the original simulator. A deployed policy in the modified simulator would receive different measurements. The pure-input command also changes the information supplied to the estimator. Neither contrast isolates a universal contribution of nonlinear feedback.
+
+## Independent paired replay, 19 December
+
+[The frozen positions](../results/wave10_figures/command_independent.png) use the same independent starts as the phase experiment. The export verified 303,360,000 periods across both splits, including 199,680,000 reference periods. All 48 independent H500 policy summaries are free of recorded numerical, physical and invalid-cost flags. These are descriptive comparisons, conditional on the earlier fitted filter. The bracketed ranges below are pointwise 95% intervals across whole blocks.
+
+| Flow, actuator, displacement | Full, pure | Full, recorded | Change in stage savings | Gain change (pp) |
+|---|---:|---:|---:|---:|
+| Jets, 0, 3 | 0.0361 | −0.2044 | −0.2405 [−0.2492, −0.2312] | −7.282 [−7.545, −7.007] |
+| Jets, 4, 3 | 0.0349 | −0.2070 | −0.2420 [−0.2511, −0.2322] | −7.346 [−7.626, −7.058] |
+| Turb, 0, 3 | 0.0775 | 0.2201 | +0.1426 [0.1136, 0.1729] | +1.361 [1.093, 1.638] |
+| Turb, 4, 3 | 0.0862 | 0.2075 | +0.1213 [0.0916, 0.1521] | +1.167 [0.879, 1.463] |
+
+The Jets sign reversal recurs at both actuator positions. The exploratory Turb sign reversal at actuator 4 disappears. Both command sequences now have positive mean stage savings there. At alignment, substituting recorded commands for pure commands in Turb changes stage savings by −5.2364 and −5.1735 in the linear plant, and by +0.0605 and +0.0518 with advection. Thus the relative ranking under the modified dynamics can reverse. This interaction depends on the chosen plant and the two realized command histories.
+
+Across all 12 positions the recorded command has larger mean full-plant stage savings in 11 Turb cells and 2 Jets cells. At displacement 16 the Turb differences have opposite point signs and both intervals include zero. Position counts summarize a dependent sweep. No position was selected for a new test. See the [paired quantities](../results/wave10_archive/crossflow/paired.csv), [block values](../results/wave10_archive/crossflow/paired_blocks.csv) and [validation record](../results/wave10_archive/crossflow/validation.json).

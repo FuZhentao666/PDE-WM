@@ -99,3 +99,30 @@ def test_work_splits_match_paired_gain_and_exclude_no_failure():
     a["m"]["balance"]["1"]["motion"][0]=-2.
     with pytest.raises(ValueError):
         contribution(a,b,1)
+
+
+def test_path_work_decomposition_and_panel_integrity():
+    from itertools import product
+    from scripts.audit_wave10_flux_signs import account, METHODS, MODES
+    ledger = []
+    for e, s, model, h in product(("jets", "turb"), ("drift", "multi_jump"), METHODS, (50, 200, 500)):
+        for mode, seed, path in product(("zero",) if model == "zero" else MODES, METHODS[model], range(32)):
+            r = dict(env=e, schedule=s, method=model, treatment=mode, seed=seed, path=path, h=h,
+                     estimated=0., error=0., motion=0., input=0., drive=0., dissipation=0.,
+                     nonlinear=0., rounding=0., accumulation=0., effort=0., gain=0.)
+            if model != "zero":
+                r.update(estimated=3., error=-1., motion=-4., input=-2., drive=4., gain=2.)
+            ledger.append(r)
+    summary = account(ledger)
+    a = summary["jets", "drift", "ph", "base", 500]
+    assert len(summary) == 228 and a["start_positive_integrated_negative"] == 96
+    assert a["estimated_positive_start_negative"] == a["gain_negative"] == 0
+    assert a["start"] == 2. and a["integrated"] == -2.
+    assert summary["turb", "multi_jump", "linear", "fixed", 50]["n"] == 32
+    with pytest.raises(ValueError, match="Repeated"):
+        account([ledger[0], ledger[0]])
+    for changed in ({"error": 0.}, {"gain": 0.}, {"input": float("nan")}):
+        with pytest.raises(ValueError, match="does not close"):
+            account([{**ledger[0], **changed}])
+    with pytest.raises(ValueError, match="Missing"):
+        account(ledger[1:])

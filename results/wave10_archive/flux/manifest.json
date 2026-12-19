@@ -1,0 +1,36 @@
+{
+  "phases": [
+    "zero",
+    "baseline",
+    "dose",
+    "gain",
+    "oracle"
+  ],
+  "jobs": 172,
+  "origin": [
+    "440db8a554f988d59e2992c9d061ab1c4cc4ada0",
+    "84cabd7577fc3cb1aa196bcd3de69b9926bf0a9a8e69f85aa680294abc180027"
+  ],
+  "shards": {
+    "zero": {
+      "sha256": "79aeac7d0b158ed16e44c4de363254a679741ecd1dab284e916ced1e1485256e",
+      "jobs": 4
+    },
+    "baseline": {
+      "sha256": "4f944fa0e84adc27d4c1583b180cd9d22ad71ce82cc48f698829b56912945c21",
+      "jobs": 28
+    },
+    "dose": {
+      "sha256": "f1972375161dbbdc523a90b4c7e177726fb222f55a1dced2a6f29bd647ad9ee4",
+      "jobs": 84
+    },
+    "gain": {
+      "sha256": "b40b62165bd540ae2d4cbcd8d3d10b5243edaece9aef5f3a78aa6538f9a68466",
+      "jobs": 28
+    },
+    "oracle": {
+      "sha256": "27d99ce37e987ab5f84323d08bae7dbf5174c224326aeebccca633c0951df1eb",
+      "jobs": 28
+    }
+  }
+}
