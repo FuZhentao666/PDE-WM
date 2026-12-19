@@ -1,0 +1,110 @@
+\section{Which energy estimate survives the discrete update?}
+\label{ap:proof}
+Let $z$ denote the current posterior, $z'$ the next prior and $\bar z=(z+z')/2$.
+For an anchor $z_a$ built from a predictor, set $M(z_a)=J-R$ with $J=-J^\top$
+and $R\succeq\alpha I$, $\alpha>0$. The forcing vector $b_k$ includes the actuation,
+bias and the saturated positive part of the fitted symmetric operator. These quantities
+are fixed during the solve. With $t=h/2$, the least singular value of $I-tM$ is
+at least $1+t\alpha$ by its quadratic form. Multiplying the solved increment by
+$\bar z$ and completing the square gives
+\begin{equation}
+ H(z')-H(z)
+ =\frac{h\|b_k\|^2}{4\alpha}
+   -h\alpha\left\|\bar z-\frac{b_k}{2\alpha}\right\|^2
+   -h\bar z^\top(R-\alpha I)\bar z ,
+ \qquad H(z)=\tfrac12\|z\|^2 .
+ \label{eq:complete}
+\end{equation}
+A numerical residual $r=z'-z-h(M\bar z+b_k)$ adds $\bar z^\top r$.
+Every observation correction $\delta=K(y-C_{\rm obs}z')$ then adds
+$z'^\top\delta+\|\delta\|^2/2$. Even at $z'=0$, this second term is positive
+for any nonzero correction. In the implicit positive-port variant one would
+have to check coercivity after subtracting the positive port from $R$.
+
+For uniformly bounded $\|M(z_a)\|\le L$, let $q^2=1-2h\alpha/(1+tL)^2$.
+For the homogeneous part of the frozen solve, $\bar z=(I-tM)^{-1}z$ and
+the energy drop is at least $h\alpha\|z\|^2/(1+tL)^2$. Adding the supply and
+iterating yields
+\[
+ \|z_T\|\le q^T\|z_0\|+
+ \frac{h}{1+t\alpha}\sum_{k=0}^{T-1}q^{T-1-k}\|b_k\|.
+\]
+This bounds propagated norms under the stated uniform operator bound.
+A bias or state-dependent positive supply is part of $b_k$.
+If $\|b_k\|\le \ell\|z_k\|+\gamma(\|u_k\|)$ with $\gamma$ continuous, increasing
+and zero at zero, then $q+h\ell/(1+t\alpha)<1$ is sufficient for an exponential
+input-to-state estimate with respect to the action. There is no comparison of
+two solutions with different frozen matrices in this argument.
+
+\subsection{Proof of the two-mode threshold}
+\label{ap:threshold}
+Take the nominal-step linear predictor
+$z_p=(1-t\alpha)z/D+h(0,b)^\top/D$ where $D=1+t\alpha$ and
+$z=(x,y)^\top$. Set $z_a=(z+z_p)/2$. In two dimensions take
+$J=\kappa z_{a,1}\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+$R=\alpha I$ and $b_k=(0,b)^\top$, $\kappa>0$, $b\ge0$. A single skew
+Galerkin term realizes $J$. Other learned coefficients, bias and positive port are zero.
+For this family the anchor's horizontal coordinate is $x/D$.
+Define $c=t\kappa/D$, $g=t(cb-\alpha)$, $X=cx$, $Y=cy$,
+$S=Y-1+g$, $Q=X^2$, $K=D^2+Q$.
+The scaled midpoint and the exact recurrence are
+\begin{align}
+ \begin{pmatrix}D&X\\-X&D\end{pmatrix}
+ \binom{\bar X}{\bar Y}&=\binom{X}{S+D},
+ &(\bar X,\bar Y)&=(-XS/K,1+DS/K), \nonumber\\
+ X'&=-X(1+2S/K),
+ & S'&=2g+(2D/K-1)S.\label{eq:rec}
+\end{align}
+For $a=\max(0,2/D-1)<1$ put $M_0=\max(|S_0|+2|g|,2|g|/(1-a))$.
+If $g\ne0$, $\operatorname{sign}(g)S$ evolves by $s'=2|g|+ps$ with
+$p\in[-1,a]$. Checking the four corners shows $[2|g|-M_0,M_0]$
+is invariant. Thus $|S|\le M_0$, also immediate when $g=0$.
+Equation~\eqref{eq:rec} gives
+\[
+ Q'-Q=4S+e,\qquad e=-4D^2S/K+4QS^2/K^2,\qquad
+ |e|\le 4(D^2+M_0)|S|/K.
+\]
+Put $B=4(D^2+M_0)M_0$, $L=4M_0+B/D^2$. Then $|Q'-Q|\le L$.
+If $Q\ge2L$, $K'\ge K/2$. Since $S+S'=2g+2DS/K$,
+\begin{equation}
+ |Q''-Q-8g|\le(8DM_0+3B)/K.\label{eq:drift}
+\end{equation}
+
+\paragraph{Away from equality.}
+For $g\ne0$ set $R_*=\max(2L,(8DM_0+3B)/(4|g|))$.
+Whenever $Q\ge R_*$ the two-step drift has the sign of $g$ and magnitude at
+least $4|g|$. If $g<0$, both parities of $Q$ are bounded by
+$\max(Q_0+L,R_*+2L)$. For $g>0$, choose $S_0=0$ and $Q_0\ge R_*$.
+Then one parity grows at least linearly and bounded jumps imply the same for
+the other. Every unbounded trajectory must reach this region.
+Summing~\eqref{eq:drift} with the resulting $O(1/n)$ error gives
+$Q_n=4gn+O(\log(1+n))$. The vertical energy is bounded. Therefore the
+energy slope is $2g/c^2=h(cb-\alpha)/c^2$, which attains
+$hb^2/(4\alpha)$ for $cb=2\alpha$. The fixed point $(0,b/\alpha)$
+shows why the claim above threshold is existential.
+
+\paragraph{At equality.}
+Set $\eta=2\min(D,D^2-D)>0$. Equation~\eqref{eq:rec} implies
+$|S|-|S'|=(1-|2D/K-1|)|S|\ge\eta|S|/K$.
+Thus $\sum |S|/K\le M_0/\eta$ and $\sum |e|$ is finite.
+The identity $S+S'=2DS/K$ bounds all partial sums of $S$.
+Consequently $Q$ stays bounded. Now $K$ ranges over a compact subset of
+$(D,\infty)$, so $\sup|2D/K-1|<1$ and $S$ tends geometrically to zero.
+The increments of $(-1)^nX_n$ are absolutely summable. This proves
+convergence to a possibly degenerate two-cycle. On the line $y=1/c$,
+$X'=-X$ exactly.
+
+\paragraph{Numerical checks.}
+We refit each nominal linear anchor on eight synthetic two-frame histories
+with orthogonal inputs and set the skew factor by hand.
+We compare a direct two-by-two solve, independent double-precision dense and
+Woodbury reconstructions using the fitted tensors, and the single-precision
+implementation at nine checkpoints and four other states in each of six cases.
+At $\alpha=b=0.02,\ \kappa=10.02$ and $z_0=(3,1)^\top$, the double-precision
+recurrence at step 65,536 gives energy $0.50$, $5.00$ and $136.07$
+at $h=0.1$, $0.2$ and $0.4$, respectively. At $h=0.2,\ b=0.04$ the mean
+increment is $0.00400$, matching the sharp slope. These are equal step counts
+with different model-time spans. The threshold concerns the nominal model step.
+Changing the integration substeps of the physical simulator leaves this step fixed.
+The fitted coefficients of an arbitrary trained controller need not belong
+to the constructed family.

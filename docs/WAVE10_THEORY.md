@@ -143,6 +143,8 @@ For $b_0=2\alpha$ the slope equals $h b_0^2/(4\alpha)$. Both the growth order an
 
 **Why the evaluation point matters.** The midpoint tends to $(0,1)$ while $|z_{a,1}|$ diverges. For a fully implicit alternative that evaluates a locally bounded $M$ at $\bar z$, every nondecreasing-energy step would imply $\|\bar z\|\le B_{\max}/\alpha$. If $\|M\|\le L$ on that ball, then $\|z'\|\le(1+tL)B_{\max}/\alpha+tB_{\max}$ for every such step. Decreasing steps cannot enlarge the resulting global radius. This reasoning assumes that fully implicit solutions exist. The frozen predictor in our code loses the needed local bound on $M(z_a)$. The classical results on absorbing sets for algebraically stable Runge–Kutta discretizations address a different numerical scheme. See [Humphries and Stuart](https://epubs.siam.org/doi/10.1137/0731075).
 
+**Exact boundary for the example.** The [two-mode threshold proof](WAVE10_THRESHOLD.md) generalizes this example to a fixed skew coefficient $\kappa$ and vertical input $b$. With nominal linear identification at each step $h$, the cell admits a divergent trajectory exactly when $h(\kappa b-\alpha^2)>2\alpha$. At equality, every trajectory approaches a possibly degenerate two-cycle. The proof bounds the vertical coordinate first, then controls the drift over two steps. The [numerical audit](../results/wave10_archive/theory/threshold.json) covers six initializations or parameter settings. Changing the sampling rate of an already fitted nonlinear model requires separate analysis.
+
 ## 4. Two ways to obtain a uniform estimate
 
 ### 4.1 Uniformly bounded operators in the original update
