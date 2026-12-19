@@ -459,6 +459,10 @@ class Rebuild:
             elif suite == "families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_families",*base,*out)
             elif suite == "evidence":
+                host = a/"host_feedback"
+                if (host/"feedback.json.gz").is_file():
+                    self.rebuild(paths(host,"audit.json blocks.csv arm_blocks.csv paired.csv alarms.csv"),
+                                 "summarize_wave10_host",*base,"--out",host)
                 act = a/"actuation"
                 if (act/"replay.json.gz").is_file():
                     self.rebuild(paths(act,"audit.json plant.csv commands.csv"),

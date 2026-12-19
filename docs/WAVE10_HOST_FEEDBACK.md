@@ -18,3 +18,14 @@ Run on the study host with its original private inputs and fitted parameters, wi
 python scripts/replay_wave10_host.py --roster /scratch/policy/roster.json --out /scratch/host --workers 6 --pilot
 python scripts/replay_wave10_host.py --roster /scratch/policy/roster.json --out /scratch/host --workers 24
 ~~~
+
+The [runner](../scripts/replay_wave10_host.py) at e1c32d2 checks every stored parent panel before use. It calls the same panel function as the original run. Full settings are reproduced from the frozen recipe generator, checked against the original parent and changed only at the device argument. The source checkout must be clean. The CPU workspace stores signed first failure times, pre-rounded cumulative costs, weights and input identifiers, local savings, action digests, process timing and the checked raw histories in separate attempt folders. The public export omits the process identifiers and the private raw histories.
+
+After all assignments, use a current analysis checkout and a fresh output directory.
+
+~~~bash
+python scripts/summarize_wave10_host.py --private /scratch/host --out /scratch/paired
+python scripts/summarize_wave10_host.py --out /scratch/paired
+~~~
+
+The [comparison](../scripts/summarize_wave10_host.py) verifies the accelerator recipe, 480 original decisions, failure denominators and margins against the published batch ledger. The additional CPU receipts supply per-start past costs and first event times. For average changes, draw 32 paired blocks with replacement 20,000 times with seed 20261217, reporting the 2.5 and 97.5 percentiles. These intervals describe sensitivity conditional on the algorithm and simulators. The sign counts are computed on jointly defined scores. Each undefined count is given separately. For C versus a reference the score is a difference in percentage points. For reversals the score is the indicator that a start both improves locally in sum and loses over 500 decisions. Its displayed mean is a proportion and its block margin subtracts one half. A shortened summary must distinguish changed alarm timing from new or disappearing alarms.

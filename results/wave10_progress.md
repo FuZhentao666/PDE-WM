@@ -655,3 +655,9 @@ The 180 finite comparisons lie below the uniform factors. Windows passed 67 test
 At e3e464c both Linux and Windows ran 19 independent readers and reproduced an identical 33,543,379-byte interim package (SHA-256 eba3fb87e78ce0dbaf3ad5372311d1e5346a4cc6d8fa2f90cd9d26d6a0db60a0). The Linux theoretical replay passed. This package contains 5,600 decisions, before the independent return diagnostic is added.
 
 Recorded actions cannot show how the closed loop responds to differences on the host. The [new platform check](../docs/WAVE10_HOST_FEEDBACK.md) retains all 192 replica_main panels, their fits and the original event definition. It will compare all 12 primary block contrasts and the 3 majority reversal endpoints under feedback on the host, without changing any original outcome or counting another statistical replicate.
+
+## 2026-12-20 02:05 China Standard Time · Independent observability and feedback checks
+
+The runner at e1c32d2 passed 36 tests on Windows and Linux. The CPU pilot began at 02:01 on six idle threads. Both KS panels completed. The [new comparison reader](../scripts/summarize_wave10_host.py) independently recovered all 480 accelerator block results and failure counts from the panel shards. A temporary identity exercise with the same inputs on both sides recovered zero changes and preserved all 480 assignments across export and reloading. This validates the reader only. Windows passed all 60 focused tests.
+
+The local manuscript now contains a two-page fixed-system argument with vector plots of both starts and the three distinct first failures. All 54 pages matched a rebuild from the isolated source bundle by extracted text. All five linked proceedings titles kept their destination URLs.
