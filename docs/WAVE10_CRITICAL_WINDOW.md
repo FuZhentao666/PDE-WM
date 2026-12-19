@@ -270,3 +270,5 @@ On each of 256 equal rational subintervals from 1 through $1414213562/10^9<\sqrt
 ### Checking every individual charge
 
 The [separate-charge limit](WAVE10_SEPARATE_LIMIT.md) uses the entire sequence of erased histories. It characterizes the sharp coefficient for that stronger rule and gives strict two-sided enclosures. Its realization permits the dimension to grow. The upper bound proved above for checking the last charge alone does not require all those tests.
+
+The [affine result](WAVE10_AFFINE_LIMIT.md) shows that no sequence of affine free maps attains this leading coefficient, even with unbounded dimension and a time-varying drive.

@@ -181,7 +181,89 @@ def pointwise():
         yield (n,d,x,y,lo,hi,earlier,later)
 
 
+# The two rows are coefficients of squared norms in the order q_0,...,q_24,v,Z.
+# Every integer in these four tuples represents a rational with denominator 10^9.
+AFFINE_STEPS = (5, 65, 315738146, 67602489, 95895918, 56343960, 51041475,
+                42469960, 44489938, 48187866, 42651952, 32174130, 31246125,
+                19307856, 75, 17, 7, 3, 1, 0, -2, -8, -179899674, -615940748)
+AFFINE_TESTS = (0, 1, 9116876, 15427340, 17751992, 19777037, 21167954,
+                22337704, 23403743, 24489337, 25908092, 27224865, 28220387,
+                29143001, 29710439, 29982619, 30252633, 30722563, 31231701,
+                32504345, 32757009, 38111515, 31264255, 51805309)
+AFFINE_SQUARES = (
+    (-1543733286, -33, 589065055, 192961329, 42042012, 23833564, 12697245,
+     6506276, 3662588, -1643197, 37315868, 46994071, 26602339, 35369133,
+     37111712, 29871130, 29633503, 51573983, 55876995, 139670373, 27729426,
+     587647423, -517014625, 3291548158, -4882795901, -4794361, -213216712),
+    (488211626, 5, 138248638, 163615237, 69457078, 64550109, 45498351,
+     39583159, 36790550, 39164685, 38703554, 32012463, 27025530, 21657593,
+     8462971, 242203, 240247, 418112, 452994, 1132301, 224799, 4764024,
+     -80241021, -309743968, -299963337, 591389194, -674194802))
+
+
+def affine_residual():
+    """Expand g-|Z|^2/2 plus a sum of nonnegative expressions on the stationary grid."""
+    from collections import defaultdict
+
+    n = 24
+    v, z = n+1, n+2
+    if len(AFFINE_STEPS) != n or len(AFFINE_TESTS) != n or min(AFFINE_TESTS) < 0:
+        raise ArithmeticError("Invalid comparison weights")
+    a, b = F(397689285, SCALE), F(17746925163, SCALE)
+    out = defaultdict(F)
+
+    def add(i, j, value):
+        # Use <q_i,q_j> = <q_0,q_|j-i|>, unit length and <q_0,v> = 0.
+        i, j = sorted((i, j))
+        if j <= n:
+            i, j = 0, j-i
+        if (i, j) != (0, v):
+            out[i, j] += value
+
+    out["g"] = 1-a
+    add(z, z, -F(1, 2))
+    add(v, z, 2*a)
+    add(v, v, -a+b/n**2)
+    add(0, 0, -2*b)
+    add(0, 1, 2*b)
+    for j, (raw, weight) in enumerate(zip(AFFINE_STEPS, AFFINE_TESTS, strict=True)):
+        e, t = F(raw, SCALE), F(weight, SCALE)
+        # Lipschitz trapezoid error for the integral of <v,q> over one cell.
+        add(v, v, abs(e)/(4*n))
+        add(0, j, -n*e)
+        add(0, j+1, n*e)
+        add(v, j, -e/2)
+        add(v, j+1, -e/2)
+        # Separate charge on this cell.
+        out["g"] -= t
+        add(z, j, 2*n*t)
+        add(z, j+1, -2*n*t)
+    for row in AFFINE_SQUARES:
+        if len(row) != n+3:
+            raise ArithmeticError("Invalid square")
+        for i, x in enumerate(row):
+            for j, y in enumerate(row):
+                add(i, j, F(x*y, SCALE**2))
+    return dict(out)
+
+
+def affine_gap():
+    """The affine pointwise upper and a nonexpansive example at alpha=1, A=1/2."""
+    # At nonnegative objective |Z| <= 8, g <= 32 and |v| <= 16.
+    terms = affine_residual()
+    bounds = [1]*25+[16, 8]
+    base = terms.pop((0, 0))
+    remainder = 32*abs(terms.pop("g"))+sum(
+        abs(r)*bounds[i]*bounds[j] for (i,j),r in terms.items())
+    k, u2 = F(26, 5), F(33, 5)
+    example = 2*k-(k*k/u2+(k*k+u2)**2/(4*k*k))/2
+    if not base+remainder < F(31, 10) < F(78, 25) < example:
+        raise ArithmeticError("Affine separation certificate failed")
+    return base, remainder, example
+
+
 if __name__ == "__main__":
+    affine_gap()
     list(pointwise())
     for target, beta, threshold in ((F(9,16), F(1), F(1000013, 10**6)),
                                     (F(549,1000), F(25,26), F(100036, 10**5))):
