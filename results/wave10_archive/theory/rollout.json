@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "N": 500,
+      "H": 500,
+      "c": 23,
+      "comparisons": 125250,
+      "first_paid_loss": 31,
+      "first_prefix_loss": 48,
+      "losing_prefixes": 453,
+      "winning_prefixes": 47,
+      "min_local": [
+        "0.00000820176032855",
+        "0.00000820176032856"
+      ],
+      "min_index": 3,
+      "charged": [
+        "4374.12115743999494568",
+        "4374.12115743999494569"
+      ],
+      "untreated": [
+        "57.28469433288710397",
+        "57.28469433288710398"
+      ],
+      "ratio": [
+        "76.35758920212680563",
+        "76.35758920212680564"
+      ],
+      "always_pointwise": 18,
+      "pointwise_monotonic": 18,
+      "always_summed": 28,
+      "sum_monotonic": 28
+    },
+    {
+      "N": 500,
+      "H": 500,
+      "c": -1,
+      "comparisons": 125250,
+      "first_paid_loss": 12,
+      "first_prefix_loss": 20,
+      "losing_prefixes": 481,
+      "winning_prefixes": 19,
+      "min_local": [
+        "0.00000820176032855",
+        "0.00000820176032856"
+      ],
+      "min_index": 3,
+      "charged": [
+        "5087.03490973686330470",
+        "5087.03490973686330471"
+      ],
+      "untreated": [
+        "27.83355644801427933",
+        "27.83355644801427934"
+      ],
+      "ratio": [
+        "182.76625623599696458",
+        "182.76625623599696459"
+      ],
+      "always_pointwise": 1,
+      "pointwise_monotonic": 1,
+      "always_summed": 2,
+      "sum_monotonic": 1
+    }
+  ],
+  "grids": [
+    16,
+    32
+  ],
+  "substeps": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "grid_sign_lengths": 32
+}

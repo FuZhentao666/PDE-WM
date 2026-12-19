@@ -815,6 +815,38 @@ def driven(a):
 在 12 种配置下，用整数比较把最坏比值夹在宽 0.0000002 的区间内。对短期限穷举 12,192 个方向序列，并在两种网格上重放 12 个单频构造。当期外力已知，感知与施力时序特定。这里的余切范数有已知文献依据。完整论证见[推导和适用范围](../docs/WAVE10_DRIVEN_BOUND.md)、[整数区间](wave10_archive/theory/driven.json)、[逐期轨迹](wave10_archive/theory/driven.csv)。"""
 
 
+def rollout(a):
+    cert=read(a/"theory/rollout.json")
+    windows=rows(a/"theory/rollout_windows.csv")
+    paths=rows(a/"theory/rollout_paths.csv")
+    c,original=cert["cases"]
+    require(len(windows)==len(paths)==1000 and [v["c"] for v in cert["cases"]]==[23,-1] and
+            all(v["comparisons"]==125250 for v in cert["cases"]) and
+            cert["grids"]==[16,32] and cert["grid_sign_lengths"]==32 and
+            (c["always_pointwise"],c["pointwise_monotonic"],c["always_summed"],c["sum_monotonic"])==(18,18,28,28)
+            and (original["always_pointwise"],original["always_summed"])==(1,2),"Pulse checks changed")
+    win={int(r["window"]):r for r in windows if r["c"]=="23"}
+    require(set(win)==set(range(1,501)),"Missing pulse windows")
+    delta=float(c["untreated"][0])-float(c["charged"][0])
+    require(all(abs(float(r["total_advantage"])+float(r["remainder"])-delta)<1.e-8 for r in win.values()),
+            "Pulse comparison failed to close")
+    data=[[w,fmt(win[w]["minimum_advantage"],8),fmt(win[w]["total_advantage"],4),
+           fmt(win[w]["remainder"],4)] for w in (1,2,18,28,29,500)]
+    return f"""### 多看几期，能保证重复决策不亏吗？
+
+先只试一个动作，两边以后都执行零动作。把本期含费节省与接下来 m−1 期的场能节省相加，临近终点就缩短比较。每期从实际到达的状态重做这个选择。下表在同一条 500 步轨迹上改变核算长度。每行后两列相加都等于真实总节省 {delta:.4f}。最后一列衡量从头不控制与只撤掉最近 m 个动作之间的差额。
+
+{table(["比较长度 m","单次比较的最小累计节省","逐次节省之和","剩余差额"],data)}
+
+**每个决策单独看，其后前 18 期的每期代价都严格下降。把比较长度增加到 28，仍是每次比较都省钱。** 在要求满足全部单步裕量的动作区间里，这 28 种长度的最优首动作都和真单步最优相同。实际执行后，从第 {c["first_paid_loss"]} 期首次多花钱，从第 {c["first_prefix_loss"]} 期起累计亏损，最终代价达到零控制的 {fmt(c["ratio"][0],5)} 倍。
+
+反例只用一个受恒定外力的黏性剪切频率、一个校准测点和一个有界输入，动作费系数为 0.01。若 m 随总期限 H 次线性增长，允许黏性、平流速度、外力随 H 变化，可以让每次检查的每一期均严格获益，而实际代价比按 min(H, (H/m)²) 的量级发散。这是可实现的下界。完整的基础策略后续代价能保证改进。允许后续每一步也参与优化时，问题会改变。
+
+这个构造在查看下一个均衡点算例后设计，调整了正弦分量和抵消它的恒定负载。两个均衡点各有 125,250 个可行的决策和比较长度组合，已用整数独立核查。两个空间网格及四档 RK4 步长另行复算，最细时间步复现前 32 种长度的全部符号。[证明及背景](../docs/WAVE10_ROLLOUT.md) · [整数证据](wave10_archive/theory/rollout.json) · [全部长度](wave10_archive/theory/rollout_windows.csv) · [逐期代价](wave10_archive/theory/rollout_paths.csv)。
+
+![逐次比较和累计代价的分离](wave10_figures/rollout.png)"""
+
+
 def preview(a):
     from fractions import Fraction
     cert=read(a/"theory/preview.json")
@@ -1070,6 +1102,7 @@ python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/margins.py
 python -I -S paper/wave10/review/preview.py
 python -I -S paper/wave10/review/driven.py
+python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
@@ -1112,7 +1145,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),preview(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 

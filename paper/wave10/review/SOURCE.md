@@ -27,3 +27,5 @@ Run `python -I -S margins.py` for the intermediate-margin cases, nonlinear evolu
 For the steady forced shear run `python -I -S preview.py`. It uses rational greedy trajectories, exact integer elimination of each planning problem and intervals with outward rounding. It checks all 500 prediction horizons, their commands, the sign change of the cumulative comparison and the bounded-error statements. These finite calculations do not prove an asymptotic law.
 
 Run `python -I -S driven.py` to verify the twelve finite worst-case ratio brackets under common forcing. The code uses floating point to propose a pair of rational thresholds and checks the signs and optimal directions by integer arithmetic. This routine needs no external packages.
+
+Run `python -I -S rollout.py` to check both steady equilibria under trial commands followed by zeros. It checks signs and derivatives for 250,500 pairs of decision times and lengths, as well as bounds on the cost ratios. This policy optimizes one trial command subject to the full immediate margin. Multi-command plans are treated separately by `preview.py`.
