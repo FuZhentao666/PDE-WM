@@ -385,3 +385,9 @@ The KS exporter repair passed on all 3,296 source assignments. A diagnostic at m
 All 96 Jets transfers closed on the first attempt. The trace audit and local reduction include 294,912,000 periods. At fixed forcing, the nominal reference has 966 invalid trajectories and C has 1,144 out of 8,192. Refining the step removes all observed failures in these transfers. It leaves C at −15.09% for the original stationary load and +53.35% under phase-only jumps at quarter step. The same mean sign pattern occurs for all five intervention rules on both refined clocks. [Results and limits](../docs/WAVE10_PERSISTENCE_RESULTS.md).
 
 The rerun of the matched KS branch audit reached 512 of 512 pairs after preserving the original floating comparison and verifying its exceptions against exact input fractions. No original action or metric was adjusted. The later veto preflight found 73,928 earlier Jets hashes and 71,472 Turb hashes, then checked 4,096 distinct new starts. All eight worker1 cards began processing the fixed 192 diagnostic assignments.
+
+## 19 December, 17:52 CST. Independent KS blocks and analytic feedback
+
+The [KS block report](../docs/WAVE10_KS_RESULTS.md) covers 3,296 registered assignments, 32 independent analytic panels and the 512 downstream matched probes. Five exact events pass within the family of 32. Four survive the broader correction. All four concern FIR under comparison with four MPC models at once. A pH/C zero-complement reversal passes at 26/32 within its family. No carry reversal or planner-only interaction passes. The separately designed analytic benchmark gives tracking LQR a +0.207 point late advantage over D after an early deficit. Its stronger physical prior is disclosed.
+
+Of 3,407,872 branch probes, 514 are unavailable in one Free/S block. The figure shows that gap. No incomplete average is filled. A 159-site exact recheck passed and the direct squared errors were preserved. Extreme finite errors remain in the analysis.

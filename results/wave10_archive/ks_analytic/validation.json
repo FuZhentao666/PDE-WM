@@ -1,1 +1,1 @@
-{"development":{"datasets":2,"starts":128,"arms":11,"comparisons":44},"B":20000,"seed":20261217}
+{"development":{"datasets":2,"starts":128,"arms":11,"comparisons":44},"independent":{"datasets":32,"starts":8192,"arms":11,"comparisons":44},"B":20000,"seed":20261217}
