@@ -21,3 +21,5 @@ For the finite-horizon comparison run `python -I -S horizons.py`. It uses standa
 Run `python -I -S ratio.py` to check the bracket for the uniform excess-cost constant, the finite 500-decision two-mode example, and a sequence of lower bounds using rational arithmetic. The large-index entries are inequalities. No extremely long rollout is required.
 
 Run `python -I -S transport.py` to verify rational finite-horizon weight inequalities and the nearly extremal normal cyclic shifts. The limit calculation uses the first free successor as input. Every positive-parameter instance is invertible. These calculations complement the proof and are separate from the spatial Fourier comparison.
+
+Run `python -I -S margins.py` for the intermediate-margin cases, nonlinear evolution and a fixed-price greedy example. It verifies the small rational quadratic forms, evaluates both trajectories of each nonlinear example and reports absolute costs as well as the ratio in the fixed-price case.

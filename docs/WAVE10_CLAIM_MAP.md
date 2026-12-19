@@ -33,6 +33,7 @@
 | 潜空间传播能量 | [锚点和中点](WAVE10_THEORY.md) · [两模阈值](WAVE10_THRESHOLD.md) | 传播与同化分开。有限期估计不能替代物理闭环稳定性 |
 | 每期均不劣的所有策略 | [脉冲条件](WAVE10_STAGE_BOUND.md) · [次序诊断](WAVE10_STAGE_ORDER.md) | 线性仿射系统、可达集合与选定的二次代价。须区分对所有动作和只对唯一最优动作的保证 |
 | 固定无外力、逐期真最优 | [谱条件](WAVE10_GREEDY.md) · [固定系统的逐期结论](WAVE10_HORIZONS.md) · [单文件核算](../paper/wave10/review/check_shear.py) | 正自伴收缩、单输入、无约束。两个和三个衰减率的反例分别说明暂时退化与每个有限期都可能退化 |
+| 局部余量和非线性会怎样改变界 | [一般推导](WAVE10_LOCAL_MARGIN.md) · [精确分数](../paper/wave10/review/margins.py) · [实验方案](WAVE10_MARGIN_PROTOCOL.md) | 要求实际后继满足条件。限制范数、限制任意两条轨迹的距离和线性是不同要求。受驱基准仅检验局部规则 |
 | 引入输运后上限怎样变化 | [固定期限紧界与剪切构造](WAVE10_TRANSPORT_BOUND.md) · [有理数证明核对](../paper/wave10/review/transport.py) · [代价曲线](../results/wave10_archive/theory/transport.csv) | 无外力非扩张线性转移，允许动作限幅。逐期最优比值上确界 (H+1)²/(4H)。专用传感器和高频输入，不能解释湍流中的发生率 |
 | 局部优化的最坏亏损有多大 | [统一常数](WAVE10_RATIO.md) · [精确边界](../results/wave10_archive/theory/ratio.json) · [有限轨迹](../results/wave10_archive/theory/ratio.csv) | 自伴非扩张、无外力、逐期无约束真最优。与零控制比较。上确界跨系统和期限，不能约束一般受迫系统 |
 | 受迫、有界输入 | [多步判据](WAVE10_FORCED.md) · [旋转实验方案](WAVE10_SHEAR_PROTOCOL.md) · [三求解器与去平流结果](WAVE10_SHEAR_RESULTS.md) | 单模剪切流的阈值、噪声界和连续增益比较均有指定信息集。非线性横向背景会破坏该不变子空间 |

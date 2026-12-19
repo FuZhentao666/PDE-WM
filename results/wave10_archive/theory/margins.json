@@ -1,0 +1,1001 @@
+{
+  "forms": 28400,
+  "linear": [
+    {
+      "horizon": 2,
+      "gamma": "0",
+      "factor": "2"
+    },
+    {
+      "horizon": 2,
+      "gamma": "100/19999",
+      "factor": "40401/20402"
+    },
+    {
+      "horizon": 2,
+      "gamma": "3/17",
+      "factor": "49/32"
+    },
+    {
+      "horizon": 2,
+      "gamma": "3/7",
+      "factor": "32/25"
+    },
+    {
+      "horizon": 2,
+      "gamma": "9900/10199",
+      "factor": "89401/79202"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1",
+      "factor": "9/8"
+    },
+    {
+      "horizon": 3,
+      "gamma": "0",
+      "factor": "3"
+    },
+    {
+      "horizon": 3,
+      "gamma": "200/29999",
+      "factor": "90601/30603"
+    },
+    {
+      "horizon": 3,
+      "gamma": "3/13",
+      "factor": "25/12"
+    },
+    {
+      "horizon": 3,
+      "gamma": "12/23",
+      "factor": "121/75"
+    },
+    {
+      "horizon": 3,
+      "gamma": "6600/6733",
+      "factor": "53067/39601"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1",
+      "factor": "4/3"
+    },
+    {
+      "horizon": 4,
+      "gamma": "0",
+      "factor": "4"
+    },
+    {
+      "horizon": 4,
+      "gamma": "100/13333",
+      "factor": "160801/40804"
+    },
+    {
+      "horizon": 4,
+      "gamma": "9/35",
+      "factor": "169/64"
+    },
+    {
+      "horizon": 4,
+      "gamma": "9/16",
+      "factor": "49/25"
+    },
+    {
+      "horizon": 4,
+      "gamma": "29700/30199",
+      "factor": "249001/158404"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1",
+      "factor": "25/16"
+    },
+    {
+      "horizon": 7,
+      "gamma": "0",
+      "factor": "7"
+    },
+    {
+      "horizon": 7,
+      "gamma": "200/23333",
+      "factor": "491401/71407"
+    },
+    {
+      "horizon": 7,
+      "gamma": "9/31",
+      "factor": "121/28"
+    },
+    {
+      "horizon": 7,
+      "gamma": "36/59",
+      "factor": "529/175"
+    },
+    {
+      "horizon": 7,
+      "gamma": "59400/60199",
+      "factor": "638401/277207"
+    },
+    {
+      "horizon": 7,
+      "gamma": "1",
+      "factor": "16/7"
+    },
+    {
+      "horizon": 10,
+      "gamma": "0",
+      "factor": "10"
+    },
+    {
+      "horizon": 10,
+      "gamma": "100/11111",
+      "factor": "1002001/102010"
+    },
+    {
+      "horizon": 10,
+      "gamma": "27/89",
+      "factor": "961/160"
+    },
+    {
+      "horizon": 10,
+      "gamma": "27/43",
+      "factor": "512/125"
+    },
+    {
+      "horizon": 10,
+      "gamma": "89100/90199",
+      "factor": "1207801/396010"
+    },
+    {
+      "horizon": 10,
+      "gamma": "1",
+      "factor": "121/40"
+    },
+    {
+      "horizon": 32,
+      "gamma": "0",
+      "factor": "32"
+    },
+    {
+      "horizon": 32,
+      "gamma": "3100/319999",
+      "factor": "10246401/326432"
+    },
+    {
+      "horizon": 32,
+      "gamma": "93/287",
+      "factor": "9409/512"
+    },
+    {
+      "horizon": 32,
+      "gamma": "93/142",
+      "factor": "2401/200"
+    },
+    {
+      "horizon": 32,
+      "gamma": "306900/310199",
+      "factor": "10883401/1267232"
+    },
+    {
+      "horizon": 32,
+      "gamma": "1",
+      "factor": "1089/128"
+    },
+    {
+      "horizon": 100,
+      "gamma": "0",
+      "factor": "100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "100/10101",
+      "factor": "100020001/1020100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "297/899",
+      "factor": "90601/1600"
+    },
+    {
+      "horizon": 100,
+      "gamma": "297/448",
+      "factor": "22801/625"
+    },
+    {
+      "horizon": 100,
+      "gamma": "980100/990199",
+      "factor": "101989801/3960100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1",
+      "factor": "10201/400"
+    }
+  ],
+  "nonlinear": [
+    {
+      "horizon": 2,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "2"
+    },
+    {
+      "horizon": 2,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "2"
+    },
+    {
+      "horizon": 2,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "2"
+    },
+    {
+      "horizon": 2,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "2"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "5/3"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "292/171"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "17/9"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "401/201"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "3/2"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "342/221"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "9/5"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "201/101"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "4/3"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "442/321"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "5/3"
+    },
+    {
+      "horizon": 2,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "101/51"
+    },
+    {
+      "horizon": 3,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "3"
+    },
+    {
+      "horizon": 3,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "3"
+    },
+    {
+      "horizon": 3,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "3"
+    },
+    {
+      "horizon": 3,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "3"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "27/11"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "9747/3818"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "17/6"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "401/134"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "15/7"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "31741/13954"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "27/10"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "603/202"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "9/5"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "12247/6318"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "5/2"
+    },
+    {
+      "horizon": 3,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "101/34"
+    },
+    {
+      "horizon": 4,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "4"
+    },
+    {
+      "horizon": 4,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "4"
+    },
+    {
+      "horizon": 4,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "4"
+    },
+    {
+      "horizon": 4,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "4"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "13/4"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "6498/1909"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "34/9"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "802/201"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "14/5"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "19782644/6525763"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "18/5"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "402/101"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "16/7"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "21782644/8525763"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "10/3"
+    },
+    {
+      "horizon": 4,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "202/51"
+    },
+    {
+      "horizon": 8,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "8"
+    },
+    {
+      "horizon": 8,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "8"
+    },
+    {
+      "horizon": 8,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "8"
+    },
+    {
+      "horizon": 8,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "8"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "58/9"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "12996/1909"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "68/9"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "1604/201"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "60/11"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "39565288/6525763"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "36/5"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "804/101"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "64/15"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "758924981/148552538"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "20/3"
+    },
+    {
+      "horizon": 8,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "404/51"
+    },
+    {
+      "horizon": 20,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "20"
+    },
+    {
+      "horizon": 20,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "20"
+    },
+    {
+      "horizon": 20,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "20"
+    },
+    {
+      "horizon": 20,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "20"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "385/24"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "32490/1909"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "170/9"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "4010/201"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "390/29"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "98913220/6525763"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "18"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "2010/101"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "400/39"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "3794624905/297105076"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "50/3"
+    },
+    {
+      "horizon": 20,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "1010/51"
+    },
+    {
+      "horizon": 50,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "50"
+    },
+    {
+      "horizon": 50,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "50"
+    },
+    {
+      "horizon": 50,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "50"
+    },
+    {
+      "horizon": 50,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "50"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "4925/123"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "81225/1909"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "425/9"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "10025/201"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "2475/74"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "247283050/6525763"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "45"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "5025/101"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "2500/99"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "18973124525/594210152"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "125/3"
+    },
+    {
+      "horizon": 50,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "2525/51"
+    },
+    {
+      "horizon": 100,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "100"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "9925/124"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "162450/1909"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "850/9"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "20050/201"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "9950/149"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "494566100/6525763"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "90"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "10050/101"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "10000/199"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "18973124525/297105076"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "250/3"
+    },
+    {
+      "horizon": 100,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "5050/51"
+    },
+    {
+      "horizon": 500,
+      "gamma": "0",
+      "lipschitz": "1",
+      "factor": "500"
+    },
+    {
+      "horizon": 500,
+      "gamma": "0",
+      "lipschitz": "11/10",
+      "factor": "500"
+    },
+    {
+      "horizon": 500,
+      "gamma": "0",
+      "lipschitz": "2",
+      "factor": "500"
+    },
+    {
+      "horizon": 500,
+      "gamma": "0",
+      "lipschitz": "10",
+      "factor": "500"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/4",
+      "lipschitz": "1",
+      "factor": "249625/624"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/4",
+      "lipschitz": "11/10",
+      "factor": "812250/1909"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/4",
+      "lipschitz": "2",
+      "factor": "4250/9"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/4",
+      "lipschitz": "10",
+      "factor": "100250/201"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/2",
+      "lipschitz": "1",
+      "factor": "249750/749"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/2",
+      "lipschitz": "11/10",
+      "factor": "2472830500/6525763"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/2",
+      "lipschitz": "2",
+      "factor": "450"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1/2",
+      "lipschitz": "10",
+      "factor": "50250/101"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1",
+      "lipschitz": "1",
+      "factor": "250000/999"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1",
+      "lipschitz": "11/10",
+      "factor": "94865622625/297105076"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1",
+      "lipschitz": "2",
+      "factor": "1250/3"
+    },
+    {
+      "horizon": 500,
+      "gamma": "1",
+      "lipschitz": "10",
+      "factor": "25250/51"
+    }
+  ],
+  "positive": {
+    "horizon": 500,
+    "price": "1/100",
+    "greedy": {
+      "fraction": "390704001364000/1562752510201",
+      "value": 250.01015759926565
+    },
+    "untreated": {
+      "fraction": "1274000/1250101",
+      "value": 1.0191176552934522
+    },
+    "ratio": {
+      "fraction": "195352000682/796314337",
+      "value": 245.3202103806904
+    }
+  }
+}
