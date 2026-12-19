@@ -58,3 +58,31 @@ def test_nonnegative_cost_requirement(bad):
     z=np.ones((2,1,11))
     with pytest.raises(ValueError,match="Invalid cost"):
         b.summary(np.full_like(z,bad),z)
+
+
+@pytest.mark.parametrize("d,lo,hi",[(5,0,25),(1,-25,0),(3,0,0)])
+def test_shared_denominator_uses_one_finite_prefix(d,lo,hi):
+    c=np.array([[[1.,3.]]])
+    r=np.array([[[1.,float(d)]]])
+    z=np.array([[[1.,np.nan]]])
+    out=b.paired(c,r,z,4.,"zero",(0,0,1))
+    assert F(out["inf_lo"])==lo and F(out["sup_hi"])==hi
+    against_zero=b.paired(c,None,z,4.,"zero",(0,0,1))
+    assert F(against_zero["inf_lo"])==F(25,2) and F(against_zero["sup_hi"])==50
+
+
+def test_single_missing_numerator_and_broadcast_reference():
+    c=np.array([[[3.,3.],[3.,np.nan]]])
+    j=np.array([[[3.,1.]]])
+    z=np.array([[[4.,4.]]])
+    out=b.paired(c,j,z,2.,"contrast",(0,1,1))
+    assert out["unbounded_below"] and not out["inf_lo"]
+    assert F(out["sup_lo"])==F(-75,4)
+    out=b.paired(c,None,z,2.,"contrast",(0,1,1))
+    assert F(out["sup_hi"])==F(125,4)
+    with pytest.raises(ValueError):
+        b.paired(c,j,z,2.,"contrast",(0,0,1))
+    with pytest.raises(ValueError):
+        b.paired(c,j,z,0.,"contrast",(0,1,1))
+    with pytest.raises(ValueError):
+        b.paired(c,j,z,2.,"zero",(0,1,1))

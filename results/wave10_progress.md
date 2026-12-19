@@ -457,3 +457,7 @@ A separate [standalone arithmetic checker](../paper/wave10/review/check_shear.py
 ## 19 December, 19:52 CST. Does the missing endpoint determine the direction?
 
 A [post hoc bound](../docs/WAVE10_COMPLETION.md) leaves the primary Turb means unavailable. Even the most favorable completion of the single missing gain in each panel leaves C below −19.38% and −18.71%, respectively. Every method still has a negative mean in every dataset or independent block. An unrestricted change from the observed gains to perfect scores would have to touch at least 181/1,280 or 1,079/8,192 starts for C to achieve a positive mean. The calculation keeps fits sharing a start together. It cannot predict a rerun on another solver. The 39 raw shards and a separate NumPy-only read of the anonymous packet gave identical values for all 24 rows. All 26 targeted completion, primary packet and reproduction checks passed.
+
+## 19 December, 19:57 CST. Shared denominator and paired bounds
+
+Conditioning on the recorded H200 prefixes tightens inference about the two invalid ratios in [Turb](../docs/WAVE10_COMPLETION.md). Over all nonnegative suffix costs with finite totals, C minus D is at most −1.593 points in the crossed study and lies inside [−1.318, −1.308] in replication. In the independent study C minus S and C minus FIR remain positive. The crossed differences with S and FIR are unbounded below. No registered means were filled in. The two readers produced the same paired CSV, a separate 50-digit direct summation checked all eight ranges, and all 30 targeted checks passed.

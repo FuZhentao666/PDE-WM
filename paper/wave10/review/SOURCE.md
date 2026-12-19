@@ -11,3 +11,5 @@ The supplied SHA-256 list checks file integrity. It does not authenticate the se
 For an independent arithmetic check of the shear examples, run `python -I -S check_shear.py`. It requires no additional software, data or network access. It uses rational and integer operations, solves the policy cost equation directly, and checks an entire continuum of fixed feedback gains and action caps. It covers the stated examples and assumptions only.
 
 For a separate sensitivity check, supply the primary comparison packet and run `python -I bounds.py primary-audit.zip` with NumPy installed. Use `--out completion.csv` to write all 24 comparisons. The integer calculations bound what missing endpoints could change under the nonnegative-cost assumption. The registered score remains unavailable whenever any required gain is missing.
+
+Add `--prefixes prefixes.csv --paired-out completion_pairs.csv` to condition on the two recorded H200 costs. The program uses their zero-based indices to check the corresponding failed endpoints in the primary packet. This file supplies two additional observations from the simulator. The primary H500 packet alone cannot verify their values.

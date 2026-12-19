@@ -91,14 +91,19 @@ def collect(records):
     return result
 
 
-def extract(results):
+def extract(results,*,observe=None):
     manifest=json.loads((results/"wave10_manifest.json").read_bytes())
     require(manifest["status"]=="final" and manifest["jobs"]==32642 and not manifest["failed"] and
             manifest["running_count"]==0,"Incomplete campaign")
     stems=[Path(k).name.split(".")[0] for k in manifest["files"]]
     stems=[k for k in stems if k.startswith("replica_") or k.endswith("_gpu_main")]
     require(len(stems)==39,"Missing primary shards")
-    return collect(read_records(results,stems))
+    def records():
+        for row in read_records(results,stems):
+            if observe is not None:
+                observe(row)
+            yield row
+    return collect(records())
 
 
 def pack(results,out):

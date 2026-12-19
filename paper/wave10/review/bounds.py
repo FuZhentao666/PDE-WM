@@ -106,6 +106,76 @@ def compute(data):
     return rows
 
 
+def paired(left,right,zero,prefix,failed,position):
+    """Range of C-minus-other gain if one failed cost can be any value >= its prefix.
+
+    All finite H500 entries are fixed. When the failed path is zero, the
+    *same* unknown cost appears in both gains. Referring to zero with
+    right=None encodes an identically zero gain for each positive reference.
+    """
+    c=np.asarray(left,float)
+    z=np.broadcast_to(np.asarray(zero,float),c.shape)
+    j=None if right is None else np.broadcast_to(np.asarray(right,float),c.shape)
+    require(c.ndim==3 and all(0<=i<n for i,n in zip(position,c.shape,strict=True)),
+            "Wrong coordinates")
+    require(failed in ("zero","contrast") and np.isfinite(prefix) and prefix>0,
+            "Need a positive observed prefix")
+    require(np.all(np.isnan(c)|(np.isfinite(c)&(c>=0))) and
+            np.all(np.isnan(z)|(np.isfinite(z)&(z>0))) and
+            (j is None or (np.isfinite(j)&(j>=0)).all()),"Invalid cost")
+    miss=np.isnan(c)|np.isnan(z)
+    require(miss.sum()==1 and miss[position] and (np.isnan(c[position])==(failed=="contrast"))
+            and (np.isnan(z[position])==(failed=="zero")),"Expected one missing endpoint")
+    def totals(v):
+        return tuple(map(sum,zip(*(endpoints(x,y) for x,y in zip(v[~miss],z[~miss])))))
+    require(c.size>1,"Need a nonempty finite panel")
+    # The reference-minus-C loss ratio is the paired gain difference.
+    ref=totals(j) if j is not None else (100*SCALE*(c.size-1),)*2
+    controlled=totals(c)
+    a=F(ref[0]-controlled[1],SCALE)
+    b=F(ref[1]-controlled[0],SCALE)
+    p=F(float(prefix))
+    if failed=="contrast":
+        t=F(float(z[position]))
+        best=100*((t if j is None else F(float(j[position])))-p)/t
+        worst=None
+    else:
+        f=F(float(c[position]))
+        if j is None:
+            worst,best=100*(1-f/p),F(100)
+        else:
+            # A common denominator can vary from its positive floor to infinity.
+            value=100*(F(float(j[position]))-f)/p
+            worst,best=min(value,F(0)),max(value,F(0))
+    def decimal(x,lower):
+        y=x*SCALE/c.size
+        n=int(y//1 if lower else -((-y)//1))
+        return ("-" if n<0 else "")+f"{abs(n)//SCALE}.{abs(n)%SCALE:012d}"
+    result={"cells":c.size,"unbounded_below":int(worst is None)}
+    for key,value in (("inf",worst),("sup",best)):
+        result[key+"_lo"]="" if value is None else decimal(a+value,True)
+        result[key+"_hi"]="" if value is None else decimal(b+value,False)
+    return result
+
+
+def differences(data,prefixes):
+    result=[]
+    for key,arm in (("cross","contrast"),("block","zero")):
+        items=[r for r in prefixes if r["split"]==key]
+        require(len(prefixes)==2 and len(items)==1,"Missing or repeated prefix")
+        info=items[0]
+        require(info["arm"]==arm and int(info["horizon"])==200 and info["env"]=="turb",
+                "Wrong prefix")
+        idx=tuple(int(info[k]) for k in ("group_index","fit_index","start_index"))
+        c=data[key+"_turb_contrast"][...,0]
+        z=data[key+"_turb_zero"][...,0]
+        for name in ("zero","state","direct","fir"):
+            j=None if name=="zero" else data[key+"_turb_"+name][...,0]
+            row=paired(c,j,z,float(info["cost"]),arm,idx)
+            result.append(dict(split=key,env="turb",arm="contrast",other=name,**row))
+    return result
+
+
 def write(path,rows):
     with path.open("w",encoding="utf8",newline="") as dst:
         w=csv.DictWriter(dst,list(rows[0]),lineterminator="\n")
@@ -117,13 +187,24 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("packet",type=Path)
     p.add_argument("--out",type=Path)
+    p.add_argument("--prefixes",type=Path)
+    p.add_argument("--paired-out",type=Path)
     args=p.parse_args()
+    if args.paired_out and (not args.prefixes or args.paired_out.exists() or args.paired_out==args.out):
+        p.error("Need observed prefixes and a separate unused output path")
     with zipfile.ZipFile(args.packet) as z:
         raw=z.read("outcomes.npz")
         meta=json.loads(z.read("inventory.json"))
     require(hashlib.sha256(raw).hexdigest()==meta["sha256"]["outcomes.npz"],"Damaged packet")
     with np.load(io.BytesIO(raw),allow_pickle=False) as a:
         rows=compute(a)
+        if args.prefixes:
+            with args.prefixes.open(encoding="utf8",newline="") as f:
+                extra=differences(a,list(csv.DictReader(f)))
+            if args.paired_out:
+                write(args.paired_out,extra)
+            for r in extra:
+                print(r["split"],"C versus",r["other"],r["inf_lo"] or "-infinity",r["sup_hi"])
     if args.out:
         if args.out.exists():
             p.error("Choose an unused output path")

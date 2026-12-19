@@ -31,13 +31,31 @@ For each unique start $i$, average the gap $100-g_i$ to perfect performance acro
 
 The table rounds the suprema to the nearest 0.001 point. The crossed panel contains a missing C numerator. The four independent rows share **one** missing denominator. No single group on either panel has a positive mean even under the favorable relaxation. The one-of-five whole-group threshold also shows why robustness to isolated endpoints cannot resolve uncertainty across training populations. These bounds are for each arm against zero. Subtracting two upper bounds gives no corresponding bound on their difference.
 
+## Paired differences with the observed prefix retained
+
+Tighten the relaxation by requiring that the failed path cost exceed or equal its reported H200 cost $P$. This uses nonnegative stage costs and a fixed prefix. It imposes no model on the suffix. It would not apply if the whole trajectory were recomputed. Define the paired gain of C over R in points as $100(J_R-J_C)/J_0$ and include the valid summands at weight $1/N$ as before. Add the following term, also with weight $1/N$.
+
+* In the crossed sample, let $J_C=x\ge P=2755.363037109375$. The missing summand decreases from $100(J_R-P)/J_0$ without lower bound. This formula also covers $R=0$.
+* In replication, let $J_0=x\ge P=1780.3837890625$. When R is a fitted policy the missing summand runs between $100(J_R-J_C)/P$ and zero. Its sign is fixed by the two observed costs. The missing C versus zero summand runs from $100(1-J_C/P)$ to a limiting 100.
+
+We give the closure of each possible range with endpoints rounded **outward** to 0.001 point. None of the ranges is a confidence interval. Both failures occur after H200. See the two [prefixes](../results/wave10_archive/evidence/prefixes.csv) and all eight [paired bounds](../results/wave10_archive/evidence/completion_pairs.csv).
+
+| C minus comparator | Crossed Turb | Independent Turb |
+|---|---:|---:|
+| Zero | (−∞, −19.391] | [−18.759, −18.717] |
+| S | (−∞, 7.366] | [7.617, 7.621] |
+| D | (−∞, −1.593] | [−1.318, −1.308] |
+| FIR | (−∞, 5.574] | [5.634, 5.644] |
+
+Holding all finite costs and the two prefixes fixed, no finite completion can give C a positive mean advantage over D in either sample. Independent C also improves on S and FIR under every such completion. Its advantages over these two methods in the crossed study are unresolved. The independent raw cost of C exceeds D by 67.31 [18.39, 116.18] with a descriptive block interval. That comparison requires no untreated denominator. These are conditional sensitivity statements. The registered frequency rule still counts the alarmed block as a non-win.
+
 ## Verification
 
 The [reader](../paper/wave10/review/bounds.py) treats each stored binary64 endpoint as a ratio of integers and brackets each nonnegative gap in units of $10^{-12}$ percentage points. It propagates both bounds through the sums and sort operations and requires both to give the same integer threshold. It preserves a fixed FIR fit as one fit per dataset. The [24 rows](../results/wave10_archive/evidence/completion.csv) cover every primary method and task in both panels. Display rounding never decides a comparison.
 
 ~~~bash
 python scripts/check_wave10_completion.py
-python -I paper/wave10/review/bounds.py output/review/primary-audit.zip
+python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 python -m pytest -q tests/test_wave10_completion.py
 ~~~
 
