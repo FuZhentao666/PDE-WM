@@ -82,3 +82,33 @@ def test_undefined_reference_retains_start_and_matches_only_the_same_position():
     assert np.isnan(x[118, 0]) and x[118, 2] == 462
     with pytest.raises(ValueError, match="denominator"):
         packet.numbers(r, zero[1:] + [1.], False)
+
+
+def test_failure_limits_respect_clustering_and_invalid_ratios():
+    # Perfectly clustered failures can make all 256 starts fail together.
+    u=review.block_upper([0]*32,.05)
+    assert u==pytest.approx(.0893681989862648)
+    assert (1-u)**32==pytest.approx(.05)
+    assert review.block_upper([256]+[0]*31,.05)==1
+    assert review.block_upper([1]+[0]*31,.05)==pytest.approx(1-(.05*255/256)**(1/32))
+    for counts in ([0]*31,[-1]*32,[257]*32,[.5]*32):
+        with pytest.raises(ValueError):
+            review.block_upper(counts,.05)
+    data={}
+    for e in review.ENVS:
+        for a in ("contrast",*review.REFS):
+            series=np.full((32,1,256,4),-1.)
+            series[...,0]=1.
+            data["block_"+e+"_"+a]=series
+    data["block_jets_zero"][10,0,123,0]=np.nan
+    data["block_jets_contrast"][10,0,124,1]=34
+    data["block_jets_contrast"][10,0,123,3]=8
+    data["block_jets_direct"][8,0,47,1]=21
+    rows={(r["env"],r["arm"]):r for r in review.block_risk(data)}
+    assert len(rows)==15
+    c=rows["jets","contrast"]
+    assert (c["failed"],c["affected"],c["alarms"],c["invalid"])==(2,1,2,1)
+    assert c["upper15"]>c["upper95"]>u
+    assert rows["jets","direct"]["affected"]==2
+    assert rows["jets","state"]["alarms"]==0 and rows["jets","state"]["failed"]==1
+    assert rows["turb","state"]["failed"]==0

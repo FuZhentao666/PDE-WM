@@ -495,6 +495,7 @@ class Rebuild:
                              "--verify",d/"input_replay.json")
                 self.rebuild(paths(d,"legacy.csv e9.csv frozen.csv external.csv"),
                              "build_wave10_evidence",*base,*out)
+                self.rebuild((d/"block_risk.csv",),"check_wave10_block_risk",*base,*out)
                 self.rebuild(paths(d,"completion.csv prefixes.csv completion_pairs.csv"),"check_wave10_completion",*base,*out)
                 self.rebuild(paths(d,"majority_blocks.csv majority_size.csv majority_margins.csv"),
                              "check_wave10_majority",*base,*out)

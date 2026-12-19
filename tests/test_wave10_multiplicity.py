@@ -119,6 +119,8 @@ def test_complete_anonymous_packet(tmp_path):
     c.write(a/"sensitivity.csv",rows)
     packet=tmp_path/"offline.zip"
     c.build(sub,a,packet)
+    from scripts.wave10_report_followups import multiplicity
+    assert "6,112" in multiplicity(sub)
     dest=tmp_path/"reader"
     with ZipFile(packet) as z:
         z.extractall(dest)

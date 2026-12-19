@@ -767,3 +767,96 @@ def technical(a):
 {table(["用途","设备","项数","进程小时"],data)}
 
 同卡并行时会重复计算经过的时间，进程小时不能换算成独享卡时、费用或能耗。首轮 6 个输入检查因噪声帧数校验错误而中止，修正后检查全部 501 帧，控制器按时间只接收前 500 帧。失败尝试没有计入这些时长。[计时范围](../docs/WAVE10_TECHNICAL_INDEX.md) · [逐项记录](wave10_archive/checks/assignments.csv) · [历史检查与失败](wave10_archive/checks/inspections.json)。"""
+
+
+def multiplicity(a):
+    path=a/"all_families"
+    if not (path/"vote_changes.csv").is_file():
+        return ""
+    names={"replication":"内部复核","phase":"相位与幅值","return":"上一动作反馈",
+           "cg_blocks":"ControlGym","ks_blocks":"KS 历史","signed_replay":"正负动作"}
+    sizes=dict(zip(names,(53,32,16,54,32,4),strict=True))
+    data=lookup(rows(path/"vote_changes.csv"),"family environment event_or_left right")
+    truth=lookup(rows(path/"sensitivity.csv"),"family environment event_or_left right")
+    require(len(data)==191 and data.keys()==truth.keys() and {k[0] for k in data}==set(names),
+            "Missing directional event")
+    def boundary(f):
+        return next(i for i in range(33) if 20*f*sum(math.comb(32,j) for j in range(i,33))<=2**32)
+    pooled=boundary(191)
+    totals=[0,0]
+    tests=[]
+    for f,n in sizes.items():
+        threshold=boundary(n)
+        panel=[(k,r) for k,r in data.items() if k[0]==f]
+        require(len(panel)==n,"Directional family size changed")
+        accepted=kept=fragile=original=0
+        for k,r in panel:
+            v=int(r["wins"])
+            t=truth[k]
+            require(0<=v<=32 and all(r[s]==t[s] for s in ("wins","passes","all_passes","changes")) and
+                    (int(r["blocks"]),int(r["original_size"]),int(r["all_size"]))==(32,n,191) and
+                    (int(r["threshold"]),int(r["all_threshold"]))==(threshold,pooled),
+                    "Incorrect threshold or votes")
+            for i,(b,p) in enumerate(((threshold,""),(pooled,"all_"))):
+                success=int(v>=b)
+                require(int(r[p+"passes"])==success and int(r[p+"flips"])==
+                        (v-b+1 if success else b-v),"Changed vote distance")
+                totals[i]+=success
+            accepted+=v>=threshold
+            kept+=v>=pooled
+            original+=v==threshold
+            fragile+=v==pooled
+        tests.append([names[f],n,threshold,accepted,original,kept,fragile])
+    curve=lookup(rows(path/"shared_failures.csv"),"correction labels_changed")
+    require(len(curve)==10,"Incorrect shared failure panel")
+    table_rows=[]
+    counts=totals.copy()
+    for j in range(5):
+        cells=[j]
+        for i,kind in enumerate(("registered","191")):
+            r=curve[kind,str(j)]
+            separate,common=int(r["per_test_min"]),int(r["common_min"])
+            prefix="" if not i else "all_"
+            check=sum(int(y[prefix+"passes"]) and int(y[prefix+"flips"])>j for y in data.values())
+            require(int(r["initial"])==totals[i] and len(set(r["affected"].split()))==j and
+                    check==separate<=common<=counts[i] and (j>0 or common==totals[i]),
+                    "Invalid label sensitivity")
+            counts[i]=common
+            cells.extend([common,separate])
+        table_rows.append(cells)
+    return f"""### 哪些结论依赖校正范围或个别训练块
+
+从[各组的观测记录](../paper/wave10/review/MULTIPLICITY.md)重算 191 个方向的 6,112 次块判定。各研究依照自己的方案分别校正时，合计 {totals[0]} 个方向通过。事后把全部方向一起做 Bonferroni 校正，门槛统一为 32 块中至少 {pooled} 块，保留 {totals[1]} 项。两列“刚通过”均指再有一个胜块变成负块就不通过的检验数。
+
+{table(["研究","方向数","原门槛","原通过","原刚通过","统一后通过","统一后刚通过"],tests)}
+
+下面做确定性压力测试。假设在所有研究中合计至多有指定数量的训练标签不可信，涉及的块一律判负，分母仍为 32。共用标签时，一处错误同时影响该标签上的全部比较。逐项挑选时，允许每个检验都挑对自己最不利的标签，得到更保守的下限。两组数字都是最少保留的通过数。
+
+{table(["出错标签数","原校正共用","原校正逐项","统一校正共用","统一校正逐项"],table_rows)}
+
+内部复核和上一动作反馈共用训练标签，另外四组各有自己的标签集合。共同校准、求解器缺陷和更改实验设计可能同时影响很多标签。这个敏感性分析无法为这些风险估计概率，也不能消除看到早期结果后再设计后续实验造成的选择影响。检验通过数不衡量控制器的总体胜率或效应大小。[逐项判定与翻转数](wave10_archive/all_families/vote_changes.csv) · [共用标签的最坏情形](wave10_archive/all_families/shared_failures.csv)。"""
+
+
+def block_risk(a):
+    data=lookup(rows(a/"evidence/block_risk.csv"),"env arm")
+    require(len(data)==15,"Wrong number of risk targets")
+    body=[]
+    for e in ("ks","jets","turb"):
+        group=[data[e,k] for k in ("contrast","state","direct","fir","zero")]
+        r=group[0]
+        for x in group:
+            require((x["blocks"],x["starts"])==("32","8192") and
+                    all(r[k]==x[k] for k in ("invalid","failed","affected","rate","upper95","upper15")) and
+                    int(x["failed"])==int(x["affected"])==int(x["invalid"])==int(e=="turb") and
+                    int(x["alarms"])==int(e=="turb" and x["arm"]=="zero"),"Unmatched marginal risk")
+        body.append([NAMES[e],r["failed"],r["affected"],fmt(r["rate"],4,100),
+                     fmt(r["upper95"],3,100),fmt(r["upper15"],3,100)])
+    return f"""### 零次失败能否证明风险小于 1%
+
+独立复核中，按各策略自身报警或收益无效的并集计失败。不同策略的计数和界限在每个环境内恰好相同，下表每行代表 C、S、D、FIR 和零控制各自的 8,192 条记录。Turb 的一次无效来自共同分母，只有零控制在这里报警。没有把五个策略的记录合并。
+
+{table(["环境","每策略失败数","涉及块数","实测 %","单项上界 %","15 项同时上界 %"],body)}
+
+**Jets 达到样本内目标，未证明重新拟合后的失败率低于 1%。** 每块 256 条路径共享拟合。假设 1% 的训练块会让全部起点失败，其余块全部成功，则 32 个独立块完全无失败的概率仍有 72.50%。在不约束块内相关性的情况下，若全为零失败，单项 95% 上界要低于 1% 至少需 299 个独立块。这个结论针对每个块均匀抽一个起点的边际风险。
+
+上界由各块无失败路径比例的乘积计算，允许块间风险不同。另一个问题是整块胜出的检验功效。若块胜出概率均为 75%，32 块中至少 26 次胜出的概率只有 27.79%。胜出概率为 85% 时才达到 80.53%。未过门槛不足以说明两个策略等效。[推导、适用条件和功效](../docs/WAVE10_BLOCK_RISK.md) · [全部 15 项](wave10_archive/evidence/block_risk.csv)。"""

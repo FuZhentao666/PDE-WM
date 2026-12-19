@@ -146,6 +146,29 @@ def write(path,items):
         writer.writerows(items)
 
 
+def block_upper(counts,alpha):
+    """One-sided bound on the mean failure fraction of an independent block."""
+    require(len(counts)==32 and all(int(k)==k and 0<=k<=256 for k in counts) and 0<alpha<1,
+            "Invalid block size, count or error rate")
+    if max(counts)==256:
+        return 1.
+    return -math.expm1((math.log(alpha)+math.fsum(math.log1p(-x/256) for x in counts))/len(counts))
+
+
+def block_risk(data):
+    for e in ENVS:
+        arms=("contrast",*REFS)
+        source={k:parse(data[f"block_{e}_{k}"],"block",k) for k in arms}
+        scored=scores(source,"block")
+        for arm in arms:
+            _,g,bad=scored[arm]
+            counts=bad[:,0].sum(-1)
+            yield dict(env=e,arm=arm,blocks=len(counts),starts=bad.size,
+                       invalid=int((~np.isfinite(g)).sum()),alarms=int(source[arm][1].sum()),
+                       failed=int(counts.sum()),affected=int((counts>0).sum()),rate=float(bad.mean()),
+                       upper95=block_upper(counts,.05),upper15=block_upper(counts,.05/15))
+
+
 def compute(data):
     expected={f"{kind}_{env}_{arm}" for kind in ("cross","block") for env in ENVS for arm in ("contrast",*REFS)}
     require(len(data)==len(expected) and set(data)==expected,"Unexpected inventory")
@@ -179,4 +202,6 @@ if __name__=="__main__":
     a.out.mkdir(exist_ok=True,parents=True)
     write(a.out/"primary.csv",values)
     write(a.out/"risk.csv",risks)
-    print("Verified all 12 comparisons. Wrote primary.csv and risk.csv in",a.out)
+    with np.load(Path(__file__).resolve().parent/"outcomes.npz",allow_pickle=False) as obs:
+        write(a.out/"block_risk.csv",list(block_risk(obs)))
+    print("Verified all 12 comparisons. Wrote primary.csv, risk.csv and block_risk.csv in",a.out)

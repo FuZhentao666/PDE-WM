@@ -30,7 +30,7 @@ PACKETS={
 }
 BASE=("primary","paths","rotation")
 NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview","flips","joint","contraction","expansion","two_step")
-MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation","weights","weight_blocks")
+MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation","weights","weight_blocks","block_risk")
 EXTRA=("completion","majority","ballots","weights")
 DERIVED=("ballot-inputs.npz","assigned.csv")
 ALL=(*PACKETS,*EXTRA,*NUMERIC)
@@ -209,6 +209,8 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+                    if k=="primary":
+                        tests["block_risk"]=out/"primary/block_risk.csv"
                     if k=="distances":
                         args.extend(["--interventions",root/"interventions-audit.zip"])
                     if k=="seeds":
@@ -220,7 +222,7 @@ def audit(root,out,only=()):
             elif k=="weights":
                 script=root/"weights.py"
                 args=[root/"primary-audit.zip","--out",out/"weights"]
-                tests={name:out/"weights"/(name+".csv") for name in MATCH[6:]}
+                tests={name:out/"weights"/(name+".csv") for name in MATCH[6:8]}
             elif k=="ballots":
                 script=root/"ballots.py"
                 args=["--out",out/"ballots.csv"]

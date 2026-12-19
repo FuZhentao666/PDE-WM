@@ -18,7 +18,7 @@ Use one or more names with `--only` to restrict the calculation. Each component 
 
 | Name | Evidence checked |
 | --- | --- |
-| primary | Horizon 500 costs and alarms, paired crossed estimates, independent block frequency and risk |
+| primary | Horizon 500 costs and alarms, paired crossed estimates, independent block frequency, observed risk and upper limits allowing arbitrary dependence within blocks |
 | weights | Reweighting by the untreated cost and replacing a positive average by a majority, keeping eligibility fixed |
 | completion | Optimistic bounds for missing costs, including pairwise bounds using the two additional valid prefixes in `prefixes.csv` |
 | seeds | Sensitivity to shared training seeds. Check both corrections on the development pilot, all 1,320 external summaries and both sets of 1,728 decisions. paired_stream_votes counts the original votes also matched to ballots. |
