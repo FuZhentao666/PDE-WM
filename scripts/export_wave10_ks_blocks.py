@@ -331,7 +331,12 @@ def get(c, pub, x, source=None):
              checkpoint=None)
     inputs(r,folder,x,source)
     check(r,c,pub)
-    return raw(pack(r))
+    return encode_record(r)
+
+
+def encode_record(r):
+    """Only feedback and evaluation jobs have trajectories. Fit rows count samples."""
+    return raw(pack(r) if r["configuration"]["phase"] in ("eval", "feedback") else r)
 
 
 def block(spec):

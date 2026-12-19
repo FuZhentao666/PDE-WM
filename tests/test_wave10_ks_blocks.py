@@ -148,3 +148,21 @@ def test_audit_must_match_registry():
     wrong["validation"]["plans"] = 1279
     with pytest.raises(ValueError):
         check(wrong,c,pub)
+
+
+@pytest.mark.parametrize("phase", ["fir", "observer", "feedback", "eval"])
+def test_ks_publication_keeps_counts_and_trajectories(phase):
+    import json
+    from scripts.export_wave10_ks_blocks import encode_record, unpack
+    group = {"n": 2, "raw_cost": [0.5, 1.], "zero_cost": [1., 1.],
+             "gain": [50., 0.], "state_cost": [.25, 1.], "action_cost": [.25, 0.]}
+    single = {"by_horizon": {"500": group}}
+    metrics = dict(rows=1152)
+    if phase == "feedback":
+        metrics = dict(rows={"example": single})
+    elif phase == "eval":
+        metrics = single
+    original = {"configuration": {"phase": phase}, "metrics": metrics}
+    record = json.loads(encode_record(original))
+    assert ("trajectory_storage" in record) == (phase in ("feedback", "eval"))
+    assert unpack(record) == original
