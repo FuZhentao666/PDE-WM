@@ -982,6 +982,8 @@ def critical_window(a):
 
 如果窗口内每一期代价都不能增加，可以用[逐项检查的变分问题](../docs/WAVE10_SEPARATE_LIMIT.md)刻画最优渐近系数。关键是不同撤控历史必须共用同一组零输入映射。逐步撤销动作产生一条曲线，其弦长在平移下不能增加。离散内积矩阵给出逐级收紧的上界，有限维构造能逼近变分极限。归一化长度为 1、完整裕量时，零价格和 0.01 价格的系数分别严格位于 (0.53735, 0.56188) 和 (0.52428, 0.54813)。六组有理数双侧界均使用解析估计，未依赖浮点优化器。达到极限时允许维数和映射随期限改变。实际湍流的零动作演化可能扩大距离，以上系数不能用于估计其风险。
 
+**最坏损失是否依赖非线性。** 在检查长度与期限平方根之比趋向任意正有限常数时，若限制为线性非扩张转移加公共外力，累计与逐期检查的最坏首项系数都会严格下降。在这一极限中，线性转移使撤销动作后的状态差向量之间的内积只取决于撤销长度之差。累计情形若取到一般上界，状态差就必须绕回原方向，违反一个更短的检查。逐期情形使用 24 等分的有理数证书，在同一参数点把仿射局部目标压到 3.10 以下，而一般构造超过 3.12。这两个数字是证明中的局部量。[仿射定理](../docs/WAVE10_AFFINE_LIMIT.md) · [复算平方项](../paper/wave10/review/critical.py) · [直接积分](../tests/test_wave10_affine_limit.py)。
+
 在 9 个有限期限构造上逐步核算 {cert['directly_checked']:,} 个累计窗口。m=32 时有 {cert['direct_lost']} 个不合格，保留该组并标记。其他八组的 {cert['eligible_checked']:,} 个窗口都通过，但其中 {cert['individual_adverse_on_eligible']:,} 个单期收费仍然增加。更大规模的 11 个例子用各阶段的几何和计算，最后一例的比值除以期限为 {cert['grouped_ratio_over_h']:.5f}，相应极限为 {cert['ratio_limit']:.5f}。这些是数学构造，不能解释为独立训练实验或 Turb 的风险估计。
 
 [证明与条件](../docs/WAVE10_CRITICAL_WINDOW.md) · [系数区间](wave10_archive/theory/critical.csv) · [逐步核验](wave10_archive/theory/critical_direct.csv) · [分段计算](wave10_archive/theory/critical_grouped.csv)。

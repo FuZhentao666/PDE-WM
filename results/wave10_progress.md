@@ -883,3 +883,7 @@ Linux also passed all 69 tests of the critical transition, affine case and suppl
 ## 2026-12-20 07:40 China Standard Time · Ordering checks before release
 
 Added a paired table and independent reader for 33 metrics across 16 task and policy combinations, retaining the order of starts within each of the 32 complete blocks. Synthetic tests checked all 343 possible triples of order, censoring, tie and unavailable status. Windows passed 56 checks covering the new figure, replay, analysis and report. Both platforms also produced the same interim supplement with SHA-256 `a75a7bcce043df3fc3caf1716982b4f0c9875dedf676b940850d660f1d91e44a`.
+
+## 2026-12-20 07:44 China Standard Time · External review and evidence links
+
+Windows and Linux passed the same 56 order, reporting and reproduction tests. The interim report regenerated with 65 tables and 31 figures. The external brief distinguishes a positive sum of local savings, a veto at each reached state and a one-period change of the equation. A local link check covering the current Wave-10 documents, readers and reports found a broken relative path in the archived copy of the ControlGym protocol. A forwarding page now resolves it without touching the frozen protocol or its checksum. All 1,601 checked local links resolve in this revision.
