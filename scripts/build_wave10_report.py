@@ -755,6 +755,29 @@ H500 的上界为 {upper:.4f} 倍，带均匀横向流速的黏性剪切算例�
 ![剪切输运下的累计代价比](wave10_figures/transport_bound.png)"""
 
 
+def local_margin(a):
+    from fractions import Fraction
+    data=read(a/"theory/margins.json")
+    p=data["positive"]
+    factor=Fraction(p["ratio"]["fraction"])
+    require(data["forms"]==28400 and len(data["linear"])==42 and len(data["nonlinear"])==128 and
+            p["horizon"]==500 and p["price"]=="1/100" and
+            Fraction(p["greedy"]["fraction"])/Fraction(p["untreated"]["fraction"])==factor and
+            245<factor<Fraction(250000,999) and
+            data["nonlinear"][-4]==dict(horizon=500,gamma="1",lipschitz="1",factor="250000/999"),
+            "Unexpected margin certificate")
+    bounds=[["无外力线性、算子范数不超过 1","H","(H+1)²/(4H)","125.5005"],
+            ["固定原点，任意两点间距离不增加","H","H²/(2H−1)","250.2503"],
+            ["只保证各状态相对原点的范数不增加","H","H","500"]]
+    return f"""### 更严格的局部条件能防住多少损失
+
+同一来态下，设执行动作和零动作的下一状态分别为 x 和 y，动作费为 e。令 b = ‖x−y‖²/2 + e。要求每次节省至少 γ b。γ 为 0 时只要求不增费。γ 为 1 时，若动作以线性方式改变下一状态、动作费为二次型，这等价于在零到当前动作的整条线段上取单步最优。非线性动作响应下直接检查实际不等式。以下是每个固定期限的最小统一上界，比较的是累计代价比 J/J₀。
+
+{table(["零动作映射的假设","γ = 0","γ = 1","γ = 1，H500"],bounds)}
+
+**只把线性映射放宽到不扩张的非线性映射，H500 的上界几乎翻倍。** 三维分段线性例子只需要一个测量坐标和一个限幅执行器。固定动作费系数为 0.01 时，真贪心策略仅第一步动作非零，累计代价 {p['greedy']['value']:.4f}，零控制 {p['untreated']['value']:.4f}，比值 {float(factor):.4f}。这一例子排除了积分和训练误差。上界还允许显式计入局部条件的不足量，未证明这些附加项的系数最优。受外力驱动的 Jets 和 Turb 不满足这里的统一假设。对它们只能直接检验局部阈值的效果。[中间阈值、证明与构造](../docs/WAVE10_LOCAL_MARGIN.md) · [有理数复核](wave10_archive/theory/margins.json)。"""
+
+
 def forced(a):
     proof=read(a/"theory/forced.json")
     exact=rows(a/"theory/forced.csv")
@@ -970,6 +993,7 @@ python scripts/build_wave10_path_packet.py
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
+python -I -S paper/wave10/review/margins.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
@@ -1012,7 +1036,7 @@ def report(root,partial):
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial),historical(a),scope,training(a),primary(a),completion(a),mechanism(a),
            ablations(a),continuation(a),margins(a),ks(a),persistence(a),signed(a),resolution(a),external(a),
-           theory(a),ratio(a),transport(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),local_margin(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts)+"\n",root)
 
 
