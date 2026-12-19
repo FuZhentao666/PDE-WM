@@ -17,6 +17,7 @@ from zipfile import ZipFile
 PACKETS={
     "primary":("recompute.py","inventory.json","outcomes.npz","reference.csv"),
     "paths":("paths.py","checks.json","paths.npz","published.csv"),
+    "replay":("replay.py","charges.npz","endpoints.csv","discordance.csv","differences.csv","inventory.json"),
     "devices":("devices.py","cpu.npz","blocks.csv","arm_blocks.csv","paired.csv","alarms.csv","inventory.json"),
     "rotation":("rotation.py","rotation.npy"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
@@ -186,8 +187,10 @@ def audit(root,out,only=()):
                     args=["--out",tests["orientation"]]
                 else:
                     args=["--out",out/k]
+                    if k in ("devices","replay"):
+                        args.extend(["--primary",root/"primary-audit.zip"])
                     if k=="devices":
-                        args.extend(["--primary",root/"primary-audit.zip","--paths",root/"paths-audit.zip"])
+                        args.extend(["--paths",root/"paths-audit.zip"])
             elif k=="weights":
                 script=root/"weights.py"
                 args=[root/"primary-audit.zip","--out",out/"weights"]

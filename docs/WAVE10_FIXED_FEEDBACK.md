@@ -25,10 +25,14 @@ The two replay passes are secondary audits of the 135 assignments and do not cha
 
 ## Recomputing the comparison
 
-Run `python scripts/summarize_wave10_feedback_pair.py` on the populated archive. It requires all receipts from both passes and the first six bit masks. Reconstruct the original charge and event arrays from the parent shards. Treat the parent module time as distinct from the cumulative cost mask. Only the observed five prefixes enter the comparison. A complete controller label contributes 10,240 costs per task at each prefix across all trainings and starts. The fixed estimators have 1,280. Each pilot arm has 256.
+Run `python scripts/summarize_wave10_feedback_pair.py` on the populated archive. It requires all receipts from both passes and the first six bit masks. Reconstruct the original charge and event arrays from the parent shards. Treat the parent module time as distinct from the cumulative cost mask. Only the observed five prefixes enter the comparison. Each neural objective contributes 10,240 costs per task at each prefix across all trainings and starts. The fixed estimators have 1,280. Each pilot arm has 256.
 
 - `by_seed.csv` retains separate labels and `endpoints.csv` pools balanced observations by task, arm, platform and horizon. Training label 0 denotes no controller and label 42 the single FIR fit per dataset.
 - `differences.csv` gives online minus reference. The gain difference uses percentage points. Adverse, physical and invalid-cost differences are proportions. Use the pair of reference and event columns in `discordance.csv` to recover the corresponding paired event counts.
 - `any_control` counts unique starts with at least one event across the selected control histories on each platform. The particular policy and training label can differ between platforms. Never use it to infer the number of matched policies recovering.
 - `actions.csv` checks hashes of entire 256 by 500 by 8 arrays. One altered coordinate suffices to change a hash. Hash counts are unsuitable for measuring action distances.
 - The receipt file `pairs.json.gz` excludes host paths and PIDs. It retains the code identity and links to the input, controller and action hashes in the archived design. Elapsed time refers to solver runs and excludes initial identity checks.
+
+### Independent numerical reader
+
+Once the paired summaries exist, build the primary archive with `python scripts/build_wave10_review_packet.py` and then run `python scripts/build_wave10_replay_packet.py`. The same calculation runs in the complete offline supplement. Its [NumPy reader](../paper/wave10/review/replay.py) matches 99,840 H500 records to the original primary packet, using the cost and first physical alarm on each ordered start. It independently recalculates 450 pooled rows, 720 paired event counts and 1,500 differences. For each draw it builds the full vector of start multiplicities across dataset occurrences before averaging the sampled training labels. See [the field guide](../paper/wave10/review/REPLAY.md). The offline package omits the action hashes and timing, which remain in the public archive.

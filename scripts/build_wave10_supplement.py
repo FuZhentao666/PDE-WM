@@ -54,10 +54,12 @@ def components(results,folder,partial):
         from scripts import build_wave10_intervention_packet as intervention
         from scripts import build_wave10_feedback_packet as feedback
         from scripts import build_wave10_device_packet as devices
+        from scripts import build_wave10_replay_packet as replay
         from scripts import check_wave10_multiplicity as tests
         intervention.build(results,folder/"interventions-audit.zip")
         feedback.build(results,folder/"feedback-audit.zip")
         devices.build(results,folder/"devices-audit.zip")
+        replay.build(results,folder/"replay-audit.zip")
         with TemporaryDirectory() as tmp:
             tests.build(archive,Path(tmp),folder/"multiplicity-audit.zip")
 

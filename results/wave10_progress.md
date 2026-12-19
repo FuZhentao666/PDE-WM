@@ -707,3 +707,7 @@ Windows passed 50 focused tests and built the 21-reader interim packet, SHA-256 
 ## 2026-12-20 03:18 China Standard Time · Matched CPU diagnostics
 
 Linux rebuilt the two-period results and matched the Windows interim supplement SHA-256. The [crossed CPU comparison](../docs/WAVE10_FIXED_FEEDBACK.md) now has a gated export and an archive-only rebuild. A test using the original accelerator arrays for all three slots matched all assigned charges and flags. All defined point and interval differences were zero. The assigned invalid Turb cost stayed missing. Windows passed 88 related tests, including corrupted denominators, event histories and duplicated untreated paths. The replay passes are still in progress. No comparison from an incomplete run enters the report.
+
+## 2026-12-20 03:22 China Standard Time · Independent crossed replay reader
+
+Linux passed the 88 tests on the analysis commit. Windows passed 89 offline and related checks. The independent NumPy implementation agreed with the public estimator on a synthetic comparison using every original accelerator endpoint, artificial perturbations, failed suffixes and all 20,000 resamples. Tests reject permuted training labels, invalid alarm times and repeated rows. The complete supplement now requires this comparison as well as the independent block replay. It therefore requires 26 readers. This engineering check used temporary fixtures only.
