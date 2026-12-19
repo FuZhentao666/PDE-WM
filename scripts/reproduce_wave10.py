@@ -445,6 +445,10 @@ class Rebuild:
                 names += ["first_counts.csv","validation.json"]
                 self.rebuild(tuple(d/name for name in names),script,*out)
                 self.rebuild((fig/"veto.png",),"plot_wave10_veto",*base,"--out",fig)
+                if (a/"crossing/manifest.json").is_file():
+                    self.rebuild(paths(a/"crossing","checks.csv interventions.csv summary.json"),
+                                 "summarize_wave10_crossing","--input",a/"crossing",
+                                 "--parents",d,"--out",a/"crossing")
             elif suite == "all_families":
                 self.rebuild(paths(d,"sensitivity.csv audit.json"),"check_wave10_joint_family",*base,*out,"--with-signed")
                 self.rebuild(paths(d,"vote_changes.csv shared_failures.csv"),"check_wave10_multiplicity",*base,*out)

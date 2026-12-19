@@ -1,0 +1,15 @@
+# Interventions on two incoming fields
+
+Extract this packet. With Python 3.11 and NumPy 1.26.4, run
+
+    python -I crossing.py --workers 4 --out checks.json
+
+The optional output path must be new. Use the flag --statistics-only to omit the independent integrations.
+
+The 192 job tables cover two simulated flows, three numerical schemes and 32 blocks. Each block has 64 starts. Two controlled histories and two timing rules share these draws. The first rule finds the first higher paid stage relative to a separate untreated path. The second uses decision 50 on every intact path. The strict subset also requires no unfavorable original single-stage comparison, positive total local savings and adverse long-run gain. A solver, policy, time or subset does not supply a further replication.
+
+The inventory supplies original stage indices, eligibility and membership in the strict subset. The reader checks the resulting assignments and the first-stage inequality. It does not regenerate the observer or recover the first stage from the entire parent trace. The first axis of each costs array orders the eligible periods. The index array gives policy, timing rule and start, all zero based. The next axis follows the cases in the inventory. The final entries are the zero command on the untreated history, the zero command on the controlled history and the recorded proposal on the controlled history including its fee. Incoming entries use the two histories in that order. The prefix columns report maximum absolute error, maximum error in units of the reconstruction tolerance and number of unequal charges before that period.
+
+A, V and F retain advection, viscosity and external drive, respectively. All laws keep the actuator. Each case recomputes the veto. The free excess is the second charge minus the first. The paid excess is the chosen charge minus the first. Positive excess is adverse. The table contains event counts and rate intervals. Divide counts by 2,048 for rates. The three means are conditional on the named timing or subset and require complete inputs. In the first-stage analysis, the zero under each alternative law is a fresh simulation from the original untreated state at that stage.
+
+The first eligible reconstructed example in assignment order for each group includes both incoming vorticity fields, the external drive and the actuator field for the proposal. The coefficients represent a real field on the square torus. Vertical frequencies are ordered from zero to the cutoff then from its negative to minus one. Horizontal frequencies are nonnegative. The independent solver computes the divergence of the vorticity flux on a 72 or 135 point grid per direction. The original solver multiplied velocity and vorticity gradients on grids of 64 or 128. Both products retain only the same alias-free box. In the four linear cases the reader uses the exact affine solution and the RK stability polynomial. These checks do not establish accuracy of the entire input history, causal effects across later decisions or validity in the continuum.

@@ -225,3 +225,63 @@ def test_clustering_matches_parent():
     assert a["event_hi"] == pytest.approx(1-b["event_lo"])
     with pytest.raises(ValueError):
         summary.interval_rows([({}, {"event": events[:-1]})])
+
+
+def test_alternate_grid_and_flux_reader(tiny):
+    from paper.wave10.review import crossing as reader
+    f, y = tiny
+    box = cr.compact(f, y).numpy()
+    transfer = cr.compact(f, f.nonlinear(y[:, 0]))
+    np.testing.assert_allclose(reader.nonlinear(box[:, 0], 23), transfer, atol=1.e-15, rtol=1.e-13)
+    assert np.max(np.abs(transfer.numpy())) > 1.e-5
+    fee = np.full(len(y), .002)
+    targets = np.stack([cr.costs(f, y, fee, 6, *case) for case in cr.CASES], axis=1)
+    assert reader.CASES == list(cr.CASES)
+    init, alt = reader.physical_replay(box[0], fee[0], 1/20, .06, 6)
+    np.testing.assert_allclose(init, f.energy(y[0, :2])[0], atol=1.e-15)
+    np.testing.assert_allclose(alt, targets[0], atol=2.e-15, rtol=1.e-14)
+    with pytest.raises(ValueError):
+        reader.nonlinear(box[0], 15)
+
+
+def test_independent_reader_events_and_missingness():
+    from scripts import summarize_wave10_crossing as summary
+    from paper.wave10.review import crossing as reader
+    rng = np.random.default_rng(2797)
+    n = summary.TOTAL
+    q = rng.uniform(.1, 4., size=(n, 20, 3))
+    q[:80, :, 1:] = q[:80, :, :1] + 1.e-13
+    q[120:343, 2, 0] = np.nan
+    q[400:456, 9, 1] = np.nan
+    q[569, 15, 2] = np.nan
+    group = dict(eligible=rng.random(n) > .25, ok=rng.random(n) > .15, reference=q[:, 0], costs=q)
+    group["strict"] = group["eligible"] & (rng.random(n) > .5)
+    for tag in ("50", "strict"):
+        key = "strict" if tag == "strict" else "eligible"
+        ordered = group["reference"][:, 0] >= group["reference"][:, 1]
+        data = []
+        for b in range(32):
+            i = np.arange(b*64, b*64+64)
+            i = i[group[key][i]]
+            data.append((group["ok"][i], q[i], ordered[i]))
+        for row, masks in summary.endpoints(group, tag):
+            bins, means = reader.events(data, row["law"], row["endpoint"])
+            assert set(bins) == set(masks)
+            for event, mask in masks.items():
+                np.testing.assert_array_equal(bins[event], mask.reshape(32, 64).sum(-1))
+            assert means == {k: row[k] for k in means}
+
+
+def test_reader_empty_stratum():
+    from paper.wave10.review import crossing as reader
+    empty = np.empty(0, dtype=bool)
+    data = [(empty, np.empty((0, 20, 3)), empty)]*32
+    bins, means = reader.events(data, "AV", "free")
+    assert all(v.shape == (32,) and not v.any() for v in bins.values())
+    assert all(v is None for v in means.values())
+
+
+def test_anonymous_reader_source():
+    from scripts.build_wave10_crossing_packet import SOURCE, clean_text
+    for name in ("crossing.py", "CROSSING.md"):
+        assert clean_text(name, (SOURCE/name).read_bytes())

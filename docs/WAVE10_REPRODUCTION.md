@@ -190,3 +190,29 @@ python scripts/reproduce_wave10.py --simulate --run-root /scratch/pde-run --card
 ```
 
 Use only allocated cards and a fresh directory. Repeat with `--resume` for an identical interrupted assignment. Install a compatible ROCm build of PyTorch and the [official ControlGym dependencies](WAVE10_EXTERNAL.md) before starting. The historical and supplemental programs use pinned Git trees. A new run can differ numerically with hardware, package versions or random libraries. Regenerating the plan or replaying the statistical calculations does not demonstrate bitwise reproducibility of retraining. A fresh simulation writes separate raw records, never substitutes new results into the published estimates and never adds sample size to earlier tests.
+
+### One-period mechanism checks after the veto export
+
+The [fixed intervention](WAVE10_CROSSING_PROTOCOL.md) adds calculations on the existing 192 flow, block and solver assignments. They share 4,096 starts. Their outputs are separate from the registered comparisons. The first command below uses only new synthetic fields of the same dimensions. It compares the gradient and flux implementations and checks the four affine laws with a third method based on the stability polynomial.
+
+~~~bash
+python scripts/check_wave10_crossing_solvers.py
+python -m pytest -q tests/test_wave10_crossing.py
+~~~
+
+For the original state replay use the Linux simulation tree and its verified parent export. Change the private directories to the locations of the corresponding files. Use only a dedicated accelerator. Run the first command once per allocated card with different zero-based shard indices and the same scratch directory. After all shards, export once. The two summary inputs may instead be the distributed result folders. The original simulations and the new replay must have identical trace digests. A fresh simulation would use its own parent export.
+
+~~~bash
+python scripts/replay_wave10_crossing.py --study outputs/wave10_veto --work /scratch/incoming --shard 0 1
+python scripts/replay_wave10_crossing.py --work /scratch/incoming --export /scratch/crossing
+python scripts/summarize_wave10_crossing.py --input /scratch/crossing --parents results/wave10_archive/veto --out /scratch/crossing
+~~~
+
+With the complete public crossing and veto folders use the following commands.
+
+~~~bash
+python scripts/summarize_wave10_crossing.py --out /scratch/comparison
+python scripts/build_wave10_crossing_packet.py --workers 8
+~~~
+
+In the standalone crossing archive run the [NumPy reader](../paper/wave10/review/CROSSING.md). It recomputes the estimates, checks counts and all intervals, and reintegrates each first eligible example with an independent flux implementation on larger dealiased grids. The equations use the same retained modes. The original incoming histories still come from the recorded actions. A one-period replay at a different convolution size is not an independent history or evidence of convergence to the continuum.
