@@ -127,18 +127,18 @@ def revision():
     return git("rev-parse","HEAD")
 
 
-def worker(job, spec, roster, out, code, index):
+def worker(job, spec, roster, out, code, index, *, driver=__file__, verify=validate, options=()):
     dest = out / spec["task"]
     dest.mkdir(exist_ok=True)
     result = dest / "result.json"
     if result.exists():
-        validate(json.loads(result.read_bytes()), job, spec, code)
+        verify(json.loads(result.read_bytes()), job, spec, code)
         print(index, "reused", spec["task"], flush=True)
         return True
     attempt = dest / ("attempt_" + str(time.time_ns()))
     attempt.mkdir()
-    cmd = [sys.executable, "-u", str(Path(__file__).resolve()), "--roster", str(roster),
-           "--out", str(attempt), "--index", str(index), "--revision", code]
+    cmd = [sys.executable, "-u", str(Path(driver).resolve()), "--roster", str(roster),
+           "--out", str(attempt), "--index", str(index), "--revision", code, *options]
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                NUMEXPR_NUM_THREADS="1", CUDA_VISIBLE_DEVICES="", HIP_VISIBLE_DEVICES="-1",
                ROCR_VISIBLE_DEVICES="-1", PYTHONUTF8="1")
@@ -161,7 +161,7 @@ def worker(job, spec, roster, out, code, index):
         print(index, "failed", spec["task"], status, flush=True)
         return False
     rec = json.loads((attempt / "checked.json").read_bytes())
-    validate(rec, job, spec, code)
+    verify(rec, job, spec, code)
     write_new(result, rec)
     print(index, "complete", spec["task"], round(rec["receipt"]["seconds"], 3), flush=True)
     return True
