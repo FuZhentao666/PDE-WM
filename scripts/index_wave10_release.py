@@ -285,6 +285,61 @@ def charge_follow_up(results, main_ids, parents):
                 process_hours=round(times["cuda"]/3600, 4), directional_tests=0, fresh_starts=len(starts))
 
 
+def jets_precision(results, main_ids):
+    """Keep the precision study separate from all directional comparisons."""
+    archive = results/"wave10_archive"
+    folder = archive/"jets_precision"
+    path = folder/"manifest.json"
+    source = load(archive/"planning/jets_precision_lock.json")
+    doc = load(path)
+    clear = dict(doc["clearance"])
+    sha = lambda obj: hashlib.sha256(canonical(obj)[:-1]).hexdigest()
+    require(clear.pop("sha256") == sha(clear) and source == doc["lock"] == clear["publication"] and
+            clear["unique"] == 337920 and clear["earlier"] == doc["prior"] == 76488 and
+            clear["streams"] == 262400 and len(clear["prepare"]) == len(set(clear["prepare"])) == 320 and
+            (source["git_commit"], source["source_sha256"]) == aux.JETS_PRECISION and
+            source["config_sha256"] == aux.JETS_PLAN and source["jobs"] == 640 and source["blocks"] == 320,
+            "Unregistered Jets trial")
+    require(set(source["earlier"]) == {"return", "veto", "charge"} and
+            source["earlier"]["charge"] == aux.CHARGE_INPUT, "Invalid parent inventory")
+    for study, code in source["earlier"].items():
+        with gzip.open(archive/study/"preflight.json.gz", "rb") as stream:
+            older = json.load(stream, object_pairs_hook=unique)
+        require(older.pop("sha256") == code == sha(older), "Different antecedent inputs")
+    times, attempts, seen = Counter(), {}, set()
+    tags = [f"blocks_{i:03d}" for i in range(0, 320, 32)]
+    require(set(doc["files"]) == set(tags), "Incomplete precision ledger")
+    stages = [[], []]
+    aborted = 0
+    for tag in tags:
+        shard = doc["files"][tag]
+        require(hashlib.sha256((folder/(tag+".npz")).read_bytes()).hexdigest() == shard["observations"],
+                "Changed precision measurements")
+        for j, r in enumerate(entries(folder, tag+".jsonl.gz", (64, shard["ledger"]))):
+            add(r, seen, "jets_precision", times, attempts)
+            c, m = r["configuration"], r["metrics"]
+            stage = stages[j % 2]
+            block = len(stage)
+            require((r["git_commit"], r["source_sha256"]) == aux.JETS_PRECISION and
+                    r["device"] == ("cuda" if j % 2 else "cpu") and c["block"] == block and
+                    (r["dataset_seed"], r["training_seed"], r["evaluation_seed"]) ==
+                    (c["ds"], c["seed"], c["evaluation"]) and r["environment"] == "jets" and
+                    c["preregistration"]["protocol"] == source["protocol_sha256"], "Unmatched Jets job")
+            stage.append(c)
+            if j % 2:
+                require(m["prepare_id"] == clear["prepare"][block], "Different prepared data")
+                aborted += int(m["numerical_abort"] is not None)
+            else:
+                require(sha(m) == clear["prepare"][block], "Edited input ledger")
+    require(len(seen) == 640 and not seen.intersection(main_ids) and not times["untimed"] and
+            sha(stages[0]+stages[1]) == aux.JETS_PLAN, "Incorrect Jets precision inventory")
+    return dict(manifest=path.relative_to(results).as_posix(), jobs=len(seen), by_device=dict(cpu=320,cuda=320),
+                ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(), numerical_aborts=aborted,
+                previous_attempts=sum(attempts.values()), manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
+                process_hours={k: round(times[k]/3600, 4) for k in ("cpu", "cuda")}, directional_tests=0,
+                fresh_starts=81920, independent_blocks=320, upper_limits=1)
+
+
 def index(results,partial=False):
     main=load(results/"wave10_manifest.json")
     a=results/"wave10_archive"
@@ -375,6 +430,8 @@ def index(results,partial=False):
         extra["margin"]=measured(results,seen,veto_parents)
     if not partial or (a/"charge/manifest.json").is_file():
         extra["charge"]=charge_follow_up(results,seen,veto_parents)
+    if not partial or (a/"jets_precision/manifest.json").is_file():
+        extra["jets_precision"]=jets_precision(results,seen|set(veto_parents))
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
                 core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),

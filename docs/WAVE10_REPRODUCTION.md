@@ -32,7 +32,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Do the cross-family calculations agree? | [Vote checks](../paper/wave10/review/MULTIPLICITY.md) | Exact counts, adjusted limits and sensitivity to errors shared by a training label |
 | Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
 | Can I regenerate the statistics? | `python scripts/reproduce_wave10.py --statistics --workers 8` | Checks the ledgers first, then rebuilds the supported tables and figures in a temporary directory |
-| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge` | Full Git history, no dispatch |
+| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision` | Full Git history, no dispatch |
 | Can I regenerate training and simulation traces? | [Simulation replay](WAVE10_SIMULATION_REPLAY.md) | Dedicated Linux storage, CPU, ROCm and a compatible accelerator set |
 
 For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
@@ -213,6 +213,20 @@ python scripts/reproduce_wave10.py --simulate --run-root /scratch/pde-run --card
 ```
 
 Use only allocated cards and a fresh directory. Repeat with `--resume` for an identical interrupted assignment. Install a compatible ROCm build of PyTorch and the [official ControlGym dependencies](WAVE10_EXTERNAL.md) before starting. The historical and supplemental programs use pinned Git trees. A new run can differ numerically with hardware, package versions or random libraries. Regenerating the plan or replaying the statistical calculations does not demonstrate bitwise reproducibility of retraining. A fresh simulation writes separate raw records, never substitutes new results into the published estimates and never adds sample size to earlier tests.
+
+### Matched Jets refits
+
+The full simulation plan includes 41,352 jobs. The historical 40,112, the 600 later intervention or rotation jobs and the 640 fresh Jets jobs retain separate ledgers. The switch `--with-precision` on the planning program adds 320 preparations and 320 training and evaluation assignments. It uses the new [Jets protocol](WAVE10_JETS_PRECISION.md). The earlier `precision` branch of the integration-step study is unchanged. The simulator starts with two preparations, runs the remaining 318, checks all input fingerprints, then runs two matched evaluations followed by the remaining 318. The full set of earlier input certificates must be available in the public archive for this isolated replay. A separate evaluation groups the deterministic linear fit and three trained observers on the exact same inputs as the untreated run.
+
+To use the released records alone, run the following commands from a complete checkout. The first verifies the compressed ledgers, the second recomputes the eight statistics products and one figure, and the third prepares the [standalone NumPy audit](../paper/wave10/review/REFITS.md).
+
+~~~bash
+python scripts/export_wave10_precision.py --verify
+python scripts/reproduce_wave10.py --statistics --only jets_precision
+python scripts/build_wave10_precision_packet.py
+~~~
+
+For a new simulation, set `WAVE10_PRECISION` to its absolute `outputs/wave10_precision` directory before invoking the exporter. Give the exporter a fresh `--out` directory and pass `--history results/wave10_archive` to it and to `summarize_wave10_precision.py`. The input history flag takes a directory of earlier certificates. The exporter additionally requires the full per-period records and fit metadata. The archive includes each ordered start's costs, gains and first alarms in ten shards, along with the corresponding assignment and training receipts. Public readers check these endpoints. They cannot reconstruct an observer's internal states between observations.
 
 ### One-period mechanism checks after the veto export
 

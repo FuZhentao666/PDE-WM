@@ -849,3 +849,7 @@ A rehearsal on previously recorded Jets and Turb runs verified 1,280,000 ordered
 ## 2026-12-20 06:57 China Standard Time · Second implementation of the precision check
 
 On constructed 320-block arrays, the [isolated reader](../paper/wave10/review/REFITS.md) reproduced the marginal and paired counts, timing histograms, 1,000 descriptive estimates and 20,000-draw percentile intervals. Its integer root search agreed with the decimal calculation to 20 decimal places. The tests include a fit that fails, the same start alarming twice and a repeated initial field. These are synthetic checks only. The complete supplement now requires twelve empirical packets and 31 readers.
+
+## 2026-12-20 07:04 China Standard Time · Expanded reproduction plan
+
+The Windows dry run restored the 32,642 primary jobs, the original 7,470 supplements and all 1,240 follow-ups. The last 640 have separate preparation and evaluation ledgers. The replay checks the input clearance before launching either evaluation pilot. The original integration-step experiments that use higher precision remain in the historical plan. Linux passed 49 checks of the isolated Jets reader and related review materials. The new data are still in preparation.

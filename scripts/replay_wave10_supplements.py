@@ -84,15 +84,18 @@ SHEAR=("b1ea54466e3d0fb0cbd7cdce34669450e4c89cff","3ea8ce13198f6c4e62cafe8710958
 MARGIN=("e1375849004c0da2dc41d379942bdef86ee34db1","4cdd259c885ad99cb7989cef9ce5e166bd3232ef64c2355c3f370b73e93bf1c7")
 CHARGE_INPUT="f50945c12d97e6974ca2490df273e7a2a6109b9bc5d38a42ab9af0b8af19edfb"
 CHARGE=("5a8c42b7be7c08396069a514027314dcfbfdf4f2","098a13de0cb6e66bedfebbfa4f3ced9c90204a132a02504b571c5558abc8c537")
-SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN,charge=CHARGE)
+JETS_PRECISION=("23c9c782a27f1851a48bc0fb576a59e3d268b043","9107ff9a6c0d18831f7ad698d68bd68d9b892d163dccb106f3cf65285310e767")
+JETS_PLAN="9eb9ddc8be68bff3c32c6dab5e7c02f1c6ecc6e75ed6ae012875d11174cdbaff"
+SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN,charge=CHARGE,jets_precision=JETS_PRECISION)
 BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]),shear=("shear","shear/jobs",[("",24)]),
              margin=("margin","margin/jobs",[("",192)]),charge=("charge","charge/jobs",[("",192)]))
+BATCHES["jets_precision"]=("precision","precision/jobs",[("--stage prepare",320),("--stage evaluate",320)])
 COUNT=7470
 EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
-LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin","charge")}
+LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin","charge","jets_precision")}
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
 DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md","docs/WAVE10_SHEAR_PROTOCOL.md",
-             "docs/WAVE10_MARGIN_PROTOCOL.md","docs/WAVE10_CHARGE_PROTOCOL.md"))
+             "docs/WAVE10_MARGIN_PROTOCOL.md","docs/WAVE10_CHARGE_PROTOCOL.md","docs/WAVE10_JETS_PRECISION.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -103,6 +106,8 @@ name=sys.argv[3]
 m=importlib.import_module("scripts.run_wave10_"+name)
 m.runner.HERE=Path(m.__file__).resolve()
 info=m.source()
+if k=="jets_precision":
+    m.validate()
 if k=="phase":
     m.check_pins()
 if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin","charge"):
@@ -110,6 +115,8 @@ if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto",
 if k=="cg_blocks":
     m.verify()
 def jobs():
+    if k=="jets_precision":
+        return [m.roster(stage) for stage in ("prepare","evaluate")]
     if k in ("signed_replay","persistence","resolution","veto","shear","margin","charge"):
         return [list(m.tasks())]
     if k in ("ks_blocks","ks_analytic"):
@@ -347,6 +354,38 @@ def charge_plan(parent):
     return batch, files
 
 
+def validate_precision(groups):
+    require(len(groups) == 2, "Incomplete preparation or evaluation")
+    flat = []
+    for g, stage, device in zip(groups, ("prepare", "evaluate"), ("cpu", "cuda"), strict=True):
+        require(g["series"] == "jets_precision" and g["args"] == ["--stage", stage] and
+                g["device"] == device and g["folder"] == "outputs/wave10_precision/jobs" and
+                g["entry"] == "scripts/run_wave10_precision.py" and
+                g["source"] == dict(git_commit=JETS_PRECISION[0], source_sha256=JETS_PRECISION[1])
+                and len(g["jobs"]) == 320, "Invalid precision launch")
+        for b, c in enumerate(g["jobs"]):
+            ds = 17150033+1103*b
+            require((c["stage"], c["block"], c["ds"], c["seed"], c["evaluation"], c["device"]) ==
+                    (stage, b, ds, 130019+37*b, ds+740000, device), "Changed precision block")
+            flat.append(c)
+    require(hashlib.sha256(core.canonical(flat)[:-1]).hexdigest() == JETS_PLAN and
+            len({c["experiment_id"] for c in flat}) == 640, "Changed Jets protocol")
+
+
+def precision_plan():
+    files = pinned_tree("jets_precision")
+    with tempfile.TemporaryDirectory(prefix="w10_refit_") as temp:
+        batches = list(check("jets_precision", Path(temp).resolve(), files))
+    validate_precision(batches)
+    print("Additional matched Jets preparations and evaluations", 640, JETS_PRECISION[0][:7], flush=True)
+    return batches, files
+
+
+def launch_record(group):
+    suffix = "."+group["args"][-1] if group["series"] == "jets_precision" else ""
+    return group["series"]+suffix+".jsonl"
+
+
 def serialize(groups):
     check_assignment(groups)
     return b"".join(core.canonical(group) for group in groups)
@@ -378,16 +417,20 @@ def verify_jobs(root,group):
                 and all(v[k]==w for k,w in group["source"].items()),f"Changed or incomplete job {d.name}")
 
 
-def execute(root,groups,sources,slots,cards,resume,followups=()):
+def execute(root,groups,sources,slots,cards,resume,followups=(),history=None):
     require(not root.is_relative_to(ROOT) and (root/"groups.jsonl").is_file(),"Run the main replay first")
     require(slots>=1 and cards and min(cards)>=0 and len(cards)==len(set(cards)),"Allocate distinct cards")
     for p in ("groups.jsonl","aux_sources","auxiliary.jsonl","attempts_auxiliary.jsonl",
               *(group["folder"] for group in groups)):
         name=root/p
         require(name.resolve()==name,"Unexpected redirection")
+    extra_precision=[z for z in followups if z["series"]=="jets_precision"]
+    if extra_precision:
+        validate_precision(extra_precision)
+        require(history is not None and history.is_dir(),"Supply the earlier certificates")
     for followup in followups:
-        require(followup["series"] in ("veto","shear","margin","charge"),"Unregistered supplement")
-        for p in (followup["series"]+".jsonl",followup["folder"]):
+        require(followup["series"] in ("veto","shear","margin","charge","jets_precision"),"Unregistered supplement")
+        for p in (launch_record(followup),followup["folder"]):
             require((root/p).resolve()==root/p,"Unexpected follow-up redirection")
     cards=cards[:slots]
     devices(root,cards)
@@ -409,7 +452,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
             with proof.open("xb") as f:
                 f.write(payload)
         for followup in followups:
-            extra=root/(followup["series"]+".jsonl")
+            extra=root/launch_record(followup)
             raw=core.canonical(followup)
             if extra.exists():
                 require(resume and extra.read_bytes()==raw,"Different diagnostic assignment on resume")
@@ -427,7 +470,11 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
                 env=environment(root,rev)
                 cli=[sys.executable,"-I","-B","-u",str(root/"aux_sources"/rev/g["entry"])]
                 before_gate = {"cg_blocks":["--phase","prepare"],"ks_blocks":["--phase","draw"]}
-                if k in LOCKS and k not in gated and g["args"]!=before_gate.get(k):
+                if k=="jets_precision":
+                    env["WAVE10_PRECISION"]="outputs/wave10_precision"
+                    if g["device"]=="cuda":
+                        subprocess.run([*cli,"--clear","--history",str(history)],cwd=root,env=env,check=True,pass_fds=lock)
+                elif k in LOCKS and k not in gated and g["args"]!=before_gate.get(k):
                     subprocess.run([*cli,"--preflight"],cwd=root,env=env,check=True,pass_fds=lock)
                     gated.add(k)
                 cmd=[*cli,*g["args"],"--stall","21600" if k in ("veto","margin","charge") else "14400"]
@@ -441,7 +488,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=()):
                 print("Auxiliary",i,k,len(g["jobs"]),g["args"],flush=True)
                 log.write(core.canonical(dict(info,status="started",utc=core.now())))
                 log.flush()
-                if k=="charge":
+                if k in ("charge","jets_precision"):
                     subprocess.run([*cmd,"--pilot"],cwd=root,env=env,pass_fds=lock,check=True)
                 subprocess.run(cmd,cwd=root,env=env,pass_fds=lock,check=True)
                 verify_jobs(root,g)
@@ -453,6 +500,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute",action="store_true")
     parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-precision",action="store_true",help="Recover the 320 paired Jets preparations and evaluations")
     parser.add_argument("--with-charge",action="store_true",help="Recover 192 paired pulse diagnostics and their veto inputs")
     parser.add_argument("--with-margin",action="store_true",help="Recover 192 margin diagnostics and their veto parents")
     parser.add_argument("--with-shear",action="store_true",help="Also recover the 24 forced shear diagnostics")
@@ -483,6 +531,9 @@ def main():
     if args.with_charge:
         followup,sources[CHARGE[0]]=charge_plan(followups[0])
         followups.append(followup)
+    if args.with_precision:
+        batches,sources[JETS_PRECISION[0]]=precision_plan()
+        followups.extend(batches)
     if args.write_plan:
         data=serialize(groups)
         with args.write_plan.open("xb") as f, gzip.GzipFile(filename="",mode="wb",fileobj=f,mtime=0) as dst:
@@ -497,7 +548,8 @@ def main():
                 cli.append("--resume")
         core.main(cli)
     if args.execute:
-        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume,followups)
+        execute(args.run_root.resolve(),groups,sources,args.slots,args.cards,args.resume,followups,
+                args.results.resolve()/"wave10_archive")
 
 
 if __name__=="__main__":
