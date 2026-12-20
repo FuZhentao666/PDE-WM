@@ -19,7 +19,7 @@ M=2048
 NA=np.nan
 
 
-def survival(c,d,s):
+def survival(c,d,s,arc=A):
     """P[c(cos(theta)-1) + d sin(theta) > s] under a uniform arc centered on pi."""
     rho=np.hypot(c,d)
     s=np.asarray(s,dtype=float)
@@ -29,42 +29,42 @@ def survival(c,d,s):
     radius=np.arccos(np.clip(-(s+c)/rho,-1.,1.))
     span=np.zeros_like(radius)
     for center in (phase-2*np.pi,phase,phase+2*np.pi):
-        span+=np.maximum(0.,np.minimum(center+radius,A)-np.maximum(center-radius,-A))
-    return np.clip(1.-span/(2*A),0.,1.)
+        span+=np.maximum(0.,np.minimum(center+radius,arc)-np.maximum(center-radius,-arc))
+    return np.clip(1.-span/(2*arc),0.,1.)
 
 
-def integral(first,other,levels,m):
+def integral(first,other,levels,m,arc=A):
     """Bound a one-dimensional conditional average by the endpoint sums of monotone pieces."""
     c,d=first
     a,b=other
     phi=np.arctan2(d,c)
-    turn=np.clip((phi+np.pi/2)%np.pi-np.pi/2,-A,A)
+    turn=np.clip((phi+np.pi/2)%np.pi-np.pi/2,-arc,arc)
     low=np.zeros_like(levels)
     high=np.zeros_like(levels)
-    for l,u in ((-A,turn),(turn,A)):
+    for l,u in ((-arc,turn),(turn,arc)):
         if u<=l:
             continue
         z=np.linspace(l,u,m+1)
         x=-(1.+np.cos(z))*c-np.sin(z)*d
-        f=survival(a,b,levels[:,None]-x)
+        f=survival(a,b,levels[:,None]-x,arc)
         left,right=(r.sum(1)/m for r in (f[:,:-1],f[:,1:]))
-        low+=((u-l)/(2*A))*np.minimum(left,right)
-        high+=((u-l)/(2*A))*np.maximum(left,right)
+        low+=((u-l)/(2*arc))*np.minimum(left,right)
+        high+=((u-l)/(2*arc))*np.maximum(left,right)
     return np.column_stack((low,high))
 
 
-def probability(q,levels=(0.,),m=M):
+def probability(q,levels=(0.,),m=M,arc=A):
     """Each output row is [lower,upper]. Trigonometric arithmetic is not directed rounding."""
     q=np.asarray(q,float)
     levels=np.atleast_1d(np.asarray(levels,float))
     rt.require(q.shape==(2,2) and np.isfinite(q).all() and levels.ndim==1 and not np.isnan(levels).any()
-               and m>0,"probability arguments")
+               and m>0 and 0<arc<np.pi/2,"probability arguments")
     zero=np.all(q==0.,axis=1)
     if zero.any():
-        v=survival(*q[int(zero[0])],levels)
+        v=survival(*q[int(zero[0])],levels,arc)
         return np.column_stack((v,v))
-    f=integral(q[0],q[1],levels,m)
-    g=integral(q[1],q[0],levels,m)
+    f=integral(q[0],q[1],levels,m,arc)
+    g=integral(q[1],q[0],levels,m,arc)
     lower=np.maximum(f[:,0],g[:,0])
     upper=np.minimum(f[:,1],g[:,1])
     rt.require(((lower<=upper+1.e-12)&(upper-lower<=1./m+1.e-12)).all(),"incompatible channel bounds")

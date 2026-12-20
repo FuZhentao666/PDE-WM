@@ -35,3 +35,15 @@ $$
 ## 预定核验
 
 所有分区使用源摘要和成对谱场身份检查，保存每项 PID 和时间。先在旧起点进行四条一组的技术检查，再按网格、拟合、物理起点和 10 个分区并行。重新读取程序仅使用跳变前文件。完成后再核对每个真实转向所在分区，检查对应区间和完整并集是否覆盖独立通量结果，同时报告仅用新方法与两种界取交集的宽度、方向数量、错向、越界、数值不定、概率区间宽度和计算量。任何排除真实结果的范围都须保留，并调查数值与理论假设。不能据此重写确认试验的原结论。
+
+## 复算分工
+
+[核验脚本](../paper/wave10/review/risk_sector_review.py)读入系数后先为所有分区构造实际费用差区间和概率区间。接着与独立通量和原始求解器的方向、真实角度与余量对照。若实际方向落在多处扩边重叠，必须同时检查所有相邻区间。以谱系数、浮点内积及幅度范围的上述约束为条件，对末端矩阵的绝对系数和要求小于 32，非负误差上调因子为 1 加 2 的负 30 次方，另给末端坐标转换、投影、乘加、支撑和标量运算留 2 的负 26 次方的绝对余量。上下端最后各向外取下一个可表示数。这个余量不用于声称三角概率积分是有向舍入。
+
+```bash
+python -B -m paper.wave10.review.risk_rksector "$PAIR" "$PARTS" --list > sectors.txt
+xargs -n4 -P32 -a sectors.txt python -B -m paper.wave10.review.risk_rksector "$PAIR" "$PARTS" --part
+python -B -m paper.wave10.review.risk_rksector "$PAIR" "$PARTS" --merge "$SECTORS"
+python -B -m paper.wave10.review.risk_sector_review results/wave10_risk results/wave10_risk/rkbound results/wave10_risk/response results/wave10_risk/sectors output/checks
+python -B -m pytest -q tests/test_wave10_risk_rksector.py tests/test_wave10_risk_sector_review.py
+```
