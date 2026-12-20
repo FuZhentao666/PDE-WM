@@ -103,6 +103,9 @@ def design_check():
             check(320,clusters,2**m,clusters,free)
         else:
             check(2*m,2*m,1,m,free)
+        print(f"Hypothetical zero failures, {m} disjoint dependent pairs among 320 blocks, "
+              f"independent clusters. Upper 95% limit with heterogeneous risks {free/1.e6:.6f}%, "
+              f"with equal risks {shared/1.e6:.6f}%")
     need((1000+318*7)>3200 and 10*993**318>1000**318,"Dependent-pair example")
     for n in (50,51,56,57):
         need(bound([n]+[0]*319)["below_one_percent"]==(n<51) and

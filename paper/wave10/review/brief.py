@@ -157,6 +157,42 @@ def charges(out):
             yield line(cells)
 
 
+def replay(out):
+    def relevant(name):
+        return [r for r in rows(out/"replay"/(name+".csv"))
+                if r["environment"]=="turb" and r["scope"]=="all" and r["horizon"]=="500"]
+    endpoints=relevant("endpoints")
+    effects=relevant("differences")
+    yield "## Do the alarms and losses move together?"
+    yield ""
+    yield ("On Turb, the CPU either executes the stored accelerator sequence or recomputes "
+           "each command from its own observations. Both use the same untreated CPU paths. "
+           "At 500 decisions an adverse outcome includes a negative or undefined gain. "
+           "The last column gives the paired change in percentage points with a pointwise "
+           "95% interval. The 1,280 starts each have eight labels for C, S and D, one for FIR.")
+    yield ""
+    yield line(["Arm","Fixed alarms","Online alarms","Fixed adverse","Online adverse","Adverse rate change"])
+    yield line(["---"]*6)
+    for arm,name in (("contrast","C"),("state","S"),("direct","D"),("fir","FIR")):
+        pair=[select(endpoints,arm=arm,mode=m) for m in ("fixed","online")]
+        n=1280 if arm=="fir" else 10240
+        cells=[name]
+        for key in ("physical","adverse"):
+            counts=[count(v[key],n) for v in pair]
+            diff=select(effects,arm=arm,reference="fixed",metric=key)
+            if (any(int(v["paths"])!=n or int(v[key+"_count"])!=a for v,a in zip(pair,counts))
+                    or int(diff["paths"])!=n or int(diff["undefined"])!=0
+                    or not math.isclose(float(diff["delta"]),(counts[1]-counts[0])/n,abs_tol=1.e-12)):
+                raise ValueError("Inconsistent paired replay rates")
+            cells.extend(f"{x:,}" for x in counts)
+        cells.append(interval(diff,("delta","low","high"),100))
+        yield line(cells)
+    yield ""
+    yield ("[Transitions](replay/transitions.csv) split each pair by the two observed alarms "
+           "after the totals were known. [Full estimates](replay/differences.csv) retain "
+           "missing means. Fixed commands depend on another trajectory's observations.")
+
+
 def refits(out):
     risk = json.loads((out/"refits/risk.json").read_bytes())
     r = risk["precision"]
@@ -171,9 +207,10 @@ def refits(out):
     yield "## How rare were recorded failures after new fits?"
     yield ""
     yield (f'On multi-jump Jets, **{r["failures"]:,}/{r["starts"]:,}** starts had at least '
-           f'one failure among five policies. With {r["blocks"]} independent blocks the '
+           f'one failure among five policies. Assuming independence across the {r["blocks"]} blocks, the '
            f'[one-sided 95% upper limit](refits/risk.json) is **{100*r["upper95"]:.3f}%** '
-           "per start on this numerical grid. A finite loss can still occur.")
+           "per start on this numerical grid. A finite loss can still occur. See the "
+           "[sensitivity check](logs/refits.txt) for dependence between blocks.")
     yield ""
     yield (f'[C minus D](refits/recomputed.csv), in gain points, was **{gain}**. '
            f'The difference of their separate lower-tenth means was {tail}. '
@@ -218,7 +255,8 @@ def render(out, checked, complete):
                 "Gain compares cumulative cost with taking zero from the initial state. "
                 "The local checks instead start at the current controlled state."]
     for name, section in (("primary",primary), ("completion",completion), ("paths",withdrawals),
-                          ("interventions",veto), ("charges",charges), ("refits",refits), ("native",native)):
+                          ("interventions",veto), ("charges",charges), ("refits",refits),
+                          ("replay",replay), ("native",native)):
         if name in checked:
             sections.append("\n".join(section(out)))
     sections.append("[Audit record](verified.json) · [Reader logs](logs/). These checks "

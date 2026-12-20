@@ -104,3 +104,23 @@ def test_external_horizon_and_tie_handling(tmp_path):
     write(tmp_path/"native/checks.csv",tab)
     with pytest.raises(ValueError,match="external reversal"):
         brief.render(tmp_path,{"native"},False)
+
+def test_fixed_and_feedback_order_and_single_fit(tmp_path):
+    points,changes=[],[]
+    for arm in ("contrast","state","direct","fir"):
+        n=1280 if arm=="fir" else 10240
+        for m,s in (("fixed",0),("online",1)):
+            points.append(dict(environment="turb", arm=arm, scope="all", mode=m, horizon=500,
+                               paths=n, physical=(1-s)/n, adverse=(2+s)/n, physical_count=1-s, adverse_count=2+s))
+        for key,d in (("physical",-1),("adverse",1)):
+            changes.append(dict(environment="turb", arm=arm, scope="all", reference="fixed", metric=key,
+                                horizon=500, paths=n, delta=d/n, undefined=0, low=-.1, high=.1))
+    write(tmp_path/"replay/endpoints.csv",points)
+    path=tmp_path/"replay/differences.csv"
+    write(path,changes)
+    text=brief.render(tmp_path,{"replay"},False)
+    assert "| FIR | 1 | 0 | 2 | 3 | 0.078" in text and "| C | 1 | 0 | 2 | 3 | 0.010" in text
+    changes[-1]["delta"]*=-1
+    write(path,changes)
+    with pytest.raises(ValueError,match="paired replay"):
+        brief.render(tmp_path,{"replay"},False)
