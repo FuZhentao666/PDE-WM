@@ -15,6 +15,9 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
+    if version=="renew24":
+        from pde_wm import wave10_risk_renew
+        return wave10_risk_renew,wave10_risk_renew.LABEL
     if version=="last23":
         from pde_wm import wave10_risk_last
         return wave10_risk_last,wave10_risk_last.LABEL
