@@ -1,0 +1,209 @@
+{
+  "data_sha256": "0bb07affa4988d91d17ceeac49424822ba7bb58bd5deb0eef426314e99b41c44",
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "adverse": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "alarm": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "cost": {
+      "dtype": "float64",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "effort": {
+      "dtype": "float64",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        2,
+        16
+      ]
+    },
+    "first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        2,
+        16
+      ]
+    },
+    "first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        2,
+        16
+      ]
+    },
+    "first_latent": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        2,
+        16
+      ]
+    },
+    "first_physical": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        2,
+        16
+      ]
+    },
+    "first_reference": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        2,
+        16
+      ]
+    },
+    "gain": {
+      "dtype": "float64",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "negative": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "nonzero": {
+      "dtype": "int64",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "valid": {
+      "dtype": "bool",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    },
+    "zero": {
+      "dtype": "float64",
+      "shape": [
+        72,
+        5,
+        5,
+        2,
+        16
+      ]
+    }
+  },
+  "label": "swap",
+  "ledger": "83cee3ff0d0f6189858bb453762ba773a6b346c26942f3a738961e1ded2e7d50",
+  "revision": "dd997fdff11bfd247f7039f388e30cf6e64fa8cc"
+}
