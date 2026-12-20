@@ -28,3 +28,33 @@
 - 试跑先核查首期、因果历史、原始标签、训练残差和等式。人为修改账单及有效掩码必须触发失败。数值正确即按原表跑完，技术失败保留尝试链。即使一方更好也停止本次扩展。
 
 周期调度的先例包括 Liu 等的[周期传感器调度与滤波器设计](https://ecs.syr.edu/faculty/fardad/Papers/LiuFarMasVar14.pdf)（IEEE TSP 2014）。Mei、Brunton 与 Kutz 的[移动测量与时空估计](https://arxiv.org/abs/2212.08280)讨论采样、运动与场变化时间尺度。这里不主张调度或最小二乘新颖性。目标是在两种覆盖同一位置并集的预设时钟之间检验一个具体排序，依次观察四模态、真实零轨迹、固定 FIR 和反馈收益能否给出相同结论。
+
+## 复算
+
+每个作业包含训练来源及权重摘要、测点与控制映射摘要、运行记录、实际分账和起点标识。压缩时按起点保存 499 个相邻时差的未中心化二阶矩 \(B=\sum_t \Delta v_t^\top\Delta v_t/499\) 的下三角。复核端从测点重新生成波形，独立用 SVD 逆求 \(W\)，按 \(\mathrm{tr}[(DW)^\top B(DW)]/32\) 重算平均滞后项，再与直接枚举顺序的平方误差核对。两个动态方案都保留顺序各自的收益。增减计数比较未四舍五入的点估计。区间仅为三次拟合块等权重抽 20,000 次的描述性范围，离散、功效低。逐任务外推方向按拟合均值和反例报告。九个读出共有同一份教师，工作表的训练样本数及警报数每次拟合只计一次。共用权重的相反启动顺序没有新增训练。列出的批延迟计入读出切换、已有读数到行动和监测，未计入场采集、PDE 积分、零控制探针或控制器外部排队。
+
+在隔离源码目录内执行。运行器沿用其他 CPU 开发组的路径和版本检查，$SRC 为 outputs/wave10_risk/src 下完整提交号对应的只读目录。运行三步后再用含压缩脚本的版本执行后两步。复算到新工作区或使用原有的验证过的结果，避免覆盖。
+
+```bash
+export RISK_COMMIT=78bb08eb3b45a5449c08dc49074d84700c917f18
+export SRC="$PWD/outputs/wave10_risk/src/$RISK_COMMIT"
+export PYTHONPATH="$SRC"
+set -euC
+mkdir -p outputs/wave10_risk/logs
+run_scan_group() {
+    group="$1"
+    shift
+    label="outputs/wave10_risk/logs/scan17_$group"
+    rc=0
+    python -P -B "$SRC/scripts/run_wave10_risk_transfer.py" --version scan17 --group "$group" "$@" > "$label.log" 2>&1 || rc=$?
+    echo "$rc $(date -Is)" > "$label.exit"
+    return "$rc"
+}
+run_scan_group scfit --workers 6
+run_scan_group scpilot --parent "$RISK_COMMIT" --workers 2
+run_scan_group sceval --parent "$RISK_COMMIT" --workers 24
+export PYTHONPATH="$PWD"
+python -B -m scripts.reduce_wave10_risk_scan results/wave10_risk/scan
+python -B -m paper.wave10.review.risk_scan_review results/wave10_risk output/checks
+python -B -m pytest -q tests/test_wave10_risk_scan.py tests/test_wave10_risk_scan_review.py
+```
