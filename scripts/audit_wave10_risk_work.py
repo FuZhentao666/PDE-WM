@@ -77,6 +77,18 @@ def matching(groups):
     return rows
 
 
+def export_attempt(attempt):
+    """Keep the attempt chain and a digest of diagnostics. Host paths stay in the original log."""
+    out=dict(attempt)
+    if "error" in out:
+        err=out.pop("error")
+        out["diagnostic_sha256"]=digest(err)
+        out["cause"]=("Missing ControlGym preregistration in the isolated source archive"
+                      if out.get("type")=="FileNotFoundError" and "WAVE10_CG_BLOCKS_PREREGISTRATION.md" in str(err)
+                      else "Diagnostic retained with the worker receipt")
+    return out
+
+
 def checked(name):
     require(name in DEVELOPMENT,"not an approved development panel")
     v,g=name.split("/")
@@ -98,7 +110,7 @@ def checked(name):
     for c,p,chain in entries(path,plan["git"]):
         m=read(p/"summary.json")
         proof=m.get("source",{})
-        receipt=dict(job=p.parent.name,config=c,attempts=chain,
+        receipt=dict(job=p.parent.name,config=c,attempts=[export_attempt(x) for x in chain],
                      input_id=proof.get("input_id",m.get("input_hash")),
                      bank=evidence(proof),
                      inputs=digest(proof or m.get("inputs",m.get("fingerprint"))),

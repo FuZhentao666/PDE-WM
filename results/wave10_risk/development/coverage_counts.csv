@@ -1,0 +1,10 @@
+env,variant,history,paths,invalid,inactive,accepted,unsafe,violations,misses,complete,single_nonzero_slots,single_pointwise,single_menu_rate,single_simultaneous,single_applied,single_selected,dates_nonzero_slots,dates_pointwise,dates_menu_rate,dates_simultaneous,dates_applied,dates_selected,full_nonzero_slots,full_pointwise,full_menu_rate,full_simultaneous,full_applied,full_selected
+turb,base,raw,6,0,0,3000,1513,0,0,6,1,1,1,6,6,6,1,1,1,6,6,6,0.99925,0.9994,0.997,0,6,6
+turb,base,bare,6,0,0,1812,903,1245,1245,6,1,1,1,6,3,6,1,1,1,6,0,6,0.99975,0.9998,0.999,5,0,6
+turb,base,gate,6,0,6,0,0,0,0,6,1,1,1,6,6,6,1,1,1,6,6,6,1,1,1,6,6,6
+jets,base,raw,6,0,0,3000,1262,0,0,6,1,1,1,6,6,6,1,1,1,6,6,6,1,1,1,6,6,6
+jets,base,bare,6,0,0,1826,743,1401,1401,6,1,1,1,6,6,6,1,1,1,6,0,6,1,1,1,6,0,6
+jets,base,gate,6,0,3,58,16,56,56,6,1,1,1,6,6,6,0.96153846154,0.96923076923,0.94871794872,3,3,3,0.99175,0.9934,0.98133333333,3,3,3
+turb,hold,raw,6,0,0,3000,1523,1,1,6,1,1,1,6,6,6,0.99679487179,0.99743589744,0.98717948718,5,5,5,0.99766666667,0.99813333333,0.99133333333,0,5,5
+turb,hold,bare,6,0,0,1681,857,1179,1179,6,1,1,1,6,4,6,0.99679487179,0.99743589744,0.98717948718,5,0,5,0.99883333333,0.99906666667,0.99533333333,3,0,5
+turb,hold,gate,6,0,6,0,0,0,0,6,1,1,1,6,6,6,1,1,1,6,6,6,1,1,1,6,6,6
