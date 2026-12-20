@@ -40,11 +40,16 @@
 
 [10 个单点特例](../results/wave10_risk/development/query_star.csv)中有 5 个通过当期检查。拟合 0 起点 14 第 493 期即时省费 .045775，按实际外力延拓到终点省费 .853513，但有合法外力增费 [.0827069,.0827098]。四个邻居均省费，幅度依次约为 .20107、.86960、.03216、.11209。三问的最优随机最坏遗憾在 [.01717306,.01717411]，比任意固定三个问题能达到的 .023156 还低。该例的差来自随机选问题。这里对更大支持只能继承下界，不能继承可执行的上界，也不能从这些点推断自然发生率。
 
+![左图给出一次异号提案的五个相邻价格，中图显示不同查询预算仍有冲突的表数，右图比较另一例的三个二问策略](../results/wave10_risk/figures/query.png)
+
+图中横轴的费用均为原始累计代价差。蓝色实线和绿色虚线分别覆盖全部 143 次和已通过的 98 次，右图按各个可行策略类分别优化，取界的中点显示。
+
 ## 复算
 
 ```bash
 python -B -m paper.wave10.review.risk_query results/wave10_risk output/verify
 python -B -m paper.wave10.review.risk_query_compare results/wave10_risk output/verify
 python -B -m paper.wave10.review.risk_query_exhaust results/wave10_risk output/verify
+python -B -m paper.wave10.review.risk_query_plot results/wave10_risk/development tmp/pdfs
 python -B -m pytest -q tests/test_wave10_risk_query.py
 ```
