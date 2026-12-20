@@ -1,0 +1,646 @@
+{
+  "links": [],
+  "rows": [
+    {
+      "block": 0,
+      "ds": 74318107,
+      "env": "turb",
+      "id": "refit_turb_00",
+      "initial": 621083019,
+      "noise": 641083043,
+      "role": "confirmation",
+      "seed": 341243
+    },
+    {
+      "block": 0,
+      "ds": 75441180,
+      "env": "jets",
+      "id": "refit_jets_00",
+      "initial": 622083992,
+      "noise": 642084016,
+      "role": "confirmation",
+      "seed": 351250
+    },
+    {
+      "block": 1,
+      "ds": 74319116,
+      "env": "turb",
+      "id": "refit_turb_01",
+      "initial": 621083566,
+      "noise": 641083590,
+      "role": "confirmation",
+      "seed": 341296
+    },
+    {
+      "block": 1,
+      "ds": 75442189,
+      "env": "jets",
+      "id": "refit_jets_01",
+      "initial": 622084539,
+      "noise": 642084563,
+      "role": "confirmation",
+      "seed": 351303
+    },
+    {
+      "block": 2,
+      "ds": 74320125,
+      "env": "turb",
+      "id": "refit_turb_02",
+      "initial": 621084113,
+      "noise": 641084137,
+      "role": "confirmation",
+      "seed": 341349
+    },
+    {
+      "block": 2,
+      "ds": 75443198,
+      "env": "jets",
+      "id": "refit_jets_02",
+      "initial": 622085086,
+      "noise": 642085110,
+      "role": "confirmation",
+      "seed": 351356
+    },
+    {
+      "block": 3,
+      "ds": 74321134,
+      "env": "turb",
+      "id": "refit_turb_03",
+      "initial": 621084660,
+      "noise": 641084684,
+      "role": "confirmation",
+      "seed": 341402
+    },
+    {
+      "block": 3,
+      "ds": 75444207,
+      "env": "jets",
+      "id": "refit_jets_03",
+      "initial": 622085633,
+      "noise": 642085657,
+      "role": "confirmation",
+      "seed": 351409
+    },
+    {
+      "block": 4,
+      "ds": 74322143,
+      "env": "turb",
+      "id": "refit_turb_04",
+      "initial": 621085207,
+      "noise": 641085231,
+      "role": "confirmation",
+      "seed": 341455
+    },
+    {
+      "block": 4,
+      "ds": 75445216,
+      "env": "jets",
+      "id": "refit_jets_04",
+      "initial": 622086180,
+      "noise": 642086204,
+      "role": "confirmation",
+      "seed": 351462
+    },
+    {
+      "block": 5,
+      "ds": 74323152,
+      "env": "turb",
+      "id": "refit_turb_05",
+      "initial": 621085754,
+      "noise": 641085778,
+      "role": "confirmation",
+      "seed": 341508
+    },
+    {
+      "block": 5,
+      "ds": 75446225,
+      "env": "jets",
+      "id": "refit_jets_05",
+      "initial": 622086727,
+      "noise": 642086751,
+      "role": "confirmation",
+      "seed": 351515
+    },
+    {
+      "block": 6,
+      "ds": 74324161,
+      "env": "turb",
+      "id": "refit_turb_06",
+      "initial": 621086301,
+      "noise": 641086325,
+      "role": "confirmation",
+      "seed": 341561
+    },
+    {
+      "block": 6,
+      "ds": 75447234,
+      "env": "jets",
+      "id": "refit_jets_06",
+      "initial": 622087274,
+      "noise": 642087298,
+      "role": "confirmation",
+      "seed": 351568
+    },
+    {
+      "block": 7,
+      "ds": 74325170,
+      "env": "turb",
+      "id": "refit_turb_07",
+      "initial": 621086848,
+      "noise": 641086872,
+      "role": "confirmation",
+      "seed": 341614
+    },
+    {
+      "block": 7,
+      "ds": 75448243,
+      "env": "jets",
+      "id": "refit_jets_07",
+      "initial": 622087821,
+      "noise": 642087845,
+      "role": "confirmation",
+      "seed": 351621
+    },
+    {
+      "block": 8,
+      "ds": 74326179,
+      "env": "turb",
+      "id": "refit_turb_08",
+      "initial": 621087395,
+      "noise": 641087419,
+      "role": "confirmation",
+      "seed": 341667
+    },
+    {
+      "block": 8,
+      "ds": 75449252,
+      "env": "jets",
+      "id": "refit_jets_08",
+      "initial": 622088368,
+      "noise": 642088392,
+      "role": "confirmation",
+      "seed": 351674
+    },
+    {
+      "block": 9,
+      "ds": 74327188,
+      "env": "turb",
+      "id": "refit_turb_09",
+      "initial": 621087942,
+      "noise": 641087966,
+      "role": "confirmation",
+      "seed": 341720
+    },
+    {
+      "block": 9,
+      "ds": 75450261,
+      "env": "jets",
+      "id": "refit_jets_09",
+      "initial": 622088915,
+      "noise": 642088939,
+      "role": "confirmation",
+      "seed": 351727
+    },
+    {
+      "block": 10,
+      "ds": 74328197,
+      "env": "turb",
+      "id": "refit_turb_10",
+      "initial": 621088489,
+      "noise": 641088513,
+      "role": "confirmation",
+      "seed": 341773
+    },
+    {
+      "block": 10,
+      "ds": 75451270,
+      "env": "jets",
+      "id": "refit_jets_10",
+      "initial": 622089462,
+      "noise": 642089486,
+      "role": "confirmation",
+      "seed": 351780
+    },
+    {
+      "block": 11,
+      "ds": 74329206,
+      "env": "turb",
+      "id": "refit_turb_11",
+      "initial": 621089036,
+      "noise": 641089060,
+      "role": "confirmation",
+      "seed": 341826
+    },
+    {
+      "block": 11,
+      "ds": 75452279,
+      "env": "jets",
+      "id": "refit_jets_11",
+      "initial": 622090009,
+      "noise": 642090033,
+      "role": "confirmation",
+      "seed": 351833
+    },
+    {
+      "block": 12,
+      "ds": 74330215,
+      "env": "turb",
+      "id": "refit_turb_12",
+      "initial": 621089583,
+      "noise": 641089607,
+      "role": "confirmation",
+      "seed": 341879
+    },
+    {
+      "block": 12,
+      "ds": 75453288,
+      "env": "jets",
+      "id": "refit_jets_12",
+      "initial": 622090556,
+      "noise": 642090580,
+      "role": "confirmation",
+      "seed": 351886
+    },
+    {
+      "block": 13,
+      "ds": 74331224,
+      "env": "turb",
+      "id": "refit_turb_13",
+      "initial": 621090130,
+      "noise": 641090154,
+      "role": "confirmation",
+      "seed": 341932
+    },
+    {
+      "block": 13,
+      "ds": 75454297,
+      "env": "jets",
+      "id": "refit_jets_13",
+      "initial": 622091103,
+      "noise": 642091127,
+      "role": "confirmation",
+      "seed": 351939
+    },
+    {
+      "block": 14,
+      "ds": 74332233,
+      "env": "turb",
+      "id": "refit_turb_14",
+      "initial": 621090677,
+      "noise": 641090701,
+      "role": "confirmation",
+      "seed": 341985
+    },
+    {
+      "block": 14,
+      "ds": 75455306,
+      "env": "jets",
+      "id": "refit_jets_14",
+      "initial": 622091650,
+      "noise": 642091674,
+      "role": "confirmation",
+      "seed": 351992
+    },
+    {
+      "block": 15,
+      "ds": 74333242,
+      "env": "turb",
+      "id": "refit_turb_15",
+      "initial": 621091224,
+      "noise": 641091248,
+      "role": "confirmation",
+      "seed": 342038
+    },
+    {
+      "block": 15,
+      "ds": 75456315,
+      "env": "jets",
+      "id": "refit_jets_15",
+      "initial": 622092197,
+      "noise": 642092221,
+      "role": "confirmation",
+      "seed": 352045
+    },
+    {
+      "block": 16,
+      "ds": 74334251,
+      "env": "turb",
+      "id": "refit_turb_16",
+      "initial": 621091771,
+      "noise": 641091795,
+      "role": "confirmation",
+      "seed": 342091
+    },
+    {
+      "block": 16,
+      "ds": 75457324,
+      "env": "jets",
+      "id": "refit_jets_16",
+      "initial": 622092744,
+      "noise": 642092768,
+      "role": "confirmation",
+      "seed": 352098
+    },
+    {
+      "block": 17,
+      "ds": 74335260,
+      "env": "turb",
+      "id": "refit_turb_17",
+      "initial": 621092318,
+      "noise": 641092342,
+      "role": "confirmation",
+      "seed": 342144
+    },
+    {
+      "block": 17,
+      "ds": 75458333,
+      "env": "jets",
+      "id": "refit_jets_17",
+      "initial": 622093291,
+      "noise": 642093315,
+      "role": "confirmation",
+      "seed": 352151
+    },
+    {
+      "block": 18,
+      "ds": 74336269,
+      "env": "turb",
+      "id": "refit_turb_18",
+      "initial": 621092865,
+      "noise": 641092889,
+      "role": "confirmation",
+      "seed": 342197
+    },
+    {
+      "block": 18,
+      "ds": 75459342,
+      "env": "jets",
+      "id": "refit_jets_18",
+      "initial": 622093838,
+      "noise": 642093862,
+      "role": "confirmation",
+      "seed": 352204
+    },
+    {
+      "block": 19,
+      "ds": 74337278,
+      "env": "turb",
+      "id": "refit_turb_19",
+      "initial": 621093412,
+      "noise": 641093436,
+      "role": "confirmation",
+      "seed": 342250
+    },
+    {
+      "block": 19,
+      "ds": 75460351,
+      "env": "jets",
+      "id": "refit_jets_19",
+      "initial": 622094385,
+      "noise": 642094409,
+      "role": "confirmation",
+      "seed": 352257
+    },
+    {
+      "block": 20,
+      "ds": 74338287,
+      "env": "turb",
+      "id": "refit_turb_20",
+      "initial": 621093959,
+      "noise": 641093983,
+      "role": "confirmation",
+      "seed": 342303
+    },
+    {
+      "block": 20,
+      "ds": 75461360,
+      "env": "jets",
+      "id": "refit_jets_20",
+      "initial": 622094932,
+      "noise": 642094956,
+      "role": "confirmation",
+      "seed": 352310
+    },
+    {
+      "block": 21,
+      "ds": 74339296,
+      "env": "turb",
+      "id": "refit_turb_21",
+      "initial": 621094506,
+      "noise": 641094530,
+      "role": "confirmation",
+      "seed": 342356
+    },
+    {
+      "block": 21,
+      "ds": 75462369,
+      "env": "jets",
+      "id": "refit_jets_21",
+      "initial": 622095479,
+      "noise": 642095503,
+      "role": "confirmation",
+      "seed": 352363
+    },
+    {
+      "block": 22,
+      "ds": 74340305,
+      "env": "turb",
+      "id": "refit_turb_22",
+      "initial": 621095053,
+      "noise": 641095077,
+      "role": "confirmation",
+      "seed": 342409
+    },
+    {
+      "block": 22,
+      "ds": 75463378,
+      "env": "jets",
+      "id": "refit_jets_22",
+      "initial": 622096026,
+      "noise": 642096050,
+      "role": "confirmation",
+      "seed": 352416
+    },
+    {
+      "block": 23,
+      "ds": 74341314,
+      "env": "turb",
+      "id": "refit_turb_23",
+      "initial": 621095600,
+      "noise": 641095624,
+      "role": "confirmation",
+      "seed": 342462
+    },
+    {
+      "block": 23,
+      "ds": 75464387,
+      "env": "jets",
+      "id": "refit_jets_23",
+      "initial": 622096573,
+      "noise": 642096597,
+      "role": "confirmation",
+      "seed": 352469
+    },
+    {
+      "block": 24,
+      "ds": 74342323,
+      "env": "turb",
+      "id": "refit_turb_24",
+      "initial": 621096147,
+      "noise": 641096171,
+      "role": "confirmation",
+      "seed": 342515
+    },
+    {
+      "block": 24,
+      "ds": 75465396,
+      "env": "jets",
+      "id": "refit_jets_24",
+      "initial": 622097120,
+      "noise": 642097144,
+      "role": "confirmation",
+      "seed": 352522
+    },
+    {
+      "block": 25,
+      "ds": 74343332,
+      "env": "turb",
+      "id": "refit_turb_25",
+      "initial": 621096694,
+      "noise": 641096718,
+      "role": "confirmation",
+      "seed": 342568
+    },
+    {
+      "block": 25,
+      "ds": 75466405,
+      "env": "jets",
+      "id": "refit_jets_25",
+      "initial": 622097667,
+      "noise": 642097691,
+      "role": "confirmation",
+      "seed": 352575
+    },
+    {
+      "block": 26,
+      "ds": 74344341,
+      "env": "turb",
+      "id": "refit_turb_26",
+      "initial": 621097241,
+      "noise": 641097265,
+      "role": "confirmation",
+      "seed": 342621
+    },
+    {
+      "block": 26,
+      "ds": 75467414,
+      "env": "jets",
+      "id": "refit_jets_26",
+      "initial": 622098214,
+      "noise": 642098238,
+      "role": "confirmation",
+      "seed": 352628
+    },
+    {
+      "block": 27,
+      "ds": 74345350,
+      "env": "turb",
+      "id": "refit_turb_27",
+      "initial": 621097788,
+      "noise": 641097812,
+      "role": "confirmation",
+      "seed": 342674
+    },
+    {
+      "block": 27,
+      "ds": 75468423,
+      "env": "jets",
+      "id": "refit_jets_27",
+      "initial": 622098761,
+      "noise": 642098785,
+      "role": "confirmation",
+      "seed": 352681
+    },
+    {
+      "block": 28,
+      "ds": 74346359,
+      "env": "turb",
+      "id": "refit_turb_28",
+      "initial": 621098335,
+      "noise": 641098359,
+      "role": "confirmation",
+      "seed": 342727
+    },
+    {
+      "block": 28,
+      "ds": 75469432,
+      "env": "jets",
+      "id": "refit_jets_28",
+      "initial": 622099308,
+      "noise": 642099332,
+      "role": "confirmation",
+      "seed": 352734
+    },
+    {
+      "block": 29,
+      "ds": 74347368,
+      "env": "turb",
+      "id": "refit_turb_29",
+      "initial": 621098882,
+      "noise": 641098906,
+      "role": "confirmation",
+      "seed": 342780
+    },
+    {
+      "block": 29,
+      "ds": 75470441,
+      "env": "jets",
+      "id": "refit_jets_29",
+      "initial": 622099855,
+      "noise": 642099879,
+      "role": "confirmation",
+      "seed": 352787
+    },
+    {
+      "block": 30,
+      "ds": 74348377,
+      "env": "turb",
+      "id": "refit_turb_30",
+      "initial": 621099429,
+      "noise": 641099453,
+      "role": "confirmation",
+      "seed": 342833
+    },
+    {
+      "block": 30,
+      "ds": 75471450,
+      "env": "jets",
+      "id": "refit_jets_30",
+      "initial": 622100402,
+      "noise": 642100426,
+      "role": "confirmation",
+      "seed": 352840
+    },
+    {
+      "block": 31,
+      "ds": 74349386,
+      "env": "turb",
+      "id": "refit_turb_31",
+      "initial": 621099976,
+      "noise": 641100000,
+      "role": "confirmation",
+      "seed": 342886
+    },
+    {
+      "block": 31,
+      "ds": 75472459,
+      "env": "jets",
+      "id": "refit_jets_31",
+      "initial": 622100949,
+      "noise": 642100973,
+      "role": "confirmation",
+      "seed": 352893
+    }
+  ],
+  "sha": "44dcaf9431d8577f63f9ea895a345c06d37ce1da3c2809ac17383f0c33327b70"
+}

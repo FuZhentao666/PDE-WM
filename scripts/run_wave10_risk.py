@@ -61,6 +61,8 @@ def worker(folder):
             from pde_wm.wave10_risk_tree import execute
         elif c["stage"]=="labels":
             from pde_wm.wave10_risk_panels import execute
+        elif c["stage"]=="history":
+            from pde_wm.wave10_risk_history import execute
         elif c["stage"]=="control":
             from pde_wm.wave10_risk_control import execute
         elif c["stage"]=="coverage":
@@ -98,6 +100,9 @@ def worker(folder):
 def roster(group):
     if group in ("smoke","exact"):
         return tree_jobs(group)
+    if group in ("histtrial","history"):
+        from pde_wm.wave10_risk_history import config
+        return config(group)
     if group in ("covtrial","coverage"):
         from pde_wm.wave10_risk_coverage import config
         return config(group)

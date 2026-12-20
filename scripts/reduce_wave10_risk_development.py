@@ -5,7 +5,9 @@ from pde_wm.wave10_risk_io import ROOT,entries
 from pde_wm.wave10_risk_summary import reduce_panel,TRAIN_REVISION
 
 MODES="53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a"
-PANEL={"factors":("v2b",TRAIN_REVISION,True),"refine":("v2b",TRAIN_REVISION,False),
+PHASE="284780ee99c903f0328e482cc15353dbd5797956"
+PANEL={"phase":("v5",PHASE,True),"phasefine":("v5",PHASE,False),"transportfit":("v5",PHASE,True),
+       "factors":("v2b",TRAIN_REVISION,True),"refine":("v2b",TRAIN_REVISION,False),
        "modes":("v4",MODES,True),"fieldmodes":("v4",MODES,False)}
 
 

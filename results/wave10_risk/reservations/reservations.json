@@ -1,0 +1,403 @@
+{
+  "additional": {
+    "archived_assignments": 394,
+    "assignment_digest": "772889395b80749e31a9fed83e91cc1b7b790c64c96252dac6d07ea94c3e4aa5",
+    "assignment_gaps": {},
+    "assignments": 22,
+    "counts": {
+      "drive_bank": {
+        "distinct": 20,
+        "occurrences": 20,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "drive_rows": {
+        "distinct": 586,
+        "occurrences": 586,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "forcing_bank": {
+        "distinct": 20,
+        "occurrences": 20,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "input_id": {
+        "distinct": 20,
+        "occurrences": 20,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "noise_bank": {
+        "distinct": 20,
+        "occurrences": 20,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "noise_rows": {
+        "distinct": 586,
+        "occurrences": 586,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "projected": {
+        "distinct": 1722,
+        "occurrences": 1722,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "projected_bank": {
+        "distinct": 20,
+        "occurrences": 20,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "raw": {
+        "distinct": 1722,
+        "occurrences": 1722,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "raw_bank": {
+        "distinct": 30,
+        "occurrences": 30,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "split": {
+        "distinct": 10,
+        "occurrences": 10,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "teacher_input": {
+        "distinct": 16,
+        "occurrences": 16,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "teacher_stack": {
+        "distinct": 2,
+        "occurrences": 2,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "teacher_stream": {
+        "distinct": 16,
+        "occurrences": 16,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      }
+    },
+    "history_coverage": {
+      "jets": {
+        "distinct": {
+          "drive_bank": 578,
+          "drive_rows": 128110,
+          "forcing_bank": 578,
+          "input_id": 551,
+          "noise_bank": 578,
+          "noise_rows": 128110,
+          "projected": 415670,
+          "projected_bank": 2014,
+          "raw": 415670,
+          "raw_bank": 2006,
+          "split": 1785,
+          "teacher_input": 2872,
+          "teacher_stack": 359,
+          "teacher_stream": 2872
+        },
+        "occurrences": {
+          "drive_bank": 578,
+          "drive_rows": 128110,
+          "forcing_bank": 578,
+          "input_id": 551,
+          "noise_bank": 578,
+          "noise_rows": 128110,
+          "projected": 415670,
+          "projected_bank": 2014,
+          "raw": 415670,
+          "raw_bank": 2006,
+          "split": 1785,
+          "teacher_input": 2872,
+          "teacher_stack": 359,
+          "teacher_stream": 2872
+        },
+        "rows": 580,
+        "sources": {
+          "charge": 32,
+          "development": 2,
+          "early": 1,
+          "legacy": 1,
+          "persistence": 32,
+          "phase": 32,
+          "precision": 320,
+          "primary": 37,
+          "return": 32,
+          "risk_recipe": 27,
+          "signed_replay": 32,
+          "veto": 32
+        }
+      },
+      "turb": {
+        "distinct": {
+          "drive_bank": 226,
+          "drive_rows": 37998,
+          "forcing_bank": 226,
+          "input_id": 199,
+          "noise_bank": 226,
+          "noise_rows": 37998,
+          "projected": 75294,
+          "projected_bank": 382,
+          "raw": 75294,
+          "raw_bank": 374,
+          "split": 185,
+          "teacher_input": 312,
+          "teacher_stack": 39,
+          "teacher_stream": 312
+        },
+        "occurrences": {
+          "drive_bank": 226,
+          "drive_rows": 37998,
+          "forcing_bank": 226,
+          "input_id": 199,
+          "noise_bank": 226,
+          "noise_rows": 37998,
+          "projected": 75294,
+          "projected_bank": 382,
+          "raw": 75294,
+          "raw_bank": 374,
+          "split": 185,
+          "teacher_input": 312,
+          "teacher_stack": 39,
+          "teacher_stream": 312
+        },
+        "rows": 227,
+        "sources": {
+          "charge": 32,
+          "development": 2,
+          "early": 1,
+          "phase": 32,
+          "primary": 37,
+          "return": 32,
+          "risk_recipe": 27,
+          "signed_replay": 32,
+          "veto": 32
+        }
+      }
+    },
+    "history_digest": "275298a37fb6614bb811db25cd57f7f90bf25fd69ebb6bbd3c9ad464745acb61",
+    "history_gaps": [
+      "risk_recipes_generated_locally_not_verified_against_job_receipts",
+      "no_claim_beyond_named_wave10_assignments",
+      "no_prefix_or_near_duplicate_test",
+      "later_development_recipes_and_two_fits_included"
+    ],
+    "ids": {
+      "dev/coverage/jets/513381012": [
+        "jets",
+        "development"
+      ],
+      "dev/coverage/jets/513381251": [
+        "jets",
+        "development"
+      ],
+      "dev/coverage/jets/513381490": [
+        "jets",
+        "development"
+      ],
+      "dev/coverage/turb/512381009": [
+        "turb",
+        "development"
+      ],
+      "dev/coverage/turb/512381248": [
+        "turb",
+        "development"
+      ],
+      "dev/coverage/turb/512381487": [
+        "turb",
+        "development"
+      ],
+      "dev/covtrial/jets/513386015": [
+        "jets",
+        "development"
+      ],
+      "dev/covtrial/turb/512386012": [
+        "turb",
+        "development"
+      ],
+      "dev/jump/jets/459623106": [
+        "jets",
+        "development"
+      ],
+      "dev/jump/jets/459623345": [
+        "jets",
+        "development"
+      ],
+      "dev/jump/jets/459623584": [
+        "jets",
+        "development"
+      ],
+      "dev/jump/turb/458623103": [
+        "turb",
+        "development"
+      ],
+      "dev/jump/turb/458623342": [
+        "turb",
+        "development"
+      ],
+      "dev/jump/turb/458623581": [
+        "turb",
+        "development"
+      ],
+      "dev/jumptrial/jets/459628109": [
+        "jets",
+        "development"
+      ],
+      "dev/jumptrial/turb/458628106": [
+        "turb",
+        "development"
+      ],
+      "dev/phasetrial/jets/331196122": [
+        "jets",
+        "development"
+      ],
+      "dev/phasetrial/turb/330196119": [
+        "turb",
+        "development"
+      ],
+      "dev/transportfit/jets/447290816": [
+        "jets",
+        "development"
+      ],
+      "dev/transportfit/turb/446290813": [
+        "turb",
+        "development"
+      ],
+      "development_jets_61217220": [
+        "jets",
+        "development"
+      ],
+      "development_turb_61117201": [
+        "turb",
+        "development"
+      ]
+    },
+    "matches": [],
+    "replay_mismatches": 0,
+    "review_matches": 394,
+    "schema": "wave10-input-overlap-v1",
+    "scope": "exact supplied fingerprints and listed Torch streams only",
+    "seed_matches": [],
+    "status": "no_match_in_checked_inputs"
+  },
+  "coverage": {
+    "jets": {
+      "distinct": {
+        "drive_bank": 588,
+        "drive_rows": 128403,
+        "forcing_bank": 588,
+        "input_id": 561,
+        "noise_bank": 588,
+        "noise_rows": 128403,
+        "projected": 416443,
+        "projected_bank": 2024,
+        "raw": 416443,
+        "raw_bank": 2021,
+        "split": 1790,
+        "teacher_input": 2880,
+        "teacher_stack": 360,
+        "teacher_stream": 2880
+      },
+      "occurrences": {
+        "drive_bank": 588,
+        "drive_rows": 128403,
+        "forcing_bank": 588,
+        "input_id": 561,
+        "noise_bank": 588,
+        "noise_rows": 128403,
+        "projected": 416443,
+        "projected_bank": 2024,
+        "raw": 416443,
+        "raw_bank": 2021,
+        "split": 1790,
+        "teacher_input": 2880,
+        "teacher_stack": 360,
+        "teacher_stream": 2880
+      },
+      "rows": 591,
+      "sources": {
+        "charge": 32,
+        "development": 13,
+        "early": 1,
+        "legacy": 1,
+        "persistence": 32,
+        "phase": 32,
+        "precision": 320,
+        "primary": 37,
+        "return": 32,
+        "risk_recipe": 27,
+        "signed_replay": 32,
+        "veto": 32
+      }
+    },
+    "turb": {
+      "distinct": {
+        "drive_bank": 236,
+        "drive_rows": 38291,
+        "forcing_bank": 236,
+        "input_id": 209,
+        "noise_bank": 236,
+        "noise_rows": 38291,
+        "projected": 76243,
+        "projected_bank": 392,
+        "raw": 76243,
+        "raw_bank": 389,
+        "split": 190,
+        "teacher_input": 320,
+        "teacher_stack": 40,
+        "teacher_stream": 320
+      },
+      "occurrences": {
+        "drive_bank": 236,
+        "drive_rows": 38291,
+        "forcing_bank": 236,
+        "input_id": 209,
+        "noise_bank": 236,
+        "noise_rows": 38291,
+        "projected": 76243,
+        "projected_bank": 392,
+        "raw": 76243,
+        "raw_bank": 389,
+        "split": 190,
+        "teacher_input": 320,
+        "teacher_stack": 40,
+        "teacher_stream": 320
+      },
+      "rows": 238,
+      "sources": {
+        "charge": 32,
+        "development": 13,
+        "early": 1,
+        "phase": 32,
+        "primary": 37,
+        "return": 32,
+        "risk_recipe": 27,
+        "signed_replay": 32,
+        "veto": 32
+      }
+    }
+  },
+  "fits": 2,
+  "gaps": [
+    "risk_recipes_generated_locally_not_verified_against_job_receipts",
+    "no_claim_beyond_named_wave10_assignments",
+    "no_prefix_or_near_duplicate_test",
+    "later_development_recipes_and_two_fits_included"
+  ],
+  "prior_sha": "6fa297bfef4d67d7114d76e2d5c2ab4f8edcff77cdd7b99f4b60ed60f931570c",
+  "replay_failures": [],
+  "sha": "e7f564d694e866b123521877ae3e4e1c840c4c99151525e866c242da6ef70b36",
+  "verified": 20
+}
