@@ -899,3 +899,9 @@ The [standalone CPU example](../paper/wave10/review/SIMULATION.md) now runs all 
 The six charge pilots finished successfully. At 07:53 the worker accepted the remaining 186 jobs on all eight cards with the same lock. We inspected only completion and computing resources. The Jets preparations and host checks continue.
 
 The full reproduction plan now includes the Jets preparation and evaluation switch in both the report and simulation guide. The review builder checks both optional exercises against their current source, the 111 input receipts and the crossing data. A first report test read the older text while the report was being regenerated. All 55 tests passed after regeneration. The standalone CPU examples ran through all three plants and all three filters on Windows. No new control outcomes enter the study from these exercises.
+
+## 2026-12-20 08:00 China Standard Time · Input verification for the additional Jets blocks
+
+Windows and Linux generated the same seven-file CPU example, SHA-256 `43e9e0ebf4b58fcde8c01f9ec0786a7bbaf6096a20c83b217cffbdcdee4e2ec8`. The standalone programs completed on both.
+
+Before examining any of the 320 additional Jets outcomes, prepare a separate input reconstruction. It imports only the extracted data-generation functions in an isolated working directory. From the assigned seeds, regenerate all five splits, evaluation inputs and eight sets of training extension inputs for every fit. Save digests only. Compare to the study receipts after the complete export. This repeats input generation alone. It adds no model or fit to the study and cannot certify independence. A synthetic resume test checks that reversing start order is rejected.

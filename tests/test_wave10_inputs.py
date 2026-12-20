@@ -99,3 +99,34 @@ def test_diagnostic_and_generated_code(monkeypatch):
     ref={"bank":{"noise":"test"},"teachers":[1,2]}
     assert module.compare(ref,json.loads(json.dumps(ref)))==[]
     assert module.compare(ref,{"bank":{"noise":"other"},"teachers":[1,3]})==["bank.noise","teachers.1"]
+
+
+def test_isolated_refit_draw_resume(tmp_path,monkeypatch):
+    import sys
+    from scripts import replay_wave10_refit_inputs as run
+    from pde_wm.wave10_precision import BLOCKS
+    for k in ("ROCR_VISIBLE_DEVICES","HIP_VISIBLE_DEVICES","CUDA_VISIBLE_DEVICES"):
+        monkeypatch.setenv(k,"")
+    generated=types.ModuleType("regenerate")
+    exec(builder.code(),generated.__dict__)
+    assert generated.REFITS==run.SEEDS==tuple(d for d,_ in BLOCKS)
+    seed=generated.REFITS[-1]
+    sizes=dict(train_100=256,val_id=32,test_id=256,test_ood=256,test_drift=256)
+    items={k:[builder.digest([k,i]) for i in range(n)] for k,n in sizes.items()}
+    ids=[x for v in items.values() for x in v]
+    data=dict(dataset=seed,teachers=list(range(8)),
+              starts={k:dict(ordered=builder.digest(v)) for k,v in items.items()})
+    monkeypatch.setitem(sys.modules,"regenerate",generated)
+    monkeypatch.setattr(generated,"simulate",lambda pair:(data,ids))
+    import torch
+    monkeypatch.setattr(torch,"get_num_threads",lambda:1)
+    monkeypatch.setattr(run,"time",types.SimpleNamespace(monotonic=iter((3.,7.)).__next__))
+    first=run.regenerate((seed,tmp_path))
+    monkeypatch.setattr(generated,"simulate",lambda *args:pytest.fail("Repeated draw"))
+    assert first==run.regenerate((seed,tmp_path))
+    path=tmp_path/(str(seed)+".json")
+    body=json.loads(path.read_bytes())
+    body["starts"].reverse()
+    path.write_text(json.dumps(body),encoding="utf8")
+    with pytest.raises(ValueError,match="order"):
+        run.regenerate((seed,tmp_path))

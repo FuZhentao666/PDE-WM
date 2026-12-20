@@ -6,6 +6,9 @@ import multiprocessing
 SEEDS=(310017,310019,310031,310043,310049,*(511013+137*j for j in range(32)))
 
 
+REFITS=tuple(17150033+1103*i for i in range(320))
+
+
 def need(condition,text):
     if not condition:
         raise ValueError(text)
@@ -113,14 +116,22 @@ if __name__=="__main__":
     parser.add_argument("--dataset",type=int,choices=SEEDS)
     parser.add_argument("--all",action="store_true",help="All 111 combinations")
     parser.add_argument("--workers",type=int,default=1)
+    parser.add_argument("--refits",action="store_true",help="The 320 additional Jets assignments")
+    parser.add_argument("--block",type=int,help="Restrict --refits to a single block, numbered 0 through 319")
     args=parser.parse_args()
-    if args.all and (args.plant or args.dataset):
-        parser.error("Choose --all or restrict to one plant and dataset")
     root=Path(__file__).resolve().parent
-    source=json.loads((root/"inputs.json").read_bytes())
+    if args.refits:
+        if args.all or args.plant or args.dataset or (args.block is not None and args.block not in range(320)):
+            parser.error("Use --refits alone or with --block 0 through 319")
+        source=json.loads((root/"refits.json").read_bytes())
+        roster=[("jets",d) for d in REFITS]
+        picked=roster if args.block is None else [roster[args.block]]
+    else:
+        if (args.all and (args.plant or args.dataset)) or args.block is not None:
+            parser.error("Choose --all or restrict to one plant and dataset")
+        source=json.loads((root/"inputs.json").read_bytes())
+        roster=[(e,d) for d in SEEDS for e in ("turb","jets","ks")]
+        picked=roster if args.all else [(args.plant or "ks",args.dataset or SEEDS[0])]
     records={(r["env"],r["dataset"]):r for r in source}
-    need(len(source)==len(records)==111 and set(records)=={(e,d) for e in SETTINGS for d in SEEDS},
-         "Incomplete input ledger")
-    picked=[(e,d) for d in SEEDS for e in ("turb","jets","ks")] if args.all else [
-        (args.plant or "ks",args.dataset or SEEDS[0])]
+    need(len(source)==len(records)==len(roster) and set(records)==set(roster),"Incomplete input ledger")
     execute(picked,records,args.out.resolve(),args.workers)
