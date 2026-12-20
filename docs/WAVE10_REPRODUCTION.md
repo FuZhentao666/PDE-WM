@@ -323,6 +323,7 @@ The [ControlGym protocol](WAVE10_CG_VETO_PROTOCOL.md) and [input audit](WAVE10_C
 ~~~bash
 python scripts/export_wave10_cg_veto.py --check
 python scripts/summarize_wave10_cg_veto.py
+python scripts/plot_wave10_native.py
 python scripts/build_wave10_native_packet.py
 ~~~
 

@@ -181,13 +181,44 @@ def refits(out):
            'These descriptive intervals answer different questions.')
 
 
+def native(out):
+    tab = [r for r in rows(out/"native/checks.csv") if r["horizon"]=="100"]
+    pairs = rows(out/"native/links.csv")
+    if len(tab)!=36 or len(pairs)!=2 or {r["precision"] for r in pairs}!={"f32"}:
+        raise ValueError("External roster or collision count changed")
+    yield "## Can the same local comparison lose elsewhere?"
+    yield ""
+    yield ("At 100 decisions each [external check](native/checks.csv) uses its own clock. "
+           "The project rule pays for the successor. Native reward charges the current field. "
+           "The native rule also compares the next field until the last command, which is zero. "
+           "Each entry gives reversals among 8,192 starts, followed in parentheses by the number "
+           "without a policy or reference alarm.")
+    yield ""
+    yield line(["Task","Rule","C","S","D","FIR","Linear","Field"])
+    yield line(["---"]*8)
+    for env,label in (("cg_burgers","Burgers"),("cg_ac","Allen–Cahn"),("cg_ks","KS")):
+        for rule in ("project","native"):
+            cells = [label,rule]
+            for policy in ("contrast","state","direct","fir","adaptive_linear","field"):
+                r = select(tab, task=env, rule=rule, objective=rule, proposal=policy)
+                total,clean = int(r["reversals"]),int(r["clean_reversals"])
+                if int(r["starts"])!=8192 or int(r["violations"]) or not 0<=clean<=total<=8192:
+                    raise ValueError("Invalid matched external reversal")
+                cells.append(f"{total:,} ({clean:,})")
+            yield line(cells)
+    yield ""
+    yield ("All proposals use existing fits or their field projection. Two KS starts "
+           "[match earlier fields](native/links.csv) at single precision and remain in all "
+           "denominators. See [paired changes and adverse rates](native/policies.csv).")
+
+
 def render(out, checked, complete):
     title = "Full table audit" if complete else "Selected table checks"
-    sections = [f"# {title} at 500 decisions",
+    sections = [f"# {title}",
                 "Gain compares cumulative cost with taking zero from the initial state. "
                 "The local checks instead start at the current controlled state."]
     for name, section in (("primary",primary), ("completion",completion), ("paths",withdrawals),
-                          ("interventions",veto), ("charges",charges), ("refits",refits)):
+                          ("interventions",veto), ("charges",charges), ("refits",refits), ("native",native)):
         if name in checked:
             sections.append("\n".join(section(out)))
     sections.append("[Audit record](verified.json) · [Reader logs](logs/). These checks "

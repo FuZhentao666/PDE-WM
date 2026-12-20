@@ -137,7 +137,7 @@ def report(folder):
     recount(x,tables["checks"])
     reader.write(folder,tables)
     summary = dict(jobs=576,blocks=96,proposal_starts=576*256,assigned_starts=24576,
-                   historical_disjoint=False,shared_f32=len(tables["links"]),
+                   historically_disjoint=False,shared_f32=len(tables["links"]),
                    original_arms=480,privileged=96,native_replays=2304,
                    seed=reader.SEED,resamples=reader.DRAWS,preflight=ledger.BANK,
                    rows={k:len(v) for k,v in tables.items()})

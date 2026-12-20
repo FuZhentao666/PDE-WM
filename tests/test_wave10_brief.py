@@ -89,3 +89,18 @@ def test_veto_agreement_is_distinct_from_a_single_grid(tmp_path):
     write(dest,rows)
     with pytest.raises(ValueError, match="counts disagree"):
         brief.render(tmp_path,{"interventions"},False)
+
+
+def test_external_horizon_and_tie_handling(tmp_path):
+    tab=[dict(task=e,rule=k,objective=k,proposal=m,horizon=100,starts=8192,
+              violations=0,reversals=1001,clean_reversals=999) for e,k,m in product(
+              ("cg_ks","cg_ac","cg_burgers"),("project","native"),
+              ("contrast","state","direct","fir","adaptive_linear","field"))]
+    write(tmp_path/"native/checks.csv",tab)
+    write(tmp_path/"native/links.csv",[dict(precision="f32")]*2)
+    text=brief.render(tmp_path,{"native"},False)
+    assert text.count("1,001 (999)")==36 and "At 100 decisions" in text
+    tab[33]["clean_reversals"]=1002
+    write(tmp_path/"native/checks.csv",tab)
+    with pytest.raises(ValueError,match="external reversal"):
+        brief.render(tmp_path,{"native"},False)

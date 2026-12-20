@@ -452,6 +452,7 @@ class Rebuild:
             elif suite == "cg_veto":
                 names = "links.csv blocks.csv policies.csv checks.csv failures.csv validation.json"
                 self.rebuild(paths(d,names),script,*out)
+                self.rebuild((fig/"cg_veto.png",),"plot_wave10_native",*base,"--out",fig)
             elif suite == "charge":
                 names = [k+ext+".csv" for k in ("policy", "preview", "paired", "agreement")
                          for ext in ("", "_blocks")]

@@ -1309,3 +1309,63 @@ def block_risk(a):
 上界由各块无失败路径比例的乘积计算，允许块间风险不同。另一个问题是整块胜出的检验功效。若块胜出概率均为 75%，32 块中至少 26 次胜出的概率只有 27.79%。胜出概率为 85% 时才达到 80.53%。未过门槛不足以说明两个策略等效。[推导、适用条件和功效](../docs/WAVE10_BLOCK_RISK.md) · [全部 15 项](wave10_archive/evidence/block_risk.csv)。
 
 **假设 320 块全无失败，结论对独立性有多敏感？** 在读取新增 Jets 终点前，我们计算了这个假想情形。若块间独立，五策略并集的单侧 95% 上界为 {percentage(single["upper"])}。若其中两块可以任意相关，其余独立，等风险时为 {percentage(pair["common_upper"])}，允许风险不同则为 {percentage(pair["upper"])}。两块高度相关且风险异常高就可能改变结论。输入指纹能排查完全重复，不能证明独立性。恢复独立假设后，从全无失败出发，假设漏报集中在一块，51 个起点就会超过门槛。尽量分散时需要 57 个。这里没有推断实际存在相关或漏报。[推导与反例](../docs/WAVE10_RISK_SENSITIVITY.md) · [整数核验](wave10_archive/evidence/risk_design.json)。"""
+
+
+def native_checks(a):
+    d = a/"cg_veto"
+    if not (d/"validation.json").is_file():
+        return ""
+    meta = read(d/"validation.json")
+    require(meta["jobs"]==576 and meta["blocks"]==96 and meta["assigned_starts"]==24576
+            and meta["resamples"]==20000 and meta["seed"]==20261217 and meta["shared_f32"]==2
+            and meta["historically_disjoint"] is False and meta["native_replays"]==2304,
+            "Wrong external audit")
+    policies = lookup(rows(d/"policies.csv"),"task proposal rule horizon objective")
+    details = lookup(rows(d/"checks.csv"),"task proposal rule horizon objective")
+    links = rows(d/"links.csv")
+    require(len(policies)==216 and len(details)==72 and len(links)==2 and
+            {int(q["seed"]) for q in links}=={4258148171,4268248023},"Missing external outcomes")
+    gain,events = [],[]
+    def interval(row,key,n=2,mult=1):
+        return ci(row,key,n,mult)
+    for env in ("cg_burgers","cg_ac","cg_ks"):
+        for m,name in (("contrast","C"),("state","S"),("direct","D"),("fir","FIR"),
+                       ("adaptive_linear","KF"),("field","全场")):
+            label = [NAMES[env],name]
+            changes,hits = [],[]
+            for rule in ("project","native"):
+                key = env,m,rule,"100",rule
+                r,z = policies[key],details[key]
+                before = policies[env,m,"raw","100",rule]
+                count,clean,valid = (int(z[k]) for k in ("reversals","clean_reversals","checked"))
+                require(z["starts"]==r["starts"]==before["starts"]=="8192" and
+                        0<=clean<=count<=valid==8192-int(r["invalid"]) and int(z["violations"])==0
+                        and int(z["majority"])<=32 and int(z["clean_majority"])<=int(z["majority"])
+                        and 0<=int(z["disagree_at_end"])<=8192 and
+                        (rule!="native" or z["nonzero_final"]=="0"),"Invalid external check")
+                if not int(r["invalid"]):
+                    require(math.isclose(float(r["gain"]),float(z["local"])+float(z["history"]),
+                                         abs_tol=1.e-8,rel_tol=1.e-9),"Different history contribution")
+                else:
+                    require(r["gain"]==z["local"]==z["history"]=="","Incomplete cases hidden")
+                changes.extend((fmt(before["gain"]),fmt(r["gain"]),interval(r,"gain_over_raw")))
+                hits.extend((f"{count} / {clean}",interval(z,"reversal_rate",2,100),z["majority"]))
+            gain.append([*label,*changes])
+            events.append([*label,*hits])
+    return f"""### 在三个外部系统中逐步核对同一状态的动作
+
+[方案](../docs/WAVE10_CG_VETO_PROTOCOL.md)在前两轮外部研究之后确定，使用原 32 组拟合，每个任务再分配 8,192 个初态。初次核对在闭环前遇到 KS 初态重复。[逐项回查](../docs/WAVE10_CG_VETO_INPUT_AUDIT.md)找到两组单精度完全相等的场，分别对应其他块的训练集、测试集。双精度均有区别。保留全部起点，撤回 KS 初态与所有历史场不重合的说法。该项不增加原外部方向检验的次数。
+
+项目代价按动作后的状态计，原生代价按动作前的状态计。只看当期原生代价会拒绝每个非零动作。原生规则因此再看下一期零动作对应的状态费用，执行后重新决策，最后一期选零。项目规则和原生规则的动作定价也不同。两者都依赖真实模拟器。“全场”进一步将真实场投影后送进相同的控制读出。KF 为原自适应线性估计的半幅动作。每个任务在每种执行规则下，均对第一个起点以独立原生实例重放实际命令。共核对 2,304 次。
+
+下表按各自目标给出 H100 原策略与检查后的平均收益及配对差，单位为百分点。每次在全部对照中配对重抽 32 个完整拟合块，20,000 次。区间为描述性的逐项 95% 分位区间。存在无效分子或分母时保留缺失。
+
+{table(["任务","提案","项目原","项目检查","配对差","原生原","原生检查","配对差"],gain)}
+
+每项反转都要求局部比较全部通过、局部总节省为正，且全程代价高于从起点一直用零动作。每列按全部 8,192 个起点计算，同时列出没有控制与参考报警的反转数。多数块要求 256 个起点中至少 129 个反转。平均收益为正和个别轨迹反转可以同时出现。
+
+{table(["任务","提案","项目总数 / 无报警","反转率 %","多数块","原生总数 / 无报警","反转率 %","多数块"],events)}
+
+![两种时点下的局部节省、实际收益及反转](wave10_figures/cg_veto.png)
+
+[全部时点与目标组合](wave10_archive/cg_veto/policies.csv) · [逐块配对](wave10_archive/cg_veto/blocks.csv) · [局部节省、历史项与规则分歧](wave10_archive/cg_veto/checks.csv) · [首次失效](wave10_archive/cg_veto/failures.csv) · [独立读表程序](../paper/wave10/review/NATIVE.md)。H20 保留当时执行的动作，按前 20 期截断计费。其末期原生动作可以有费用，下一期场不再进入该前缀。"""

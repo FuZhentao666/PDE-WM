@@ -73,6 +73,17 @@ def test_complete_arrays_and_alarms(tmp_path):
     s.recount(x,tables["checks"])
     r.write(tmp_path,tables)
     r.compare(tmp_path,tmp_path)
+    # Exercise the presentation path from the synthetic table, never an in-progress roster.
+    import json
+    from scripts import plot_wave10_native as plot, wave10_report_followups as text
+    d=tmp_path/"cg_veto"
+    r.write(d,tables)
+    (d/"validation.json").write_text(json.dumps(dict(
+        jobs=576,blocks=96,assigned_starts=24576,resamples=20000,seed=20261217,shared_f32=2,
+        historically_disjoint=False,native_replays=2304)))
+    assert len(plot.matrix(d))==36
+    preview=text.native_checks(tmp_path)
+    assert "4128 / 4096" in preview and "2,304" in preview
     row = next(d for d in tables["checks"] if d["proposal"]=="contrast" and
                d["task"]=="cg_burgers" and d["rule"]=="project" and d["horizon"]==100)
     assert row["reversals"]==32*129 and row["clean_reversals"]==32*128

@@ -42,7 +42,7 @@ When ballots, feedback and multiplicity run together, the driver aligns the deci
 
 ## Finite theory checks
 
-These sixteen readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
+These seventeen readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
 
 | Name | Calculation |
 | --- | --- |
