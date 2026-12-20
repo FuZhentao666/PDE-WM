@@ -1,0 +1,12 @@
+{
+  "opened": "2026-12-20T20:44:16.279167+00:00",
+  "proof": {
+    "groups": {
+      "deposit": "7fe47d6f5fcf2cb9295a9b81dd1e3f2182e0260b2a1a9a7bf777053ffa23aa60",
+      "examine": "0078750662bb6c6e0630750f10fde922524c394cd3f14f8e13aee8c6fe7b9b9c",
+      "retrain": "122dc560228ea4ef685df6be67b3965ab4731ce2dda929a8bf12dd4bab137caa"
+    },
+    "inputs": "ea4dab1bc6a1b64ef91d156cf9f075962b91eb4115d3f0b20fb5c04fccfdde18",
+    "lock": "3eed30d18b97c50b3888d5f6108f7bcebf570e16bab5155801c14b8860be9c5c"
+  }
+}

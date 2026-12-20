@@ -16,3 +16,9 @@ results/wave10_risk/**/*.gz binary
 results/wave10_risk/**/*.npz binary
 docs/WAVE10_RISK_PREREGISTRATION.md text eol=lf
 docs/WAVE10_RISK_EXCHANGE.md text eol=lf
+
+# The RK review writer uses the CSV dialect's CRLF terminator on Linux too.
+# Restore the historical checkout bytes without changing its stored tables.
+results/wave10_risk/rkbound/*.csv text eol=crlf
+# New RK receipts bind the original bytes even in raw Git blobs.
+results/wave10_risk/confirmation/rk/*.csv -text !eol diff whitespace=cr-at-eol
