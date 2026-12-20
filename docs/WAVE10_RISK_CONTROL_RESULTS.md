@@ -70,3 +70,12 @@ python -m paper.wave10.review.risk_development results/wave10_risk check/dev
 python -m paper.wave10.review.risk_grids results/wave10_risk check/dev
 python -m pytest -q tests/test_wave10_risk_development.py
 ```
+
+## 匿名表的数字来源
+
+[数值排版器](../paper/wave10/review/risk_appendix.py)从上述开发计分表读取 176 个环境与规则组合，核对每项已有五种期限和独立计时，共 880 行。对无效数量与均值、尾部的缺失联合检查。将 96,000 次机会中的非零数量还原成整数，极小非零值不显示成 0.00。表的内容为闭环实测，规划时延只含选择阶段。未使用确认结果选择行。完整数据保留所有开发组。注入无效组合的幸存者均值会触发[测试](../tests/test_wave10_risk_appendix.py)中的拒绝路径。
+
+```sh
+python -B -m paper.wave10.review.risk_appendix results/wave10_risk/development tmp/pdfs
+python -B -m pytest -q tests/test_wave10_risk_appendix.py
+```
