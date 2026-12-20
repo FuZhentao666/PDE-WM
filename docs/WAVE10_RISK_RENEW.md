@@ -41,3 +41,21 @@
 因此每阶段改用 \(5000000nq\) 加全部舍弃乘积，\(n\) 为保留项数。两方向的圆弧限制只用于一次项，高次部分按全圆盘上界。两期共用同一驱动，故对两个终点价格先加多项式，再求支持范围。其余处理与终期问题一致。
 
 两期原型中 0/5/493 四次、0/7/498 五次单看最早日期的放松圆盘范围约为 [−.473,−.226]、[−.099,−.025]。首个原型触及本地变换的批通道数上限。按独立通道分为至多 252 个一批，检查分批结果、卷积项数及合法日期合并。原型前段也用了扩大后的保守斜率误差。正式计算已知前段采用原有常数场实现，未知后段单独使用上述精度，完整分母内每次只算一份。
+
+## 多期配对的独立检查
+
+从 493 期之前的规范到达场按原执行命令用平流形式重建，143 份提案前的最大频率分量差为 \(4.58\cdot10^{-16}\)。另从每份保存场开始重算价格。全部 286 份整数收据以独立 NumPy 变换复算一致。两份 Windows 复算与 Linux 全表分别进行。独立平流与通量形式在 64²/40 的价格差至多 \(3.56\cdot10^{-14}\)，全部有限且所有对应证书均命中。143 个原实现、1,090 个提名，包括 286 个整数见证，见[逐点表](../results/wave10_risk/development/renew_grid.csv)和[逐项复算](../results/wave10_risk/development/renew_grid_work.csv)，共 11,920.74 进程秒。
+
+仅加密时间至 80 个子步时都不换号，最大差约 \(1.07\cdot10^{-6}\)。同时升到 128²/80 的最大差为 .023719，有 2 个未入选极值的候选换号。拟合 0 起点 11 第 496 期第 2 号候选由 −.000660 变为 +.003239，拟合 2 起点 12 同期第 6 号由 −.000612 变为 +.000153。54 对严格异号见证在加密后仍各自异号。以上是同一原始来场和输入的检验。没有重训或重开高分辨率完整闭环，严谨区间只用于原离散系统。
+
+### 复算入口
+
+在保留旧输出和相应源码快照的 worker 工作区，按[终期计算](WAVE10_RISK_LAST.md)配置核、每组的版本和退出收据，运行器指定 `--version renew24 --group test`、`--version renew24 --group main`，父版本均为 a1d903370a23e09d5a095e97cea76171ea485510。两期计算为 `--version two25 --group both`，版本 13167c5，父版本 93419bd90db68bcb74378221d289367e4074556e。压缩脚本需要完整旧作业目录，独立复核脚本只依赖随包紧凑记录。
+
+```bash
+python -P -B -m scripts.reduce_wave10_risk_renew results/wave10_risk/renew
+python -B -m paper.wave10.review.risk_renew_review results/wave10_risk output/verify
+python -B -m paper.wave10.review.risk_renew_grid results/wave10_risk output/verify --workers 20 --integers
+python -P -B -m scripts.reduce_wave10_risk_two results/wave10_risk/two
+python -B -m paper.wave10.review.risk_two_review results/wave10_risk output/verify
+```
