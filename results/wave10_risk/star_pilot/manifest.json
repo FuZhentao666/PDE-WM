@@ -1,0 +1,18 @@
+{
+  "data_sha256": "f25c81819ab8ddfc321e824773239e1a8f8d170d1d4827ba95a47fe6f96e9771",
+  "exits": {
+    "star31_pilot.exit": "0 2026-12-21T00:15:46+08:00"
+  },
+  "fields": {
+    "flags": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5
+      ]
+    }
+  },
+  "label": "star_pilot",
+  "ledger": "091f21a8c28be123111122d369d8f52edeac6098df173e846d6b0fbea4ebdbc2",
+  "revision": "e40a080368ac0e8d59779b0e01db6469d1ed3aa5"
+}

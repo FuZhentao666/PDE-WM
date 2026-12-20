@@ -1,0 +1,18 @@
+{
+  "data_sha256": "261ff5234144791fa2b9e134ce9c7d27d416742d95f6dee72f2df87ee61df5cc",
+  "exits": {
+    "star31_stars.exit": "0 2026-12-21T00:19:51+08:00"
+  },
+  "fields": {
+    "flags": {
+      "dtype": "int64",
+      "shape": [
+        31,
+        5
+      ]
+    }
+  },
+  "label": "stars",
+  "ledger": "5cce4f817d87752bbb00ef7eff98b3e98b9569247d9a611604061208b3b86fe3",
+  "revision": "e40a080368ac0e8d59779b0e01db6469d1ed3aa5"
+}
