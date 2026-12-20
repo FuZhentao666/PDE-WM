@@ -8,6 +8,8 @@ python -I audit.py --out recomputed
 
 Choose a new output directory. The command verifies the manifest, opens the component archives in temporary folders and runs each reader in a fresh isolated Python process. It writes tables and plain-text logs under the specified output directory. It creates `verified.json` only after the selected checks succeed. A complete run has `complete_run` set to true. You need no network, GPU, PyTorch, fitted weights or access to the authors' development environment.
 
+Open `FINDINGS.md` in the new output directory for an overview linked to the tables from this run. It is produced when the primary comparison is selected. It includes results from other readers only if they also ran. Check `verified.json` for full coverage.
+
 The quickest empirical check is `python -I audit.py --only primary --out first-check`. The primary directory contains the twelve original comparisons in `primary.csv` and their path risk summaries in `risk.csv`. A held-out test concerns how often an entire batch improves under refitting. It does not certify the sign of a mean. A blank mean is deliberate when a required cost is invalid.
 
 When both primary and paths are selected, the driver also checks 49,152 shared endpoints. The H500 cost, missing-value location and earliest alarm must agree for every ordered start in the two copies. The overlap is reported in `verified.json`.
@@ -55,6 +57,7 @@ These sixteen readers use only the Python standard library. They verify concrete
 | contraction | Five fixed, forced systems, their uniform factors, pulse lengths and reversals from two different starts |
 | two_step | 3,992 exact positivity checks plus examples for two inspections. Keep two_step.csv, two_optima.csv and two_turns.csv beside the program. |
 | expansion | A smooth pair violating global nonexpansiveness in both driven flow equations |
+| ordering | Verify the strict order of the limiting coefficients for the two comparisons in the general and affine classes. Uses rational checks on translated signals and rotations, including between nodes. |
 | critical | Integral bounds for 48 limiting constants when the number of verified periods grows as the square root of the horizon, two improvements with the final charge checked separately, six pairs of bounds with every charge inspected, and a rational separation certificate for affine dynamics |
 | joint | Integer enclosures for 499 scheduled systems, exact results near the last decision and two factor-of-two thresholds |
 | flips | Exact sign counts and cost bounds on all 32,768 load histories, with a separate numerical evaluation of limiting formulas |

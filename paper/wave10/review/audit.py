@@ -31,12 +31,12 @@ PACKETS={
                     "phase.csv","return.csv","cg_blocks.csv","ks_blocks.csv","signed_replay.csv"),
 }
 BASE=("primary","paths","rotation")
-NUMERIC=("check_shear","horizons","ratio","transport","earlier","margins","driven","rollout","windows","preview","flips","joint","critical","contraction","expansion","two_step")
+NUMERIC=("check_shear","horizons","ratio","transport","earlier","margins","driven","rollout","windows","preview","flips","joint","critical","ordering","contraction","expansion","two_step")
 MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation","weights","weight_blocks","block_risk")
 EXTRA=("completion","majority","ballots","weights")
 DERIVED=("ballot-inputs.npz","assigned.csv")
 ALL=(*PACKETS,*EXTRA,*NUMERIC)
-STATIC=("audit.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md","weights.py","two_step.csv","two_optima.csv","two_turns.csv",*DERIVED,
+STATIC=("audit.py","brief.py","README.md","bounds.py","majority.py","prefixes.csv","ballots.py","BALLOTS.md","weights.py","two_step.csv","two_optima.csv","two_turns.csv",*DERIVED,
         *(s+".py" for s in NUMERIC),*(s+".csv" for s in MATCH))
 
 
@@ -252,6 +252,10 @@ def audit(root,out,only=()):
     seed_votes=seed_link(out) if {"ballots","seeds"}<=set(selected) else None
     info={"paired_stream_votes":seed_votes,"paired_device_votes":device_votes,"linked_votes":linked,"partial":partial,"complete_run":len(checked)==len(ALL),"checks":checked,"overlap":reuse,
           "input_manifest":digest(root/"manifest.json")}
+    if "primary" in checked:
+        flags = ["--complete"] if info["complete_run"] else []
+        subprocess.run([sys.executable,"-I","-S","-B","-X","utf8",root/"brief.py",out,
+                        *flags,"--checked",*checked], env=env, check=True)
     (out/"verified.json").write_bytes((json.dumps(info,indent=2,sort_keys=True)+"\n").encode())
     print("Verified",len(checked),"readers. Results in",out)
     return info

@@ -231,10 +231,11 @@ def verify(src, out, workers=1, quick=False):
         subprocess.run([*cmd, main/"audit.py", "--out", out/"tables", *args], cwd=tmp, env=env, check=True)
         core = json.loads((out/"tables/verified.json").read_bytes())
         need(core["partial"] is False and core["complete_run"] is (not quick), "Partial data")
+        need((out/"tables/FINDINGS.md").is_file(), "Missing reading guide")
         if quick:
             need(set(core["checks"]) == {"primary"}, "Short run coverage")
         else:
-            need(len(core["checks"]) == 32 and core["linked_votes"] == 6112 and
+            need(len(core["checks"]) == 33 and "ordering" in core["checks"] and core["linked_votes"] == 6112 and
                  core["paired_stream_votes"] == 1728 and core["paired_device_votes"] == 480,
                  "Incomplete vote checks")
             subprocess.run([*cmd, dynamics/"crossing.py", "--out", out/"physics.json", "--workers", str(workers)],
