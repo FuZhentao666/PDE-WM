@@ -12,7 +12,9 @@
 - [逐期否决实验](docs/WAVE10_VETO_RESULTS.md)在每步用真实模拟器重算控制和零动作。即使这一步绝不多花，Turb 的 C 策略仍有 1,089/2,048 个起点在三种离散化下都亏损。换成真实全场后只剩 5 个。两种方案均需额外信息。
 - [窗口理论](docs/WAVE10_CRITICAL_WINDOW.md)说明逐期检验和整体规划的区别。[仿射情形](docs/WAVE10_AFFINE_LIMIT.md)给出线性自由转移加共同外力时更小的最坏系数。实际切换流场违反全局非扩张假设。
 - [修订的 Wave-9 统计](results/wave9_corrected_analysis_report.md)与[旧协议核对](results/wave9_protocol_audit.md)列清哪些历史结论需要撤回。旧归档保留。
-- [边际风险分析](docs/WAVE10_BLOCK_RISK.md)说明 32 个独立块全部零失败时，为何还无法证明重训后的失败率低于 1%。[训练轮次更正](docs/WAVE10_CG_EPOCHS.md)保留了 ControlGym 的 17 项通过结论，同时暴露出 KS 个别拟合的长期敏感性。
+- [多跳变 Jets 的 320 块重训](docs/WAVE10_JETS_PRECISION_RESULTS.md)在 81,920 个 H500 起点上未见五策略联合失败。允许块内任意依赖、假设块间独立，单侧 95% 风险上界为 **0.9318%**。这只涵盖指定策略和标称时步。[依赖性分析](docs/WAVE10_RISK_SENSITIVITY.md)给出上界可超过 1% 的情形。
+- [用 CPU 重跑反馈](docs/WAVE10_HOST_RESULTS.md)时，15 项比较各自的总票数相同，Turb 的 10 个逐块判定改变。[单块重训](docs/WAVE10_JETS_PRECISION_RESULTS.md#what-an-anonymous-cpu-reconstruction-reproduced)还改变了 Jets 上 S 与 D 的收益排序，固定权重只换同机策略分组则没有发现记录值差异。
+- [ControlGym 训练轮次更正](docs/WAVE10_CG_EPOCHS.md)保留了 17 项通过结论，但 KS 个别拟合对训练顺序敏感。[后续诊断的初态审计](docs/WAVE10_CG_VETO_INPUT_AUDIT.md)披露了两处跨块单精度重复。
 - [独立复核包](paper/wave10/review/AUDIT.md)可以从公开端点重算统计。完整实验按[执行计划](docs/WAVE10_EXECUTION_PLAN.md)区分开发、预先锁定和事后诊断。
 - 论文当前优先评估系统性负结果与机制解释。下文是 Wave-6 时的历史计划，保留当时的投稿判断、设备假设与实验数字，当前裁决见上方报告。
 
