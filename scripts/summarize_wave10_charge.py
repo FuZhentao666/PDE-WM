@@ -85,6 +85,25 @@ def agreement(parts):
                 each_majority=int(valid.all() and separate.mean() > .5))
 
 
+def matching(cross):
+    """Post hoc H500 joint events on the original starts. No additional tests."""
+    output = []
+    for env in ("jets", "turb"):
+        for d in DATA:
+            for proposal in ("contrast", "oracle"):
+                records = [dict(env=env, dataset=d, proposal=proposal, start=i) for i in range(s.N)]
+                for rule in ("sum2", "each2", "sum4", "each4"):
+                    panels = cross[env, d, 500, proposal+"_"+rule]
+                    require(set(panels) == set(s.source.SCHEMES), "Incomplete matched panel")
+                    for key in ("valid", "joint", "separate"):
+                        common = np.logical_and.reduce([v[key] for v in panels.values()])
+                        for rec, flag in zip(records, common, strict=True):
+                            rec[rule+"_"+key] = int(flag)
+                output.extend(records)
+    require(len(output) == 2048, "Expected all starts and both proposals")
+    return output
+
+
 def summarize(folder):
     products, cross = {k: [] for k in GROUPS}, {}
     jobs = attempts = periods = advances = 0
@@ -111,6 +130,7 @@ def summarize(folder):
         write_csv(folder/(key+"_blocks.csv"), data)
         write_csv(folder/(key+".csv"), estimates)
         print(key, len(data), len(estimates), flush=True)
+    write_csv(folder/"matching.csv", matching(cross))
     note = dict(jobs=jobs, blocks_per_task=len(DATA), fresh_starts=len(DATA)*2*s.N, periods=periods,
                 solver_advances=advances, verified=checks, new_tests=0, earlier_attempts=attempts,
                 bootstrap_seed=DEFAULT_SEED, bootstrap_draws=BOOTSTRAP)

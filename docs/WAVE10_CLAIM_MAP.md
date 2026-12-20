@@ -49,6 +49,7 @@
 
 | 命题 | 推导与独立检查 | 必要限定 |
 | --- | --- | --- |
+| 逐项筛选能预测真实执行的结果吗 | [改成在线决策](WAVE10_CHARGE_RESULTS.md) · [每个起点的两种规则](../results/wave10_archive/charge/matching.csv) · [独立复算](../paper/wave10/review/charges.py) | Turb 的 C 在新 512 起点上累计两期、四期各有 268、258 个三种离散化共同反转，事后逐项检查为 0。实际按逐项条件决策两种长度各有 253 个共同反转，其中 196 个相同。Jets 为 0。两者都使用未来驱动 |
 | 当期和停控的下一期都最优 | [两期上界和构造](WAVE10_TWO_STEP.md) · [有理数校验](../paper/wave10/review/two_step.py) · [五档执行结果](../results/wave10_archive/theory/two_step.json) | 同一动作只执行一次再停控。三维线性系统可以全线最优，带额外数值门槛的平面例子只在指定动作段上最优。代价比的有限区间依赖具体期限、价格和收缩上界 |
 | 潜空间传播能量 | [锚点和中点](WAVE10_THEORY.md) · [两模阈值](WAVE10_THRESHOLD.md) | 传播与同化分开。有限期估计不能替代物理闭环稳定性 |
 | 每期均不劣的所有策略 | [脉冲条件](WAVE10_STAGE_BOUND.md) · [次序诊断](WAVE10_STAGE_ORDER.md) | 线性仿射系统、可达集合与选定的二次代价。须区分对所有动作和只对唯一最优动作的保证 |

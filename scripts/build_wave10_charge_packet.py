@@ -65,7 +65,7 @@ def reference(folder):
     return ref
 
 
-def package(arrays, ref, out):
+def package(arrays, ref, out, match_path=None):
     out.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=out.parent) as scratch:
         folder = Path(scratch)/"data"
@@ -75,7 +75,13 @@ def package(arrays, ref, out):
         for src, target in (("charges.py", "charges.py"), ("CHARGES.md", "README.md")):
             (folder/target).write_bytes((SOURCE/src).read_bytes().replace(b"\r\n", b"\n"))
         (folder/"inventory.json").write_bytes((json.dumps(audit.metadata(folder), sort_keys=True, indent=2)+"\n").encode())
-        audit.main(folder)
+        matches = audit.main(folder)
+        if match_path is not None:
+            with match_path.open(encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                audit.need(reader.fieldnames == list(matches[0]) and
+                           list(reader) == [{k: str(x) for k, x in v.items()} for v in matches],
+                           "Reversal order or membership changed")
         tmp = folder.parent/"packed.zip"
         write_packet(folder, tmp)
         with ZipFile(tmp) as z:
@@ -87,7 +93,7 @@ def package(arrays, ref, out):
 def build(results, out):
     folder = results/"wave10_archive/charge"
     data = pack_records(export.records(folder))
-    package(data, reference(folder), out)
+    package(data, reference(folder), out, folder/"matching.csv")
 
 
 if __name__ == "__main__":

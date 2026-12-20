@@ -123,7 +123,8 @@ def paths(fields, alarms, i, reference=None):
                   count=joint.sum(-1), each_count=strong.sum(-1),
                   reversal=joint.mean(-1), separate=strong.mean(-1),
                   majority=complete & (joint.sum(-1) > 8), each_majority=complete & (strong.sum(-1) > 8))
-    return dict(**row, preview=preview, agreement=shared)
+    return dict(**row, preview=preview, agreement=shared,
+                matches=dict(valid=all_ok, joint=joint, separate=strong))
 
 
 def comparisons():
@@ -149,7 +150,20 @@ def paired(x, y):
                 **diff, worst10_delta=w, cvar10_delta=v)
 
 
-def statistics(data):
+def matching(env, records):
+    """Follow the same start through all four choices of window and constraint."""
+    for j, (_, _, seed, _) in enumerate(BLOCKS):
+        for p in PROPOSALS:
+            for t in range(16):
+                row = dict(env=env, dataset=seed, proposal=p, start=t)
+                for k in ACTIONS:
+                    values = records[p+"_"+k]["matches"]
+                    for name, v in values.items():
+                        row[k+"_"+name] = int(v[j, -1, t])
+                yield row
+
+
+def statistics(data, matches=None):
     check_inputs(data)
     result = {}
     for task, env in enumerate(TASKS):
@@ -170,6 +184,8 @@ def statistics(data):
             if i:
                 emit("preview", arm, r["preview"])
                 emit("agreement", arm, r["agreement"])
+        if matches is not None:
+            matches.extend(matching(env, records))
         for p, q in comparisons():
             emit("paired", p, paired(records[p], records[q]), q)
     return result
@@ -231,17 +247,26 @@ def main(path, out=None):
     with np.load(path/"panel.npz", allow_pickle=False) as z:
         need(len(z.files) == len(SHAPES), "Duplicate array")
         data = {k: z[k] for k in z.files}
-    table = intervals(statistics(data))
+    matches = []
+    table = intervals(statistics(data, matches))
+    need(len(matches) == 2048, "Incomplete matched starts")
     compare(path/"reference.csv", table)
     if out:
         out.mkdir(parents=True, exist_ok=False)
         dump(out/"recomputed.csv", table)
+        with (out/"matching.csv").open("x", encoding="ascii", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(matches[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(matches)
     print("Matched", len(table), "estimates including all three-solver intersections")
     for env in TASKS:
         for name in ARMS[1:]:
             key = ("agreement", env, "", "500", name, "")
             print(env, name, "of 512 starts across all schemes, valid / cumulative / separate",
                   *(round(32*table[key+(k,)][0]) for k in ("valid_all", "count", "each_count")))
+
+
+    return matches
 
 
 if __name__ == "__main__":

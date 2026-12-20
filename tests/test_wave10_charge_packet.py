@@ -130,7 +130,9 @@ def make_tables(root, panel):
                   verified=dict(commands=12288000, fractions=61440000, continuations=122449920))
     (dest/"validation.json").write_text(json.dumps(report), encoding="ascii")
     rows = {k: [] for k in official.GROUPS}
-    stats = reader.statistics(panel)
+    matching = []
+    stats = reader.statistics(panel, matching)
+    write_csv(dest/"matching.csv", matching)
     assert len(stats) == 17800
     for key, x in stats.items():
         table, env, scheme, h, arm, other, k = key
@@ -155,9 +157,33 @@ def test_linked_tables_and_plot(tmp_path, panel):
     assert set(writer.reference(dest)) == set(reader.statistics(panel))
     text = f.charge(dest.parent)
     assert "12,288,000" in text and "185,425,920" in text
+    assert "事后交叉计数" in text
+    m = dest/"matching.csv"
+    original = m.read_text(encoding="ascii")
+    fields = original.splitlines()
+    row = fields[1].split(",")
+    row[5:7] = ["0", "1"]
+    fields[1] = ",".join(row)
+    m.write_text("\n".join(fields)+"\n", encoding="ascii")
+    with pytest.raises(ValueError, match="reversal flags"):
+        f.charge(dest.parent)
+    m.write_text(original,encoding="ascii")
     show.draw(tmp_path, tmp_path)
     assert (tmp_path/"charge.png").stat().st_size > 5000
     data = (dest/"validation.json").read_text(encoding="ascii").replace("12288000", "12287999")
     (dest/"validation.json").write_text(data)
     with pytest.raises(ValueError, match="Unverified"):
         f.charge(dest.parent)
+
+def test_memberships_are_recovered_from_ordered_starts(panel):
+    cross, products = {}, {k: [] for k in official.GROUPS}
+    for record in inputs():
+        official.process(record, products, cross, ends=(500,))
+    expected = official.matching(cross)
+    actual = []
+    reader.statistics(panel, actual)
+    assert actual == expected and len(actual) == 2048
+    first = actual[12]
+    assert first["sum2_valid"] == first["sum2_joint"] == first["sum2_separate"] == 0
+    assert first["each2_valid"] == first["each2_joint"] == first["each2_separate"] == 1
+    assert first["sum4_joint"] == 1 and first["sum4_separate"] == 0

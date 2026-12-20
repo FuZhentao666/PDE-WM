@@ -350,6 +350,29 @@ def margin(a):
 分歧率在两条历史各自的到达状态上计算，分母为前 499 个决策。末两列仅在预见路径的同一状态比较两种备选动作，分别为多付的当期代价和少付的两期代价，相对零控制的 500 期成本计。它们与两个完整闭环的收益差分开报告。[原始区组](wave10_archive/margin/policy_blocks.csv) · [配对差](wave10_archive/margin/paired.csv) · [全部前缀](wave10_archive/margin/windows.csv) · [三组求交](wave10_archive/margin/window_joint.csv)。"""
 
 
+def _charge_members(folder,common):
+    """Check full membership on matched starts before quoting any overlap counts."""
+    members=lookup(rows(folder/"matching.csv"),"env dataset proposal start")
+    require(len(members)==2048,"Incomplete charge memberships")
+    summary=[]
+    for e in FLOWS:
+        for p in SOURCES:
+            groups={}
+            for k in ("sum2","each2","sum4","each4"):
+                values=[members[e,str(211615303+509*j),p,str(i)] for j in range(32) for i in range(16)]
+                flags=[tuple(int(v[k+"_"+m]) for m in ("valid","joint","separate")) for v in values]
+                require(all(1>=a>=b>=c>=0 and (k.startswith("sum") or b==c) for a,b,c in flags),
+                        "Inconsistent reversal flags")
+                expected=[count(common(e,"500",p+"_"+k,metric),32,512)
+                          for metric in ("valid_all","count","each_count")]
+                require([sum(col) for col in zip(*flags)]==expected,"Changed membership totals")
+                groups[k]={j for j,(_,b,_) in enumerate(flags) if b}
+            a,b=groups["each2"],groups["each4"]
+            summary.append([NAMES[e],LABELS[p],len(a-b),len(a&b),len(b-a),512-len(a|b),
+                            len(a&groups["sum2"]),len(b&groups["sum4"]),len(set.intersection(*groups.values()))])
+    return summary
+
+
 def charge(a):
     folder=a/"charge"
     if not (folder/"validation.json").is_file():
@@ -404,6 +427,7 @@ def charge(a):
                 changes.append([NAMES[e],LABELS[src],title,"四期−两期",point(paired(*tags,"gain_pp")),
                                 point(paired(*tags,"cvar10_change")),
                                 point(paired(*tags,"adverse_change"),1,100),"—","—"])
+    membership=_charge_members(folder,common)
     return f"""### 在作出选择时逐项核对每一期费用
 
 先前的两期检查中，Turb 的 C 提案在 512 个起点中有 270 个同时满足三种离散化下的累计检查并在长期亏损，其中没有一个起点同时通过三种离散化下的所有单期检查。为检验实际改变选择的效果，[后续方案](../docs/WAVE10_CHARGE_PROTOCOL.md)冻结 32 个拟合区组，另取每任务 512 个起点，比较两期和四期。两种规则在相同状态下各模拟五个幅度，使用真实未来驱动，首期必须满足完整裕量。累计规则要求所有前缀均通过。逐项规则还要求每一个未来时点都通过。规则分别选取合格方案中试验总代价最低者，仅执行首个动作。
@@ -416,7 +440,11 @@ def charge(a):
 
 {table(["任务","提案","期数","规则","累计反转","交集","逐项反转","交集","逐项交集 %","多数块数","缺失数"],losses)}
 
-下面为 42 阶半步的配对差，单位为百分点。负收益率把无效收益也计入。右侧两列分别在逐项策略实际到达和累计策略实际到达的状态上，报告两种规则给出不同选择的决策比例。长度不同时计算预算也改变。区间使用同一组 20,000 次整块重采样，均为描述性 95% 区间。此次复核新增 {meta['new_tests']} 个方向检验。
+在查看四组总数后，按同一拟合、同一起点作[事后交叉计数](wave10_archive/charge/matching.csv)。每个事件已经要求三种离散化同时发生累计反转。逐项规则还在选动作时强制逐项节省。前四列拆分两种逐项窗口，末三列分别要求同一期数下两种策略都反转，以及两种期数的四个策略全部反转。每行仍为 512 个起点。对累计规则的既有轨迹追加检查，不能替代改变规则后重跑闭环。
+
+{table(["任务","提案","仅逐项两期","两种逐项均反转","仅逐项四期","两种逐项均未反转","两期两策略","四期两策略","四策略"],membership)}
+
+下面为 42 阶半步的配对差，单位为百分点。不利率同时计入负收益和无效收益。右侧两列分别在逐项策略实际到达和累计策略实际到达的状态上，报告两种规则给出不同选择的决策比例。长度不同时计算预算也改变。区间使用同一组 20,000 次整块重采样，均为描述性 95% 区间。此次复核新增 {meta['new_tests']} 个方向检验。
 
 {table(["任务","提案","期数或规则","对比","收益差","尾部差","不利率差","逐项路径分歧 %","累计路径分歧 %"],changes)}
 

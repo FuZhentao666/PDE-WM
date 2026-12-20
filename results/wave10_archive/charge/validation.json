@@ -1,0 +1,16 @@
+{
+  "jobs": 192,
+  "blocks_per_task": 32,
+  "fresh_starts": 1024,
+  "periods": 13824000,
+  "solver_advances": 185425920,
+  "verified": {
+    "commands": 12288000,
+    "fractions": 61440000,
+    "continuations": 122449920
+  },
+  "new_tests": 0,
+  "earlier_attempts": 0,
+  "bootstrap_seed": 20261217,
+  "bootstrap_draws": 20000
+}
