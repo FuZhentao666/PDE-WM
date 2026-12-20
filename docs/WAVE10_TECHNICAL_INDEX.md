@@ -2,7 +2,7 @@
 
 The [study inventory](../scripts/index_wave10_release.py) describes the assigned experiments, development runs and physical follow-ups. It retains 40,112 original jobs, 192 privileged comparisons, 192 comparisons of acceptance margins, 24 rotating-flow panels, 192 separate versus cumulative charge comparisons, 640 new Jets preparation and evaluation jobs and 576 external same-state comparisons. These add to 41,928. Some jobs use the same fitted policies or starts. A job is a dispatch unit. Counts of independent data draws and inferential units come from the protocol of each study.
 
-The [technical index](../scripts/index_wave10_technical.py) separately accumulates the following thirteen sets of checks. Each group has its own expected membership. Do not pool these technical runs into the study denominators. For example, a development repair fits one model and evaluates one panel in one job. A ControlGym repair schedules fits and evaluations separately.
+The [technical index](../scripts/index_wave10_technical.py) separately accumulates the following 15 sets of checks. Each group has its own expected membership. Do not pool these technical runs into the study denominators. For example, a development repair fits one model and evaluates one panel in one job. A ControlGym repair schedules fits and evaluations separately.
 
 | Purpose | Device | Number | What is repeated |
 | --- | --- | ---: | --- |

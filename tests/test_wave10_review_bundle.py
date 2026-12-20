@@ -123,5 +123,18 @@ def test_full_commands_cover_all_experiments():
         commands = reproduction(partial)
         assert "--with-charge --with-precision --with-native" in commands
         assert ("build_wave10_review_bundle.py --existing" in commands) == (not partial)
-        for suffix in ("precision","charge","crossing","native"):
+        for suffix in ("precision","charge","crossing","native","field"):
             assert ("build_wave10_"+suffix+"_packet.py" in commands) == (not partial)
+
+
+def test_published_commands_cover_all_numerical_checks():
+    from pathlib import Path
+    import re
+    from scripts.build_wave10_report import reproduction
+    guide=(Path(__file__).resolve().parents[1]/"docs/WAVE10_REPRODUCTION.md").read_text(encoding="utf8")
+    for text in (reproduction(False),guide):
+        programs=set(re.findall(r"^python -I -S paper/wave10/review/([a-z_]+)\.py$",text,re.M))
+        assert programs==set(audit.NUMERIC)
+    assert f"all {len(audit.PACKETS)} component packets" in guide
+    assert f"{len(audit.NUMERIC)} self-contained finite theory readers" in guide
+    assert f"{len(audit.ALL)} readers" in guide

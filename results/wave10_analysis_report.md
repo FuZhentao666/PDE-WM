@@ -1892,6 +1892,7 @@ python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
 python -I -S paper/wave10/review/critical.py
 python -I -S paper/wave10/review/ordering.py
+python -I -S paper/wave10/review/two_step.py
 python -I -S paper/wave10/review/contraction.py
 python -I -S paper/wave10/review/expansion.py
 python -I -S paper/wave10/review/flips.py
@@ -1908,4 +1909,4 @@ python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear
 python scripts/reproduce_wave10.py --simulate --run-root /scratch/pde-run --cards 0 1 2 3 4 5 6 7 --workers 24
 ~~~
 
-[模拟清单和依赖顺序](../docs/WAVE10_SIMULATION_REPLAY.md)按来源提交提取代码。[平台差异](wave10_archive/runtime/README.md)记录不同算术库的浮点偏差。现有证据不保证换硬件重新训练会逐位相同。新运行保留自己的清单，不覆盖此处数字。
+上述模拟命令按[模拟清单和依赖顺序](../docs/WAVE10_SIMULATION_REPLAY.md)提取 41,928 项研究作业的对应代码。另有 [2,075 项技术核查](../docs/WAVE10_TECHNICAL_INDEX.md)，按各自来源复算，未加入独立样本分母。[平台差异](wave10_archive/runtime/README.md)记录不同算术库的浮点偏差。现有证据不保证换硬件重新训练会逐位相同。新运行保留自己的清单，不覆盖此处数字。

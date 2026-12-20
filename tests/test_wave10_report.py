@@ -12,7 +12,8 @@ RESULTS=ROOT/"results"
 
 def test_public_report_round_trip_and_status():
     checked=(RESULTS/"wave10_analysis_report.md").read_text(encoding="utf-8")
-    final="integrated" in report.read(RESULTS/"wave10_manifest.json")
+    release=report.read(RESULTS/"wave10_manifest.json")
+    final=all(release.get(key,{}).get("complete") for key in ("integrated","technical"))
     assert report.report(RESULTS,not final)==checked
     assert ("阶段报告" in checked)==(not final)
     assert checked.count("\n| ---")>=29 and checked.count("![")>=11

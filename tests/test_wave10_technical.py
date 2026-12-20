@@ -52,3 +52,13 @@ def test_bad_receipt():
     for code,seconds in [(t.PILOT,0),(t.PILOT,float("nan")),("123",1)]:
         with pytest.raises(ValueError):
             t.row("inspection","x",code,"test",seconds,{})
+
+
+def test_technical_inventory_matches_published_device_counts():
+    guide=(Path(__file__).resolve().parents[1]/"docs/WAVE10_TECHNICAL_INDEX.md").read_text(encoding="utf8")
+    rows=[r.split(" | ") for r in guide.splitlines() if " | CPU | " in r or " | Accelerator | " in r]
+    assert len(rows)==len(t.SIZES)
+    assert f"the following {len(rows)} sets of checks" in guide
+    expected=Counter(("Accelerator" if k in t.GPU else "CPU",n) for k,n in t.SIZES.items())
+    assert Counter((r[1],int(r[2])) for r in rows)==expected
+    assert f"{sum(t.SIZES.values()):,} technical assignments" in guide

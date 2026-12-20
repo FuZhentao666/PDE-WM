@@ -82,7 +82,7 @@ Use
 python scripts/build_wave10_supplement.py
 ~~~
 
-The builder reads the published records, creates all twelve component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects sixteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+The builder reads the published records, creates all 14 component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects 17 self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
 
 ~~~bash
 python -m zipfile -e output/review/supplement.zip output/review/offline
@@ -164,6 +164,7 @@ python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefix
 
 ~~~bash
 python scripts/check_wave10_flips.py
+python -I -S paper/wave10/review/flips.py
 python scripts/check_wave10_weights.py
 ~~~
 
@@ -183,7 +184,7 @@ python -m pytest -q tests/test_wave10_forced.py tests/test_wave10_greedy.py test
 
 The first three commands regenerate their public JSON and figures. To leave the checkout untouched, supply `--results` and a scratch directory to each. [Forcing and action bounds](WAVE10_FORCED.md), [one-step minimization](WAVE10_GREEDY.md), [arbitrary local improvement](WAVE10_STAGE_BOUND.md) and the [latent two-mode transition](WAVE10_THRESHOLD.md) answer different questions. No synthetic example contributes extra statistical power.
 
-Three independent, standard-library checks cover [the shear examples](WAVE10_GREEDY.md), [each fixed horizon](WAVE10_HORIZONS.md) and [the sharp excess-cost bound](WAVE10_RATIO.md).
+Four independent, standard-library checks cover [the shear examples](WAVE10_GREEDY.md), [each fixed horizon](WAVE10_HORIZONS.md), [the sharp excess-cost bound](WAVE10_RATIO.md) and [the earlier-observation example](WAVE10_EARLIER.md).
 
 ~~~bash
 python -I -S paper/wave10/review/check_shear.py
@@ -202,6 +203,11 @@ python -I -S paper/wave10/review/driven.py
 python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
+python -I -S paper/wave10/review/critical.py
+python -I -S paper/wave10/review/ordering.py
+python -I -S paper/wave10/review/two_step.py
+python -I -S paper/wave10/review/contraction.py
+python -I -S paper/wave10/review/expansion.py
 python -I -S paper/wave10/review/preview.py
 ~~~
 
