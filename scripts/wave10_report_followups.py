@@ -1261,6 +1261,10 @@ def rehearsal(a):
                         *(fmt(x["gain_"+k],4) for k in ("published","cpu","delta")),
                         x["added"],x["lost"]])
     u=r["500","union"]
+    gaps=[]
+    for tag in ("gain_published","gain_cpu"):
+        pair=[r["500",name][tag] for name in ("state","direct")]
+        gaps.append(fmt(float(pair[0])-float(pair[1]),3) if all(pair) else "未定义")
     return f"""### 匿名代码从头重建一个真实拟合块
 
 在看到 320 块的控制结果之前，[指定第 0 块](../docs/WAVE10_REFIT_REHEARSAL.md)做软件复验。Linux 单线程 CPU 从种子生成训练数据、八组教师输入和评测输入，逐项匹配后，按每个神经策略 800 次更新重训并重拟合 FIR。匿名程序独立跑完 256 个起点和 500 期后才接触原先的评测结果。该次复验耗时 {fmt(info["runtime"]/60,1)} 分钟，保留 {len(info["earlier_attempts"])} 次更早的工程失败。
@@ -1269,7 +1273,7 @@ def rehearsal(a):
 
 {table(["策略","代价变化数","收益变化数","原无效","CPU 无效","原收益 %","CPU 收益 %","差（百分点）","新增","消失"],effects)}
 
-五策略联合失败从 {u["published"]}/256 变为 {u["cpu"]}/256，新增 {u["added"]} 个，消失 {u["lost"]} 个。输入相同并不固定不同设备上的训练小批次、掩码与随机噪声，教师输出、训练和评测数值都可能不同。单个预定块不能证明跨平台等效，也不增加独立样本或改写原风险界。[五个期限逐项对照](wave10_archive/rehearsal/comparison.csv) · [程序和输入核对](wave10_archive/rehearsal/receipt.json) · [复算方法](../paper/wave10/review/SIMULATION.md)。"""
+五策略联合失败从 {u["published"]}/256 变为 {u["cpu"]}/256，新增 {u["added"]} 个，消失 {u["lost"]} 个。S 减 D 的平均收益差从 {gaps[0]} 变为 {gaps[1]} 个百分点。输入相同并不固定不同设备上的训练小批次、掩码与随机噪声，教师输出、训练和评测数值都可能不同。单个预定块不能证明跨平台等效，也不增加独立样本或改写原风险界。[五个期限逐项对照](wave10_archive/rehearsal/comparison.csv) · [程序和输入核对](wave10_archive/rehearsal/receipt.json) · [复算方法](../paper/wave10/review/SIMULATION.md)。"""
 
 
 def block_risk(a):

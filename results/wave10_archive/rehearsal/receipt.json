@@ -1,0 +1,53 @@
+{
+  "matched": {
+    "block": 0,
+    "dataset": 17150033,
+    "label": 130019,
+    "train_id": "dde83c6ce0a6351e67e6ec033681c64319cde81ab4b7298caae49741e2dba914",
+    "teachers": [
+      "0dee6301a807192fd29969649496d808d11c337ccb9959a2ed86b1b2c3c99572",
+      "d5c0fbcf48293d2d54a24436dc7a1831b2c1a0c298a663ffc98bf66b157ff8c6",
+      "7ea94ba50ffe2d2a034b20ea70a199b429a15d1bfbe3fd52ba64929a89c1d13d",
+      "6c5e1fbaae2e352b3b5367c3b3065e0811f7190ecca02b67a2ceb0f640375e4e",
+      "9932b823d1bddc5da9abf7e0a1de12086999c29768e078c659a593e406872775",
+      "d13ed0570173b1e5b92f86a60ac738ad6fdafcddd0c69dc59a7e7ad8dd15c7da",
+      "1150ad745aa24fc32f8d36843bd98b7a27a574739799387890ae3ba9b078adde",
+      "2efbd7df9b5002fd977183dff82abdca09329df8cc6ecbfc87964b5c0be35c9c"
+    ],
+    "input_id": "d7d8c48162b25898cf6293a913f7925e37d55b1a9cba090285b24c7503004225",
+    "train_starts": "3c9e14ae40f87dfdbc313d0ceb26cf5b36f163526def02f0e040fef50af46231",
+    "test_starts": "6421f5edff5b3cd893f2325c000b58ce6d5baf73cf8c68b55cc9fd65859e1ce0"
+  },
+  "torch": "2.7.1",
+  "numpy": "1.26.4",
+  "threads": 1,
+  "device": "cpu",
+  "basis_id": "94c9ce68edf03799e15f162ed60347ca0ea1a6d86a7776e3f8d5b6f1805795ea",
+  "teacher_id": "afe892f2f90ac4d3377566a09b0b3633e232e852f987f14b3f47b938dfed002e",
+  "models": {
+    "contrast": "188af0d01b08193c8c5e60e00964be6741533d6e25d7ab56d8cfc8c12545bb8a",
+    "state": "9003dd5c484911c5e4b28e9fd8bdc5f78c2c7ce147bfce9edd4720e608c77e3f",
+    "direct": "b06611c2d7a5ef61d8db0126a8a8fb5f5040140f0d6c45692b2c3c72867eaf10",
+    "fir": "38a6e303c21901c66ca81d93d2570837322e90e6acae1c0f169bb9a0d4fc360b"
+  },
+  "valid_frames": 395264,
+  "checks": {
+    "finite_local": 512000,
+    "total_local": 512000,
+    "max_absolute_residual": 6.453171330633722e-16
+  },
+  "updates": 800,
+  "continuation": 192,
+  "shards": 8,
+  "test_starts": 256,
+  "horizon": 500,
+  "files": {
+    "identity.json": "81ee58d177a05e25a0d0329a3e956b20293b4afb8edc2665f9a0ab224804233b",
+    "endpoints.npz": "2696bab9e78c94d115ca7449d17da923b3d8cdb716f5962386646e0ad2e1bdf2"
+  },
+  "source": {
+    "example.py": "712122a75ddeb08775d127b604d9b378c3fa42f7dcbfc717fdf0ebd8f056f8c5",
+    "from_seed.py": "5628b819c0cade569ff7e16a9055e8f2ffd24d0304a440bfcebc2365333a4ebe"
+  },
+  "seconds": 3587.5638666909654
+}

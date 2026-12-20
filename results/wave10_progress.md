@@ -1001,3 +1001,7 @@ The Linux and Windows exports agreed on all nine CSV and JSON files. The anonymo
 ### 外部追加研究的输入归档与复算
 
 输入审计版本 2b68b23 与清单 ed30646 保留原 576 项配号和计算内核。10:34:30 产生[完整输入凭据](wave10_archive/cg_veto/preflight.json.gz)，核对全部 96 组训练与测试关系、480 个原来拟合的策略和两处已明确的 KS 重复。Linux 原生核验 11 项通过，Windows 通过其中 10 项，原生双精度逐位核验限原运行环境。10:34:35 启动三个任务的首个 C 分块。没有读取指定轨迹的结果。Windows 用额外工程种子、构造末期计费和损坏记录的 19 个测试核查[新导出程序](../scripts/export_wave10_cg_veto.py)，需完成全部 576 项方可导出。
+
+### 预先指定的 Jets 第 0 块从种子复算
+
+10:42:56 单线程 CPU 完成[匿名程序的完整训练和 H500 闭环](../docs/WAVE10_JETS_PRECISION_RESULTS.md)，耗时 59.8 分钟。512,000 个局部核算均有定义，累计恒等式的最大残差是 6.46 × 10⁻¹⁶ 以下。归档对照和匿名核算生成字节一致的[30 行结果](wave10_archive/rehearsal/comparison.csv)。两次五策略联合失效均为 0/256，不过 S 减 D 的均值从 +1.901 变为 −2.572 个百分点。所有五组原始代价逐起点都改变。此处重训的设备与数值实现同时改变，无法把排序改变归于一个因素，也不构成新增独立拟合块。

@@ -70,3 +70,18 @@ python scripts/build_wave10_precision_packet.py
 ```
 
 The final bundle uses the additional `--with-width` switch on the last command to include the numerical regrouping. See the [reader guide](../paper/wave10/review/REFITS.md) and [complete reproduction procedure](WAVE10_REPRODUCTION.md).
+
+## What an anonymous CPU reconstruction reproduced
+
+We ran the [preselected first block](WAVE10_REFIT_REHEARSAL.md) with a single CPU thread, starting from the anonymous code and seed inputs. The data, eight teacher input streams and evaluation input fingerprints matched before fitting. The run took 59.8 minutes with no retry. It had access to neither original weights nor scores. The separate comparison reproduced all 30 rows from the published results and the new CPU endpoints. There was no joint failure in either execution on these 256 starts.
+
+| H500 policy | Accelerator gain (%) | CPU gain (%) | CPU minus accelerator (points) |
+| --- | ---: | ---: | ---: |
+| C | 52.2378 | 53.1117 | +0.8739 |
+| S | 51.7504 | 48.9077 | −2.8427 |
+| D | 49.8497 | 51.4802 | +1.6305 |
+| FIR | 47.2447 | 47.2445 | −0.0003 |
+
+The ordering of S and D reverses. The S minus D gap moves from +1.901 to −2.572 points. Every stored policy cost changes, including all untreated costs. The gain comparison uses each execution's own reference and stored gains. Equal input fingerprints do not fix device-specific minibatch draws, masks, training noise, numerical teacher outputs or solver arithmetic. This exercise covers one specified block. It gives no equivalence claim and adds no independent observations to the joint bound.
+
+[Assignment](../results/wave10_archive/rehearsal/assignment.json) · [input identity](../results/wave10_archive/rehearsal/identity.json) · [accounting checks](../results/wave10_archive/rehearsal/receipt.json) · [all five horizons](../results/wave10_archive/rehearsal/comparison.csv). Recalculate with `python scripts/check_wave10_rehearsal.py`. The [standalone procedure](../paper/wave10/review/SIMULATION.md) separates training and comparison.
