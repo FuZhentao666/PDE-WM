@@ -1218,6 +1218,14 @@ def width(a):
 
 
 def block_risk(a):
+    d=read(a/"evidence/risk_design.json")
+    single,pair=(d["pairs"][i] for i in ("0","1"))
+    require(d["observations_used"]==0 and d["alpha"]=="1/20" and d["scale"]==10**18 and
+            single["upper"]<d["scale"]//100 and pair["common_upper"]<d["scale"]//100<pair["lower"] and
+            d["first_change_concentrated"]==51 and d["first_change_spread"]==57,
+            "Unexpected design sensitivity")
+    def percentage(x):
+        return f'{100*x/d["scale"]:.6f}%'
     data=lookup(rows(a/"evidence/block_risk.csv"),"env arm")
     require(len(data)==15,"Wrong number of risk targets")
     body=[]
@@ -1239,4 +1247,6 @@ def block_risk(a):
 
 **原始 32 块中 Jets 达到样本内目标，仅凭这组数据无法证明重新拟合后的失败率低于 1%。** 每块 256 条路径共享拟合。假设 1% 的训练块会让全部起点失败，其余块全部成功，则 32 个独立块完全无失败的概率仍有 72.50%。在不约束块内相关性的情况下，若全为零失败，单项 95% 上界要低于 1% 至少需 299 个独立块。这个结论针对每个块均匀抽一个起点的边际风险。
 
-上界由各块无失败路径比例的乘积计算，允许块间风险不同。另一个问题是整块胜出的检验功效。若块胜出概率均为 75%，32 块中至少 26 次胜出的概率只有 27.79%。胜出概率为 85% 时才达到 80.53%。未过门槛不足以说明两个策略等效。[推导、适用条件和功效](../docs/WAVE10_BLOCK_RISK.md) · [全部 15 项](wave10_archive/evidence/block_risk.csv)。"""
+上界由各块无失败路径比例的乘积计算，允许块间风险不同。另一个问题是整块胜出的检验功效。若块胜出概率均为 75%，32 块中至少 26 次胜出的概率只有 27.79%。胜出概率为 85% 时才达到 80.53%。未过门槛不足以说明两个策略等效。[推导、适用条件和功效](../docs/WAVE10_BLOCK_RISK.md) · [全部 15 项](wave10_archive/evidence/block_risk.csv)。
+
+**假设 320 块全无失败，结论对独立性有多敏感？** 在读取新增 Jets 终点前，我们计算了这个假想情形。若块间独立，五策略并集的单侧 95% 上界为 {percentage(single["upper"])}。若其中两块可以任意相关，其余独立，等风险时为 {percentage(pair["common_upper"])}，允许风险不同则为 {percentage(pair["upper"])}。两块高度相关且风险异常高就可能改变结论。输入指纹能排查完全重复，不能证明独立性。恢复独立假设后，从全无失败出发，假设漏报集中在一块，51 个起点就会超过门槛。尽量分散时需要 57 个。这里没有推断实际存在相关或漏报。[推导与反例](../docs/WAVE10_RISK_SENSITIVITY.md) · [整数核验](wave10_archive/evidence/risk_design.json)。"""

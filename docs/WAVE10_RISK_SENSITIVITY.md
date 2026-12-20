@@ -54,3 +54,14 @@ For a fixed total $f=\sum_i f_i$ the product is smallest when failures are conce
 * At 57 or more, even a maximally dispersed assignment cannot meet the strict threshold.
 
 These are sensitivities to hypothetical changed binary classifications. They do not estimate the number of recording errors or a probability of protocol failure. No label change is applied to the observations. See the [original risk derivation](WAVE10_BLOCK_RISK.md) for the independent case.
+
+## Independent arithmetic checks
+
+Run these commands from the repository root.
+
+```sh
+python scripts/check_wave10_risk_design.py
+python -I paper/wave10/review/refits.py --design-only
+```
+
+The [first implementation](../scripts/check_wave10_risk_design.py) sorts the sizes and finds how many of the largest clusters have survival probability strictly below one at the optimum. It brackets every probability by integers scaled by $10^{18}$ in [this record](../results/wave10_archive/evidence/risk_design.json). The second checks the rounded percentages for 0, 1, 5 and 160 pairs directly by raising interval endpoints to integer powers. Both check the example and the first threshold crossings without reading any measurements.

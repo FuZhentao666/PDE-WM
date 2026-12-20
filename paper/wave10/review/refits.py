@@ -85,6 +85,30 @@ def bound(counts):
                 rounded_20=result, upper95=float(result), ordered_survivor_product=str(numerator))
 
 
+def design_check():
+    """Hypothetical all-clean observations only, without opening any control file."""
+    # Check the displayed percentages by cross-multiplication on rounding intervals.
+    # U=(mass-factor*(product/20)**(1/n))/320. Rates below are in units of 1e-8.
+    def check(mass,factor,product,n,rate):
+        d=2*10**8
+        a=mass*d-320*(2*rate+1)
+        b=mass*d-320*(2*rate-1)
+        need(a>=0 and 20*a**n < product*(factor*d)**n < 20*b**n,"Risk design bracket")
+    rows=((0,931798,931798),(1,1029467,934705),(5,1408499,946518),(160,1854913,1854913))
+    for m,free,shared in rows:
+        clusters=320-m
+        check(320,320,1,clusters,shared)
+        if 2**m<20:
+            check(320,clusters,2**m,clusters,free)
+        else:
+            check(2*m,2*m,1,m,free)
+    need((1000+318*7)>3200 and 10*993**318>1000**318,"Dependent-pair example")
+    for n in (50,51,56,57):
+        need(bound([n]+[0]*319)["below_one_percent"]==(n<51) and
+             bound([1]*n+[0]*(320-n))["below_one_percent"]==(n<57),"Failure count boundary")
+    return True
+
+
 def risk(data):
     events = verify(data)
     all_events = np.concatenate((events, events.any(1, keepdims=True)), axis=1)
@@ -369,6 +393,7 @@ def metadata(path):
 
 
 def main(path, out=None):
+    design_check()
     need(json.loads((path/"inventory.json").read_bytes()) == metadata(path), "Unexpected packet")
     with np.load(path/"panels.npz", allow_pickle=False) as z:
         need(len(z.files) == len(DESIGN), "Duplicate arrays")
@@ -395,4 +420,10 @@ def main(path, out=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path)
-    main(Path(__file__).resolve().parent, cli.parse_args().out)
+    cli.add_argument("--design-only",action="store_true",help="Check hypothetical outcomes before loading data")
+    args=cli.parse_args()
+    if args.design_only:
+        design_check()
+        print("Verified the all-clean cluster scenarios and the 51 and 57 label boundaries")
+    else:
+        main(Path(__file__).resolve().parent, args.out)

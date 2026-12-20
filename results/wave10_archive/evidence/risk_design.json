@@ -1,0 +1,134 @@
+{
+  "observations_used": 0,
+  "scale": 1000000000000000000,
+  "alpha": "1/20",
+  "pairs": {
+    "0": {
+      "blocks": 320,
+      "clusters": 320,
+      "active": 320,
+      "active_blocks": 320,
+      "lower": 9317979408884075,
+      "upper": 9317979408884076,
+      "common_lower": 9317979408884075,
+      "common_upper": 9317979408884076
+    },
+    "1": {
+      "blocks": 320,
+      "clusters": 319,
+      "active": 319,
+      "active_blocks": 320,
+      "lower": 10294671457870216,
+      "upper": 10294671457870217,
+      "common_lower": 9347052435473019,
+      "common_upper": 9347052435473020
+    },
+    "2": {
+      "blocks": 320,
+      "clusters": 318,
+      "active": 318,
+      "active_blocks": 320,
+      "lower": 11266787472085177,
+      "upper": 11266787472085178,
+      "common_lower": 9376307450029112,
+      "common_upper": 9376307450029113
+    },
+    "3": {
+      "blocks": 320,
+      "clusters": 317,
+      "active": 317,
+      "active_blocks": 320,
+      "lower": 12234274170269892,
+      "upper": 12234274170269893,
+      "common_lower": 9405746166685303,
+      "common_upper": 9405746166685304
+    },
+    "4": {
+      "blocks": 320,
+      "clusters": 316,
+      "active": 316,
+      "active_blocks": 320,
+      "lower": 13197077448103636,
+      "upper": 13197077448103637,
+      "common_lower": 9435370321169256,
+      "common_upper": 9435370321169257
+    },
+    "5": {
+      "blocks": 320,
+      "clusters": 315,
+      "active": 5,
+      "active_blocks": 10,
+      "lower": 14084991510841910,
+      "upper": 14084991510841911,
+      "common_lower": 9465181671144485,
+      "common_upper": 9465181671144486
+    },
+    "10": {
+      "blocks": 320,
+      "clusters": 310,
+      "active": 10,
+      "active_blocks": 20,
+      "lower": 16179096930815767,
+      "upper": 16179096930815768,
+      "common_lower": 9617109451485063,
+      "common_upper": 9617109451485064
+    },
+    "20": {
+      "blocks": 320,
+      "clusters": 300,
+      "active": 20,
+      "active_blocks": 40,
+      "lower": 17388542583533150,
+      "upper": 17388542583533151,
+      "common_lower": 9936081944457712,
+      "common_upper": 9936081944457713
+    },
+    "40": {
+      "blocks": 320,
+      "clusters": 280,
+      "active": 40,
+      "active_blocks": 80,
+      "lower": 18039381126378642,
+      "upper": 18039381126378643,
+      "common_lower": 10642012638938064,
+      "common_upper": 10642012638938065
+    },
+    "80": {
+      "blocks": 320,
+      "clusters": 240,
+      "active": 80,
+      "active_blocks": 160,
+      "lower": 18377098889991156,
+      "upper": 18377098889991157,
+      "common_lower": 12404638050409019,
+      "common_upper": 12404638050409020
+    },
+    "160": {
+      "blocks": 320,
+      "clusters": 160,
+      "active": 160,
+      "active_blocks": 320,
+      "lower": 18549134077503762,
+      "upper": 18549134077503763,
+      "common_lower": 18549134077503762,
+      "common_upper": 18549134077503763
+    },
+    "one_cluster": {
+      "blocks": 320,
+      "clusters": 1,
+      "active": 1,
+      "active_blocks": 320,
+      "lower": 950000000000000000,
+      "upper": 950000000000000001,
+      "common_lower": 950000000000000000,
+      "common_upper": 950000000000000001
+    }
+  },
+  "example": {
+    "risk": "1613/160000",
+    "clean_lower": 53558823173569456,
+    "clean_upper": 53558823173569457
+  },
+  "first_change_concentrated": 51,
+  "first_change_spread": 57
+}
