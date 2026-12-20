@@ -25,6 +25,8 @@ PACKETS={
     "distances":("distances.py","distances.npz","paired.csv"),
     "refits":("refits.py","panels.npz","reference.csv","risk.json","inventory.json","width.npz","width.json"),
     "charges":("charges.py","panel.npz","reference.csv","inventory.json"),
+    "native":("native.py","endpoints.npz","links.csv","blocks.csv","policies.csv","checks.csv",
+              "failures.csv","inventory.json"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
     "feedback":("feedback.py","feedback.npz","costs.csv","poles.csv","signs.csv","tests.csv","inventory.json"),
     "multiplicity":("multiplicity.py","inventory.json","reference.csv","replication.csv",

@@ -56,6 +56,7 @@ def components(results,folder,partial):
         from scripts import build_wave10_intervention_packet as intervention
         from scripts import build_wave10_distance_packet as distances
         from scripts import build_wave10_feedback_packet as feedback
+        from scripts import build_wave10_native_packet as native
         from scripts import build_wave10_device_packet as devices
         from scripts import build_wave10_replay_packet as replay
         from scripts import build_wave10_seed_packet as seeds
@@ -65,6 +66,7 @@ def components(results,folder,partial):
         intervention.build(results,folder/"interventions-audit.zip")
         distances.build(results,folder/"interventions-audit.zip",folder/"distances-audit.zip")
         feedback.build(results,folder/"feedback-audit.zip")
+        native.build(results,folder/"native-audit.zip")
         devices.build(results,folder/"devices-audit.zip")
         replay.build(results,folder/"replay-audit.zip")
         seeds.build(results,folder/"seeds-audit.zip")

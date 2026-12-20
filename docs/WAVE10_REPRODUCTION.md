@@ -71,7 +71,7 @@ The first command builds four deterministic archives in a temporary directory, c
 
 Open `output/review/checks/tables/FINDINGS.md` for the primary estimates and whole-block frequencies, bounds for missing outcomes, local comparisons, the longer selectors and the new refits. This guide is generated from checked tables. The quick run limits the guide to the twelve primary comparisons.
 
-The full command uses Python and NumPy for 33 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+The full command uses Python and NumPy for 34 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
 
 ### Build the statistical and theory archive alone
 
