@@ -925,3 +925,9 @@ Added [a sharp comparison of earlier and later information](../docs/WAVE10_EARLI
 The interval code and independent sampled fields agree at all 500 prefixes on two grids per example. A sign-formatting bug discovered while checking the reported negative decimal interval was corrected and tested before release. 108 joint reader, report, reproduction and numerical tests passed on Windows. The interim report includes both comparisons. No simulation or test assignment changed.
 
 The interim anonymous ZIP was verified from the archive in isolation on Windows, including 23 readers and the new numerical certificate. The digest is `c8272903a60f77d5ec882722b0a7faaf3f8e49ef55a0e899674ba28235d996c4`. This is deliberately marked partial. Nine empirical readers become available only in the complete package.
+
+## 2026-12-20 08:42 CST · Numerical control for changing the panel width
+
+The prospective Jets evaluation uses a single five-arm panel while the earlier independent flow panels had width four. Before inspecting any outcome in the 320-block study, we specified an [additional technical comparison](../docs/WAVE10_PANEL_WIDTH.md) to test if the simultaneous grouping changes measured energy, actions, alarms or H500 status. It will use existing checkpoints only. One technical assignment per block compares a repeat with two four-arm groupings, sharing exactly the same starts. The one-percent assessment and 191 earlier directional tests are unchanged. The parent study must be complete before this comparison is run.
+
+The earlier information comparison at 86e2661 passed the same 108 tests on Linux. Its CSV and decimal certificates matched the Windows outputs byte for byte. The parent input-only checks for 64 charge banks and 76,488 earlier Jets starts also agree on the two platforms.
