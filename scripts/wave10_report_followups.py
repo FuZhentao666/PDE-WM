@@ -437,6 +437,12 @@ def separation(a):
     counts=lookup(rows(folder/"counts.csv"),"env scheme arm")
     pars=series(folder,"paired","env scheme arm")
     require(len(counts)==48 and all(int(r["starts"])==512 for r in counts.values()),"Wrong distance table")
+    def total(env,metric):
+        return sum(int(v[metric]) for k,v in counts.items() if k[0]==env)
+    sums={key:tuple(total(e,key) for e in FLOWS)
+          for key in ("guard","unavailable","ever_loss","loss_earlier","lost","applicable","useful")}
+    require((sums["guard"],sums["unavailable"])==((12288,12288),(0,0)),
+            "Reassess the interpretation of distance coverage")
     dates,work,joint=[],[],[]
     for e in FLOWS:
         for name in SOURCES:
@@ -485,7 +491,11 @@ def separation(a):
 
 ![三种离散化下首次超支与稳健扩张的次序](wave10_figures/separation.png)
 
-图中使用全部起点，分别列出仅有一种事件与两者都没有的情况，不合并未观测到的事件。[逐块次序](wave10_archive/separation/order_blocks.csv) · [全部区间](wave10_archive/separation/paired.csv)。"""
+图中使用全部起点，分别列出仅有一种事件与两者都没有的情况，不合并未观测到的事件。
+
+每个任务的 12,288 条策略和离散设置记录都出现过稳健扩张，两个任务期末亏损分别为 {sums['lost'][0]:,} 和 {sums['lost'][1]:,} 条。Jets 有 {sums['ever_loss'][0]} 条出现过累计亏损，其中 {sums['loss_earlier'][0]} 条先亏后扩张。Turb 的每种设置和规则中，首次稳健扩张的中位数都是第 2 期。如此早且普遍的事件不能单凭有无来预报成败。每个任务的 6,144 条全阈值记录中，分别有 {sums['applicable'][0]:,} 和 {sums['applicable'][1]:,} 条能计算事后界。界不超过 2 的条数分别为 {sums['useful'][0]} 和 {sums['useful'][1]}。同一起点重复计数，统计区间仍按 32 块计算。
+
+[解读与反例](../docs/WAVE10_SEPARATION_RESULTS.md) · [逐块次序](wave10_archive/separation/order_blocks.csv) · [全部区间](wave10_archive/separation/paired.csv)。"""
 
 
 def drive_signs(a):

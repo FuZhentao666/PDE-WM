@@ -1,0 +1,19 @@
+{
+  "bootstrap": 20000,
+  "seed": 20261217,
+  "blocks": 32,
+  "starts_per_block": 16,
+  "starts_per_group": 512,
+  "groups": 48,
+  "jobs": 192,
+  "revision": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093",
+  "periods": 12288000,
+  "exact_checks": 38400000,
+  "original_batch_retries": 0,
+  "seconds": 45587.038252056576,
+  "unavailable": 0,
+  "cost_error": 1.8417267710901797e-11,
+  "distance_error": 2.000888343900442e-11,
+  "alignment_error": 2.1316282072803006e-14,
+  "max_defect": 0.00012052347269253527
+}

@@ -1,0 +1,3484 @@
+{
+  "commit": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093",
+  "examples": [
+    0,
+    1,
+    64,
+    65,
+    128,
+    129
+  ],
+  "files": "52c71b3801199bcef67187e4906d70bb869fc8939c61703d4f2cbc26ddc6aaa5",
+  "jobs": [
+    {
+      "binding": {
+        "configuration": "0d0c8486c38c90d6c8dde3478843811c980a567ccf1df157056505e4b37b723a",
+        "hardware": "BW1000_H",
+        "inputs": "60985a6203d25135592308e29d3fcb148aa48635df6d23dcfddf24941514831a",
+        "parent": "791681e1e407ff43f94ceb1dfd5fadeab51b648fdbd7472e1a5a3ac91672d0c5",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081003_low_c458561f5a267202",
+        "trace": "d9be7f026d3b35595c53e84673b4e7458ce2f09ec386cfddef4377adad155247"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3002ea85eaecf320da50b2fda5a7fde05df0dc606fb44847ef23d9bea47870eb",
+      "seconds": 48.9533780310303,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "883995abe5e6818ac642b8b5f34ae782b0b102860fcd993e8ee97f936f2ea04c",
+        "hardware": "BW1000_H",
+        "inputs": "56fd1e78b27c333e48cd2ccb97e0e93e08e85d7024b36bcdd8ccb5d5b86705e5",
+        "parent": "c55ec418db96e6445fe1a2d988894a7c851fb1c560a2e1c12c6f9fac07480984",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081003_low_190e7fd749446ec7",
+        "trace": "a137d6069019e8a8c8113229a2f269e8bd3bcfc963cf0c6c2954647022902f07"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "81ee5281dae20214551d58434b9d5cf2c9d7b603dbc52f92c8f0955ee20f6279",
+      "seconds": 179.22659662901424,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "96a5921ce75b77b86c822244c0ef0bdc2cb014298cca668206d333108e12a020",
+        "hardware": "BW1000_H",
+        "inputs": "92f279496b467829617524f1d9ba90df478ec186dc6e3d7b8023d3ae67d2bc9e",
+        "parent": "99fce90518304e430fe1279ef28a0907eb3f7e2d016a16739d4ff3b751fdda92",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081490_low_3c344e0485317ee4",
+        "trace": "3fd2bdbbbc4cc9dd8780b5c736430f1815d978655e0d849bb4dee91ae51aa30e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "4dc145174dcba567c7c8e1078309920da2d2df1128b6175b61166dd189a7a707",
+      "seconds": 64.73561758408323,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "24087807282faa0284a6219c19ec2fcaf0e6b5c0a88548b5ce7c0630f60243d2",
+        "hardware": "BW1000_H",
+        "inputs": "0f8ad25c2b7fc6133659e0eb30f6880e2d55014354080c5849b3a27ee2f97bf1",
+        "parent": "1fdf68f1bad65fd1d4754c1f6d305059e3b608a897e7d7bdf00119e6cfbf5a5f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081490_low_c89d849a1a145b90",
+        "trace": "d14c869edba98b79df6ec9a4f4c11954c01ae74cd9de1ecb41dd75ed0d37d421"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5a2416dfb2942652c5af01888c88d784a50c9e33e85da8aabf9a885d7577ce0a",
+      "seconds": 299.10643493104726,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "fc0930a0fb72e5cbf639cdfec8536eaa37e4abf2a2b910ec229292b7ecf87ca2",
+        "hardware": "BW1000_H",
+        "inputs": "e49509a9b5f61ec91784cb3313eac5c55ce779992b61e47eeec4dc951eb03616",
+        "parent": "c4d68e5241c3ba9ad258e92a1a90bc7b7e1a4fe46e3e2ade29407048599b7eab",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081977_low_3c1e3b71a604c731",
+        "trace": "27f6a40808eaec3c5c38436fe7c9b61489e19f553622a0a3adb3fd96b075da6a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8f37117a12280605f0d08ccd274179cff3fc69e096b45aa255d57cab0adbb177",
+      "seconds": 79.33104424108751,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8d29dad7c013031f1d049c60a2a23f1d839af1f5bb71b57841b7f5bd7bea4093",
+        "hardware": "BW1000_H",
+        "inputs": "14a658653bb779548b1f6494d3edc4460b5066f738cf2301eac91d159fa9114e",
+        "parent": "6e7df3ceb4eddee4cd9f27a4c742cf5effca1096d1290093b05512fcd075e653",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081977_low_039f89be9f57db71",
+        "trace": "d8f321aa9198c5b47bd65016e6aa2e5833e89f7f256c71e8ae2623159f47c991"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "172995a5cbaae5308b4b69d9cbfe9ade51ff3f1751bd240b034fbdef12fd1db1",
+      "seconds": 177.08810905879363,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "d76a9fde652c71e2fba4adea9e20989e9c9f4be0f8e5c5bac507212f8cc9128e",
+        "hardware": "BW1000_H",
+        "inputs": "f2ec87b4c0edbf8f244184d94ee0bd2f89258090375e44a0ab2f979a33e395aa",
+        "parent": "6c96e0e63979822f677c204295ac771c24cee390a3b9e9fed4eae92af67ed293",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151082464_low_1826c0a1cc15dea2",
+        "trace": "233d17a25e259a71f7e0c3d5480a7c211bfbf8f850fc16b52840ae69bb6b0eb5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "7dd716d07f1d2900b8cb107eabdf075ea995c3688ade098a4e9878572ad1f8f7",
+      "seconds": 87.00167894200422,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f0c79419ccf1ea775b3b4aeacee7bc8c5becd8599a03f7da56c6a7abf7736375",
+        "hardware": "BW1000_H",
+        "inputs": "1d3e9821e7aeef370fab1050b37eb6ba9b74aa0b11fb186cd8aaa417d4cf95e7",
+        "parent": "f7f6b56ffd5b3a53c4718d29b37745d14005bd3a965e3148c661597ded332272",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151082464_low_1a9078b26174dd67",
+        "trace": "f85b4d28ede10454c6e8db3b8fa030e3274d8887c7163b83a35c378bb50984cc"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "50c32bc2ccdea5f4012343dc947e4337a3c753d6f5786922fa2db23cbb4a1ec2",
+      "seconds": 176.58882002392784,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "020090213d372292d232e6407fb4d01739255cdc6b9f17411e6e6f003975dbd5",
+        "hardware": "BW1000_H",
+        "inputs": "30e58d129673318ef15142dfa99eb7e741eac6fee9cc0d6db6b964d2a5e9dd04",
+        "parent": "dbbe238f6a203a0a9cd1698fc3a22119b821ce76656f731b31d8df1ff1c741bc",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151082951_low_00d09ea36ec17a3b",
+        "trace": "4a1098f9ffc694586602f16929e6b1b2595c04246b6f4aed9f259a6338e4d30a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c64d298c7cbff905890c80773f77f871c8d7d46a88ec205aa08e53f2b5cfc1e6",
+      "seconds": 79.93126384913921,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "99811f08294d7ad4ee6a3ef24def2bd30e590b10ea390780d2b477f3104e5ffc",
+        "hardware": "BW1000_H",
+        "inputs": "007935536d0eb852fd87abf22879cbdac48bce1601cb4014f0bacec9220178a4",
+        "parent": "c239a561a3364d6e41ddb23ea859716da536efa48b28dcf533fcbfec8f36d03c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151082951_low_2f4121b9f91531e5",
+        "trace": "d6bc854510e590e6d493ef919232edc52d3aa4a3aacc8d23be52757fb27a1fae"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "0d8edafdea78a52a751003df738c850b0db3983274e3a5c2c59d8e32b57be3ab",
+      "seconds": 183.09472909895703,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "4e30e45188d33a48a6c1d0c4b9425716cfebde2578bd0f9d1d0757bbff815c17",
+        "hardware": "BW1000_H",
+        "inputs": "fe1a1b1d8219017f1897fb80b19da0a52ebce80093e88b19cb6b71506977320e",
+        "parent": "678cac36973dded0f30785c9bb0a54fd6ac8c6b9d7124289bb357b2a72e3fe88",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151083438_low_d87e6bc10caee4ac",
+        "trace": "7104f0527ccc4c65f4ca561b273814ebd4c45fb3791b132ed8cdce9c29ceebd9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e5e65fb63108b4a8f030ecc3fd03ae7949f3660c3fcfdba5680df1664651157f",
+      "seconds": 74.04535658098757,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ec7c579b1367ae6086d7f3141b3686aee5d996606038126ef7ddab674f04a1e6",
+        "hardware": "BW1000_H",
+        "inputs": "86de03b0b397af1ef9eeb3c7a7c63ad1a7ca6964123069e94cdcf136776ca409",
+        "parent": "1b88153ae85a361e158a2e55cdfa9f3b3cabeec6f863e5148c9c168ea9def1bc",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151083438_low_3dbefbc7865cb3c8",
+        "trace": "3f9ddfd3c458b55dc7abb8656c6f9cdafdeea636bb466c21ae4c790c131b07e1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "49138e4c250e5e60fb687be1b3040ce34d3a20e2932153a9dffe5584e96a3271",
+      "seconds": 236.86515094386414,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "85370c23b118899c595fff9263a54e58920cf30b7f5d8afe91b618dca923d053",
+        "hardware": "BW1000_H",
+        "inputs": "7be6746bdff3a8eac7b82b36d93e8f4cacf19e7ed81fd5935645a39a21490d94",
+        "parent": "232f7c2725e6aebf1443ba2b798f3e109dc2567408fae575739b7e2712738584",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151083925_low_ada25560464ed242",
+        "trace": "256574164ad76a5d8b43f50115a5bb4bbda4a7f30846d5a6e30cfdb5b9fd0f43"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "387505e0ca5c8e60e13242bb4a8ec9a6c1a974941f2dffa82174211d99fede9a",
+      "seconds": 44.89258246310055,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "054494bf6c6a6e46e92e7dabdc232cd3cf6eaddcd483361bc77ae979f251176d",
+        "hardware": "BW1000_H",
+        "inputs": "ce82948a8c665a6a576c64662364c412a86b97e39c5d75917e970721ac0721ac",
+        "parent": "de910dc61a40b2a249ef7e4a20b3ee347ade609732bcfffd01607c53c06af03c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151083925_low_cf9097a2141b9811",
+        "trace": "668171a628d7ba48b67578afc101af619954441129e9301d7e7da10bf85b8bba"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "eb3e913ce79f73202fa2c4ea87d5c39c8f44ce2a825facd69cdfe7df48a3adeb",
+      "seconds": 298.8254874460399,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "2e1a2a0ce9272483d301196c61d3d7fb878d9d0ba242767395d145a513e980bb",
+        "hardware": "BW1000_H",
+        "inputs": "e2a34e19ca2f263acbe6a39895f55df01d06ee97ba79f5369872738e5c0d71b5",
+        "parent": "aba8e3d0a6ba3a85fcd52b64429e597d33bb13809251f0f92f0f13b5e02097a0",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151084412_low_6b9ebce7b4b5af87",
+        "trace": "fc7825d981c7cbcf622800e9e4b9c7b0a28fdea4f00ba3451c51f31d7c2487dd"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "a63a05aba096f8eb0fef44d1dbfc9644d6edfedb9e59ae44f9885c1df828dcb3",
+      "seconds": 43.633431246038526,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1fce10f50ba5105ab75809739202176788d523be9977376b61d49e5d5734abca",
+        "hardware": "BW1000_H",
+        "inputs": "328dcd782c22ddd145c4975ebf73a3a03037f6b5e6cb6a5eb5821e8ccc6bfd15",
+        "parent": "a772a4f22eee529c884065c974ea5a7221ccb12165141c62575324339c72e44d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151084412_low_c68e8d7a67bb9057",
+        "trace": "746cdeeeb4258b5455319679432ebc16ca930be4c184c2bac0f3ff4ba9b89851"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5bcc052e6ffcb4625831bda2cfc009e9fda467d8b2b3dbfb956bda9283637f1d",
+      "seconds": 293.509538135957,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "21d18a282e9fc5252abe9f00d424d83d2d58d88e36397a4cf1128bf5481fc1f0",
+        "hardware": "BW1000_H",
+        "inputs": "05fd7b234a29a869c0c736a7b3b73c8a1a3638b8941f4aef47a82c752cef1e22",
+        "parent": "0b06fa86605010bd1682ba36a9a47c71e304dae4f261c4148cb2115e4d8cf5cd",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151084899_low_45ba8e387ebe93be",
+        "trace": "4bf70ba7be753265494549afe27c7ad46e61c5bf59c60ed4e7bc02b131313771"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "da1715f0b48b9e4ac141f4157140156228c6e6953564e2a476631d40df6e2af4",
+      "seconds": 43.631777949864045,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3b8526f615d144a58b3f192a2bb80999a512deaf77107b55c253478f2856bdce",
+        "hardware": "BW1000_H",
+        "inputs": "ee370743f209524e670f9677c3e23a2a53f8800e742416290acd6a7d9a6d56fc",
+        "parent": "9ffebf9d8c6126a4b21d7ccadda2e6d46c8565a60021c4c6a265ef83fbca4e8e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151084899_low_85ec82a2a357d9c5",
+        "trace": "9f345643698f69bc0a167f38e16c237e575ca9ffe0e9b2c36116e26f044f400a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1375a39d2e116f038709a295b4fd1f8681f720b6acefbc6ff8bc5163485443e7",
+      "seconds": 292.68231605901383,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "668eff833f3f06ccd54ea7133b3842ab10be7982a953dfe83a25e741885bcb2c",
+        "hardware": "BW1000_H",
+        "inputs": "0134a0e7d0ac66ee4f6a0ebb1b2bbd2a89d8ce413970844d2fc0220c82f45ccf",
+        "parent": "51eb65a80c03001fa386f51d5ffd5ab7fec625bb91dd5122674f09918a42f1b5",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151085386_low_d26902ffeecef853",
+        "trace": "1714a5ece73aba41e42c3cb620433c0cee0a2c1d9e55a7a71d6974140552ab5c"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1f3f4abddbb6ef898f036e98761935f8cad1a01c04452aaa3f3f82091beeb74b",
+      "seconds": 60.11292600398883,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "79f2f26889d0eff931937e890fd8533d5f795661a79be1926ff935de32f734e5",
+        "hardware": "BW1000_H",
+        "inputs": "e11573ff97927e3cc28ba464d8f4b1edd7c68e332cf0304b4ed47908c887f25f",
+        "parent": "707f7a4a0d829fcd00cb45d57f5e58460b0c8aecee24c5b5a11c16dc0753674e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151085386_low_6c7b68067045ffaf",
+        "trace": "eece9f8804e3d58db902366bc95746d11008d9f54291cc625cbbbff0401b2437"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "26464cb66fc5af9717a867ef6fcc7f13ec3e687731734acdcdc82177f3cb369e",
+      "seconds": 296.1158768211026,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ac98e2bc6653193cf233c438933443aeb1e398aebab6127716513f200a1bed29",
+        "hardware": "BW1000_H",
+        "inputs": "fe608394a460b8a8a3c2e873a923e6d91c58a4ffe88259c0131f75908d37c913",
+        "parent": "5cf39e18c869ab79a2585a94f68bb292a2250d9cb832dce446032078f15dd45d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151085873_low_deca48a534767d72",
+        "trace": "24d5f6ef50613c551e4fba3ea5af0131b39133f3fd076d6675caa28af5f48713"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e8b6a76a75976edfd8fb63fd150a03482c6cba17c8b8c1a50ba86e10a00e49fb",
+      "seconds": 74.59180349204689,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "72cb8532fe397d1806d97063b7fcd608de626fc3b24663fd3e08cb47f0ab97d7",
+        "hardware": "BW1000_H",
+        "inputs": "c3deab211d8322d1a871164b9d23453d2aa2f1596bd785bc9c75e47675e105b3",
+        "parent": "878253dcceb4dd432b920f181ae21766479d7d5e80213971982914fe567fdec4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151085873_low_ace6c790aebbee68",
+        "trace": "724bd0b539f746089f90cece7dbb5613e0c57d49ec3ef329a0e3eb788b340b0c"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f0bcdf33e1fb4ab9a98d979785b6b4f6ebef0fa195d859bdb7f426219580b310",
+      "seconds": 176.91745202010497,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "d2602bbadbaa8b9e674d5cf8ee1ba9fcb8ae18f3340f2fe1ff0109b05569905c",
+        "hardware": "BW1000_H",
+        "inputs": "5109fe16e24e93b25413880af22317df897f52562f652cb634af9818b62ac46d",
+        "parent": "2ba11b698e42543ddd50c6c4f5f1ecc7fcb575b107d7ff51fb2a3c83a6dba047",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151086360_low_6c6a08aebcf131f6",
+        "trace": "bd013c21e37f93b967e1b50059783a2e16e8660359a2e6c0619e5825112e565d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e7f5240623743dae0c9688bbef46720751ec9b2e337d305ef3417b464bdb40b6",
+      "seconds": 74.73131124908105,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8f0a7c2202253b9a20a2f7f6af1fb604eae8e7e91d5edab9d666822e5c109402",
+        "hardware": "BW1000_H",
+        "inputs": "406f9812a2966c6bcfccf216cc52c9e8ed8ef7cdf5778ff0a7e1b869117221f6",
+        "parent": "4dbea2d9cfa3a865bc00c27fc45e3211e109b29a37c8c8dffd12aaa8e6beecd7",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151086360_low_776f6ab310b7f9fd",
+        "trace": "5adedeb13511f1e73e5a7e0a3f08b65d12c90e1ff6892d3b434de513af78edf7"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "435531178473329e862cc0b8d862c04add7dfa8bb4a4756502b6c186eee11fb2",
+      "seconds": 171.87627666490152,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e7af6e0f9fa6a2f6a67b338afbfd92fa37344562ffba4059010cc8de7f8e5e28",
+        "hardware": "BW1000_H",
+        "inputs": "fca9de0da6cc8d1fb314e6feed029ec570fe5c4e1a98c532369f0e6ec3c79e0d",
+        "parent": "4c8deff44bd37dda84cd0c9607dfe07c069108b0d7915c49eef74d9f0d9c3de3",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151086847_low_0309716f274917d7",
+        "trace": "1a2668db62b0b0b29c57d3c86d8b6dd5addfaaaaeb123339955c4f2af0207503"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3b2847c129c0ec123c5b32da0458a7f337c0779d91d92b45887db1e97bd9c85f",
+      "seconds": 74.84529305296019,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "288e5cdb23b03c8891c24e462ca92e73c52ef1c203c3abce1f950b64f7e000e8",
+        "hardware": "BW1000_H",
+        "inputs": "05c5b7d17ae9394e1c0b2e80a3faa99d1e145f8c0155152236a9b8e148bc85e2",
+        "parent": "33834bba018694852afc1fedef69a409354a765aa57d79c7fc5d474560819724",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151086847_low_f10730192a46d8c7",
+        "trace": "489935124c22d3001cee34e596f9a1e980905976fd92d45ed2e9a0a38b0a039e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f0c4afe0cd3a0f493626662c4c7e9e7d1010148403963f49796f4a3e43725234",
+      "seconds": 172.65254570404068,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "08a7cba638c2e7d9bde3b71d41c44aea1d6a92f9acc75017521cdd304a232f62",
+        "hardware": "BW1000_H",
+        "inputs": "c850193b53c569bd288bec3ad1fd05eacb143524785dd347e9710b9c40d26450",
+        "parent": "6ce65e3b934d5e88c166e3606b6f9401a9c156c14efdba8fe9b62d7be59ba779",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151087334_low_9f69310bf389f7fa",
+        "trace": "bbfefe16aa150559bb459cab275a659f0f7dd78cc628b289ef354f61b9892ac9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "56d5092c2c922951c2d72bf4c197b84538a8c6d67895fa6cd72435af4925b51c",
+      "seconds": 80.02466554194689,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "095e26092fb06e062fd7ca6d24ebba843666d08ef1a501d21143099e2b4f3b9e",
+        "hardware": "BW1000_H",
+        "inputs": "b576d2e0a81a02730f35dbb2d5319b631a3058b3354a609b92b55cab63f4d7bd",
+        "parent": "29c025ba0709050e9c02141826770c56bbc0dc9dad944fa4afb44439c7050e16",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151087334_low_0880e74979f4899d",
+        "trace": "bcce3449ce2c129d6d731f19dd9730bd07e1f64b1f6691c51811ce15a3b716f9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8706c910f1d0ceaccdabb67928377b83734af4d8460a890e1686d9dea3317461",
+      "seconds": 242.51740249316208,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "69f20202087557a8ac205c218f899c77e5cca8787a7969c72eae7a905324a64e",
+        "hardware": "BW1000_H",
+        "inputs": "ec4c27c8b1b3c15bf433c927810f1ac1719eee823b5563063cfbda58cea9a0a3",
+        "parent": "b94a190983079c6793f83bcf88adb71fbda278e0f455d2689ade0dd0843ec1c3",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151087821_low_300d0a368efe5400",
+        "trace": "a4c113e6946827cb3b2f3a5ed290bdc6abed75107fc599365376c1eb0dae77eb"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "9dd18763427c4511de5d241227e15bd07065b9ed730a8a4afe71337c5b0cf1f2",
+      "seconds": 43.585315748117864,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "daba8ce8d73333e5f965ea81cf18ea87380d831daa21cf2ba37d2ff414c051f8",
+        "hardware": "BW1000_H",
+        "inputs": "f548b920021bebc87ff9755236766da3a4e624c8d32390a47556d02af074d4d3",
+        "parent": "d387820c3b3bb44eb5bfe6f2b6dd09088d7e0834e7ca8ab04f92601048911f7f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151087821_low_61c70c744b3b1594",
+        "trace": "f50a17c7666e8261f00cb221be21d47fe72df15f732387f6d38af82e3088eeb9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2c3610b5de3b8bb3eefb0263f6c267a7403c9d17087e92d9eae45c9d3e1b1d9f",
+      "seconds": 205.8100930720102,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "2f1385ba171fc235b4385e452fe135f9f960b7554ee44d8510c07442bd212419",
+        "hardware": "BW1000_H",
+        "inputs": "353865b677089f13a75c45edbdd20d34a6b217882540e5a27979e32dc88d5d1d",
+        "parent": "fa3ef42867e14776eaf52b8390f864a712ad1a3a18ad187ffa70a9da9dd49d13",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151088308_low_5ecc4d4ca6e68fde",
+        "trace": "1851173035a4b76df83c5e4262ba1e2426062e4986214c5e3fc5d1691186e458"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "4b172f456086792b4585af58597ef43fc984356fd664b46676d75d3270fc2c03",
+      "seconds": 43.65412181103602,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "be60e2dbae45069059d37a2a8f690c18abc33d164342b7d275c011377e9669f3",
+        "hardware": "BW1000_H",
+        "inputs": "c303dfbd47f2b7be79f976c734f64612c243bf8b00b978e4916a5234c466cc06",
+        "parent": "9ef2758ae2b5d056a196abdeb6c6367ca6a901e8045faba37e842c8c037d5919",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151088308_low_9c4234fc0e2f6de6",
+        "trace": "b9ddaa148a6a1066e8869ae85d476dc50f2d00e0d1ca81b288f8e68b81385194"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c408d4f085233719f47d5fd769efe455117dbca19f521938ab41f1ce61acf277",
+      "seconds": 293.38778499583714,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c0b22ba865de51661ebd2c193b9c40ce280f0b5e099b7decf415324eedbfe189",
+        "hardware": "BW1000_H",
+        "inputs": "5ff3ba3a15a8bd14f5eb31589aae3659cc9fa1fb65cb946f9b72c7d3d9f85480",
+        "parent": "9f9a245b3cdd2b59baff29f7fb32908156e7a8a0e0d37e31db5566d46d63428c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151088795_low_227e32492b43e5d1",
+        "trace": "b589608de861fb39fb99855cfff9d7715ccc9799820fcb57b263dacdea124aa6"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "cc8ea6f8b260ddc3b9d1e41bdef6f3270ab1bb1399c0638aac9f609307f9c6a4",
+      "seconds": 43.64738335995935,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3a1634ec19688f7228a83422ed193e8fe9719cca661224cbf7450d012393b3f5",
+        "hardware": "BW1000_H",
+        "inputs": "f403c27f694a663a4efa084b1ce745fa6977f93380ecd1abc8fe5c74b677654a",
+        "parent": "b32af3f9be71b58af88865960d55a8e1ec197338474deee1c8add25786d5c00a",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151088795_low_ae2821426cd6ff8d",
+        "trace": "920d52ba189976fd808caf7799b73c13657f2dbb86b2df4c8b4b71233482e483"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "38aceaa51b4f0c881a03522c65a56f62f69697d09b39a65381e19cc27bd85482",
+      "seconds": 300.3051994640846,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8520ab46a51dec8cb9114039fed84d953e8db0e795d5dc22783e45fee0c6d8cb",
+        "hardware": "BW1000_H",
+        "inputs": "ff746b1d85d5806436b990e47732a3bc79939a9ce9c2766b4d3cd918e20a08b1",
+        "parent": "20d43cd71fa3802a7041a9a418c27edf03f99b7c56c5fe5de1ecc5c879e896f0",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151089282_low_b53f3da9970c4cc7",
+        "trace": "c94acd0a971778f593196bd606cd5431cdd9210004047be9ebe2c58cb9a7a650"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e67f964fc0e7c61ff23cb7a49fbba72b493c76b6a5f7df16df2a805a647b7c96",
+      "seconds": 60.76360277691856,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f628c9c67ee77dd4a9b617fd735b778cabb3db0a98560ce50acbe8de49068702",
+        "hardware": "BW1000_H",
+        "inputs": "3b9fd7dc7512c9c896302d0338b3412bf5f01073bc595cb664ca2078e0cbe06b",
+        "parent": "4558bbeeeb596a5b851d1a9e6f9b6d8c111aec49616de8bfb9e3c4981521e522",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151089282_low_7520b7b42a97531f",
+        "trace": "917ff75928ca4d0a24503c8b53cd48ed62d9dff849dba3f8170e1f22a01e63c1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1dec4029dac861276a06598732445d6f55650658726774ada4cbd4c655923ef0",
+      "seconds": 294.12380071310326,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "228e4f677c6bfd558203de9f9163a87b0e93885d89b861a446f533a244c764b9",
+        "hardware": "BW1000_H",
+        "inputs": "b3a1933c048759ce9cde6589aac8f3ffde0e0e48e3b24ab5ad10bcc560d2a768",
+        "parent": "c5b35ea9eff1b2873fef800b237c7fe3bb3f570ca9c4c7f1e8965a6190b59834",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151089769_low_e0249428f9bb00c6",
+        "trace": "ef50166ff336c54aed74af9e7aa4c5b72f4b2f853500e5695db356e0648225f3"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "df9f94d2df4852dbc56635c9afcb12cd6e4d433b7f4a5d0ceeaf5e18cb3d2f49",
+      "seconds": 43.54884751792997,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "7e2ca2a9461190b3f129bee7c1a3067b12902e51893ab7dd1c0c2648b7064804",
+        "hardware": "BW1000_H",
+        "inputs": "5b91656540b21d28622152ca46942601af290ed0e809a7a720b8a034235de061",
+        "parent": "8dfca4b617ccdf34f0c51bbd2086abe46016ccb0a2e10349a3b4320e3542490e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151089769_low_d1d5c9a65975aec0",
+        "trace": "b447d848abf636b788cd09e3f957aab8f007f0b549b39f566a134386a5ec23e9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8ed7b00305286feb5e2388ddcb6eb5f95646e9f8367355552a968543ccf57177",
+      "seconds": 171.50733515014872,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "bf61501a1a640b5bdace6b87e47d8711599af13d5880ab5d5c73719b8cb080a2",
+        "hardware": "BW1000_H",
+        "inputs": "8181add398dec61a8bae25d4c0f045bac78e70cb5c99747942671b19e6482b33",
+        "parent": "2f6dfe2e742af422d3977a35e19281f7b3d500c1b81df63b8683bc2c02a4a303",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151090256_low_4d2862007cfbdf2a",
+        "trace": "58662370906858a1ea739252797acd47d44fc5287c7712652c72c37c782914e5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "a84b3f3a02700467ab693e7a6e07a97e0129f782f093cdf294079eb84dcf5062",
+      "seconds": 80.70605423301458,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "cdf65d555bf727daf94d3042eb4107f57c2e2c8a716a5a1f9fa5aabccb99ba4f",
+        "hardware": "BW1000_H",
+        "inputs": "7bfa66b4d0316b6cc00e5ce2009c4f5a27a8fad7c67d5c1b6f8a3d86d0199cfa",
+        "parent": "289ebb95776254dfd0822369ea0171836427304616c3ee0d25ed37add61f0062",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151090256_low_5fbeabbb559c3e26",
+        "trace": "83967e3e166f41b58d32ea29744737ce03f799b2cb99490b469c96a538ba5f87"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1b535cbb2c76b0a7891154c9741581b5e1b998185d81319a79a8325b95a7ec5f",
+      "seconds": 177.28617216995917,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "09c1789f8f12a48bf2eda68689b5b6108e6b2ceb1b9e64c468c71dcf6eeb8b61",
+        "hardware": "BW1000_H",
+        "inputs": "afe646fae9cd843acfa96d316b0802f9868bac193f3675e6b4ebefbf8ce50cb9",
+        "parent": "5a42bc4674ca024cfcc6aa7e78e0c70ff5887aa24d2bbebc12f335c560bf307d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151090743_low_b66d21caba47fd88",
+        "trace": "d3e0f8160d308002401a6edc46fa0746ffa98dbd5b2a4a78c1360f67cf450694"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f02134ade220ff38c648afb50101d690cf195992085cd37db0234f4ae7d56f35",
+      "seconds": 74.69711123220623,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3cae53dacedac7dd3d47a3748a8b1b730b90a8280360731728745a27cc0b9829",
+        "hardware": "BW1000_H",
+        "inputs": "a5ed03f4974a3b93a04aae9106d4f8b00806b2b0124de936c37ab59e83fbc4d4",
+        "parent": "9d28309b0f3b2ecc88c0321fdde23edc6d967e5cd293b16679ab5b0689193702",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151090743_low_c6c53b21cb223d2b",
+        "trace": "9010e7e91b3a70a89dc936f0e0728152c3c8ef79340d90b98d2b2d1dfe5ab46d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "65940d31f4a6099a55814e642d2487b8ae6b718a657a48079c78719c66080653",
+      "seconds": 177.43428694992326,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f1850748326a913c4711b1f108b506fdc578627fae0f9563129fd9780231a1f2",
+        "hardware": "BW1000_H",
+        "inputs": "ae61c86792b04397ef61393ab1e865b2a2aaf26553f45d4924ea90e639a2443b",
+        "parent": "23767a51279527a8a50f849e7bba86acefee6b72b561280cca82f7e6c7610615",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151091230_low_f53f605a6a08c021",
+        "trace": "8e30ac0ed72b489237965c51cbe4e80e681179f37798022f9ed0458fb7ec2517"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "01c705d57d3a960cb6f9e9fe5ceeb8534a453d67aca31e09e05b8c93a146ce1e",
+      "seconds": 74.19498618016951,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ffc868c4d9f89bbbad834c882f511f2b27ca772405b5220ac277c534d9620f60",
+        "hardware": "BW1000_H",
+        "inputs": "e7b9f43b7873b17f092d9de446a37d6c64d3aec81ebdcc7d32df2c75acb90ca1",
+        "parent": "5bcfef03b9e57fed99982beb5e6014f6e9d5a09dca1208612e8c3037914e717e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151091230_low_ce431f993f9dc8c0",
+        "trace": "808e0b1ade1a9e85168c95777c9a237812df39dd3901a4ff55d8f03113598fbb"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "df19efd60e208b0330e8ccedbcfb8dbe3e8053d1b8b447cc120a3e89d1b0d438",
+      "seconds": 236.64990520803258,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1af857327312f51c2f830eda873615e34594fb0b692da1f965045e4054564cf0",
+        "hardware": "BW1000_H",
+        "inputs": "62589d176acc3f801e1bf2b63e7190ff60faa115b4f2a7eccd9efc6d317a1d65",
+        "parent": "e4593baf7aef55f0840d7bd9349df5271634740aa897e0412326d456f213670c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151091717_low_61fb051714459bde",
+        "trace": "9a60bf7dbb81737a9f30fa28ecbd28a877c4709314282357622f8bcd5ac132ff"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "836aa612d49b0261a1bf98912ce62995dce4c89219d5f29c83ffe1add466cbe3",
+      "seconds": 48.466234820196405,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "76d5fadf85132109cc2b3d0c0b84de769842d9f6995c88226d45f594b66f49b7",
+        "hardware": "BW1000_H",
+        "inputs": "2c24a72eb26490e31d0d86e126fa082c781cdbda1682b950923829de8ee7ed42",
+        "parent": "deba8c17c93705ae9e185c95cbf14d6e4606afa4b70b47d561bb55568cceea6f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151091717_low_56859ed74457a292",
+        "trace": "7f61465abc16033a7a50089b2daf7ea80662f2400e1810bdbea78d33a04d536d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "ef640dcabfe74714127477265be476d9993907af7093f682555c3d6d95151ccc",
+      "seconds": 173.08362455992028,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "10c303c9e4bc909973545b4ae81222d8fa481f71ed1aeacd0795d35e68a610e0",
+        "hardware": "BW1000_H",
+        "inputs": "69a9e066449f981c8995dfd72a35c3ad70c058a4c2d96e4202dc241bd28c0137",
+        "parent": "13b272b5653d86aa19e167aef4bd58b22217b2baccce992b2aac7ff5d9bc2fba",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151092204_low_61bc37b5115a2a2f",
+        "trace": "4507329a645fc889b6e3d10a525314e030c707080cff85698230eb9a03fcc0c8"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2e28be6b958a06ad08570ac0d3941c11e3a16d34c92598a8c663699344731109",
+      "seconds": 43.56918798782863,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "a57f6a1fcadaf4ff4ad7f24ba34e36cfc184eee2e25b94edbccf9cad4f63f660",
+        "hardware": "BW1000_H",
+        "inputs": "17f74fcf0675f809a7a5b4e34552b474d972050fe1950521ee2def953ed5f506",
+        "parent": "daa75246b6b18800ccd551b8fc57713389732e2c91e6a2904ac719df80e3130f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151092204_low_816c58ddf85bbbb0",
+        "trace": "212c253fcf22acb84f860b86358cbf597a9f06ebce2b9bb56c4ba564c9f3c690"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f157340d1983d3bd2be874f70480344052ea5f3d22d0eb19ce74284f10fea48d",
+      "seconds": 294.52032174007036,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8d9fc8ebcdb27235a284360e6b30a0a9002ce5546cefc321b2055e0d41e1057b",
+        "hardware": "BW1000_H",
+        "inputs": "a008bf4d2f9f48b225874a3e1c74fb598cab6955ccb0db3b37f6bb5fea3555c6",
+        "parent": "385ef1b055c5fdce9c95c14bcf70d361bea7aea485ed70f30c7489a562ad1489",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151092691_low_d1b91247776c512e",
+        "trace": "706fa3eb68febecc064cf7517efe776fc3d9b1b8711dd0572b0a502d68ba1f55"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "61810db019823f76f3658f40501cedf53921575e8877c3f56f619564bef00973",
+      "seconds": 44.03504070802592,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8ac95e5a5e1bb9e860e7073e124457a2d57a06728680156f4e4c65d7559c564d",
+        "hardware": "BW1000_H",
+        "inputs": "88b9b2ca06da404c70b7025844a435530339c62488c92c1040f7db279d840b76",
+        "parent": "c3e5193cecb1c254100d004394fe4b875b7609ef2e938759731dd00eec041e0e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151092691_low_d8508551075f6b23",
+        "trace": "4e590281ba874fc1be7ba20189ef5e862ad829d3038e2742fcaad28ace51c4db"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "a826deaf95afd1fbfadc22121140ef471042167ea3d0d8f7ebe1b7988a149dbf",
+      "seconds": 292.9897983490955,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3cbecf82795f3e6955fa677cbe244e6dcc5b83f5b8444c14b708e6c181948b07",
+        "hardware": "BW1000_H",
+        "inputs": "d2852d09938389e6d5545abba47fc995fb9618f15d820f018f51e5c0bd095107",
+        "parent": "b466a45764250b35fb4e6177141563df26f9551c2bd81369e4b6b3c9654a1cb0",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151093178_low_842ba2306bc4d0c0",
+        "trace": "6479b0c89d2741520ad09e55ed52b165fcb02fc8136adbe217c41433d63b0dfb"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b0f42d0e5296fe0a9a47f19fdeff0168ede1793a8b989dfa5afb6a1496d5090b",
+      "seconds": 49.119421862997115,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5e78b1e7cbeaa4b2776efaba6311778dbb9d0c63b36671d57bf16ce483e939ed",
+        "hardware": "BW1000_H",
+        "inputs": "6b888267cfc01f43f0d181a764e3bf37fe2616101e9a04a31a976a2965e56f37",
+        "parent": "b6192d7c28bedae5260ea7fc7bbfb1c89ea9e7721c2f9eb5f48c68e234ce170f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151093178_low_dee43852f2c80751",
+        "trace": "997649389ea6e053cc5779936f29b5e075805ed38e92cc4ecd21c5fa1e9f2342"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "080692d02c2a20d2b5d6bd98dfd3db5232400ae28d0f995c2dc6cc9a8c0b7c82",
+      "seconds": 300.82162701594643,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "368724b7c918604b8c87c92ff973bee4c91e8dae8207d8ec6d4cd92dd75817d0",
+        "hardware": "BW1000_H",
+        "inputs": "b14101a6ff3691d97df43cad62cb1d56d4eef9bcf86931c01121515f64373709",
+        "parent": "9098b4ca64981d6d418098371f8ba23367393d58618a3c0576dc9ac8752381e4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151093665_low_ce8398de4011acb9",
+        "trace": "90f177e76a9cdd3c9ff07e4d135121ea4a521267a42b193da7b33acb695b433e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "7d3371815a3b33167d5e2de77dde596c3fc6c6d393fcdb0e46cc6bdea6702e43",
+      "seconds": 47.907031323062256,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "473ab802fcda2d7925588b8d5e7a1007dc9a71a15410908e2a4aee48cd295522",
+        "hardware": "BW1000_H",
+        "inputs": "e10a70b81ecef1e62b86c0b18414f524743cff2d3089024181eacaa77b9d6dec",
+        "parent": "3e32d1ead5d7cfe6530fcbaaef41b2baca233d44a5725276964894686f38ff92",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151093665_low_051794ecf08d3df4",
+        "trace": "f6199e337850ae403bcaab6c63f0188069a0747dd25168adf848ae5558bc324e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "064b7f53e88fc4f65743fa6533935ad46abbe06553664d70e93631e4f9084257",
+      "seconds": 172.57836957089603,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "4fac5545ea6d4b7a03b9c70ba2ee63513077ad6f4987b0d703622a8a4d506754",
+        "hardware": "BW1000_H",
+        "inputs": "5fc0e2a53aa4af91031847453f4b9643daf44ac9d43ae1bd2bb2a673e5855d75",
+        "parent": "e4dd4ba7f51e78bda386c9fe919f8f3605c1905d2a1fa66120a3034c34936502",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151094152_low_99d6d9d2b1333a14",
+        "trace": "383c7170de19298015b7e798ebff097c686eeb9e05936241baeb2fcdbdffeb67"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d2937c3d14dff6934869c05d180461601165f2cdae54923d875c3df0c1e4853a",
+      "seconds": 74.09144156100228,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c2cc14929ecf03f44da86f101ce61c5645894d0dac5ed636be5e6b3335cf66d5",
+        "hardware": "BW1000_H",
+        "inputs": "847d4242d8a8517c422d09d39d263ce928ff49eda108823ca0497032d5077400",
+        "parent": "754e015cac489cfba005132aa140b4a2ad3fc6bd536821d5c8a9dc6eebf29d27",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151094152_low_e88ebe5f46335cad",
+        "trace": "78565ac3c47b6d779b228af1574eeb5227b2f3a1e4b32043f4d8ecb1c0eb7bb2"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "314dbd612b132a7be0aa105e71711da7dfca1ac89f3c7403bd532e0a4dfce7ca",
+      "seconds": 171.51002910616808,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "591907902a1b053c64db8dc2906c186590ed55dffccd613e6c41991f454574e5",
+        "hardware": "BW1000_H",
+        "inputs": "6a51826bfd58564fb3e4e6a16e4014c3eed30965808767068450755170f5cea4",
+        "parent": "656a4c5be23f9116cfe7b2c267732d15d03f04b7d066dded7b3cd3e6534c1e39",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151094639_low_b29496645d821b1b",
+        "trace": "f7dfce94cd6fa366cc4f239dae29f2fc6ee548dc1bcfe02d974ae984d1ece510"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "26c7a83a8481cc8fcb4b330de0695455ead995e8911523504a7889c1e92fdac4",
+      "seconds": 74.14172231592238,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "167cc18711e3ad7d676ca4c58ab5b923036f3c41b1bdb4ace9f0dcc7d5162fc3",
+        "hardware": "BW1000_H",
+        "inputs": "0770dda528c0559d0ce29a216cfd442e7fe10f20ecff6582469aa2fac757945d",
+        "parent": "655d4dcf42944d3eb528397a659d811d9ca81f2486cd0dadae871805080cc0c5",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151094639_low_4a02c74c0f7491fc",
+        "trace": "765acc96ef37b5ea2517db46a94d0e75d45efc12e1b0764de4a925c72a1c03b9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "454ee5c5a350965a9bb0f15526585854042ff75a2025f290e686d428609337cb",
+      "seconds": 171.60532671399415,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c6442903d038dca3215840687246103bf9dab36ac839017e29f368634af8d2bc",
+        "hardware": "BW1000_H",
+        "inputs": "f3156316445a9bafe7076162e75389dacdc5631be17558ad0f2e22eaebb3c6fa",
+        "parent": "ae92abb7272967be584f85c3a95ef73b1e99959df36736c7b559c793628c8d54",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151095126_low_d18aae6883c98885",
+        "trace": "6f8c10bb91e48a2bc7f56e5c1748cdd03e60df8206136d611e199209c3553e35"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1f76516ceda66eab8b667fbb5f782cab77f21435591fdbd3f17bfeea8635f927",
+      "seconds": 74.2741623998154,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1dad7659d53481481e1b570944f5db40fbacf4440552bec89e0c0b30af403032",
+        "hardware": "BW1000_H",
+        "inputs": "149d886bc3c5ee87de21ee8f9b2e49cdff36a61dec121bdae526a8b520c09546",
+        "parent": "325db1831646cef178242c4213229d5279b7d5219d159ed7e76b2a0b97e4a66d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151095126_low_65bb298fd9c15aba",
+        "trace": "d7f8aa8e761a8db62ba69f00545dc7b3115949a2425ae65e1926ef7187820f6a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "50a21dbd1377bec70cf993a9e38d965d5296a3a52c42649258497a9a5944db3a",
+      "seconds": 171.21017905906774,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e44beff600f72a8680a5c8aabfcda98431f8f19c5ac7b693fe5ba7608167e19f",
+        "hardware": "BW1000_H",
+        "inputs": "39d3bbeaca54c66e1a11ec687de13bd4b21925d3eec9d22be6b0af0a8515f173",
+        "parent": "7971b81573952f7e0e3972c8e345f6d5f0879982b4b31babb6cd8296b3ae2560",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151095613_low_5061153005a0606a",
+        "trace": "caee59faa07eb58fb01f0812203b201316cc4b4db76d6d7c6a2d414a04b6b2ff"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "45dcd9d6b15b01632b0090d8f73c004258482749361e3d56babc6aec94d4e7cf",
+      "seconds": 43.6349063559901,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1ebb7784ab809362c5f955fb84e70067a583deaaf6d54fbb5a94458498f5161d",
+        "hardware": "BW1000_H",
+        "inputs": "c78052354a7bee318f1c5d2a40524d92f20f49bfd27e9894a1348ad3349e397d",
+        "parent": "8fbb9dc17de9a987a8a794081bbbb401c65ea172fff4951d527c450110a3ad12",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151095613_low_9688e857a818a279",
+        "trace": "74be8319feae828ad34ffcfa4d898069dab07ada2fc40cb8c3828b877bf31a24"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "96beb0cf0d89ec8e2a868af879b0bbb6711c89ace65485ba2881d8c68d9290fe",
+      "seconds": 171.6128611890599,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "41c820c8334c5c4bf4c4ce7b23c99965e1c13905ade6da81ac31ff3e5888d536",
+        "hardware": "BW1000_H",
+        "inputs": "c5269587ad811f7b34a9895478870b6a9bd638f9bed639dd982de5f902afc916",
+        "parent": "11555de68bfca67633cee2b574f7b79eec19a41cce7364da394efec51c7d82c9",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151096100_low_e2ded0f518cabb7c",
+        "trace": "ccd625c132bf5413ea4f2dd126d13dae8324efa6378dae83294b0be4fecf3813"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "39ef63d4b9561b892c08d906f3f9a66dbae64f4fdf5a04079a4fff2fcaa2d6fc",
+      "seconds": 43.58099154615775,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "674d7b06dfc363cbeaab00e20c970dcec166a6b82f860f340e090d9255393f27",
+        "hardware": "BW1000_H",
+        "inputs": "8c0a3fcc4bb723011e598c93582b18fa7294e1cb487811cc2acdd2df249e5c87",
+        "parent": "72e8a655158c43151e607e869e696d001b088f5b0f6df217bf2d2d6048f8a9c9",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151096100_low_b055428f4ef76e6a",
+        "trace": "f333ef02b97cbcdcb80d98d46de6ac2396b327d9b95d2dcf9fa5f811fa5fb391"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "da7ddf4b5318ff414bbdfbac5586d24dc256b67f025d9f828d1b87da181a5a31",
+      "seconds": 294.96372064598836,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f2f5347ee5f20e5700959c7aa6158d31d5f1a122817d3faff17be4c26effffc5",
+        "hardware": "BW1000_H",
+        "inputs": "60985a6203d25135592308e29d3fcb148aa48635df6d23dcfddf24941514831a",
+        "parent": "a4c59e240539e807f796423d7b4561354f7eb46906a7da11dfd26dce1da9450c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081003_wide_db9240472cfc11b9",
+        "trace": "032aa820de08c9197ff212a05545e965b9c9f1413e989f887859061a442594d3"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "285b2cc9a8ce1e40e570a77763bc9bb9f153da6ae5d21501d1071c84d65a780c",
+      "seconds": 118.87834283197299,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "bf5bfc0b7c27c9f190c1461a6d23f7d8094a217224548d6c0684111a4c743f40",
+        "hardware": "BW1000_H",
+        "inputs": "56fd1e78b27c333e48cd2ccb97e0e93e08e85d7024b36bcdd8ccb5d5b86705e5",
+        "parent": "96f1799c83e1825d23d9c3d9fdd29a024f01302231792ff4c809d3130eb1d12e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081003_wide_b829bfc7c4400ad2",
+        "trace": "ca1fb65c005870bcf4c8352e0b420b99cc8ae8ce514544bc51bda5f2cd64adbb"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "cdc1455bf89eef2c4e28fd8f74f8bdae3c0d1646a67ced6ecdd7746b58fa88a1",
+      "seconds": 461.8837873050943,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5a5cfe5f39a1ff9b88a46f17d2ea9f442557d471e1826399c8fc64e359fb51bd",
+        "hardware": "BW1000_H",
+        "inputs": "92f279496b467829617524f1d9ba90df478ec186dc6e3d7b8023d3ae67d2bc9e",
+        "parent": "afd3413b5ffe4f83880313ea327e4d4d0eaa1dd187cd488273b61be6cc140040",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081490_wide_c950f248f26efb12",
+        "trace": "beab576c082d7ce6c02d55265eb9ee938bc43933d5df397d2686954277f62c5d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "7d7c83e7cc17db8a114e8f3562348dec0cb999ec578feb655161d55f437d616c",
+      "seconds": 121.6889908129815,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ae11775576cd844dbb0f2dced7f4fee89e1079ddfd913cea7c5b2bcab2afde39",
+        "hardware": "BW1000_H",
+        "inputs": "0f8ad25c2b7fc6133659e0eb30f6880e2d55014354080c5849b3a27ee2f97bf1",
+        "parent": "e4074d49b7a772ffcbed2ffbe70e6638de0ae2e82508e098d1a7de4dbf0b2d1c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081490_wide_72e1dc4004fdff60",
+        "trace": "fc4bd285b2a9860ff4961309fe8bb3469d680d31b118fb6ebbb0fbe325bf4c42"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "735c6a78f809f06c6c05343a3393c6c03242ab9a4c7fa8b6c02248b964e25a49",
+      "seconds": 692.6381360772066,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "98724268413083aec69fdd567a2de3e21d7fd85a78dbab11a26f536558916bd8",
+        "hardware": "BW1000_H",
+        "inputs": "e49509a9b5f61ec91784cb3313eac5c55ce779992b61e47eeec4dc951eb03616",
+        "parent": "e53cfbae62bc1e5ed1ccd4c74f59ae7d97adc2d7e39ac61cad09616caee97af7",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081977_wide_543164461c212072",
+        "trace": "7183f3c62e780ea1c8f48e1cdb9743258c86e64f99afed2601ee683a12df2ee4"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "faaffe3b0c27dcc9de741389696bc1d40ed7ecd921a03ee6a50513d4c8f210af",
+      "seconds": 113.79045417788438,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "fd409373eb489787a5ee45dabffd2a6a6a0ede0c3c1ed7384a196dce978584ad",
+        "hardware": "BW1000_H",
+        "inputs": "14a658653bb779548b1f6494d3edc4460b5066f738cf2301eac91d159fa9114e",
+        "parent": "6cd887549f6fb1a95844148f211d83341ab41e7d5c27706a828524d6f071ab26",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081977_wide_2514a34f5a99cb12",
+        "trace": "b68df22ccfb8f514556058d247b31d818158fcac96aa39090d5761ed188fbd2d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2c19b12420dd1df862f7e758ad6e24106ab89b00cd1ba6f018ac7fe209afe6bf",
+      "seconds": 457.687339495169,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8fe14daad0dd9d6f4cae81e328c7b98d238118100f17969ff3483f15ff7e7ec6",
+        "hardware": "BW1000_H",
+        "inputs": "f2ec87b4c0edbf8f244184d94ee0bd2f89258090375e44a0ab2f979a33e395aa",
+        "parent": "513ad090ff0c78c39a9a62ab4a8cfe8fe3212fbdbad736a31dfdc65064fa36d4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151082464_wide_996cf78ff8902306",
+        "trace": "e4eaaf6a4d8d43cb94df0f4b589990984c9133dfca6f4ae2066540d4750bc7b1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1163616cc158699b4c6350fbb3a6ed0ca874efb85c7abf880f1e5b1b2151b529",
+      "seconds": 180.06248552794568,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "cf09a38ad542b6eb1aef8e71331cfc304c8e429fe581f55ee58d5f32c0380458",
+        "hardware": "BW1000_H",
+        "inputs": "1d3e9821e7aeef370fab1050b37eb6ba9b74aa0b11fb186cd8aaa417d4cf95e7",
+        "parent": "18b458aa7763a3a93f92d9ac6996287db289f4424702be4f50a61de7b50b035c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151082464_wide_87e46c5352621342",
+        "trace": "c0af182ad7dbbc6924b2a64c19a806a6336bb63ef5aafc9c97ec2fc93c82d8e1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2faab40bed1474b0b6b4124e20778f2a1707e5c7563e9446440b4a2bcd6362f9",
+      "seconds": 405.8176370819565,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "4e03f8037fe29a7dda12426ea283590760193ee23ad1dcf472abe22c95db3c87",
+        "hardware": "BW1000_H",
+        "inputs": "30e58d129673318ef15142dfa99eb7e741eac6fee9cc0d6db6b964d2a5e9dd04",
+        "parent": "632b0954ed1afca6a3765bb5862cebb49a3241e33c4db9c7790908e56b516066",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151082951_wide_5bf5b10c4fadd7e7",
+        "trace": "ae4ec7ed8afb006cba36e579fdbc2046a92a7639fa64b544b11188415d544a3a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8d9605ab2e5e1a7e9f7e24e2391be63f5d6f8fd0597a26cd69d11cbb6a3e2ed9",
+      "seconds": 174.94808646896854,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ad4ad3a973aabe9c53ad32ab2f9818a04b0a198b326dc17702b33328b1411e5b",
+        "hardware": "BW1000_H",
+        "inputs": "007935536d0eb852fd87abf22879cbdac48bce1601cb4014f0bacec9220178a4",
+        "parent": "44dd121ad88cb4f95629ff52959496f85a063cbcd96f692a13ecff03eae8788b",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151082951_wide_86695846ebe0381f",
+        "trace": "b6ed27498ab83b76705b3659e306977688eef32f81fd37fc83dc6f089133bd3d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e7300c632c408632f7848d76d03f6307b96d12f767b8fcbec5e89d0909b1c0d6",
+      "seconds": 273.3106399839744,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "873fdc062b8a48a4c5c395fc047f91babd3c69650adaf90435211a5714c368c2",
+        "hardware": "BW1000_H",
+        "inputs": "fe1a1b1d8219017f1897fb80b19da0a52ebce80093e88b19cb6b71506977320e",
+        "parent": "b8c1004a5f002833875c8ab54c108e24d94bea43a4e5af1aa596245bd50b47d8",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151083438_wide_ade39cab79a1ca5f",
+        "trace": "04eb97748e833ed6ee345935adc412e81a417fd921a9ff196defd5d2703dd100"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "023e2dd71697d8af7f15160476837768a3441ed5c71e06e5a7949d62c2c3b95e",
+      "seconds": 175.10295974416658,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "8d61f219a1ef271cc4678dafa0ac3bab95c4237a3a1b7858d9d09625b1bae92a",
+        "hardware": "BW1000_H",
+        "inputs": "86de03b0b397af1ef9eeb3c7a7c63ad1a7ca6964123069e94cdcf136776ca409",
+        "parent": "11aa9f290c1e3670f81d4545e25eb3036ab6f486d76874292759e6bc90d8a2da",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151083438_wide_da415ff59e0ea7f4",
+        "trace": "e4ed51e6bba49f00703bfd54ae89edfdcacb5ed00e00f4968c40a8bb6640c7ff"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "0845935777153d6a53225f26bd2dfd8485c0b282d871302c6b1434ba4d6c68eb",
+      "seconds": 449.90283630997874,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0c22ba79ac81874461654e91ad5272506e0496cf1ee32e60989af19134c2525a",
+        "hardware": "BW1000_H",
+        "inputs": "7be6746bdff3a8eac7b82b36d93e8f4cacf19e7ed81fd5935645a39a21490d94",
+        "parent": "839a453bfae03f4c068d72f97ee072d3aa3f325622a299895035d4250230ad5c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151083925_wide_abb0b009f08c58c9",
+        "trace": "a2d61c7bdfb5e39b4178fdb715aab23a5ee6e799c07be79edf761b3098bf25b3"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3baf947c45ccab3fb33e428201feace1ee237f3d926e9b9530a1e853e723616f",
+      "seconds": 114.18267425196245,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "685475f6d8949a1dda954eae03efd138184cc20e060ebc8a7a6af3a482b9c817",
+        "hardware": "BW1000_H",
+        "inputs": "ce82948a8c665a6a576c64662364c412a86b97e39c5d75917e970721ac0721ac",
+        "parent": "aa485d03e52e13d646fc3308575c3ea2785053f09c04716333cbcc313bf4d3c6",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151083925_wide_670e25f10b0c32bd",
+        "trace": "96eadbcfa70022e95f030461cb12fe9a75f9eb4db11cfb1896284236c1b57b07"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b040d74ded69fdbecac80568a867a965abd080f9d127910abfe04782d77a1cba",
+      "seconds": 458.0843876518775,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "9080314cf7ea40f664f518f8c1a650e9498269735ad0493d6df15f10f8273a9f",
+        "hardware": "BW1000_H",
+        "inputs": "e2a34e19ca2f263acbe6a39895f55df01d06ee97ba79f5369872738e5c0d71b5",
+        "parent": "c92e25d206e7568203d2625d45f2f20950208555747cbf8f79535452c550c17b",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151084412_wide_7e6f807b384ffed0",
+        "trace": "269a2800f418c0cd4aa949e3b902547fd3dc2240268b544703795d923f5d6885"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "dddeddc0f0cd5abaa412fc74ebba84e5abe2dd0fda982edc9e42671aa425e4f6",
+      "seconds": 60.50124243181199,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "122d71965acf78ee207c4c59e3c1359ae5befeaa5dda442d1c2bcb5bf77ef265",
+        "hardware": "BW1000_H",
+        "inputs": "328dcd782c22ddd145c4975ebf73a3a03037f6b5e6cb6a5eb5821e8ccc6bfd15",
+        "parent": "27cdbd8bcedf58d43014eb9b3d46454069a5cf1b8a9f8d56eb3cfbcba265d4b8",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151084412_wide_e1a9e8517ee2c7b6",
+        "trace": "5d371bea1196a959c8a88348602543ed5e470a59b4deb9c66c1fc5d2555750c9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "bca142817fbfb2c3a8e3848bb830f59810f1f782f0af0d4ba37d22ca60e6b98f",
+      "seconds": 699.1869287828449,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "89c7ea7380e9fcdfb152656f27d9b772e4585a3cbdaaac948d3e1a9e0a39f5db",
+        "hardware": "BW1000_H",
+        "inputs": "05fd7b234a29a869c0c736a7b3b73c8a1a3638b8941f4aef47a82c752cef1e22",
+        "parent": "d319373597ca8ca931df845d64fb164c74b26064d164d6cdcb83f0d2039ce7de",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151084899_wide_ca963c1f01e9e64b",
+        "trace": "95698c13cf7eff0a3ed27e3e387ee359f63d700a6f14745691d799d99f3f3311"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "eddc8ff0f38ec0a6009bd3f50191c59535247b1c18e1bc77edb2f2dec2309121",
+      "seconds": 60.43989054299891,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "84733c1d52c6ee587006b3f1879be3427a835fcc47ec441e4a0b7ca248203ee9",
+        "hardware": "BW1000_H",
+        "inputs": "ee370743f209524e670f9677c3e23a2a53f8800e742416290acd6a7d9a6d56fc",
+        "parent": "37311a15b92f719e0b51bba918271dd5d634d2356987dc458ae9cb6d65207ccd",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151084899_wide_e700e4d4dedd5c8f",
+        "trace": "a725a2f3a14ce014ce2f609e992aad08c4162c3f377f2be4218f5c387c5eaf44"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2d6790a8e915bdcdd99e7f118ef5624d6c2148bc675fd4fa813f7c83c95fae60",
+      "seconds": 368.36550856987014,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c5ab501b012180b6f77dbb60d1c1864cf84e19775c713232feda278df502abf9",
+        "hardware": "BW1000_H",
+        "inputs": "0134a0e7d0ac66ee4f6a0ebb1b2bbd2a89d8ce413970844d2fc0220c82f45ccf",
+        "parent": "5cb993b6a05ab548d630263221b23f4d4c18603ffb82f762eb8c5cc1a6301749",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151085386_wide_684bd1e164d2b24d",
+        "trace": "a76b720a03c3acf26583b084394369124729c64a7f1cde99b79760f835eac617"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "44e778cdf6eee4fac8cc275cda6dd41f963a609d86e270b8fa9f98ac51a03656",
+      "seconds": 101.0435011961963,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f03e1397bd811585aa2de8824c9e4da6e92b9fd437b37e6f36a029f5cdbc1320",
+        "hardware": "BW1000_H",
+        "inputs": "e11573ff97927e3cc28ba464d8f4b1edd7c68e332cf0304b4ed47908c887f25f",
+        "parent": "8adc1c0c48991783ac7bb04686738a0b75f5b40815f77bc33867343d9f4c548b",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151085386_wide_87076a8018d84cdd",
+        "trace": "3599963c4a3229a761d453e5d615d053c5745ee1bab1436106892c30611763ae"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3602114b2b632001081ff030c261e006a5fbfb0ac7790b2659d2d1975dac28b0",
+      "seconds": 591.190548782004,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "dbeca599c4a5067b18e8ff31865d057844c1a453ea6815b16d69475e21743bd0",
+        "hardware": "BW1000_H",
+        "inputs": "fe608394a460b8a8a3c2e873a923e6d91c58a4ffe88259c0131f75908d37c913",
+        "parent": "11339ab5b1cf80b02769fc86a573e5b39a5f89a142082fe95de11dbbdd415b19",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151085873_wide_d4a90d106d24946e",
+        "trace": "189ad9530a6c3118878a4774a45e3d8dc82f7af8cbe8b23d581207e654d245a7"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "84afea23fd92c846fdf9fc844815c5f314fa23f3c5f61653611ddca9daabe05f",
+      "seconds": 113.73671147809364,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ec7a79f017fd239bfcab8e92156aed579a3f6622ad7220ec0962779889aabec3",
+        "hardware": "BW1000_H",
+        "inputs": "c3deab211d8322d1a871164b9d23453d2aa2f1596bd785bc9c75e47675e105b3",
+        "parent": "9494393524105a91d4630c6dd9c276fa3d71b3ae1dcba2942ade4eb5963e3b2a",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151085873_wide_f1fa8cfa64644324",
+        "trace": "5d3e9ae0f0d1b5c901a2cf71e1cd1687b3e6131f319c342aef134f70549866d2"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "60bda61f3e8c044220662b6dd7749e4fc8ecc0a96d537e619878af46f6b88443",
+      "seconds": 438.96067405701615,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "48dd493fab16bf0d8ff9bdf72df26e0a25c3a911347d14dbdab95f257b65a1f2",
+        "hardware": "BW1000_H",
+        "inputs": "5109fe16e24e93b25413880af22317df897f52562f652cb634af9818b62ac46d",
+        "parent": "283f3154d7b748fc453048f5d3ec82996d5c346617e17721e6caca529884abce",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151086360_wide_089fe9d10a232976",
+        "trace": "e8133ff8b58c4fd9953ab0c5f82e513ac55b74f0d2aa269289bd5577fbdb69e2"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "ee93d6f929d9f3abdff026908fa8ff630b39f2a1cd686fc052d8d41040b45e55",
+      "seconds": 124.54158689896576,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "a1222f125a3b1f13ea55f6861742d916da7bd1d0253316c8312b4d07fbc13146",
+        "hardware": "BW1000_H",
+        "inputs": "406f9812a2966c6bcfccf216cc52c9e8ed8ef7cdf5778ff0a7e1b869117221f6",
+        "parent": "5a0f50c0bdcf81248995982cdb38a4a14978229946851305d1556cb560a72214",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151086360_wide_27319b387ed63bf2",
+        "trace": "43536d4e2d3548b7fd2bd0efa4cc359e72e47f128bf65a436e0a19c9ba5d5973"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "9e0eea3c2767ea1a76204e25cec005f4df57e3f3f78a157d55e7ebbcf5e256b6",
+      "seconds": 238.63444998604245,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5791d3761e14df686e80fc155ed5c50da92a59213dc25f6631f9623d59e34a0f",
+        "hardware": "BW1000_H",
+        "inputs": "fca9de0da6cc8d1fb314e6feed029ec570fe5c4e1a98c532369f0e6ec3c79e0d",
+        "parent": "9dd3d119282326536c1bd2d306a4cb8f601865e25e6b42248c0c83a4d1ee71dd",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151086847_wide_c1f474198c604b08",
+        "trace": "04f266a7760fcd638ddb335d13da757a655848e68c6daa042a789e8066900638"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2716bf5f0c9105d1b18f8a9d892d403dbfab403c8e02a4b66f12ca45286015a2",
+      "seconds": 60.45890660490841,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "65929da7ab97f326197ab8b327e1d46ec13ae849cb2b986d27848ee307cf780c",
+        "hardware": "BW1000_H",
+        "inputs": "05c5b7d17ae9394e1c0b2e80a3faa99d1e145f8c0155152236a9b8e148bc85e2",
+        "parent": "3a6d96a41ce8c1400338fa9eff6469436935b11d9429c96d1b4887d6b031b9b4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151086847_wide_82b4acb64753e20f",
+        "trace": "d222dcce69fc340c2d6b6e50f8e609224bf662137b41fa94d255fac0d64af128"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1d768bd58080ed980166ddc56349b6643abe9fe431552bf63e7b868bea322664",
+      "seconds": 238.55871781893075,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3651fe1b99ec74804fc5847e631fbc8b3c20943c36b15b544ca44c4281e495fa",
+        "hardware": "BW1000_H",
+        "inputs": "c850193b53c569bd288bec3ad1fd05eacb143524785dd347e9710b9c40d26450",
+        "parent": "063d98af04f67c800beaebb82808442316d2f44962fa77b2d98b144e2be0e83d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151087334_wide_b1fefc8eb1c5b385",
+        "trace": "4d673e58728b1a5e45b17ae018e981fa7da56b3a21d937ae042a7f08e7a3f9e7"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3339ed9f48963452ba169889ad0482c6edd476583791c21444f1fd4202cec1c9",
+      "seconds": 122.8037381239701,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "b877884eb049f8f3b404981eb71a600d31a6a7121272dc502e25ac0916647b86",
+        "hardware": "BW1000_H",
+        "inputs": "b576d2e0a81a02730f35dbb2d5319b631a3058b3354a609b92b55cab63f4d7bd",
+        "parent": "9a149e73ec478a5a04cf26ca8b4642cc703d2de96583cc1802aa21221564076f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151087334_wide_69010e1418f247c2",
+        "trace": "bb2e884a5c5bee6db9e8f2c1933f55f71cade59a425b06e6fbed9fb2a944e49d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b7b8395eebb2324af9a3d739c7e27952e2b6396af0dd0435ebfcf982c411f546",
+      "seconds": 238.6559328029398,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "778a1c95e6e77931b6672a0b5a6de50c395d5783c9a774ef90e18303a48c2e5d",
+        "hardware": "BW1000_H",
+        "inputs": "ec4c27c8b1b3c15bf433c927810f1ac1719eee823b5563063cfbda58cea9a0a3",
+        "parent": "4e16b32919e104d4a55b8526598acc3198a5fb839a408a164bfc76610fe77ebb",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151087821_wide_60bf5670145baf67",
+        "trace": "12dc2821ea4bdae8303a91fe09aca43026ce0fcfec845ebe023574f6a66122f4"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3409f44f5f39e15a8e70ebcd6bbde0446f1516159b39c614e8db938fa527db0c",
+      "seconds": 60.38195344200358,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0dc0a46f1a8e1d1e49ef4d6972584027f3aa3bb8ca907a9433b94c43e03c7540",
+        "hardware": "BW1000_H",
+        "inputs": "f548b920021bebc87ff9755236766da3a4e624c8d32390a47556d02af074d4d3",
+        "parent": "c720ac0313c86103a6efcc48484507e9ccb3d836c85ac139285a9d79c59c77b5",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151087821_wide_e7c0a791cac6e86f",
+        "trace": "89e38afda3c7a7d172873bb57e435924699ac9d3337ee4754bd975cf1eda0ca5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "59ffb986fddc8ecdff73735988774ef2df9e379451c22f72acf2b08c3fcccccc",
+      "seconds": 432.35105746099725,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "9122c9dd2af3d108d9b77bd6ab8876c57994d0ebcf0fa248377a736ec3f83e9c",
+        "hardware": "BW1000_H",
+        "inputs": "353865b677089f13a75c45edbdd20d34a6b217882540e5a27979e32dc88d5d1d",
+        "parent": "bd986af973906356537b9b3de13af2f52c273a4e0d7600bd134d87be9c7f8ae7",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151088308_wide_07c957e2fdeda647",
+        "trace": "073a5417bb9b75e3051353699b927814dee428812fe000c0abb278ccdb0d00bf"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8f10186b49ef161665aa95466bbedd6fa44b7b5f7f011fbbb5a91e310374ff13",
+      "seconds": 60.51105153001845,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1dfa501c69929e131ff8b514a79841c1caed0325bd25212c7bb07e20bed987f6",
+        "hardware": "BW1000_H",
+        "inputs": "c303dfbd47f2b7be79f976c734f64612c243bf8b00b978e4916a5234c466cc06",
+        "parent": "2ed737ce32af1920feb2c22dd65b3e2e5c7b7b60fc6c0c72602456ff9ee9736d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151088308_wide_7c3cbfce1fa3f866",
+        "trace": "d487e394103e62e4b18cd6c59b2ef4ba2db09343fcc1df95b22db78c89ca381a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b6fd58bf1695bbb7c745bf9b70b746ad0bfb266c0a68919169e77d734f6c97bd",
+      "seconds": 483.32629863382317,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "de222dc5eac31f6286ac73fa4f6e1aa2c38cb3e1f65bf8a5428000c83cac7069",
+        "hardware": "BW1000_H",
+        "inputs": "5ff3ba3a15a8bd14f5eb31589aae3659cc9fa1fb65cb946f9b72c7d3d9f85480",
+        "parent": "26988dfd6690decb2056ef03d9202305af9958567ec96ec83212cde8fa2eee56",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151088795_wide_16f5cdbe90b19f57",
+        "trace": "5acaa23330bf2fcf3cebbb9d8fb06c6d15401cec783e1bd9e1d263cd8132abd3"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2ee27b5816a75fb86b9f544ea97d604cd6ef736284d62a993c231a71ef16918f",
+      "seconds": 60.426118711940944,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "cfd0dd9bc98111b3ecf795d89b23402ffe752b791bfd1a57e9775421ddf08355",
+        "hardware": "BW1000_H",
+        "inputs": "f403c27f694a663a4efa084b1ce745fa6977f93380ecd1abc8fe5c74b677654a",
+        "parent": "ed5292f84762485bd86cdddc7880ada787b22c1d6bc045d7cf150bffa2590d4d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151088795_wide_3a9cb3bf2a5dfa3e",
+        "trace": "a35741406d36b0f1309d05c15b313afdcb88207ae3661c04529bcde4168d943a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "fde43dd4b6aa96073302cda4cbcbe6c63d0341b0408c19543b9475502e170084",
+      "seconds": 238.52026457013562,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "559f74effa527889d31bf7fccf3616e00b9115ef78feb03e71cd8507bc89ffef",
+        "hardware": "BW1000_H",
+        "inputs": "ff746b1d85d5806436b990e47732a3bc79939a9ce9c2766b4d3cd918e20a08b1",
+        "parent": "53515d18376f51164447e5e864079e99e0b4126e7b8641c3d09e564e834c5e0d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151089282_wide_2fa19389be04ff9f",
+        "trace": "009b85d78b00c116c5c465c9d537308cd724bb8b9f3cc6f325a958a3a29a615d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "7f4a0ba2af17d11e5ba3c052d7171e6bf5c13428fae09517828d6e1a103d8c0b",
+      "seconds": 60.46097156195901,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "cb495e5f60d9c3c8cb722bce70b33105c7befeeb20128682ddda991f91e114c3",
+        "hardware": "BW1000_H",
+        "inputs": "3b9fd7dc7512c9c896302d0338b3412bf5f01073bc595cb664ca2078e0cbe06b",
+        "parent": "7c2c6e9c822c162df77707790fe886636947e58ccc79e2421b02cc6d14719278",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151089282_wide_bd3efe406bb72f8f",
+        "trace": "049fefc92304642f7a7b70deec927d578e8a5e2edfa7694d96553495a782149c"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b538389e1bb756ca6a84d9f9bfcbbfe1179483ea2c84b3d8976e93212d8d09a6",
+      "seconds": 484.2038620770909,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "044f762c17b7bed086f2284d75bcbb49caf3064c971c2f5db807751c881cc272",
+        "hardware": "BW1000_H",
+        "inputs": "b3a1933c048759ce9cde6589aac8f3ffde0e0e48e3b24ab5ad10bcc560d2a768",
+        "parent": "783bd15cae7904da11d8e1ce6421d39056a407450bca5fd73108442a79e43372",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151089769_wide_e5da236a7e36d3b4",
+        "trace": "a6e56bb43c624b37c509272ce5f0f9be9def90b973ba81ce05e631ee407ecbb8"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "895839b1aeebc13e5dba194e791ad9bb8c6155d2e4e14c07ccd7fc09ac56d4e1",
+      "seconds": 60.483664482831955,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3fcd1fd93364d2d4ca46d3373d47f88e292a1f7f13ab825094947bb30ef33496",
+        "hardware": "BW1000_H",
+        "inputs": "5b91656540b21d28622152ca46942601af290ed0e809a7a720b8a034235de061",
+        "parent": "2ed9b456093b7daa1486aef07e89934832174c0cae035bbdc098959d2ff47cd4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151089769_wide_5ee485c4f7206ad5",
+        "trace": "76f2d8867ae4a7a857bd9c753837896025cdc718c28c07f647603248ab5019c5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "bede6c4127c1053ef58ea4c0caa34f331c49cfad298dc0883666d3d586db4a8e",
+      "seconds": 238.37898010294884,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e80f347d47abbcc98436707699359cf74bf4ffb52e355e1dd985a075e758416f",
+        "hardware": "BW1000_H",
+        "inputs": "8181add398dec61a8bae25d4c0f045bac78e70cb5c99747942671b19e6482b33",
+        "parent": "ee177cff758e1941e2fc4d0763cae48c3906543a9126625a7557124ecb5f0fb4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151090256_wide_3f9d3772d36a85d0",
+        "trace": "c076cb5e2ddf49c56b5d4a65ba6f204147047e25f5dbceaae62b6a3c323a0e78"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "ec38ade3b37f8217a6562dbb796d3e11e300dd2c61b9c46ca62c56219fe9ac96",
+      "seconds": 104.7007814871613,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "33abe5e8ebf436874b3ec81c9683f5aaff55b860e0ffb88313d7339d39465a39",
+        "hardware": "BW1000_H",
+        "inputs": "7bfa66b4d0316b6cc00e5ce2009c4f5a27a8fad7c67d5c1b6f8a3d86d0199cfa",
+        "parent": "7cd9309254532bb37c407ce51812f9970e9df12c3f78e44ba47978bfaa8c8e97",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151090256_wide_f724b6db2321a91f",
+        "trace": "bbeaf790307295f5dabe1be8443f78cf0b08e6636fa64348bdc3974caa5ce9c1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "ed084e0fde5b3210289511156e32bfffd212f925d303319a51330771f6c4d9c0",
+      "seconds": 238.63780406699516,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "7f6717131d85fa621fb5384feb104e829953a18012d9254ddc9494f35e5d38b1",
+        "hardware": "BW1000_H",
+        "inputs": "afe646fae9cd843acfa96d316b0802f9868bac193f3675e6b4ebefbf8ce50cb9",
+        "parent": "92b04edf8391a3f1a3d600ca76d8a415ac01a58d8431b917794f51f50f2a4356",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151090743_wide_4451257e0b8f1df9",
+        "trace": "08c7baac6b2583de552f88ad262a5a69a0e21764351d35caa988ffa75243be01"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5582012d2d3605a61bbe08e1887c8550b4177a04fde6a54cba5ae0a2a1135e6e",
+      "seconds": 60.43243178119883,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c8daa2232482e97aed66c17b79191c8242cd79c8b9ef33a563687bc4fcdea708",
+        "hardware": "BW1000_H",
+        "inputs": "a5ed03f4974a3b93a04aae9106d4f8b00806b2b0124de936c37ab59e83fbc4d4",
+        "parent": "0325bf9222285852f0bb889f040ac955b0567cb0f519cf78cb6f7768e9fc2ed5",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151090743_wide_2d0d41af05db37d0",
+        "trace": "6caaeee5b058ae2c99d01e5c956ff9682f46e8e3bb20d6c04b2a5ed28ea68ec6"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "174f6115ad7e9ac62331bf8bdc15f3273eaae4fe5316051483aeb76f0913e582",
+      "seconds": 238.60012310300954,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e1757547ede4ad50989312fa074772bed0ecfa1a06fb79e4dce9ad2ceafeacce",
+        "hardware": "BW1000_H",
+        "inputs": "ae61c86792b04397ef61393ab1e865b2a2aaf26553f45d4924ea90e639a2443b",
+        "parent": "1f518985909765fb363bbc61ffda3f1b7b472d6fad8306b786feb723bf8def7a",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151091230_wide_dbd7941e3c93e62f",
+        "trace": "c8990a19ed6846e5c2d5d1468d47ffbf567d8f4de8489d85b9524b9a0cbfc3ae"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e0e766ae7c248032f1f9e6953f58391a1beb718eb79029583e0130d5246b4ffb",
+      "seconds": 122.75826030597091,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e17f26abdb5ae48efbeb975527e578a0a62a3485c920b46d2e9006144335e8c2",
+        "hardware": "BW1000_H",
+        "inputs": "e7b9f43b7873b17f092d9de446a37d6c64d3aec81ebdcc7d32df2c75acb90ca1",
+        "parent": "bea021c97cbb6698a723afa5e2c587477fabc1be0e288c45c7d8b49786ed5d5e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151091230_wide_79aa2e5b82ec9fe9",
+        "trace": "e70a90552d577fc2afe00f7bcea25febb4f43b8eee3cbd8b2ae173c20818722c"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "9ca5863c426d5aeb9dc4161385a5dc541e0b3cee6c4730b320c2761ff39a9729",
+      "seconds": 238.62025668798015,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f301f75c0c0130d9856851b23b5a824035c28556932fbd225484871df72eed76",
+        "hardware": "BW1000_H",
+        "inputs": "62589d176acc3f801e1bf2b63e7190ff60faa115b4f2a7eccd9efc6d317a1d65",
+        "parent": "540678a8119e4018e55cd1fb9d6670084aefa3c263668e37ff41a20fb2cc7aba",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151091717_wide_5d6efba388fab79c",
+        "trace": "bf06a57de0fe1dddb940279ed6acf0dbeae5169eead5b684932aebef159f7b40"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "420c53f42203abe3eb5f54da45674df3568a9ce26d540cacfb85a8aac04a4073",
+      "seconds": 60.44481117208488,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "bd7ff9c16bb0f21789fa854085aee4144a72862efbe679a7b2051a83abfdf565",
+        "hardware": "BW1000_H",
+        "inputs": "2c24a72eb26490e31d0d86e126fa082c781cdbda1682b950923829de8ee7ed42",
+        "parent": "8fd3d09a915f713259fbcbec8885b3b3821fac296a4837d26a225d4d0b4c5045",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151091717_wide_d448d9e4a8e80bd0",
+        "trace": "d927a87e9230f423a257b8d5b37c0a739fa02901a2285231824bfa30b4a52ddb"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c2fc3cd381a83f34732a34e1c932bef7a1ded1a738c33c2673d4855c1ab68d17",
+      "seconds": 238.49800711101852,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "7879b75430213fd8f4834bec4f585298696c985f62a5298f32952509d13bcdc8",
+        "hardware": "BW1000_H",
+        "inputs": "69a9e066449f981c8995dfd72a35c3ad70c058a4c2d96e4202dc241bd28c0137",
+        "parent": "1cff964ab1a98a0d072d069a5e9340dc73b5aa2d3b19c97ea3172bdfa06179f4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151092204_wide_eeb80161b9f2b458",
+        "trace": "34e87ce8500495be8c9020cf9641c98898728505b30b2aeea81c33de5998a986"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e9b915f5ecfa1cdab348a795a4932d2714bc1bf74da903090e29b429178c6130",
+      "seconds": 60.4900950321462,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5ecb37efd20ad9105d2ca0cfb14c1438979775b2a062df7902f6d488dd0b69be",
+        "hardware": "BW1000_H",
+        "inputs": "17f74fcf0675f809a7a5b4e34552b474d972050fe1950521ee2def953ed5f506",
+        "parent": "4512fc4a1c1a54eb8d96fb97eaec2036144fdff157db39822070799a43c4bef0",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151092204_wide_88f8d4c99bed6935",
+        "trace": "813b2a76dea812ce818444e77d66949980fbad63e8db1e1a0ae4fe9eabfb4b5b"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d3e19e8ada65ff673fc9fe8cf4ffd5a65f5307a1c73e6ed03b27c542c338f3fc",
+      "seconds": 238.369589015143,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "40be60f59eaea201775e1479b379de53314a6acdf7caab58f1aa2441604f641f",
+        "hardware": "BW1000_H",
+        "inputs": "a008bf4d2f9f48b225874a3e1c74fb598cab6955ccb0db3b37f6bb5fea3555c6",
+        "parent": "6c0ab623d095fa619ff2b97e0fede192bdbedc58909204a4c8dba2bc909447e2",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151092691_wide_28404977ca012d20",
+        "trace": "ced29db6a0a107e5d95493a1b41bbcc34f9422f7ee0fea94981eb9aae2db95d1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3c3e2d98c34bd8502bdca39e0610780a74e200471cc3c28f6d6266a177b02428",
+      "seconds": 60.457185661187395,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "029872fe656e784c6cbebd3fbc1aad7091ff8aef8286d28596741cb7f608d9e6",
+        "hardware": "BW1000_H",
+        "inputs": "88b9b2ca06da404c70b7025844a435530339c62488c92c1040f7db279d840b76",
+        "parent": "e85547551ab67ffd0b739fe2b999b89b93d2c602e3c81c66522bd37746ca582f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151092691_wide_2a1cd00d3fd22565",
+        "trace": "a3ff87eaf04b0b70342e027d38d96b5e7207cf988df65bd78612d12ea04701bf"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "0c23d0a44ed077317f9d298c1f597c4990981b64b771a7f4030211486399688d",
+      "seconds": 238.55076470808126,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "b69d4c8490838b2a6562ee682885f6ffb7538826c9cd5dca23c6ca103e1ed872",
+        "hardware": "BW1000_H",
+        "inputs": "d2852d09938389e6d5545abba47fc995fb9618f15d820f018f51e5c0bd095107",
+        "parent": "10ba4752f000bd647dec7f85d3ea571df0d29c5ad1d55d440ec79b45692d7768",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151093178_wide_e6991097022af4bd",
+        "trace": "5f7a94ab29b8d2d26e06c4f8da53c32ececa0ee1f24fdf71c37e81473083ca36"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8c903a95dd766648df6acfac3f22ba88778cc32a2bcdbb22d2de70cc1af85b01",
+      "seconds": 60.52124088187702,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "974d3f24340990f60290ad2090d0b1528295238b2d07fd542e6d94722716aee2",
+        "hardware": "BW1000_H",
+        "inputs": "6b888267cfc01f43f0d181a764e3bf37fe2616101e9a04a31a976a2965e56f37",
+        "parent": "e157d358d4120e065670fd3e11b0d706985342a623399bbcc0e6c6c09b16f941",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151093178_wide_625ac55ddd15f907",
+        "trace": "4d1a1de22ba3beea809e900add9473b75ddd3b9e4f9b13646d9846ba673c4800"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "64f17f6b333da2e48d2d4e0020d73e4ad28da5017fb838fac82995999eb1a904",
+      "seconds": 484.15324781788513,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "fb6ce44b0ea844efa17a120812817ba1fd323c475ff3998f8f348b05afcf24b4",
+        "hardware": "BW1000_H",
+        "inputs": "b14101a6ff3691d97df43cad62cb1d56d4eef9bcf86931c01121515f64373709",
+        "parent": "7c48d348177a238994d3a3fb5a293ca44b2c298dbd99c0ab1acc8b3c3ae0ba4c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151093665_wide_c2103f19c7b8428b",
+        "trace": "e2ebc61a11025d86d374a7d8b13739086a01b25b2981389b2b79e0cb7c954990"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8837f033b71798314d2ef30e39459a957ff65241ae2e14f025f1e9e69da73413",
+      "seconds": 60.67502958397381,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ba6831b05741b2f01c851fabf613ac7ec76594704af24ee8f21608fed9068e2f",
+        "hardware": "BW1000_H",
+        "inputs": "e10a70b81ecef1e62b86c0b18414f524743cff2d3089024181eacaa77b9d6dec",
+        "parent": "a0d7bbd2ca1fb1010e825f58fd88290f03a926c7fc5f95887d1c38d500443401",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151093665_wide_9dab96f2a6b4e550",
+        "trace": "e136fd668d3f595047ab1785de5c53a5333c8e8ff9663e40f61ca3c09842bbe6"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c2d8775bd7873abb64a6875bd92ff59b41889eed4723c354f5cdf04013022319",
+      "seconds": 238.4566419860348,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "4c0253996048d84d3d3a410e85add703d221b1aa84d351058acf7354feadc86f",
+        "hardware": "BW1000_H",
+        "inputs": "5fc0e2a53aa4af91031847453f4b9643daf44ac9d43ae1bd2bb2a673e5855d75",
+        "parent": "0248b1576c0b4447c3f7ce0ee8c3e11077e2be241ae4a26f40e18c7de390acf1",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151094152_wide_15b772e02460d15b",
+        "trace": "d0a6f24a8a0adc3d5ce69fd49c6649f66612f141326ab02e640c37c3bfd5cc3e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "6001d0344c032f787ee3ddd2b1e7dd0d55a52ea391a49c4c7e77a22aa5d01866",
+      "seconds": 60.48433041595854,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "6044868a7765578d233fa50b3c824b9b60ee20331954398089773e0f8e779f64",
+        "hardware": "BW1000_H",
+        "inputs": "847d4242d8a8517c422d09d39d263ce928ff49eda108823ca0497032d5077400",
+        "parent": "289577127cb38221e798672ecfe372b45bf7875c26c0f6cf2b5ca38c8c992f7e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151094152_wide_a07664d74ffcfa46",
+        "trace": "718d38be3002eaf34df1bf03da8a4ba0195b186031e32671129e92c8424fb000"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "168f5f2e63fea594ab63f61c997ac33b8ddee6fd9936e9d70e159e779762446b",
+      "seconds": 238.69743096502498,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "55200b45b4158c580633f029a7ba2fbb222ba3a66ee667e72e6d0fe5779b4763",
+        "hardware": "BW1000_H",
+        "inputs": "6a51826bfd58564fb3e4e6a16e4014c3eed30965808767068450755170f5cea4",
+        "parent": "9c66a36da8b75018089ffa93ea5c3123b68305b7dd54baa62cb5f76151ff151e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151094639_wide_c00fb898daa59ef3",
+        "trace": "fb69f4a129dc881cfae8bb9d53000064c63aeb4aaae46af763a09d68aab6513b"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5d90a2f09e666beab495e4aecdf8ded61ddb4ea3a9d8e7d6d8428f809964fad9",
+      "seconds": 60.47388596110977,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e05aaef0e9f72cf5fa24f3247c41aeda247b9c0b3e4604345a6ab3ff0d77e27f",
+        "hardware": "BW1000_H",
+        "inputs": "0770dda528c0559d0ce29a216cfd442e7fe10f20ecff6582469aa2fac757945d",
+        "parent": "bb96284ac32c92e384e8c0c440e9f79baccea12a85e539405fab143fb67632e0",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151094639_wide_f0028cd3d609aa81",
+        "trace": "85c97c560607d17eff0e847bfc36f0b04a93a936395cd9de96b33e37fa7085f5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "381100feaa731151b796a46b2ffe531455c53bc2e8972be667725c3b732a10ac",
+      "seconds": 238.50592521601357,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5d9652036711fb976946f8eaf83fb6d341ef4afb2f9e7a18c8586ac77f360085",
+        "hardware": "BW1000_H",
+        "inputs": "f3156316445a9bafe7076162e75389dacdc5631be17558ad0f2e22eaebb3c6fa",
+        "parent": "2e46b79f8baa988c035cf28ce56fa3f2591d886dffbd1b1e397e946b6fd392cb",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151095126_wide_c4ff07b668249aff",
+        "trace": "83ecd78fafb471cb6881a5ddbcd8c01d5954fbebeeaba30b35be76fa0f0df632"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5e3a317a2f182914d6af1d27a8e0f9fd6b96810aee375a75b0a7245cc5adb799",
+      "seconds": 122.64380318508483,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "99f7251a5d74f318825c2819bb8ce7ded46c277774b128ffbd689edc419ea843",
+        "hardware": "BW1000_H",
+        "inputs": "149d886bc3c5ee87de21ee8f9b2e49cdff36a61dec121bdae526a8b520c09546",
+        "parent": "37723cda640e801a817a4d27ef775dae76b50b71daafe7e183ba37f3f405dfbc",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151095126_wide_570ddf3c3221359f",
+        "trace": "6d99e1e58fd4bd965973d4a125badf4937cf40f5addcd38aac04a4571170b09d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "cc3ca1d73ccec2602ed3ac238396001dbbb086434b091ab5aa5b16db1adac6c5",
+      "seconds": 238.6175950791221,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "6b34c8d35098ce1130472287813740305d16f468b61489f6c256a00eba2375b4",
+        "hardware": "BW1000_H",
+        "inputs": "39d3bbeaca54c66e1a11ec687de13bd4b21925d3eec9d22be6b0af0a8515f173",
+        "parent": "04f5789c38cc8dde5bef1e0221518571b665a5b39d8b3d152e6c5bbf0501d42e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151095613_wide_173ef49b73d415a9",
+        "trace": "ab4cffec1ea0285f0541a2a570dda64bde07cb793408ccbc7f470624a5982155"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8ee90aaddd9aedc6e3ca58784d52298123b3e148f67ea49beb01b88e152b5820",
+      "seconds": 60.750098302960396,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e159401b7292365d4ed4d484beb8dbb90109da0f876e3935eff97bced9f4651f",
+        "hardware": "BW1000_H",
+        "inputs": "c78052354a7bee318f1c5d2a40524d92f20f49bfd27e9894a1348ad3349e397d",
+        "parent": "830864a3233744e95380f27be61aef55348c0aab2fea23cecc284d5041fe843f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151095613_wide_5aa4d783b7c3c082",
+        "trace": "c21fee547c2306175b27e019ad0dca402dc15dfa90d0d40b2b28e0ae3ea4c5f7"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b53a2490d79bdc28d0e5e5eeb765fbb5341173351ba58f778452276c7c179a6b",
+      "seconds": 238.56248330813833,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0a169f70b00e3834e8956cd0d35469ee4619b7d37350d22e95b2812dafcac461",
+        "hardware": "BW1000_H",
+        "inputs": "c5269587ad811f7b34a9895478870b6a9bd638f9bed639dd982de5f902afc916",
+        "parent": "345ba876240ed9ebc4686e1f3ddc012985d3754aafd934cf9c8a5031286ce880",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151096100_wide_00d50d94c4ad83d6",
+        "trace": "ac6661377e5b353acb4945ce8f6877913fb3cdc419a2a9305787cac2251ec9d6"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1f58ac272efdf257d4e5c1e0b7bbd021d9200e63113838d25e7da62066752fca",
+      "seconds": 60.470013089012355,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "eec9f17eeb5561af1d1fb47ce1fab01935fa954ab3df195e7652c432315c2799",
+        "hardware": "BW1000_H",
+        "inputs": "8c0a3fcc4bb723011e598c93582b18fa7294e1cb487811cc2acdd2df249e5c87",
+        "parent": "8b4fddbfce1011d59ca5f7f8863c9bfff8c554507d71cc821e4bdc00c37158cc",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151096100_wide_0f0def25b090714f",
+        "trace": "dcef85db27e7316665e76fd027be95ac65fc059ff7b8ff89be9703fd74fc2a09"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3557fe7450b121bbc9ad9eab22ecc96e61bc10ef4e61e43426680e58e6857cba",
+      "seconds": 238.36644501890987,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "742e2582d1226977ba0624f6fc212768f64984e781e5f5932cb3601f3d8eb491",
+        "hardware": "BW1000_H",
+        "inputs": "60985a6203d25135592308e29d3fcb148aa48635df6d23dcfddf24941514831a",
+        "parent": "22fa99686e0ea7ade7e7e4139a6812464fe864ed530d1314684cfcf5ff7d7c38",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081003_fine_4f1a7993e258d37a",
+        "trace": "2c45d44c935e868b1763ed66a76c0278c98fd1e6c85791f249e4df56fd65b8a9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "4205ac80b02be9183b7bf2a65470a5081ec1f969849cb2c91f369963575a16be",
+      "seconds": 234.61644353810698,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e868529c17d889f04b94b2cc2528919125618ac1050135aee30d2eeb449ecd5c",
+        "hardware": "BW1000_H",
+        "inputs": "56fd1e78b27c333e48cd2ccb97e0e93e08e85d7024b36bcdd8ccb5d5b86705e5",
+        "parent": "d9a7edaa80ab36f4fe0b4c4facd5fa68c14a949a34116e85f2e64cc0d15782ac",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081003_fine_89ac9b41a0460e63",
+        "trace": "e593961fbea803a06d72058203142cd05aed24c721c7ef0d1fbdd7262199ef97"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8f808ccc7bd84f700a4fd2b3d0149db9b1aeb20c22f29ae7bd949adfe1f5a220",
+      "seconds": 913.6613885848783,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "92b09b3e95ec99d3683b93ea61605a40bbfdeb3f97669197e52b78f4a60ca13b",
+        "hardware": "BW1000_H",
+        "inputs": "92f279496b467829617524f1d9ba90df478ec186dc6e3d7b8023d3ae67d2bc9e",
+        "parent": "ab464b34e5ae89ebecbd512265b7f6623959653e26b11577d23ce5e8b5a1488e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081490_fine_2d8c3abe355b3f0a",
+        "trace": "b42b16135401a38ae447a30774666f43a0c1f8154da3bef0cfbd23fd9ac730f1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "649a3be1889e11f73872de9d9a5888b43e7df4692c92e6f1eed3decad1ba7629",
+      "seconds": 120.1172192869708,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f84f29b3f09b26cd409f9c50d0fe3d9e7ba9f06118b32a9a7d8cc75eb65aecde",
+        "hardware": "BW1000_H",
+        "inputs": "0f8ad25c2b7fc6133659e0eb30f6880e2d55014354080c5849b3a27ee2f97bf1",
+        "parent": "718eed8e948c04ec587d2b06f4369e280a68400bbccc4a02e54e22c6f828844d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081490_fine_a4b90a2df103f006",
+        "trace": "7e21211814a28b26e5dfbbcffc371e2e3e8b80e58badb0344d2b77fe732b60bd"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d6950f5cfa25c39bf4f36733d21756ac08815857c29cc40ddb97c4ee3c6a4252",
+      "seconds": 966.1972200241871,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "2765b11182f0f1f5ca8e0e5baed32200428aa2df84c5e6c94ec434c77de33320",
+        "hardware": "BW1000_H",
+        "inputs": "e49509a9b5f61ec91784cb3313eac5c55ce779992b61e47eeec4dc951eb03616",
+        "parent": "319ea13d7c2366a6e76c9eebac8bdf22c0b4192c9984b77d36e54909ff67b920",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151081977_fine_1af6ba4a546cb5a7",
+        "trace": "7e40059df2e72480ad047efb2ed5f23e1cbae12749d684099fc297202db84da4"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "36134261f8cb6db46a42506d4d049df3c1a72ff343544f0c3806665f780ae534",
+      "seconds": 120.04093181388453,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "75fe7f5c9599b74ee5d32aef6c3b7cd51394cb8a6dd5e30838ab385ff093dd40",
+        "hardware": "BW1000_H",
+        "inputs": "14a658653bb779548b1f6494d3edc4460b5066f738cf2301eac91d159fa9114e",
+        "parent": "19c41323625ef304156e97617816dd4f8470c8744e0c454f985c1b4c67e1383e",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151081977_fine_7efe33e934ccce40",
+        "trace": "59d5d988cd88d78f4301bd1b2d1773b05c72cab1a759079cc089a4021eed96d1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "04c77f64a1d314bc111bf4c8843f617b3d4b7f49b718b6c86f6bd4d6983789b5",
+      "seconds": 475.793733678991,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c3f19e9a5c87fd29ddd0c0b9712b44d9e40cacbae5b7c41bf20153dba8a76c38",
+        "hardware": "BW1000_H",
+        "inputs": "f2ec87b4c0edbf8f244184d94ee0bd2f89258090375e44a0ab2f979a33e395aa",
+        "parent": "e2e5a129c9feb91eb33973df99834c4cb9d2aa1ac1a680d0160a30a7b9abd301",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151082464_fine_a55d8c62312aae35",
+        "trace": "992b48710b3ec85cd285d7ef12d635c6a92e39e20c4e3d0385fb6c3b6e601566"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d68d9328b156ede050b0577866466d6ec1f5ae914068699eb418e25ce7963145",
+      "seconds": 119.72349066101015,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "2addced5575dee87996148cc9daf0265a285d17e775d3f9d57d7362e7858aa1a",
+        "hardware": "BW1000_H",
+        "inputs": "1d3e9821e7aeef370fab1050b37eb6ba9b74aa0b11fb186cd8aaa417d4cf95e7",
+        "parent": "128030c7f1adfa257d6abf71060f1178c37667c58ecc55e38f5d7d45f3cb68c3",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151082464_fine_63418aaea2b16fbb",
+        "trace": "604805f9a6c3c82697dc2b603188d70f0bacdb019bc18b7d9a9cfad8cc66a1f3"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "83164de7e0bc4b63856f8158b9fadd12f3ced1c8082ff2ba0f1e784f59d22674",
+      "seconds": 476.3253680411726,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "b20697444ee3fd5bd69034b47bd27239826acc023123a51d552eca82b3d65ebc",
+        "hardware": "BW1000_H",
+        "inputs": "30e58d129673318ef15142dfa99eb7e741eac6fee9cc0d6db6b964d2a5e9dd04",
+        "parent": "21cabc76efa31eec119d30f16ea5187afd78d05b037639a55111ef6bb840fcfe",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151082951_fine_1b5cf9b6e991f2dd",
+        "trace": "54665c5f80412fe22ffce5658c0e4107b7364af86c42c104ca8125d6fcbc1dd5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "2f9698c0934f97578c342e6cdaae966e4e37f87b656692a1cd5f2feb7f78b415",
+      "seconds": 119.87936023296788,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "636bc1d21fe325f6427e4f040336841e088a8326a8388adb016b9e795c69718b",
+        "hardware": "BW1000_H",
+        "inputs": "007935536d0eb852fd87abf22879cbdac48bce1601cb4014f0bacec9220178a4",
+        "parent": "7c095627b89f015c5ceb22a6fad9bb6da4b7553da47e93a490857d2622c66fa0",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151082951_fine_84dd71f42578c7c9",
+        "trace": "3f13f350fa7a4686f2efd9b70c98c2401d427de1a1a8f51e54c2e73754ad3bfe"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "4e5f48bffb63f032b3b579a26489be5185c98bd28c266096d457b75122f7d7db",
+      "seconds": 475.8982592530083,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "b618c8c925b407acac38c51c7a04f35abc7a84e94019006c9c17acaf4e80ffce",
+        "hardware": "BW1000_H",
+        "inputs": "fe1a1b1d8219017f1897fb80b19da0a52ebce80093e88b19cb6b71506977320e",
+        "parent": "87218986dcbe258e963a277af585ebccede76a26906001ac1baa2eb68465eeea",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151083438_fine_c398a74f8a8bbdfc",
+        "trace": "d0f32edad700fe071a63a592bf834bc69d3dc975f45c80da4fb5a87aaadc6c06"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "4a443d7be69c322879c791b29dd2c73a98a4134014b44cb67ab596c7da7f3610",
+      "seconds": 243.0280476741027,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "2dc5ea150c7548189b358bf90ada07b3b1d900744dafec83f28081a2b738cbcd",
+        "hardware": "BW1000_H",
+        "inputs": "86de03b0b397af1ef9eeb3c7a7c63ad1a7ca6964123069e94cdcf136776ca409",
+        "parent": "1522b59fd50915c4c3eab1789cee3b85b9116e8a17bf0940a80cd4afd1c092b8",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151083438_fine_b776f149c8c93c1a",
+        "trace": "4cf9df12d8e09e75473ff0a2fd383d4b9005c2c7817b89dbcbec5f35bc9fa406"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "41df681d01bb7a7a06f5ed7421b2d6783ddf25f2484dd3448fa568961ad1c614",
+      "seconds": 476.2045674379915,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0fc09cd484aab71a13f1e636488ba46cae82249a7f09e13016fb0d558f8342e3",
+        "hardware": "BW1000_H",
+        "inputs": "7be6746bdff3a8eac7b82b36d93e8f4cacf19e7ed81fd5935645a39a21490d94",
+        "parent": "c64cb8a8a4936bcf438f73ce02faa8941bfcaccf3b84fcdad67f4eff5227eae9",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151083925_fine_681e2f6024419ba1",
+        "trace": "0e8015f77f0f48c9695bf0f0c527a04d42cb6d8b87efed1d87af5d8365e33f45"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "a2fd304e93648e3bd2be71991e3458aeaa0435218e6edfa3b649eef74ebf4d28",
+      "seconds": 119.7571017590817,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "dc74aa0388bc943ed4e66d1c77b88c02f71fcd7db22d803fd23865502906a637",
+        "hardware": "BW1000_H",
+        "inputs": "ce82948a8c665a6a576c64662364c412a86b97e39c5d75917e970721ac0721ac",
+        "parent": "fafe9130b1938ee15766e92347b69b6b866bae007742189a76fd88b265d589ba",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151083925_fine_749e2fa3b4159d10",
+        "trace": "285b3ad5a495e560d1f8a9f317184711bbc2981d68ac1bfbc33f47f001dc0260"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "9f3a0195e666c361566fcb08d3023d41353ab2d973e9692e2a30f60484ef6586",
+      "seconds": 475.9863866909873,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f8b2ec6c9e713bdf7b425f4248f34b7799910a01878d828a56754ad2f10d19f5",
+        "hardware": "BW1000_H",
+        "inputs": "e2a34e19ca2f263acbe6a39895f55df01d06ee97ba79f5369872738e5c0d71b5",
+        "parent": "5e40dd2d63bbcaed424ce42d7c0085675e29120038b7bec4b6a08d7bbbd42746",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151084412_fine_a65c43a42d4d2353",
+        "trace": "e8bde060107ad1776610bde2f689e2291d6c0e7ed3fb10e12eae9568fee4b61d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f9fc3858efa07a5fe30305160de1aafd3c6136e11a4b89ca2c13bf86ecb6b5bf",
+      "seconds": 119.98602005792782,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0e5a5f5e637a9a0312fd4f76f9e62d19ed982cb2b8bee29da2a9980823a925c2",
+        "hardware": "BW1000_H",
+        "inputs": "328dcd782c22ddd145c4975ebf73a3a03037f6b5e6cb6a5eb5821e8ccc6bfd15",
+        "parent": "272ceecfcfcff59e7cadd2b3b36aa7a69b16218178733389a393f5069487d2ee",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151084412_fine_1ad796315024ed17",
+        "trace": "c4ecb5d3f4ff699bebcf665895de83698b2e1c9a9d4129f147c32485eba64a03"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b4e2f702f528200f7c8fee24da7d9490379da436cc463b9692513098253bc290",
+      "seconds": 475.6659058779478,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "009a1af904d7c1e801cd4b9672973a3581c20af465ea1d521d63fc6f0d24742a",
+        "hardware": "BW1000_H",
+        "inputs": "05fd7b234a29a869c0c736a7b3b73c8a1a3638b8941f4aef47a82c752cef1e22",
+        "parent": "6588064edcd5b191e70f8ccec4a8080754980a74803d89d8ae95f01ed6e274a4",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151084899_fine_740b8aa268633461",
+        "trace": "a97e2047672add69097300311030ca4f765e5a6cfedd8c1fa6b19fb61fb3485f"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d75e81601949ee37f3e5bca76d95acbf37a32ae5cd27a82988c43b3307047469",
+      "seconds": 119.81837750296108,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "356a627ea5a40eb56259a9cea35f4fafc5fdbe01829988963bbf699c18cc468c",
+        "hardware": "BW1000_H",
+        "inputs": "ee370743f209524e670f9677c3e23a2a53f8800e742416290acd6a7d9a6d56fc",
+        "parent": "c84f8c9faaec1e2d11f8f81349ec9b9db5fbd65218f088deab96c689bd56e159",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151084899_fine_951680c7196abdb0",
+        "trace": "1013451adcde7d8d6a883aef214086532b3acc08f39a8ab4da825f85dafb3312"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c5fe788433d0214bf52c224697d44aeef9df25e6449b8569e3431e218b13630f",
+      "seconds": 475.99940830795094,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "b62dad252141c6618422cbd6ccd72c29fa7bfea32dfb14410202eb698f01f015",
+        "hardware": "BW1000_H",
+        "inputs": "0134a0e7d0ac66ee4f6a0ebb1b2bbd2a89d8ce413970844d2fc0220c82f45ccf",
+        "parent": "0a766ed4522652b9dc11580559e33bc8cad98ba2dbf7998c2932718d8f0721a9",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151085386_fine_e31009863469113f",
+        "trace": "b1658804de82ef5327141520d5a973db3d97909db26e1ea62aa6e3fa2c7998be"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e43a294ad084d7e2030e5985f5024669b76ebdab86d8873bd3d954d5524ffd2b",
+      "seconds": 119.87238482106477,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "96b034743aa51c9518a9939d6c2b9b5fab72e6e5ae1e134b71c05d957456af09",
+        "hardware": "BW1000_H",
+        "inputs": "e11573ff97927e3cc28ba464d8f4b1edd7c68e332cf0304b4ed47908c887f25f",
+        "parent": "ea7ee3a203962d5ab70885690e85476f2c9afb7e6447904cfc25538cbb35c6c7",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151085386_fine_79cf9e4152cd2224",
+        "trace": "b5cb80eb97dac7e581726364c75b89b5149a3234f1e27c21b073f3a790014a3e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "0a3b312f74bb7eff9fd258efacffe0ac9e8f9d91b1870d711fbe9568c47f5d74",
+      "seconds": 920.941584476037,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "6466975b79b4ddbaeaf4e399ebd9f96527747063cd445a64409d7371a442363f",
+        "hardware": "BW1000_H",
+        "inputs": "fe608394a460b8a8a3c2e873a923e6d91c58a4ffe88259c0131f75908d37c913",
+        "parent": "6f5e6915843167acfd042de4c6df2667e17791a35ac47c37c33cba7a5dd6c612",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151085873_fine_3b1f9f7bc8fb73d5",
+        "trace": "c66b6655e1ca8d54af4cc822ed9e27d322244c6a6f41c7ee34bfb8d94013ce69"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "05ebc7c60b85a8f56ed77f12fd3a73ae2ac7519340a8c8db072b1e798a0aed63",
+      "seconds": 119.8382371540647,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "27014c5b40d75ae8781fc3d2d2287ad3f1958e2cf876f38878a3892a4050208b",
+        "hardware": "BW1000_H",
+        "inputs": "c3deab211d8322d1a871164b9d23453d2aa2f1596bd785bc9c75e47675e105b3",
+        "parent": "8ae404835fdec993d910aa0ff96d44479fa02622f513edb3dcc51af5df94765a",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151085873_fine_6951e6f22ca8058f",
+        "trace": "4c2afe2a84061bbdce3b986e7c6df89f5fa7cbf362b7f51df8553b317a5fc911"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c71c3c8d843d633e5a2ce8e628ee9739e32da2b8f5340fec09944275b659af17",
+      "seconds": 475.7674204860814,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "202feae5e8359871adeede7d435ad8bbf11794d5da81e98bc10271f2bed42c08",
+        "hardware": "BW1000_H",
+        "inputs": "5109fe16e24e93b25413880af22317df897f52562f652cb634af9818b62ac46d",
+        "parent": "01c519dcb5244719b8e47bee321de233e8aaf7de5366c65adf67687742b5a9db",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151086360_fine_aaf8a06b8bb39501",
+        "trace": "f7f7d1e15b725b57b102805c8ce10e8f360b9e56921a8f8b8949d80101216f17"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3351477100f9fdc36c88bd315a2b0abea96884013c6684d63fbc8e901f5c4492",
+      "seconds": 119.80291162105277,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "6276e52fcb164fde98cc048f4a1ff9767b118fee8f06855231d84dd40f9e4ad8",
+        "hardware": "BW1000_H",
+        "inputs": "406f9812a2966c6bcfccf216cc52c9e8ed8ef7cdf5778ff0a7e1b869117221f6",
+        "parent": "4e1544fb3c888671468959763365759240e30d0d1c4e874c743a356052cd2abc",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151086360_fine_26908f4669af96f8",
+        "trace": "1fcd7aa2be305ab0b59aad6680dc8a58002b6841031c71a01ddaab41040c71b1"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e73292464914080ecfa53b4ce3d16beadd505c68f8ba49163a71757ac605b3e8",
+      "seconds": 476.34791094996035,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1549568cbe93144ceb1bb2e90e498512298d5a8887564a66b089ebedfbf8ac9a",
+        "hardware": "BW1000_H",
+        "inputs": "fca9de0da6cc8d1fb314e6feed029ec570fe5c4e1a98c532369f0e6ec3c79e0d",
+        "parent": "c9b331d972871f3448fc1966cad5d007d877cdc6003ea571c213f1ff3b9a4662",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151086847_fine_a021f20cdfc246f2",
+        "trace": "ada3d495db7a0de9c13e2e8ab71742cace509d65b37f2cb4c1d60faeb25ea01e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "626548fc2b6368148872a00c1f68b307e422455421237165adbdca016504d476",
+      "seconds": 119.8172162361443,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "50af41f543cc121e856363760090347c3f04a7e24ee6d6c530372da038615a59",
+        "hardware": "BW1000_H",
+        "inputs": "05c5b7d17ae9394e1c0b2e80a3faa99d1e145f8c0155152236a9b8e148bc85e2",
+        "parent": "3e0773124f5bf985aa4be9e57ffb2e6aa400d29a20a0e5331ffec1f2c747850b",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151086847_fine_09ef59f7bc824c47",
+        "trace": "3576e7afa64851e9719c7a1dfdb666003056e80b267b0dd5a6ebadfa5d184e6f"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "4a43e63c7f944df28955ade6a0026476a3a5f01680883818acf2b15a6d2ce809",
+      "seconds": 475.934200854972,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "18aebbfc70ecb68b4d5aa86d630d2a307e4369c6e8587ae0febb9c2fdb36890d",
+        "hardware": "BW1000_H",
+        "inputs": "c850193b53c569bd288bec3ad1fd05eacb143524785dd347e9710b9c40d26450",
+        "parent": "da08db58767b64fab1a8aa57ad1130f0bc651afd251e1be89c1958a89e285f5a",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151087334_fine_e9b24bb1da6c0c0e",
+        "trace": "c13aa43369b2cd5a2e6c3135d88c05a6898259cc5dfa37bc647c3e9a332727c0"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "6c942336cd81fcf5eec2a218dd0d04364ce752da5f77e782691220a84091906c",
+      "seconds": 243.03502236795612,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "7986b5e8bb3c4d21b26b19a632e81884dcfd118522e8b5cdbf59156c7c7dfebe",
+        "hardware": "BW1000_H",
+        "inputs": "b576d2e0a81a02730f35dbb2d5319b631a3058b3354a609b92b55cab63f4d7bd",
+        "parent": "564d85b17a7e7b7bbe49f84c60facd440b1361167905d663859a3433b76f9abb",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151087334_fine_f99fc0f12361b90c",
+        "trace": "87c34d54ca3aae50cc44795c19847425787032e73e5307ebbb760395e7f82c3f"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "ad1025af5df568136270298c4fa499fb7fce339aa9427b56e5f1574cf7d76c21",
+      "seconds": 476.21084998291917,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "d97a2f17086c5ffb214677ba54edacdca6dcb899ac452375f0ed424f53e64343",
+        "hardware": "BW1000_H",
+        "inputs": "ec4c27c8b1b3c15bf433c927810f1ac1719eee823b5563063cfbda58cea9a0a3",
+        "parent": "a03795b8e31737495936fac2d8506b0c7134220269492ccc1fcb4a371466ed18",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151087821_fine_3fb3232c8bf1a225",
+        "trace": "643822ed8c9c2a6c448a4c2d8aa5373c7b77d920e5e0422541b216b3dbeb35df"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "7e05e8661a5940042da7e8a04d1efe204d9073d72ee5875e3d42bd2b5f584003",
+      "seconds": 119.84514701203443,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "9e550eab03e38ec437100a6e2454321a272da6722fb67f989f69c6e643088a9c",
+        "hardware": "BW1000_H",
+        "inputs": "f548b920021bebc87ff9755236766da3a4e624c8d32390a47556d02af074d4d3",
+        "parent": "9a90828b57b6f0a46eab51acf7cdfecab7d2b5c9918e5857d2c2c22cb308b9ee",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151087821_fine_bb390c40536d0d3f",
+        "trace": "80e5fa4415f7bc21d52b776f775e378916e3c1a309e1f52f789bb872d6ac8020"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "11ad1b4b4deb49e451b809044bd9f858b621f54333bf8526f21f6eb73d18ae98",
+      "seconds": 475.96465048589744,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "9de449a00daade4ad92bac4802acf71d8b488e1d9983aa96c8d573c73612a5b2",
+        "hardware": "BW1000_H",
+        "inputs": "353865b677089f13a75c45edbdd20d34a6b217882540e5a27979e32dc88d5d1d",
+        "parent": "1894b8f06d6f9ef79fd12303e605943ad6520e009a89ca274c658d93742278b3",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151088308_fine_d0ae6d03f9eb052f",
+        "trace": "5400abc20ee768ec768187066abe19b0bb9098d555e2395ad0d18aadf71a4d00"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "72bf9798bea8ef400d82ac7d2027b244730c41a0f56ae2286867f23f6ace6f3e",
+      "seconds": 119.99555172701366,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5b01f17db1e1974df82e2f2b20e3243242eb9693262b1e5ea5c64fe6342c1909",
+        "hardware": "BW1000_H",
+        "inputs": "c303dfbd47f2b7be79f976c734f64612c243bf8b00b978e4916a5234c466cc06",
+        "parent": "edfceafee5c09df424962d8c95dcad540172f162e3bfc65a8bc006a0b3a9db87",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151088308_fine_d38de54283d3d61f",
+        "trace": "8590a0550ff86c5bdc88d68e20a4cdea9cade044de457f66c1a8da65dcf13d1f"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1e8d01cc95eef0ee929ff01bd84d3305a495fd2314ceeffc7acca132311be7ac",
+      "seconds": 475.82742788805626,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ea3357b016771d376a3f032704191619823250a69e6c389edf77d7e53055fb88",
+        "hardware": "BW1000_H",
+        "inputs": "5ff3ba3a15a8bd14f5eb31589aae3659cc9fa1fb65cb946f9b72c7d3d9f85480",
+        "parent": "3cb6f1053c495db089d2f8010872a4212529de4b782a4a92a35db1b1e68593f1",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151088795_fine_1c46f30b0f72c560",
+        "trace": "4cf9c5a614381bb55de90ff6a77d2a7ffa8da217f9d936bead7e1395495fba34"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d414123dd0e7b37b2547a2da2682f1cca9a0b4d4cd048cdb29ec3c4daddc215e",
+      "seconds": 119.8134385261219,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5b46889941b2ea2db945b64b25710c1e1cbaa28bd74ae0edd1ba9a076f76f5e2",
+        "hardware": "BW1000_H",
+        "inputs": "f403c27f694a663a4efa084b1ce745fa6977f93380ecd1abc8fe5c74b677654a",
+        "parent": "788789a696f3e1d80a001bdf91dc187c8590b1eebff878bb5c37e080f0eaf82c",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151088795_fine_59892ccc4b0d697b",
+        "trace": "f43b0b42f38fc4abb123ed627b8e356238c343091a7b0b17799cfa768a07de40"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "3f216267b302adbc2a07c2a8308f2ae7796cd31401e5ab5867f29f5783f5eea5",
+      "seconds": 476.0252171761822,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "26839d5aaa089e87b201cdb39081ed4316d4ce328efe6f2cf413a00464c868b9",
+        "hardware": "BW1000_H",
+        "inputs": "ff746b1d85d5806436b990e47732a3bc79939a9ce9c2766b4d3cd918e20a08b1",
+        "parent": "64103e23616f7e315d3cf603e6a9e63523bf31869dbba99d4d0e48201a95e998",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151089282_fine_9509a41372d9b146",
+        "trace": "0aac607507ac2621fa6a0be444b6834dabbe638973c43e18f065992ece628ea9"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "427a5c3cd1232ea69904135cd4dcdb11f60a1f5708a11b0dfa6ef2b1aea5efdd",
+      "seconds": 119.94675568211824,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "71562be0f4f11ce34b8874b81fbbf12f0d4e38214436f6b5715ec6a07d091bcd",
+        "hardware": "BW1000_H",
+        "inputs": "3b9fd7dc7512c9c896302d0338b3412bf5f01073bc595cb664ca2078e0cbe06b",
+        "parent": "4249a59d72daf5428bb1e094c665984f2bdc5b45941a3a7875efb326878e4971",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151089282_fine_8cb97fac0550d419",
+        "trace": "97bfcf007cbbf9ff89d184612233225fd9e8acb014472295f2cee26f349512d5"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "ebcd6c4c26ef2308cca423774720d25bc66ed65512a5c645a27501503bb91e45",
+      "seconds": 1023.8837126628496,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "51013c7cfb1e0221deb4c4e2f528de6a9d65d13b644a7f937330e15170b3aa06",
+        "hardware": "BW1000_H",
+        "inputs": "b3a1933c048759ce9cde6589aac8f3ffde0e0e48e3b24ab5ad10bcc560d2a768",
+        "parent": "56ac1594ebdd6de8acc5bf2d7fd6fc1d1024ae0f66cb51ceb246ba59ebb5fa21",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151089769_fine_3d530bddf543c68a",
+        "trace": "dcba0434df1f24d859ef395e9987879593a9588d925f9d1e48cbe4974a4a3893"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e5bc0b6845bfd5640fbc739e9ac7471526f8b16f84ba22b55b705d85d1c35b22",
+      "seconds": 119.82509870198555,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "3fb0cb7817e29ad7ac8b3b9a57c055fde209d57e04dc3151eb599c0a6b2dfaed",
+        "hardware": "BW1000_H",
+        "inputs": "5b91656540b21d28622152ca46942601af290ed0e809a7a720b8a034235de061",
+        "parent": "1dbc92feb9c8f226ab42c20465b61787bf14996c830df40b08518a2a99b59c4f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151089769_fine_fd0c4b4af2f4db7f",
+        "trace": "e727b5336c5394d2ea6ac85398aaf11aaac9b57fb056b48ccc47d59d4f8884c2"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "908f64c57a1121d27b5885d08f067cfbc0d8da22b0c5e0918ddea86ad70a7c80",
+      "seconds": 475.75354868988506,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0165f67a7013cce3be19f1746abb9b3202e40111bb9bff544ed33787e683e252",
+        "hardware": "BW1000_H",
+        "inputs": "8181add398dec61a8bae25d4c0f045bac78e70cb5c99747942671b19e6482b33",
+        "parent": "0c053b460a1dc6fc67d365a5afa5423eb9d0ffa29513946052103633a28461f3",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151090256_fine_9d4a27823ed4017c",
+        "trace": "aff055b068b383d56fde173d9bbb982b695cb04f896d26a512f7032771992715"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c325c74ab8aaa3e4432be136054637d86ca50dc611f6e27c4d1fe47f40f3745a",
+      "seconds": 119.86255918792449,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "98c66cd26c4a822939086dfc00a79eeaae57150b0ef55273c062ec8c5d4352c0",
+        "hardware": "BW1000_H",
+        "inputs": "7bfa66b4d0316b6cc00e5ce2009c4f5a27a8fad7c67d5c1b6f8a3d86d0199cfa",
+        "parent": "7b41731c571e41f00894f535a35b95132d96d1f8239637b33620a9a21e84c00f",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151090256_fine_4c54b5b29de78982",
+        "trace": "a3bca4ec4898d628334bb3be5bceb695439d204a2fd0a32a8ec6ee6cf743427e"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "0737f827502b9dda27e1eda7947b0c20b9fe6e73bdf8cbdc6fdc0ce0f652c189",
+      "seconds": 476.4071970251389,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "5b15fa8ff6336733af96e43476687f492895368babfd2b54fbced891348e2b2d",
+        "hardware": "BW1000_H",
+        "inputs": "afe646fae9cd843acfa96d316b0802f9868bac193f3675e6b4ebefbf8ce50cb9",
+        "parent": "3a44f1910c3859e8fe92b8e164d29efa9b89f4f7e5aceebd58b5787b82e5ca21",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151090743_fine_5d665f91f62c9f7f",
+        "trace": "7d1a8184ab606dbb8249e38c35cc31f512a051a74ef0c6e2fa4fe80f8b77cb7d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "0eccc136aae47ee7cec7e4e0085749d3b8b1be59fe2974f89359d58e25fe422c",
+      "seconds": 119.86113996198401,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1f41ae3736c8805d3b75259d7b1124912afa8bc8364645b09637270d0870f427",
+        "hardware": "BW1000_H",
+        "inputs": "a5ed03f4974a3b93a04aae9106d4f8b00806b2b0124de936c37ab59e83fbc4d4",
+        "parent": "bd5cfdaded5c8cfca3b5bbcda6d448477f47444c01e9773db5a8db201c222154",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151090743_fine_03e82c708f0fa9c4",
+        "trace": "ba60f0b039c2c5068850e8ddbdba5dde9cce21da995f8b63b898f9c58f6e35f6"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5304d67d190bf043cb4cde283d08fbf0926f677f6aaf4772569ab1804f763a37",
+      "seconds": 475.9608182008378,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "c72b9e92bf23b11f02cf0e32a7ba89a279308435c7251e45aeeb4d8535bbb709",
+        "hardware": "BW1000_H",
+        "inputs": "ae61c86792b04397ef61393ab1e865b2a2aaf26553f45d4924ea90e639a2443b",
+        "parent": "8543f89dcd7c9764717cefdbf83bb12af57cc020599c1c5e06cf11c15126ac72",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151091230_fine_35c36aa67c72cb56",
+        "trace": "1b0e4804520d122f3b6a683823bd5dfcc17657d040da0d06b6b4626332ef9776"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "93e5e92ed4c74d1605ed2a3a986d4e5bb147a1dda827f6e43b872240a3afe32a",
+      "seconds": 262.9748499270063,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "03c32059cf8306e701f84ce962777ebd0356528a22c4e195a8902d834a4ab35d",
+        "hardware": "BW1000_H",
+        "inputs": "e7b9f43b7873b17f092d9de446a37d6c64d3aec81ebdcc7d32df2c75acb90ca1",
+        "parent": "4c7641bb04f09a694ea78735e4f47240a1f609fa33390b8928720f2da786bbeb",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151091230_fine_cd6e1538db130ffc",
+        "trace": "545ad2b70c56c46f2b99b535a6b3588d94a3ffd2a64b162ad2e52de42f1418ed"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b3c3c9c98b66602ebb007f979f823bc224f343013f3795ded3695413807d7718",
+      "seconds": 476.32839787891135,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0b557a1639e18fbfdbaabb8bd00fe27614ede8e48d68d588ad46bdd9a15d872e",
+        "hardware": "BW1000_H",
+        "inputs": "62589d176acc3f801e1bf2b63e7190ff60faa115b4f2a7eccd9efc6d317a1d65",
+        "parent": "fd39d8287582d729a368ff671a3129b9ee44cac90214080a437c0c5e295fd6e1",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151091717_fine_e13000697e152eac",
+        "trace": "b20935ae377b9a239a7b3a01b55b1e3ea40cdfeddd3a7e8f7d3dfbb5ee3c3b75"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "23700a771790e94425469a9564578aad053de31cd494100ae3809df0bebc0fc2",
+      "seconds": 119.76228404603899,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "bfb8e799db52896d731056611ff25d82403dc24c2013c1e7cfcdfcc039343fe1",
+        "hardware": "BW1000_H",
+        "inputs": "2c24a72eb26490e31d0d86e126fa082c781cdbda1682b950923829de8ee7ed42",
+        "parent": "fa812548e94e1fade466fc822f1909cd44dfec391e484704eb08b460d01402fc",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151091717_fine_c8676ab68a84ca1a",
+        "trace": "20648796fe3b561675317f08f425a8c763b56243cfd7c39193fdb17eb3aba9d7"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f8cb7e68d00d1bdb0e04fbc744afc8bc3dcb90a34841fc7912e13de37a7ebd06",
+      "seconds": 476.1856770350132,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "fdcda4677a77c8191e3a4f1d592500c32b5cdf5f46d283778c485c15f9c65210",
+        "hardware": "BW1000_H",
+        "inputs": "69a9e066449f981c8995dfd72a35c3ad70c058a4c2d96e4202dc241bd28c0137",
+        "parent": "cce1eb3e08dae285d8f3e798cee696346f3be7d599bceb06b4117c68f374df02",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151092204_fine_5d53f19f90137501",
+        "trace": "f9993533d918bcaacd1e03d096e92879ea17afb46fecc402b32680d5aa9532d0"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "bda0c02118e4f4016aee596a6093b85737648080395473bc3804da280f00a69a",
+      "seconds": 119.93767462205142,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "6f2d7f84662e207098afcc29226315ccc0a560be1c473405ac68423f47dbe242",
+        "hardware": "BW1000_H",
+        "inputs": "17f74fcf0675f809a7a5b4e34552b474d972050fe1950521ee2def953ed5f506",
+        "parent": "9db3a6b5cf7dd8771ac2c96f6ebb74cf9841be45cb2aee69c59b1cb6aec3c131",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151092204_fine_dd41465e1e487b38",
+        "trace": "aa3477ae12ad268df6fcd006cdfe48a5d674cc34459234e39bbcad14bb473a3d"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "1f41b459cd59c241eac72a69c446a464982ffbd3f50dea490dd44cfab27690d0",
+      "seconds": 475.7900813689921,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e438748b6e22e39ec9743dfb5305f5834918c5307d4fff49595cd57578ca9454",
+        "hardware": "BW1000_H",
+        "inputs": "a008bf4d2f9f48b225874a3e1c74fb598cab6955ccb0db3b37f6bb5fea3555c6",
+        "parent": "be6947bb7269247d0fd9edeef244b29a1712b072deea28183268a75b4c7bc9d9",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151092691_fine_f02f67331f901c0d",
+        "trace": "4dba8a481451aa6c791ec6e4060d8a07e295f4819de5d4713c86bed56c7d4f73"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "b66a0dd52a2e66ace01b0491f40de08684672ce0c48707f149ee0a2f3f3bc2ef",
+      "seconds": 119.86637823306955,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "fe808cb84105c903b06e5309a3c25c5cafdec37132d9ac46eb629973c484d9be",
+        "hardware": "BW1000_H",
+        "inputs": "88b9b2ca06da404c70b7025844a435530339c62488c92c1040f7db279d840b76",
+        "parent": "71ed18b625d72984dfa9da76340ddfb0f606c13e58f48f2af77c3d4edc241149",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151092691_fine_3d9f764bbc303993",
+        "trace": "b7c356271ad1ab2c4f93cf713980c39e03a7ac7016cdf8bdd4140a93fd63a8be"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "d0315502d8d32cb3aff3abb643315f29e3db0ce0e83d167d15ccd54c30fe4b22",
+      "seconds": 476.0000716340728,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "e62e10e588da1461e71c3a92bacb4d48445dd10414e7396ac742ddd1a229ed57",
+        "hardware": "BW1000_H",
+        "inputs": "d2852d09938389e6d5545abba47fc995fb9618f15d820f018f51e5c0bd095107",
+        "parent": "903f3dddef52d6ec717d73b4255fc2b09a02fdc538d42240d1d40c7579730a7a",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151093178_fine_0314db6105dec5a9",
+        "trace": "d88572dafdc5062402ed2e29240e9e19b64a982442a722f0ba5740956287d48c"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "c130352f9d04b679719acb021d4e5730bbbdd6b56003644bdd02296752bee1f1",
+      "seconds": 119.93891844083555,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "ec7c8fb1f6b77565f4e48ce7b4ea6eb95a758302966272f6e7cbead7a363fb0d",
+        "hardware": "BW1000_H",
+        "inputs": "6b888267cfc01f43f0d181a764e3bf37fe2616101e9a04a31a976a2965e56f37",
+        "parent": "14f582877770b522d7e5bd308f69fbe4a2c031e89f20f72ae79cd364166fb152",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151093178_fine_0f1a43b909d763ec",
+        "trace": "b60f047fb6ff978a0f780ed4f471614c5533fa5ea7c2b5772931dd6487d194fb"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "f80f449c6b4cb3d63fa5adb7c85f9e291ec3cd96d59be3060d8369eafdbd85df",
+      "seconds": 1035.7467056890018,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0fc91a6f879ac516b9854146e173eac493a6524cd58095e1b361accbf07be952",
+        "hardware": "BW1000_H",
+        "inputs": "b14101a6ff3691d97df43cad62cb1d56d4eef9bcf86931c01121515f64373709",
+        "parent": "40280b32c5ac3209cf4655a9c828412959623c6cdae1b70d7328b1d5827f2233",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151093665_fine_486229990e44004e",
+        "trace": "d4543c82f13fe19b45e3dad36d20d1d6cb54a2830ba44b424fd2acea53c8c83a"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "62ee0528b23c0daad288fd6636fd5dff02e9e9a9f6f372241ea14a72c8d2fe05",
+      "seconds": 119.86584346788004,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "0f3895ad2af8d1963e396f5d252176483b6c33a1a5c0f892e2a0a6760c882774",
+        "hardware": "BW1000_H",
+        "inputs": "e10a70b81ecef1e62b86c0b18414f524743cff2d3089024181eacaa77b9d6dec",
+        "parent": "3a3b14da0a63d4675cd18eeb7b428597808663043bda16e48446bceccd3a1f42",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151093665_fine_161ee59b4514c831",
+        "trace": "c66e6418ac2d9f1b419acbe284d4e4daae4d57eb66531bde368c2e8c3e0a11e2"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5e211c3897bed8f68f7f1458c9f9df4753d45e6e402f6d1594633fe11d440fdb",
+      "seconds": 475.75179758598097,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "9b9c2eacbce6a7bac7adeb5c0612569da38d5fad3a30468538ae35b2de9136c9",
+        "hardware": "BW1000_H",
+        "inputs": "5fc0e2a53aa4af91031847453f4b9643daf44ac9d43ae1bd2bb2a673e5855d75",
+        "parent": "0c509a51e506d83177966bfc5fa400afc0729809f3287f9725b7fbd7374f0ccb",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151094152_fine_cc72dd362247d982",
+        "trace": "75ae0e1f5f7ae64a470cf69c8e9633d1f9540b4d39a692ab0be63b0370f9477c"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "04312fe12e19c91e10e0a20f28033a8c1c278a26b4b2dc51233015912db40db7",
+      "seconds": 119.81626729201525,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "6b95ef01a6bf41e3ca837f01fdd6318591f4af40bb40f8f3bdfed1ac8b3ba672",
+        "hardware": "BW1000_H",
+        "inputs": "847d4242d8a8517c422d09d39d263ce928ff49eda108823ca0497032d5077400",
+        "parent": "20329ec6cc0137be2a3d4d74aa8cc8b6293ba663465035db1eee0af7481771ba",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151094152_fine_ff4f53464d94bd9f",
+        "trace": "0fd62f1de8a02c5b373bce9a46490b7ffd446a9b401ee9550d3d9c952fd79b49"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "35f4e92c6ac0bd29009cf9565b42657dea77c7eec6cf85b9a653c3bef1d88471",
+      "seconds": 476.30174791486934,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "60c2f31efa97247c8b1105e5e1d581036c628265d3d701724c213916a5378a2c",
+        "hardware": "BW1000_H",
+        "inputs": "6a51826bfd58564fb3e4e6a16e4014c3eed30965808767068450755170f5cea4",
+        "parent": "0c7a6c2c1d21b6a30aeb56175cc9fdff1b2043c26cd492295488c26efe5a6618",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151094639_fine_5765ee3942332099",
+        "trace": "f45d6615a84ed0dd7c4651a39ab8ff86351252981c217a3f7a3cf97dbcd80a38"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "6f1b90b839365c9c901dbfc0cddd0d63803373aba78a5114193465f08cf369d9",
+      "seconds": 119.88774359296076,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "fd7f83176f5f5577338c5b72b21a86be12ac0828044b9d6304a368579337cc1e",
+        "hardware": "BW1000_H",
+        "inputs": "0770dda528c0559d0ce29a216cfd442e7fe10f20ecff6582469aa2fac757945d",
+        "parent": "f71edd890d508e1b8ac694cd1a4a0b95c543c9cacd0ed72531503e6f5eb1c317",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151094639_fine_07f2ee464413ba66",
+        "trace": "3bf592bcf40b41524a1609237caae808b29b9e5c6b152a4428fddc8c78d53744"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "e19c9a8119b959c07fec4a337a29ea3831fcbc9d571a9a9cec446afae8a2a83b",
+      "seconds": 476.06559074809775,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "949253a3861bc90a03607e1541cb2435d6b45c0e98513dfd5abec49277c33afa",
+        "hardware": "BW1000_H",
+        "inputs": "f3156316445a9bafe7076162e75389dacdc5631be17558ad0f2e22eaebb3c6fa",
+        "parent": "db963cb8477bc9cbcb83f0b0716acaaad3516ca5350f6695c4328436b15a9d88",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151095126_fine_086eeede8ff864f0",
+        "trace": "95f8362c974704dda65a0cb8f5c6f19561d67ea05bea91f8deebd4dc648c4f42"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "912a6851105bf63b3eefbdf7d4b16cae5482cb795cab6860c181f102f19c74ec",
+      "seconds": 263.5869278619066,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1a828c0fc9a7c2c8d6ed2480e6d59fbd149ae4561d4218633bda34f3b7e0458e",
+        "hardware": "BW1000_H",
+        "inputs": "149d886bc3c5ee87de21ee8f9b2e49cdff36a61dec121bdae526a8b520c09546",
+        "parent": "7e7185983af5f99ec637f7384d0eea704ac7f2a9a803cfbdc18cd9bd5830879b",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151095126_fine_ea7f84e75e3082ed",
+        "trace": "bdcc4cd996b25f65ea4d452d4b3c17f4ba3b75e44a27fda361afb86a97eddbf6"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "8191169bffc75f7e9a1a6b476d3ff27a9e5fea36f1fc885ae45d5312673aa27b",
+      "seconds": 476.40804276196286,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "f9521f5f0f96e54ab33cf383dbb7d60344f7073f964237305a8a880c8932bec3",
+        "hardware": "BW1000_H",
+        "inputs": "39d3bbeaca54c66e1a11ec687de13bd4b21925d3eec9d22be6b0af0a8515f173",
+        "parent": "3a7fc3bf309d8e09906e5bbc7405283f043084d4ba01fc307d4743cf7c52a837",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151095613_fine_96c1e99d68a06ad2",
+        "trace": "5960afc8b4fa7ed0c81d4df9ab9cd98def6b9c74c9a60a10e715abfbfc52c32f"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5b58d10f01a4ddf1197a9db58ca42eb6f1e515ea5a367f9a7d668ea5b3a7d37f",
+      "seconds": 119.8345313698519,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "103e46d0d2554826072e2a28dddca0d1dd00fa61334f1e36e6315c559a8db101",
+        "hardware": "BW1000_H",
+        "inputs": "c78052354a7bee318f1c5d2a40524d92f20f49bfd27e9894a1348ad3349e397d",
+        "parent": "0e0aecd8ef0eaf22437063484d376983c85807b746a3c874be7781aa9dbe2658",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151095613_fine_bbd56547d07164bb",
+        "trace": "1a934ad49184ef84ee117cfc5fe889154a8817af6897b8fabe5ffb32408718ba"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "5e28c71e91992ce17c33b46fe0adf47dbcabf211593e8c148225622173331330",
+      "seconds": 476.15603663702495,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "1300b48a09a9a06848fb744eb1f05d2784190681945a1f238b98aa02616fb586",
+        "hardware": "BW1000_H",
+        "inputs": "c5269587ad811f7b34a9895478870b6a9bd638f9bed639dd982de5f902afc916",
+        "parent": "040e70aee97ad2c2effc60ae4fbe62abe2118a7e2013109c4a69f63b94e2855d",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_jets_151096100_fine_70d023d54adc7e63",
+        "trace": "946e93259f2e5d7562848e019f3a0e386aae4c5e9e6be7f733e7e626c89cfea3"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "bbed4455a67d47a585b0a1c0b2bed1bb5bcce8ef40a1129e64e6aecfd993b04a",
+      "seconds": 119.93686292809434,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    },
+    {
+      "binding": {
+        "configuration": "84f32ac09edb9cc8ccdfd2429d6e5f94c362f7da5fdba435253869013f9567b9",
+        "hardware": "BW1000_H",
+        "inputs": "8c0a3fcc4bb723011e598c93582b18fa7294e1cb487811cc2acdd2df249e5c87",
+        "parent": "5e8bffd0f1d82984b848dd42d17462f4ca9e18e491e54b9ddb7aa3f48d04e903",
+        "protocol": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+        "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83",
+        "task": "margin_turb_151096100_fine_52afb79238e41b72",
+        "trace": "c17ed2db771b8bcbacc28fda2cda1e131bd4ef6c0e1a844915f9f352bc1f6401"
+      },
+      "checks": 200000,
+      "method": "paired",
+      "pytorch": "2.7.1",
+      "result": "850081b5b4544539cdfc9600c35678e4504d8c51da7cc40a0f93d59e355dee4c",
+      "seconds": 523.0701237330213,
+      "version": "18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"
+    }
+  ],
+  "labels": [
+    "zero",
+    "contrast_local",
+    "contrast_half",
+    "contrast_full",
+    "contrast_continuation",
+    "oracle_local",
+    "oracle_half",
+    "oracle_full",
+    "oracle_continuation"
+  ],
+  "periods": 12288000,
+  "procedure": "966432d2d225344e20d7eb86d01b23ab4ad9b21596f6d1e8b00609ddfd54c696",
+  "source": "68a0f9381b4a76072bfeb29b952049e87834c104f6ba0a07329fb220ab928a83"
+}
