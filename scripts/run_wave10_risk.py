@@ -53,6 +53,8 @@ def worker(folder):
                       precision="double solver",executor=sha(Path(__file__)))
         if c["stage"]=="tree":
             from pde_wm.wave10_risk_tree import execute
+        elif c["stage"]=="labels":
+            from pde_wm.wave10_risk_panels import execute
         else:
             raise ValueError("Unsupported job type")
         print("start",label,utc(),flush=True)
@@ -73,7 +75,10 @@ def worker(folder):
 
 
 def roster(group):
-    return tree_jobs(group)
+    if group in ("smoke","exact"):
+        return tree_jobs(group)
+    from pde_wm.wave10_risk_panels import config
+    return config(group)
 
 
 def launch(group,cards,root,retry=False):
