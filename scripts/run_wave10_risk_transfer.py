@@ -15,6 +15,9 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
+    if version=="flux15":
+        from pde_wm import wave10_risk_flux
+        return wave10_risk_flux,"flux_development"
     if version=="future14":
         from pde_wm import wave10_risk_futures
         return wave10_risk_futures,"future_development"
