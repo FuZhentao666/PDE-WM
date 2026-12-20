@@ -94,12 +94,16 @@ def basis_of(u_train,latent_dim):
 
 
 @torch.no_grad()
-def continuations(env,train,pde,meta,basis,shard,n,horizon):
+def continuations(env,train,pde,meta,basis,shard,n,horizon,expected=None):
     device="cpu"
     ds=DATASET
     seed=5_000_000+100*ds+shard
     proj,_=maps(pde)
     idx,u,fp,schedule,feedback,rnd=_streams(env,ds,train,pde,seed,n,horizon)
+    if expected is not None:
+        signature=ident(hashes(dict(indices=idx,forcing=fp,feedback=feedback,exploration=rnd)))
+        if expected[shard]!=signature:
+            raise ValueError("Different training inputs for shard "+str(shard))
     default,shifted=layout(meta),layout(meta,"shifted")
 # @TEACH@
     return payload
@@ -239,15 +243,20 @@ def replay_decisions(pde,meta,bank,traces,models,scale):
     return results
 
 
-def run(env,out,full=False,replay=False):
+def run(env,out,full=False,replay=False,assigned=None):
     out.mkdir(parents=True,exist_ok=False)
     n,shards,continuation,epochs,horizon=(256,8,192,800,500) if full else (8,1,32,6,50)
     scale=.5 if env=="ks" else .25
-    print("New example only",env,"study size" if full else "small",flush=True)
+    print("New example only" if assigned is None else "Assigned CPU reconstruction",env,
+          "study size" if full else "small",flush=True)
     pde,meta,train,settings,state=episodes(env,full)
+    if assigned is not None and not (env=="jets" and full and assigned["train_id"]==ident(hashes(train))
+                                    and assigned["dataset"]==DATASET and assigned["label"]==LABEL):
+        raise ValueError("Mismatched assigned training data")
     basis=basis_of(train["u"],32 if env=="ks" else 48)
     proj,hess=maps(pde)
-    data=[continuations(env,train,pde,meta,basis,i,n,continuation) for i in range(shards)]
+    expected=None if assigned is None else assigned["teachers"]
+    data=[continuations(env,train,pde,meta,basis,i,n,continuation,expected) for i in range(shards)]
     inputs={k:torch.cat([x[k] for x in data]) for k in ("z","work","action","clean","valid")}
     print("Training targets",int(inputs["valid"].sum()),"/",inputs["valid"].numel(),flush=True)
     models,quality={},{}
@@ -255,6 +264,8 @@ def run(env,out,full=False,replay=False):
         models[k],quality[k]=recurrent(inputs,basis.T@proj,hess,meta["noise_std"],k,epochs)
     models["fir"],quality["fir"]=fit(inputs,meta["noise_std"])
     bank=evaluation(pde,meta,settings,state,train,n,horizon)
+    if assigned is not None and bank["input_id"]!=assigned["input_id"]:
+        raise ValueError("Mismatched assigned evaluation inputs")
     traces,work,results=panel(pde,bank,basis,models,scale)
     diagnostics=verify(traces,work,n)
     report=dict(example_only=True,plant=env,study_size=full,train_episodes=len(train["u"]),shards=shards,
@@ -264,6 +275,8 @@ def run(env,out,full=False,replay=False):
                 valid_frames=int(inputs["valid"].sum()),train_id=ident(hashes(train)),basis_id=tensor_id(basis),
                 teacher_id=ident(hashes(inputs)),models={k:ident(hashes(v.state_dict())) for k,v in models.items()},
                 checks=diagnostics)
+    if assigned is not None:
+        report["matched"]=assigned
     if replay:
         report["replay"]=replay_decisions(pde,meta,bank,traces,models,scale)
     output(out,report,results,traces,work)

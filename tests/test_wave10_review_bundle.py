@@ -94,7 +94,7 @@ def test_only_flat_unlinked_files(tmp_path):
 
 @pytest.mark.parametrize("name,key", [
     ("inputs.zip", "regenerate.py"), ("inputs.zip", "inputs.json"), ("inputs.zip","refits.json"), ("example.zip", "charge.py"),
-    ("example.zip","pulses.py"), ("example.zip","README.md")
+    ("example.zip","pulses.py"), ("example.zip","from_seed.py"), ("example.zip","README.md")
 ])
 def test_verify_packaged_exercises(tmp_path, monkeypatch, name, key):
     from scripts import build_wave10_review_bundle as bundle, build_wave10_input_packet as inputs

@@ -61,3 +61,27 @@ Choose `jets` or `turb`. The command trains once, then uses two new starts for e
 See `training.json` for the training and parameter digests. Each panel and scheme has a folder with `traces.npz` (arrays loaded with `allow_pickle=False`), `checked.json` (input digests, counts and checks) and `endpoints.csv` (costs by start). Event dates refer to the full run even in rows for an earlier horizon. The short run reports decisions 2, 4 and 8. Cost includes effort once. A zero command from a reached state generally differs from following zero throughout.
 
 Use `--schemes low wide fine` for the three Fourier solvers. The two larger grids are slower. The optional `--study-size` uses full training, 500 decisions, veto cuts at 50 and 250, 64 starts for veto, the first 16 of those for margin and 16 separate starts for charge. To follow the seed assignments of one fitted block, add `--block 0` through `--block 31` to this larger mode. The cost can be hours or longer on CPU. A CPU refit uses different arithmetic from the original accelerator run. The resulting trajectories do not enter the published comparisons. Use the archived audit to check those comparisons.
+
+## From the exact inputs of one published Jets block
+
+The complete archive also supports a full-size CPU reconstruction on the assigned data. This is optional. It uses substantial memory and may take hours. Use one Linux CPU thread with Python 3.11, NumPy 1.26.4 and PyTorch 2.7.1. Different normal draws on another build can prevent the strict input check from passing. The input diagnostics explain how to compare installations.
+
+Extract `example.zip` into a directory next to `inputs.zip`. From that directory, run the following to check only the inputs. The zero-based block index ranges from 0 through 319. Block 0 was fixed for the software check.
+
+~~~bash
+python -I from_seed.py train --block 0 --inputs ../inputs.zip --out inputs-only --inputs-only
+~~~
+
+This checks the short training data, the ordered initial conditions of the training and test sets, the exogenous inputs of all eight teacher batches and the evaluation bank. The separate input reader also verifies the unused splits. A mismatch leaves `identity.json` and stops the fit. Use another new destination for the complete run.
+
+~~~bash
+python -I from_seed.py train --block 0 --inputs ../inputs.zip --out reconstruction
+~~~
+
+The fit uses only the training episodes and teacher simulation. The program recreates the inputs at the point of use and checks the hashes a second time. It cannot read archived costs through the training command. `training` contains the CPU traces and charge diagnostics. The compact `endpoints.npz` has the five policies and five horizons in the same order as the numerical reader. The receipts identify the code, platform, learned parameters and initial data by digest. To compare, take `refits-audit.zip` out of `supplement.zip` and place it next to `inputs.zip`. No archived model is required.
+
+~~~bash
+python -I from_seed.py compare --run reconstruction --refits ../refits-audit.zip --out differences.csv
+~~~
+
+Each of the 30 rows gives the number of failed starts in the two runs, then failures added and lost by the CPU reconstruction. Policy rows also include mismatched values, invalid values and means of the actual recorded costs and gains. Differences are CPU minus published. All 256 paired starts remain in each row. A missing value prevents a mean over its column. The stored single-precision gains are promoted to double for this numerical comparison. The main inference instead recalculates gains from paired costs after promotion. Differences here can arise from both training and evaluation. In particular, the CPU and accelerator generators for optimizer minibatches, dropout masks on observations and noise need not produce the same values from the same seed. Those draws are separate from the checked teacher inputs. A single selected block does not estimate an incidence or change the published confidence bound.

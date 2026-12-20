@@ -1,0 +1,238 @@
+"""Train one assigned Jets comparison on CPU, independently of archived outcomes."""
+from __future__ import annotations
+
+import argparse
+import csv
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from zipfile import ZipFile
+
+os.environ.update(CUDA_VISIBLE_DEVICES="", HIP_VISIBLE_DEVICES="", ROCR_VISIBLE_DEVICES="-1")
+import numpy as np
+
+POLICIES = ("zero","contrast","state","direct","fir")
+HORIZONS = (20,50,100,200,500)
+
+
+def need(ok,message):
+    if not ok:
+        raise ValueError(message)
+
+
+def save(file,info):
+    with file.open("x",encoding="utf-8",newline="\n") as f:
+        json.dump(info,f,allow_nan=False,indent=2)
+        f.write("\n")
+
+
+def seeds(b):
+    need(type(b) is int and 0<=b<320,"Expected a block in 0 to 319")
+    return 17150033+1103*b,130019+37*b
+
+
+def hexkey(x):
+    return isinstance(x,str) and len(x)==64 and all(c in "0123456789abcdef" for c in x)
+
+
+def assignment(archive,b):
+    ds,seed=seeds(b)
+    with ZipFile(archive) as z:
+        need(z.namelist().count("refits.json")==1,"Use the complete inputs archive")
+        rows=json.loads(z.read("refits.json"))
+    need(len(rows)==320 and [r["dataset"] for r in rows]==[seeds(i)[0] for i in range(320)],
+         "Reordered or incomplete inputs")
+    r=rows[b]
+    need(r["env"]=="jets" and r["sizes"]==dict(train_100=256,val_id=32,test_id=256,test_ood=256,test_drift=256)
+         and len(r["teachers"])==len(set(r["teachers"]))==8 and
+         all(hexkey(k) for k in [r["input_id"],r["fields"]["train_100"],*r["teachers"]]),
+         "Different sizes or streams")
+    return dict(block=b,dataset=ds,label=seed,train_id=r["fields"]["train_100"],teachers=r["teachers"],
+                input_id=r["input_id"],train_starts=r["starts"]["train_100"]["ordered"],
+                test_starts=r["starts"]["test_id"]["ordered"])
+
+
+def measure(lib,spec):
+    # Reconstruct all requested input streams. The training call generates its
+    # own arrays again and validates their identities at point of use.
+    ds=spec["dataset"]
+    pde,meta,train,settings,state=lib.episodes("jets",True)
+    initial=train["u"][:,0]
+    hashes=lib.hashes
+    signed=[]
+    for j in range(8):
+        k=5_000_000+100*ds+j
+        ids,u,fp,_,feedback,noise=lib._streams("jets",ds,train,pde,k,256,192)
+        need(lib.torch.equal(u,initial[ids]),"Changed teacher starting state")
+        signed.append(lib.ident(hashes(dict(indices=ids,forcing=fp,feedback=feedback,exploration=noise))))
+    test=lib.evaluation(pde,meta,settings,state,train,256,500)
+    return dict(block=spec["block"],dataset=lib.DATASET,label=lib.LABEL,train_id=lib.ident(hashes(train)),
+                teachers=signed,input_id=test["input_id"],
+                train_starts=lib.ident([lib.tensor_id(x) for x in initial]),
+                test_starts=lib.ident([lib.tensor_id(x) for x in test["initial"]]))
+
+
+def first(mask):
+    return np.where(mask.any(-1),mask.argmax(-1)+1,-1)
+
+
+def endpoints(report,file):
+    need(report["policies"]==list(POLICIES) and report["device"]=="cpu" and report["threads"]==1
+         and report["plant"]=="jets" and report["study_size"] and report["test_starts"]==256 and
+         report["horizon"]==500 and report["shards"]==8 and report["continuation"]==192 and
+         report["updates"]==800 and report["scale"]==.25 and report["train_episodes"]==256,
+         "Different model, budget or ordering")
+    with np.load(file,allow_pickle=False) as obj:
+        field,fee,total,physical,latent,module = [obj[k].reshape(5,256,500) for k in
+            ("field","effort","cumulative","physical_flag","latent_flag","module")]
+        action=obj["action"].reshape(5,256,500,8)
+    need(np.array_equal((field+fee).cumsum(axis=2,dtype=np.float32),total,equal_nan=True)
+         and not action[0].any() and not fee[0].any() and not latent[0].any(),"Wrong cumulative cost or zero")
+    need(np.allclose(.01*(action**2).mean(-1),fee,rtol=1.e-6,atol=1.e-10,equal_nan=True),
+         "Changed action price")
+    zero=total[:1]
+    with np.errstate(all="ignore"):
+        gain=np.where((zero>0)&np.isfinite(zero),100*((zero-total)/np.maximum(zero,1.e-6)),np.nan)
+    gain[~np.isfinite(gain)]=np.nan
+    marks=np.stack([first(m) for m in (physical,latent,module!=0,~np.isfinite(gain))],-1).astype("<i2")
+    idx=np.maximum(marks[...,2]-1,0).astype(int)
+    code=np.take_along_axis(module,idx[...,None],axis=-1)[...,0].astype("u1")
+    costs=np.empty((5,5,256,4),dtype="<f4")
+    for i,k in enumerate(POLICIES):
+        r=report["diagnostics"][k]
+        need(r["first_physical"]==marks[i,:,0].tolist() and
+             r["first_latent"]==(marks[i,:,1].tolist() if i else None) and
+             r["first_nonfinite"]==marks[i,:,2].tolist() and r["first_module"]==code[i].tolist(),
+             "Wrong alarm timing")
+        for j,t in enumerate(HORIZONS):
+            row=r["by_horizon"][str(t)]
+            v=np.array([row[k] for k in ("raw_cost","state_cost","action_cost","gain")],dtype="<f4").T
+            paid=total[i,:,t-1]
+            need(np.array_equal(np.where(np.isfinite(paid),paid,np.nan),v[:,0],equal_nan=True)
+                 and np.array_equal(gain[i,:,t-1],v[:,3],equal_nan=True)
+                 and np.allclose(v[:,1]+v[:,2],v[:,0],rtol=5.e-5,atol=1.e-7,equal_nan=True),
+                 "Wrong horizon costs")
+            costs[i,j]=v
+    return dict(first=marks,code=code,costs=costs)
+
+
+def train(args):
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import example as lib
+    lib.torch.set_num_threads(1)
+    lib.torch.set_num_interop_threads(1)
+    spec=assignment(args.inputs,args.block)
+    lib.DATASET,lib.LABEL=seeds(args.block)
+    out=args.out
+    out.mkdir(parents=True,exist_ok=False)
+    start=time.monotonic()
+    actual=measure(lib,spec)
+    save(out/"identity.json",dict(observed=actual,expected=spec))
+    need(spec==actual,"Input mismatch. See identity.json and the platform diagnostic in the input archive")
+    print("Verified training, test and eight teacher inputs",args.block,flush=True)
+    if args.inputs_only:
+        return
+    lib.run("jets",out/"training",full=True,assigned=spec)
+    rep=json.loads((out/"training/run.json").read_bytes())
+    need(rep["matched"]==spec and rep["train_id"]==spec["train_id"] and rep["input_id"]==spec["input_id"]
+         and (rep["dataset"],rep["label"])==seeds(args.block),"Different training run")
+    arrays=endpoints(rep,out/"training/traces.npz")
+    with (out/"endpoints.npz").open("xb") as f:
+        np.savez_compressed(f,**arrays)
+    info={k:rep[k] for k in ("matched","torch","numpy","threads","device","basis_id","teacher_id",
+                             "models","valid_frames","checks","updates","continuation","shards","test_starts","horizon")}
+    info["files"]={k:sha256((out/k).read_bytes()).hexdigest() for k in ("identity.json","endpoints.npz")}
+    info["source"]={k:sha256(Path(__file__).with_name(k).read_bytes()).hexdigest()
+                    for k in ("example.py","from_seed.py")}
+    info["seconds"]=time.monotonic()-start
+    save(out/"receipt.json",info)
+    print("Completed",args.block,"in",round(info["seconds"],2),"seconds",flush=True)
+
+
+def change(left,right):
+    return dict(published=int(left.sum()),cpu=int(right.sum()),
+                added=int(np.count_nonzero(right&~left)),lost=int(np.count_nonzero(left&~right)))
+
+
+def differences(old,new):
+    def mean(x):
+        return float(x.mean()) if np.isfinite(x).all() else None
+    output=[]
+    for j,t in enumerate(HORIZONS):
+        flags=[]
+        for panel in (old,new):
+            times=panel["first"]
+            failed=((times>0)&(times<=t)).any(-1)
+            flags.append(np.vstack([failed,failed.any(0)]))
+        for i,k in enumerate((*POLICIES,"union")):
+            row=dict(horizon=t,policy=k,starts=256,**change(flags[0][i],flags[1][i]))
+            if k!="union":
+                for col,field in ((0,"cost"),(3,"gain")):
+                    a,b=(r["costs"][i,j,:,col].astype(np.float64) for r in (old,new))
+                    row[field+"_changed"]=int(np.count_nonzero((a!=b)&~(np.isnan(a)&np.isnan(b))))
+                    row[field+"_invalid_published"]=int(np.count_nonzero(~np.isfinite(a)))
+                    row[field+"_invalid_cpu"]=int(np.count_nonzero(~np.isfinite(b)))
+                    row[field+"_published"]=mean(a)
+                    row[field+"_cpu"]=mean(b)
+                    row[field+"_delta"]=mean(b-a)
+            output.append(row)
+    return output
+
+
+def load_run(folder):
+    report=json.loads((folder/"receipt.json").read_bytes())
+    identity=json.loads((folder/"identity.json").read_bytes())
+    for k in ("identity.json","endpoints.npz"):
+        need(sha256((folder/k).read_bytes()).hexdigest()==report["files"][k],"Changed CPU files")
+    need(identity["observed"]==identity["expected"]==report["matched"],"Input certificate changed")
+    with np.load(folder/"endpoints.npz",allow_pickle=False) as obj:
+        need(sorted(obj.files)==["code","costs","first"],"Missing CPU values")
+        data={k:obj[k] for k in obj.files}
+    need(data["first"].shape==(5,256,4) and data["costs"].shape==(5,5,256,4)
+         and data["code"].shape==(5,256),"Wrong assignment")
+    return report,data
+
+
+def compare(args):
+    info,local=load_run(args.run)
+    spec=info["matched"]
+    b=spec["block"]
+    need(seeds(b)==(spec["dataset"],spec["label"]),"Incorrect assignment")
+    with ZipFile(args.refits) as z:
+        inv=json.loads(z.read("inventory.json"))
+        raw=z.read("panels.npz")
+    need(inv["sha256"]["panels.npz"]==sha256(raw).hexdigest() and
+         tuple(inv["assignment"][b])==seeds(b) and inv["arms"]==list(POLICIES) and
+         inv["horizons"]==list(HORIZONS),"Wrong archived panel")
+    with np.load(io.BytesIO(raw),allow_pickle=False) as obj:
+        starts=obj["initial"][b]
+        for k,x in (("train_starts",starts[:256]),("test_starts",starts[288:544])):
+            digest=sha256(json.dumps([v.tobytes().hex() for v in x],separators=(",",":")).encode()).hexdigest()
+            need(spec[k]==digest,"Different ordered initial conditions")
+        parent={k:obj[k][b] for k in ("first","costs")}
+    result=differences(parent,local)
+    with args.out.open("x",encoding="ascii",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=result[0],lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(result)
+    print("Paired",len(result),"comparisons. Union at 500",result[-1])
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    sub=p.add_subparsers(dest="mode",required=True)
+    a=sub.add_parser("train")
+    a.add_argument("--block",type=int,required=True)
+    a.add_argument("--inputs",type=Path,required=True,help="Complete inputs.zip")
+    a.add_argument("--out",type=Path,required=True)
+    a.add_argument("--inputs-only",action="store_true")
+    b=sub.add_parser("compare")
+    b.add_argument("--run",type=Path,required=True)
+    b.add_argument("--refits",type=Path,required=True,help="refits-audit.zip from the supplement")
+    b.add_argument("--out",type=Path,required=True)
+    options=p.parse_args()
+    (train if options.mode=="train" else compare)(options)

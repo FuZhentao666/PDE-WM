@@ -160,7 +160,9 @@ def pulse_sources():
 
 
 def sources():
-    return {"example.py":render(),**pulse_sources(),
+    program=clean_text("from_seed.py",(SOURCE/"from_seed.py.in").read_bytes())
+    compile(program,"from_seed.py","exec")
+    return {"example.py":render(),"from_seed.py":program,**pulse_sources(),
             "README.md":clean_text("README.md",(SOURCE/"SIMULATION.md").read_bytes())}
 
 
