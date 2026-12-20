@@ -34,3 +34,7 @@ python -P -B -m scripts.reduce_wave10_risk_cube results/wave10_risk/cube
 python -B -m paper.wave10.review.risk_cube_review results/wave10_risk output/verify
 python -B -m paper.wave10.review.risk_cube_grid results/wave10_risk output/verify --workers 16
 ```
+
+## 独立时空检查
+
+[全部顶点](../results/wave10_risk/development/cube_grid.csv)及[全部信息组合](../results/wave10_risk/development/cube_grid_regret.csv)在固定到达场用平流形式独立积分，合计[9,550.78 进程秒](../results/wave10_risk/development/cube_grid_work.csv)。原网格均命中整数范围。时间加密最大差 1.081×10⁻⁶，均未换号。时空同时加密最大差 .023719，有 4/1,620 个顶点改变符号。它们为拟合 0 的起点 6/495/5、8/493/12、10/493/13 与拟合 2 的起点 12/496/9，斜线后依次为决策期和顶点编号。存在异号的 54 个事件逐项相同。只缺日期、y、x、幅度时在加密后仍有异号的原事件分别是 49/49、51/52、31/32、23/24，另有 1、1、2、3 个原先没有异号的事件在加密后出现异号。故不能把精确到该离散方程的结论当成任意网格上的事实。
