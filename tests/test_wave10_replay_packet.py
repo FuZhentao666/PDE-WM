@@ -98,3 +98,24 @@ def test_report_equivalence_on_saved_order():
         expected[4]=expected[3]
         with pytest.raises(ValueError,match="duplicate rows"):
             audit.compare(key,rows,expected)
+
+def test_transition_matrix_keeps_ties_missing_references_and_both_alarms():
+    x,p=sample()
+    block=x["jets_fir"]
+    one=x["jets_zero"]
+    one[1:,...,:5]=1.
+    one[1:,0,0,2,:5]=0.  # Undefined gain even for a finite charge
+    block[1:,...,:5]=1.
+    block[1:,...,5]=-1
+    block[1,0,0,0,4:]=[np.nan,493]
+    block[2,0,0,0,4:]=[1.,348]
+    block[2,0,0,1,4:]=[2.,360]
+    block[1,0,0,3,4:]=[3.,28]
+    block[2,0,0,4,4]=2.
+    c,f=audit.validate(block,p["cross_jets_fir"],"fir")
+    table=list(audit.transition_rows("jets","fir",c,f,one[...,:5]))
+    a,b,d,g=table[:4]
+    assert [q["paths"] for q in (a,b,d,g)]==[253,1,1,1]
+    assert a["ok_to_ok"]==251 and a["ok_to_loss"]==a["undefined_to_undefined"]==1
+    assert g["undefined_to_ok"]==d["loss_to_ok"]==b["ok_to_loss"]==1
+    assert all(q["training_label"]==42 for q in table)

@@ -1,0 +1,54 @@
+{
+  "commit": "15564ddc813f5fe3f5db05279fb37e9cf50da8a6",
+  "parent_commit": "075900e8ea3c4344addde153d12f7dbb782c9d19",
+  "recipe": "79c5e90c43bd3f327ffb9d6da78f48fdb843179a0e21ea668c18763b72328479",
+  "roster": "6243da95e61f64eb21b268632f91b681a8470519a26f48c9abbbd5b03afa9955",
+  "panels": 135,
+  "recomputations": 270,
+  "records": "b6f4b665aa74b789ad08204e6170acc36c1d2a184b0ade3e7d2b003490ff08f1",
+  "software": [
+    "2.7.1"
+  ],
+  "architectures": [
+    "x86_64"
+  ],
+  "worker_seconds": {
+    "fixed": 558939.0383040861,
+    "online": 748635.1666516806
+  },
+  "distinct_starts_per_task": 1280,
+  "training_labels": [
+    211,
+    223,
+    227,
+    229,
+    233,
+    239,
+    241,
+    251
+  ],
+  "fixed_labels": {
+    "fir": 42,
+    "zero": 0
+  },
+  "dataset_seeds": [
+    310017,
+    310019,
+    310031,
+    310043,
+    310049
+  ],
+  "pilot_dataset": 310017,
+  "pilot_training": 211,
+  "pilot_included_in_all": true,
+  "bootstrap": 20000,
+  "seed": 20261217,
+  "counts": {
+    "by_seed": 5850,
+    "endpoints": 450,
+    "discordance": 720,
+    "differences": 1500,
+    "actions": 390,
+    "transitions": 1560
+  }
+}

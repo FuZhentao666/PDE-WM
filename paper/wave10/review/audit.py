@@ -17,7 +17,7 @@ from zipfile import ZipFile
 PACKETS={
     "primary":("recompute.py","inventory.json","outcomes.npz","reference.csv"),
     "paths":("paths.py","checks.json","paths.npz","published.csv"),
-    "replay":("replay.py","charges.npz","endpoints.csv","discordance.csv","differences.csv","inventory.json"),
+    "replay":("replay.py","charges.npz","endpoints.csv","discordance.csv","differences.csv","transitions.csv","inventory.json"),
     "seeds":("seeds.py","trials.npz","endpoints.csv","changes.csv","first_events.csv","discordance.csv",
              "decisions.csv","events.csv","paired.csv"),
     "devices":("devices.py","cpu.npz","blocks.csv","arm_blocks.csv","paired.csv","alarms.csv","inventory.json"),

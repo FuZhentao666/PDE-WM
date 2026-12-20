@@ -515,7 +515,7 @@ class Rebuild:
                                  "summarize_wave10_host",*base,"--out",host)
                 pair = a/"feedback_pair"
                 if (pair/"pairs.json.gz").is_file():
-                    self.rebuild(paths(pair,"audit.json by_seed.csv endpoints.csv discordance.csv differences.csv actions.csv"),
+                    self.rebuild(paths(pair,"audit.json by_seed.csv endpoints.csv discordance.csv differences.csv actions.csv transitions.csv"),
                                  "summarize_wave10_feedback_pair",*base,"--out",pair)
                 act = a/"actuation"
                 if (act/"replay.json.gz").is_file():

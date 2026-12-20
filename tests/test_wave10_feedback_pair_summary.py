@@ -132,6 +132,16 @@ def test_reporting_checks_every_margin(tmp_path):
     (path/"audit.json").write_text(json.dumps(meta), encoding="ascii")
     text = feedback_pair(tmp_path)
     assert "10240" in text and "四臂并集" in text
+    t = data["transitions"]
+    clean = next(r for r in t if r["paths"] == 256)
+    clean["ok_to_ok"] -= 1
+    clean["ok_to_loss"] += 1
+    s.write_csv(path/"transitions.csv", t)
+    with pytest.raises(ValueError, match="Changed seed totals"):
+        feedback_pair(tmp_path)
+    clean["ok_to_ok"] += 1
+    clean["ok_to_loss"] -= 1
+    s.write_csv(path/"transitions.csv", t)
     bad = data["discordance"]
     bad[73]["reference_only"] += 1
     s.write_csv(path/"discordance.csv", bad)

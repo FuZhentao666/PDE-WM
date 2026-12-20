@@ -751,6 +751,66 @@ def platform(a):
 这些先导由任务顺序决定，不能外推到整个样本。[逐策略统计](wave10_archive/actuation/platform.csv) · [逐初态记录](wave10_archive/actuation/differences.csv)。"""
 
 
+def _paired_outcomes(path,pooled,pairs,delta):
+    """Audit all four joint alarm strata before describing the post hoc gain transitions."""
+    from collections import Counter
+    fields="environment arm dataset training_label"
+    cells=lookup(rows(path/"transitions.csv"),fields+" fixed_alarm online_alarm")
+    means=lookup(rows(path/"by_seed.csv"),fields+" mode horizon")
+    require((len(cells),len(means))==(1560,5850),"Incomplete matched strata")
+    out=[]
+    names=("ok","loss","undefined")
+    neural=("211","223","227","229","233","239","241","251")
+    for e in INTERNAL:
+        for arm in ("zero","contrast","state","direct","fir"):
+            changes=Counter()
+            worse=0
+            for ds in ("310017","310019","310031","310043","310049"):
+                within=Counter()
+                for label in {"zero":("0",),"fir":("42",)}.get(arm,neural):
+                    key=(e,arm,ds,label)
+                    group=Counter()
+                    for l in ("0","1"):
+                        for r in ("0","1"):
+                            row=cells[(*key,l,r)]
+                            split={(l,r,a,b):int(row[a+"_to_"+b]) for a in names for b in names}
+                            require(sum(split.values())==int(row["paths"]) and min(split.values())>=0,
+                                    "Bad stratum counts")
+                            group.update(split)
+                    require(sum(group.values())==256,"Incomplete start bank")
+                    for j,mode in enumerate(("fixed","online")):
+                        v=means[(*key,mode,"500")]
+                        actual=[sum(n for k,n in group.items() if k[j]=="1"),
+                                sum(n for k,n in group.items() if k[j+2]!="ok"),
+                                sum(n for k,n in group.items() if k[j+2]=="undefined")]
+                        require(int(v["paths"])==256 and actual==[int(v[t]) for t in
+                                ("physical_count","adverse_count","undefined_gain")],"Changed seed totals")
+                    within.update(group)
+                worse+=sum(n*(int(a=="ok")-int(b=="ok")) for (_,_,a,b),n in within.items())>0
+                changes.update(within)
+            tag=(e,arm,"all")
+            flags=pairs[(*tag,"fixed","500","physical")]
+            first=pooled[(*tag,"fixed","500")]
+            last=pooled[(*tag,"online","500")]
+            left,right=[int(z["adverse_count"]) for z in (first,last)]
+            total=sum(changes.values())
+            for i,field in enumerate(("neither","online_only","reference_only","both")):
+                require(int(flags[field])==sum(n for (l,r,_,_),n in changes.items() if 2*int(l)+int(r)==i),
+                        "Mismatched alarm pair")
+            require(left==sum(n for (_,_,a,_),n in changes.items() if a!="ok") and
+                    right==sum(n for (_,_,_,b),n in changes.items() if b!="ok"),"Wrong adverse margins")
+            diff=delta[(*tag,"fixed","500","adverse")]
+            require(total==int(diff["paths"]) and int(diff["undefined"])==0 and
+                    abs(float(diff["delta"])-(right-left)/total)<1.e-12,"Bad adverse difference")
+            if e=="turb" and arm!="zero":
+                moved=[sum(n for (l,r,a,b),n in changes.items() if
+                           int(l=="1" or r=="1")==flag and (a=="ok")==start_ok and (b=="ok")!=start_ok)
+                       for flag in (0,1) for start_ok in (True,False)]
+                interval=ci(dict(x=diff["delta"],x_lo=diff["low"],x_hi=diff["high"]),"x",3,100)
+                out.append([NAMES[arm],left,right,*moved,right-left,interval,worse])
+    return out
+
+
 def feedback_pair(a):
     path=a/"feedback_pair"
     if not (path/"audit.json").is_file():
@@ -800,6 +860,7 @@ def feedback_pair(a):
             diff=interval(d[(*key,"physical")],100) if arm!="any_control" else "—"
             flow.append([name,NAMES.get(arm,"四臂并集"),number(*key[:3]),
                          *rate(key,"physical"),diff,*rate(key,"invalid_cost")])
+    changes=_paired_outcomes(path,p,q,d)
     return f"""### 相同初态换回反馈后，哪些告警仍在
 
 在[原交叉研究的 135 个批次](../docs/WAVE10_FIXED_FEEDBACK.md)上，CPU 分别作两种计算。固定组执行原加速卡命令，闭环组每期根据 CPU 上的观测重新执行控制器。每个输入批次中，CPU 两种计算的未控场摘要、动作、累计成本和首次异常必须相同。加速卡和 CPU 的收益分别使用各自的未控轨迹。固定命令只用于回放。
@@ -811,6 +872,10 @@ def feedback_pair(a):
 六批先导中有两批属于 Turb，共 256 个起点。下表将先导和包含它的全集分别列出。前三个计数列按 H500 前是否曾有物理告警配对，差为闭环减固定的告警率百分点。末三列按累计成本非有限配对。四臂并集先在每个初态上合并训练标签和策略，再比较两种回放。剩余起点在两边都没有该事件。
 
 {table(["范围","组","记录数","仅固定","均报警","仅闭环","报警率差","仅固定无效","均无效","仅闭环无效"],flow)}
+
+下面事后拆分 Turb 的 H500 配对。负收益或收益未定义均计为不良。按这两次 CPU 运行是否都未报警分层，“新增”指从非负转为不良，“恢复”指反向转变。两层的新增之和减恢复之和等于净增数。报警与否受运行方式影响，分层统计只用于核账。末列在每个数据集内合并原有训练标签后计数，五个数据集共享训练标签。未追加检验。[完整转移表](wave10_archive/feedback_pair/transitions.csv) · [按起点解释](../docs/WAVE10_HOST_RESULTS.md)。
+
+{table(["组","固定不良","闭环不良","均未报警新增","均未报警恢复","有报警新增","有报警恢复","净增","不良率差（百分点）","净增数据集数 / 5"],changes)}
 
 区间是 20,000 次配对重采样的逐项描述。训练标签在数据集间交叉，轨迹在数据集内抽取。先导区间只重采样原有起点。未见事件给出的零宽区间不能证明总体风险为零。反馈使之后整段命令和物理历史都可能变化。此对比无法区分哪种浮点轨迹更接近真解，也不增加独立重复数。[逐批结果](wave10_archive/feedback_pair/by_seed.csv) · [五个期限](wave10_archive/feedback_pair/endpoints.csv) · [成对事件](wave10_archive/feedback_pair/discordance.csv) · [全部差值和区间](wave10_archive/feedback_pair/differences.csv) · [命令指纹](wave10_archive/feedback_pair/actions.csv)。"""
 

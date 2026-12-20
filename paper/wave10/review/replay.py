@@ -20,8 +20,8 @@ FEATURES=("cost","gain_pct","adverse","physical","invalid_cost")
 FLAGS=("physical","invalid_cost")
 DATA=(310017,310019,310031,310043,310049)
 TRAIN=(211,223,227,229,233,239,241,251)
-SUMMARY=("endpoints","discordance","differences")
-ROWS=(450,720,1500)
+SUMMARY=("endpoints","discordance","differences","transitions")
+ROWS=(450,720,1500,1560)
 FILES=("charges.npz",*(k+".csv" for k in SUMMARY))
 SEED=20261217
 B=20000
@@ -139,6 +139,27 @@ def endpoints(tag,x):
                        undefined_gain=int(np.isnan(v["gain_pct"]).sum()))
 
 
+def transition_rows(env,arm,cost,flag,zero):
+    """Independently classify the two CPU histories by comparing raw charges at H500."""
+    base=zero[1,...,-1]
+    need(np.array_equal(base,zero[2,...,-1],equal_nan=True),"Different host baselines")
+    x=cost[1:,...,-1]
+    known=np.isfinite(x)&np.isfinite(base)&(base>0)
+    label=np.where(known,(x>base).astype(int),2)
+    names=("ok","loss","undefined")
+    alarm=2*flag[1,...,-1]+flag[2,...,-1]
+    code=9*alarm+3*label[0]+label[1]
+    fits={"zero":(0,),"fir":(42,)}.get(arm,TRAIN)
+    for i,d in enumerate(DATA):
+        for j,t in enumerate(fits):
+            table=np.bincount(code[i,j],minlength=36).reshape(4,3,3)
+            for h,counts in enumerate(table):
+                yield dict(environment=env,arm=arm,dataset=d,training_label=t,
+                           fixed_alarm=h//2,online_alarm=h%2,paths=int(counts.sum()),
+                           **{f"{a}_to_{b}":int(counts[l,r]) for l,a in enumerate(names)
+                              for r,b in enumerate(names)})
+
+
 def analyze(archive,primary,draws=B):
     result={k:[] for k in SUMMARY}
     matched=0
@@ -151,6 +172,7 @@ def analyze(archive,primary,draws=B):
             if a=="zero":
                 zero=cost
             full[a]=levels(cost,flag,zero)
+            result["transitions"].extend(transition_rows(e,a,cost,flag,zero))
         for part in ("all","pilot"):
             group=full if part=="all" else {a:{k:v[:,:1,:1] for k,v in x.items()} for a,x in full.items()}
             for a,x in group.items():
@@ -166,7 +188,9 @@ def analyze(archive,primary,draws=B):
 
 def compare(table,rows,reference):
     keys=["environment","arm","scope","horizon"]
-    if table=="endpoints":
+    if table=="transitions":
+        keys=["environment","arm","dataset","training_label","fixed_alarm","online_alarm"]
+    elif table=="endpoints":
         keys+=["mode"]
     else:
         keys+=["reference","event" if table=="discordance" else "metric"]
@@ -212,7 +236,7 @@ def run(folder,primary,dest):
             table=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
             table.writeheader()
             table.writerows(rows)
-    print("Matched 99840 endpoint records, checked 450 groups, 720 paired counts and 1500 differences.")
+    print("Matched 99840 endpoint records, checked 450 groups, 720 paired counts, 1500 differences and 1560 post hoc strata.")
 
 
 if __name__=="__main__":

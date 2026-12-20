@@ -200,7 +200,26 @@ def union(arms):
     return {k: np.logical_or.reduce([x[k].any(axis=1) for x in arms.values()]) for k in CHECKS}
 
 
+def transitions(job, study, i, j):
+    """Post hoc H500 flow, stratified by the physical alarms in both host histories."""
+    def classes(mode):
+        gain = study[mode]["gain_pct"][i, j, -1]
+        return {"ok": gain >= 0., "loss": gain < 0., "undefined": np.isnan(gain)}
+
+    left, right = classes("fixed"), classes("online")
+    flags = [study[m]["physical"][i, j, -1] for m in ("fixed", "online")]
+    require(all(z.shape == (f.N,) for z in (*left.values(), *right.values(), *flags)), "Unmatched starts")
+    for fixed in (0, 1):
+        for online in (0, 1):
+            use = (flags[0] == fixed) & (flags[1] == online)
+            counts = {f"{a}_to_{b}": int((use & l & r).sum())
+                      for a, l in left.items() for b, r in right.items()}
+            require(sum(counts.values()) == use.sum(), "Missing or unclassified gains")
+            yield dict(**job, fixed_alarm=fixed, online_alarm=online, paths=int(use.sum()), **counts)
+
+
 def tables(cells, repeats=DEFAULT_B):
+    flows = []
     by_seed, point, discordance, paired, actions = [], [], [], [], []
     for e in TASKS:
         panels = {arm: {m: panel(cells, e, arm, m) for m in MODES} for arm in POLICIES}
@@ -209,6 +228,7 @@ def tables(cells, repeats=DEFAULT_B):
             for i, d in enumerate(DATASETS):
                 for j, label in enumerate(labels(arm)):
                     job = dict(**tag, dataset=d, training_label=label)
+                    flows.extend(transitions(job, study, i, j))
                     hashes = {m: cells[e, d, label, arm, m]["action"] for m in MODES}
                     require(hashes["accelerator"] == hashes["fixed"] and
                             (arm != "zero" or len(set(hashes.values())) == 1), "Actions incompatible with assignment")
@@ -232,7 +252,9 @@ def tables(cells, repeats=DEFAULT_B):
                 discordance.extend(events(tag, bundled[ref], bundled["online"]))
     require([len(v) for v in (by_seed, point, discordance, paired, actions)] == [5850, 450, 720, 1500, 390],
             "Incomplete summary")
-    return dict(by_seed=by_seed, endpoints=point, discordance=discordance, differences=paired, actions=actions)
+    require(len(flows) == 1560 and sum(r["paths"] for r in flows) == 99840, "Incomplete H500 transitions")
+    return dict(by_seed=by_seed, endpoints=point, discordance=discordance, differences=paired, actions=actions,
+                transitions=flows)
 
 
 def check_motivating(rows):
