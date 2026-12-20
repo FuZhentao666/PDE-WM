@@ -1022,7 +1022,7 @@ def technical(a):
         data.append([label,("CPU" if r["device"]=="cpu" else "加速卡"),r["jobs"],fmt(r["seconds"]/3600,3)])
     return f"""### 单列复核成本
 
-下列 2,065 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,352 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
+下列 2,065 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,928 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
 
 {table(["用途","设备","项数","进程小时"],data)}
 

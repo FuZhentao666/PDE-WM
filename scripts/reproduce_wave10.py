@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = ("wave9", "failure", "theory", "poles", "decision", "planners", "work",
           "withdrawal", "withdrawal_refine", "transport", "external", "external_confirm",
           "phase", "return", "cg_blocks", "substeps", "flux", "development", "internal", "replication",
-          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","resolution","veto","shear","margin","charge","jets_precision","families","joint_family","all_families","overview","evidence")
+          "integration","crossflow","kernel","ridge","ks_histories","ks_actions","ks_blocks","ks_analytic","ks_block_branches","signed_replay","persistence","resolution","veto","shear","margin","charge","jets_precision","cg_veto","families","joint_family","all_families","overview","evidence")
 CG = ("external", "external/candidate", "external_confirm")
 PANEL = "by_seed.csv groups.csv effects.csv summary.json.gz"
 ATOL, RTOL = 1.e-10, 2.e-8
@@ -449,6 +449,9 @@ class Rebuild:
                     panel = a/"panel_width"
                     files = "risk_blocks.csv risk.csv trace.csv timing.csv prefix.csv validation.json"
                     self.rebuild(paths(panel,files),"summarize_wave10_width","--out",panel)
+            elif suite == "cg_veto":
+                names = "links.csv blocks.csv policies.csv checks.csv failures.csv validation.json"
+                self.rebuild(paths(d,names),script,*out)
             elif suite == "charge":
                 names = [k+ext+".csv" for k in ("policy", "preview", "paired", "agreement")
                          for ext in ("", "_blocks")]
@@ -549,9 +552,9 @@ def suites(root, partial, only):
     if not partial:
         return SUITES
     a = root/"wave10_archive"
-    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "persistence", "resolution", "veto", "shear", "margin", "charge", "jets_precision", "families", "joint_family", "all_families", "overview"}
+    deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "persistence", "resolution", "veto", "shear", "margin", "charge", "jets_precision", "cg_veto", "families", "joint_family", "all_families", "overview"}
     return tuple(s for s in SUITES if s not in deferred or
-                 ((a/s/"manifest.json").is_file() if s in ("charge","jets_precision") else (a/s).is_dir()))
+                 ((a/s/"manifest.json").is_file() if s in ("charge","jets_precision","cg_veto") else (a/s).is_dir()))
 
 
 def audit(root, tmp, partial):
@@ -584,6 +587,8 @@ def audit(root, tmp, partial):
         run("export_wave10_margin","--out",a/"margin","--verify")
     if not partial or (a/"charge/manifest.json").is_file():
         run("export_wave10_charge","--out",a/"charge","--verify")
+    if not partial or (a/"cg_veto/manifest.json").is_file():
+        run("export_wave10_cg_veto","--out",a/"cg_veto","--check")
     if not partial or (a/"jets_precision/manifest.json").is_file():
         run("export_wave10_precision","--out",a/"jets_precision","--verify")
         run("check_wave10_refit_inputs","--archive",a)
@@ -612,7 +617,7 @@ def main(argv=None):
     if args.simulate:
         if args.partial or not args.run_root or not args.cards or min(args.cards) < 0 or len(set(args.cards)) != len(args.cards):
             p.error("Full simulation requires a separate run root, a final archive and distinct nonnegative card IDs")
-        run("replay_wave10_supplements", "--results", root, "--with-core", "--with-veto", "--with-shear", "--with-margin", "--with-charge", "--with-precision", "--execute",
+        run("replay_wave10_supplements", "--results", root, "--with-core", "--with-veto", "--with-shear", "--with-margin", "--with-charge", "--with-precision", "--with-native", "--execute",
             "--run-root", args.run_root.resolve(), "--slots", args.workers, "--cards", *args.cards,
             *(["--resume"] if args.resume else []))
         return

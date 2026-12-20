@@ -210,7 +210,7 @@ def main():
     if not args.partial:
         doc=args.results/"wave10_manifest.json"
         manifest=read(doc)
-        require(manifest["integrated"]["total_including_follow_up"]==41352,"Missing registered assignments")
+        require(manifest["integrated"]["total_including_follow_up"]==41928,"Missing registered assignments")
         dest=args.out or a/"checks"
         if args.attach or args.out:
             dest.mkdir(exist_ok=True,parents=True)

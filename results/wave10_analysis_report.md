@@ -1666,7 +1666,7 @@ python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
 python -I -S paper/wave10/review/earlier.py
-python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision
+python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision --with-native
 ~~~
 
 **一键重跑训练与模拟。** 以下示例需要 Linux、兼容计算环境、充足空间和分配给自己的八张卡。新目录须在仓库外且尚不存在。中断后沿用同样的设置并追加 `--resume`。训练重跑和公开记录的统计重算是两个不同步骤。

@@ -51,7 +51,7 @@ def specifications(a,k,doc):
         return {"steps.jsonl.gz":(doc["jobs"],doc["uncompressed_sha256"])}
     if k in ("poles","substeps","crossflow","kernel","ridge","ks_analytic","signed_replay"):
         return {"records.jsonl.gz":(doc["jobs"],doc["sha256"])}
-    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear","margin","charge"):
+    if k in ("flux","cg_blocks","ks_blocks","persistence","resolution","veto","shear","margin","charge","cg_veto"):
         return {tag+".jsonl.gz":(v["jobs"],v["sha256"]) for tag,v in doc["shards"].items()}
     return {name:(v["records" if k=="phase" else "rows"],v["uncompressed_sha256"])
             for name,v in doc["files"].items()}
@@ -340,6 +340,64 @@ def jets_precision(results, main_ids):
                 fresh_starts=81920, independent_blocks=320, upper_limits=1)
 
 
+def native_follow_up(results,main_ids):
+    """Link the reused controllers to the checked bank list. The numerical reader traces their parents."""
+    archive = results/"wave10_archive"
+    folder = archive/"cg_veto"
+    path = folder/"manifest.json"
+    doc = load(path)
+    pin = load(archive/"planning/cg_veto_overlap_lock.json")
+    with gzip.open(folder/"preflight.json.gz","rt",encoding="utf8") as stream:
+        receipt = json.load(stream,object_pairs_hook=unique)
+    book = receipt["study"]
+    sha = lambda a:hashlib.sha256(canonical(a)[:-1]).hexdigest()
+    require(pin==doc["lock"]==receipt["lock"] and (pin["git_commit"],pin["source_sha256"])==aux.CG_VETO
+            and pin["strict_lock"]==load(archive/"planning/cg_veto_lock.json")
+            and pin["strict_lock"]["config_sha256"]==pin["config_sha256"]==aux.CG_VETO_PLAN
+            and pin["plan_id"]==book["plan"] and pin["jobs"]==doc["jobs"]==576
+            and receipt["id"]==doc["preflight_sha256"]==sha(book)==
+            "0a4c1e0c88194dce0d89ceddb1f6a2ded8d323a329fed3a5ebf3ddefbb9f7414",
+            "Wrong external rerun labels or historical fingerprints")
+    require(book["historically_disjoint"] is False and len(book["historical_matches"])==2
+            and book["old"]==47808 and book["fresh"]==24576 and len(book["roster"])==96
+            and book["parent"]==hashlib.sha256((archive/"cg_blocks/manifest.json").read_bytes()).hexdigest(),
+            "Incomplete field audit")
+    seen,attempts,times,order,refs = set(),{},Counter(),[],{}
+    envs = ("cg_burgers","cg_ac","cg_ks")
+    names = ("contrast","state","direct","fir","adaptive_linear","field")
+    files = specifications(archive,"cg_veto",doc)
+    require(set(files)=={e+".jsonl.gz" for e in envs},"Missing external task")
+    for i,env in enumerate(envs):
+        name = env+".jsonl.gz"
+        require(files[name][0]==192,"External task size")
+        for j,r in enumerate(entries(folder,name,files[name])):
+            add(r,seen,"cg_veto",times,attempts)
+            c,m = r["configuration"],r["metrics"]
+            block,k = divmod(j,6)
+            ds,bank = 416701+257*block,425309+101*block
+            grant = book["roster"][f"{env}_{ds}"]
+            model = grant["models"][names[k]]
+            require((r["git_commit"],r["source_sha256"])==aux.CG_VETO and r["device"]=="cpu"
+                    and r["dataset_seed"]==c["ds"]==ds and r["training_seed"]==c["seed"]
+                    and r["test_seed"]==c["bank"]==grant["bank"]==bank and r["environment"]==c["env"]==env
+                    and r["evaluation_seed"]==c["evaluation_seed"]==grant["obs"] and c["block"]==block
+                    and c["method"]==names[k] and m["models"]==model and m["inputs"]==sha(grant["inputs"])
+                    and m["replays"]==4 and m["preflight"]==receipt["id"]
+                    and r["checkpoint"]==(model["observer_id"] or model["dynamics_id"] or model["anchor_id"])
+                    and sha(r["outcomes"])==r["endpoints_id"],"Mismatched native assignment")
+            z = sha(r["outcomes"]["zero"])
+            require(refs.setdefault((env,ds),z)==z,"Inconsistent native zero path")
+            order.append((j,i,c))
+    require(len(seen)==576 and len(refs)==96 and not seen.intersection(main_ids)
+            and not times["untimed"] and sha([c for _,_,c in sorted(order)])==aux.CG_VETO_PLAN,
+            "External cohort or order changed")
+    return dict(manifest=path.relative_to(results).as_posix(),jobs=576,device="cpu",
+                ids_sha256=hashlib.sha256(canonical(sorted(seen))).hexdigest(),
+                previous_attempts=sum(attempts.values()),manifest_sha256=hashlib.sha256(canonical(doc)).hexdigest(),
+                process_hours=round(times["cpu"]/3600,4),directional_tests=0,assigned_resets=24576,
+                reused_fit_groups=96,prior_f32_matches=2,prior_f64_matches=0,historically_disjoint=False)
+
+
 def index(results,partial=False):
     main=load(results/"wave10_manifest.json")
     a=results/"wave10_archive"
@@ -432,6 +490,8 @@ def index(results,partial=False):
         extra["charge"]=charge_follow_up(results,seen,veto_parents)
     if not partial or (a/"jets_precision/manifest.json").is_file():
         extra["jets_precision"]=jets_precision(results,seen|set(veto_parents))
+    if not partial or (a/"cg_veto/manifest.json").is_file():
+        extra["cg_veto"]=native_follow_up(results,seen|set(veto_parents))
     return dict(complete=not partial,scope="Unique jobs, including training and shared inputs. "
                 "Repeat evaluations are dependent. Timing sums concurrent process wall times.",
                 core=len(primary),supplementary=len(seen)-len(primary),jobs=len(seen),

@@ -86,16 +86,21 @@ CHARGE_INPUT="f50945c12d97e6974ca2490df273e7a2a6109b9bc5d38a42ab9af0b8af19edfb"
 CHARGE=("5a8c42b7be7c08396069a514027314dcfbfdf4f2","098a13de0cb6e66bedfebbfa4f3ced9c90204a132a02504b571c5558abc8c537")
 JETS_PRECISION=("23c9c782a27f1851a48bc0fb576a59e3d268b043","9107ff9a6c0d18831f7ad698d68bd68d9b892d163dccb106f3cf65285310e767")
 JETS_PLAN="9eb9ddc8be68bff3c32c6dab5e7c02f1c6ecc6e75ed6ae012875d11174cdbaff"
-SOURCES=dict(VERSIONS,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN,charge=CHARGE,jets_precision=JETS_PRECISION)
+CG_VETO=("2b68b2393e870ee4ba74ea11b99f57a22aef0783","acd56a95c342509b747ac23c5300cb80dab436594a4c821a39cce4355024c3b3")
+CG_VETO_PLAN="8a03829746a586aabaa43e40b3068fef507182ec8b1de133d606127a244b1f33"
+SOURCES=dict(VERSIONS,cg_veto=CG_VETO,veto=FOLLOWUP,shear=SHEAR,margin=MARGIN,charge=CHARGE,jets_precision=JETS_PRECISION)
 BATCHES=dict(SERIES,veto=("veto","veto/jobs",[("",192)]),shear=("shear","shear/jobs",[("",24)]),
              margin=("margin","margin/jobs",[("",192)]),charge=("charge","charge/jobs",[("",192)]))
 BATCHES["jets_precision"]=("precision","precision/jobs",[("--stage prepare",320),("--stage evaluate",320)])
+BATCHES["cg_veto"]=("cg_overlap","cg_veto/jobs",[("",576)])
 COUNT=7470
 EXPECTED="60483b0afd1db7b9a706b49e29d766184f26300e67bffec57a48336876d79866"
 LOCKS={k:"results/wave10_archive/planning/"+k+"_lock.json" for k in ("phase","return","cg_blocks","ks_blocks","signed_replay","persistence","resolution","veto","shear","margin","charge","jets_precision")}
+LOCKS["cg_veto"]="results/wave10_archive/planning/cg_veto_overlap_lock.json"
 DOCS={"docs/WAVE10_"+s+"_PREREGISTRATION.md" for s in ("INTERNAL","PHASE","RETURN","CG_BLOCKS","KS_BLOCKS","SIGNED_REPLAY")}
 DOCS.update(("docs/WAVE10_PERSISTENCE_PROTOCOL.md","docs/WAVE10_RESOLUTION_PROTOCOL.md","docs/WAVE10_VETO_PROTOCOL.md","docs/WAVE10_SHEAR_PROTOCOL.md",
-             "docs/WAVE10_MARGIN_PROTOCOL.md","docs/WAVE10_CHARGE_PROTOCOL.md","docs/WAVE10_JETS_PRECISION.md"))
+             "docs/WAVE10_MARGIN_PROTOCOL.md","docs/WAVE10_CHARGE_PROTOCOL.md","docs/WAVE10_JETS_PRECISION.md",
+             "docs/WAVE10_CG_VETO_PROTOCOL.md","docs/WAVE10_CG_VETO_INPUT_AUDIT.md"))
 
 PROBE="""
 import sys,json,importlib
@@ -115,6 +120,10 @@ if k in ("return","ks_blocks","signed_replay","persistence","resolution","veto",
 if k=="cg_blocks":
     m.verify()
 def jobs():
+    if k=="cg_veto":
+        if m.pins()!=m.runner.read(m.PINS):
+            raise ValueError("Changed external inputs, source or plan")
+        return [list(m.ex.recipes())]
     if k=="jets_precision":
         return [m.roster(stage) for stage in ("prepare","evaluate")]
     if k in ("signed_replay","persistence","resolution","veto","shear","margin","charge"):
@@ -186,6 +195,13 @@ def pinned_tree(k):
         if name==k:
             require(stamp==pin["source_sha256"],"Unexpected study version")
         files[loc]=core.canonical(pin)
+    if k=="cg_veto":
+        for name,revision in (("cg_blocks",VERSIONS["cg_blocks"][0]),
+                              ("cg_veto","b0d0573d826ea6d406985ae844f237ea42364820")):
+            loc="results/wave10_archive/planning/"+name+"_lock.json"
+            data=core.git("show",rev+":"+loc)
+            require(json.loads(data)["git_commit"]==revision,"Unexpected original external source")
+            files[loc]=data
     if k in ("persistence","veto","margin","charge"):
         # Preserve the original byte layout of the parent receipts.
         inputs = dict(source="075900e8ea3c4344addde153d12f7dbb782c9d19",
@@ -381,6 +397,36 @@ def precision_plan():
     return batches, files
 
 
+def validate_native(batch):
+    cfg=batch["jobs"]
+    require(batch["series"]=="cg_veto" and batch["args"]==[] and batch["device"]=="cpu"
+            and batch["entry"]=="scripts/run_wave10_cg_overlap.py" and batch["folder"]=="outputs/wave10_cg_veto/jobs"
+            and batch["source"]==dict(git_commit=CG_VETO[0],source_sha256=CG_VETO[1])
+            and len(cfg)==len({c["experiment_id"] for c in cfg})==576
+            and hashlib.sha256(core.canonical(cfg)[:-1]).hexdigest()==CG_VETO_PLAN,
+            "Changed external veto plan")
+
+
+def native_plan():
+    files=pinned_tree("cg_veto")
+    with tempfile.TemporaryDirectory(prefix="w10_native_") as temp:
+        batch,=check("cg_veto",Path(temp).resolve(),files)
+    validate_native(batch)
+    print("Native checks with the original 96 external fit groups",576,CG_VETO[0][:7],flush=True)
+    return batch,files
+
+
+def native_inputs(root,rev,env,slots,lock):
+    """Rebuild the parent export from the re-simulation, never from published response data."""
+    folder=root/"outputs/wave10_cg_blocks/publicFinal"
+    require(folder.resolve()==folder,"Unexpected native parent path")
+    script=root/"aux_sources"/rev/"scripts/export_wave10_cg_blocks.py"
+    cmd=[sys.executable,"-I","-B","-u",str(script),"--out",str(folder),"--workers",str(slots)]
+    if (folder/"manifest.json").exists():
+        cmd.append("--verify")
+    subprocess.run(cmd,cwd=root,env=env,pass_fds=lock,check=True)
+
+
 def launch_record(group):
     suffix = "."+group["args"][-1] if group["series"] == "jets_precision" else ""
     return group["series"]+suffix+".jsonl"
@@ -429,7 +475,9 @@ def execute(root,groups,sources,slots,cards,resume,followups=(),history=None):
         validate_precision(extra_precision)
         require(history is not None and history.is_dir(),"Supply the earlier certificates")
     for followup in followups:
-        require(followup["series"] in ("veto","shear","margin","charge","jets_precision"),"Unregistered supplement")
+        require(followup["series"] in ("veto","shear","margin","charge","jets_precision","cg_veto"),"Unregistered supplement")
+        if followup["series"]=="cg_veto":
+            validate_native(followup)
         for p in (launch_record(followup),followup["folder"]):
             require((root/p).resolve()==root/p,"Unexpected follow-up redirection")
     cards=cards[:slots]
@@ -470,6 +518,9 @@ def execute(root,groups,sources,slots,cards,resume,followups=(),history=None):
                 env=environment(root,rev)
                 cli=[sys.executable,"-I","-B","-u",str(root/"aux_sources"/rev/g["entry"])]
                 before_gate = {"cg_blocks":["--phase","prepare"],"ks_blocks":["--phase","draw"]}
+                if k=="cg_veto":
+                    native_inputs(root,rev,env,slots,lock)
+                    subprocess.run([*cli,"--smoke"],cwd=root,env=env,check=True,pass_fds=lock)
                 if k=="jets_precision":
                     env["WAVE10_PRECISION"]="outputs/wave10_precision"
                     if g["device"]=="cuda":
@@ -488,7 +539,7 @@ def execute(root,groups,sources,slots,cards,resume,followups=(),history=None):
                 print("Auxiliary",i,k,len(g["jobs"]),g["args"],flush=True)
                 log.write(core.canonical(dict(info,status="started",utc=core.now())))
                 log.flush()
-                if k in ("charge","jets_precision"):
+                if k in ("charge","jets_precision","cg_veto"):
                     subprocess.run([*cmd,"--pilot"],cwd=root,env=env,pass_fds=lock,check=True)
                 subprocess.run(cmd,cwd=root,env=env,pass_fds=lock,check=True)
                 verify_jobs(root,g)
@@ -500,6 +551,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute",action="store_true")
     parser.add_argument("--write-plan",type=Path,help="Store the reviewed configuration ledger in a new gzip file")
+    parser.add_argument("--with-native",action="store_true",help="Reconstruct the 576 matched ControlGym comparisons")
     parser.add_argument("--with-precision",action="store_true",help="Recover the 320 paired Jets preparations and evaluations")
     parser.add_argument("--with-charge",action="store_true",help="Recover 192 paired pulse diagnostics and their veto inputs")
     parser.add_argument("--with-margin",action="store_true",help="Recover 192 margin diagnostics and their veto parents")
@@ -534,6 +586,9 @@ def main():
     if args.with_precision:
         batches,sources[JETS_PRECISION[0]]=precision_plan()
         followups.extend(batches)
+    if args.with_native:
+        batch,sources[CG_VETO[0]]=native_plan()
+        followups.append(batch)
     if args.write_plan:
         data=serialize(groups)
         with args.write_plan.open("xb") as f, gzip.GzipFile(filename="",mode="wb",fileobj=f,mtime=0) as dst:

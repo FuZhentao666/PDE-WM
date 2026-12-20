@@ -139,8 +139,12 @@ def completed_inventory(root,design):
     margin=ledger["follow_up"]["margin"]
     charge=ledger["follow_up"]["charge"]
     jets=ledger["follow_up"]["jets_precision"]
+    native=ledger["follow_up"]["cg_veto"]
     require(release["jobs"]==32642 and ledger["complete"] and ledger["jobs"]==40112 and
-            extra["jobs"]==192 and shear["jobs"]==24 and ledger["total_including_follow_up"]==41352 and
+            extra["jobs"]==192 and shear["jobs"]==24 and ledger["total_including_follow_up"]==41928 and
+            native["jobs"]==576 and native["assigned_resets"]==24576 and native["reused_fit_groups"]==96 and
+            native["prior_f32_matches"]==2 and native["prior_f64_matches"]==0 and
+            native["directional_tests"]==0 and native["historically_disjoint"] is False and
             jets["jobs"]==640 and jets["fresh_starts"]==81920 and jets["independent_blocks"]==320 and
             jets["upper_limits"]==1 and jets["directional_tests"]==0 and
             charge["jobs"]==192 and charge["fresh_starts"]==1024 and charge["primary_fits"]==64 and
@@ -155,11 +159,12 @@ def completed_inventory(root,design):
         ("[后续 · shear](wave10_archive/shear/manifest.json)",shear["jobs"],"另行锁定。背景方向、三种初相位、32 条共用测量噪声序列"),
         ("[后续 · margin](wave10_archive/margin/manifest.json)",margin["jobs"],"复用否决实验中预定的 1,024 个初态，改变局部阈值和预见期"),
         ("[后续 · charge](wave10_archive/charge/manifest.json)",charge["jobs"],"新抽 1,024 个初态，两期、四期逐项或累计检验"),
-        ("[后续 · Jets](wave10_archive/jets_precision/manifest.json)",jets["jobs"],"320 个新数据块，每块重新拟合四个策略并与零控制配对")]
+        ("[后续 · Jets](wave10_archive/jets_precision/manifest.json)",jets["jobs"],"320 个新数据块，每块重新拟合四个策略并与零控制配对"),
+        ("[后续 · ControlGym](wave10_archive/cg_veto/manifest.json)",native["jobs"],"外部原生计费与项目计费，沿用 96 组拟合，KS 含两处单精度历史重复")]
     for k,u in ledger["additional_manifests"].items():
         require(read(root/u["manifest"])["jobs"]==u["jobs"],"Mismatched study inventory")
-        panels.insert(-5,(f"[{k}]({u['manifest']})",u["jobs"],design[k]))
-    require(sum(v for _,v,_ in panels)==41352 and len(panels)==21,"Wrong experiment inventory")
+        panels.insert(-6,(f"[{k}]({u['manifest']})",u["jobs"],design[k]))
+    require(sum(v for _,v,_ in panels)==41928 and len(panels)==22,"Wrong experiment inventory")
     return release,ledger,extra,shear,margin,charge,jets,panels
 
 
@@ -185,22 +190,22 @@ def setup(root,partial=False):
     release,ledger,extra,shear,margin,charge,jets,panels=completed_inventory(root,design)
     return f"""## 2　实验口径和实际完成情况
 
-[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)记录了问题、数据边界及查看主结果前的报告决定。[主清单](wave10_manifest.json)与[历史配方](wave10_archive/planning)可以交叉核对。原清单有 40,112 项，其中 CPU 30,509 项、加速器 9,603 项。后续特权干预 192 项、受迫剪切流 24 项、局部阈值与预见期 192 项、逐项与累计检查 192 项、Jets 新数据准备和重训评测 640 项，合计 **41,352 项**。计数包括数据、拟合、共享输入和评测。一次任务可以包含多个策略。追加的同轨迹诊断不算新样本。
+[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)记录了问题、数据边界及查看主结果前的报告决定。[主清单](wave10_manifest.json)与[历史配方](wave10_archive/planning)可以交叉核对。原清单有 40,112 项，其中 CPU 30,509 项、加速器 9,603 项。后续特权干预 192 项、受迫剪切流 24 项、局部阈值与预见期 192 项、逐项与累计检查 192 项、Jets 新数据准备和重训评测 640 项、外部同状态动作检查 576 项，合计 **41,928 项**。计数包括数据、拟合、共享输入和评测。一次任务可以包含多个策略。追加的同轨迹诊断不算新样本。
 
 {table(["归档","任务数","用途"],panels)}
 
-原清单有 {ledger['previous_attempts']} 次前序尝试，涉及 {ledger['jobs_retried']} 个任务。后续研究有 {jets['previous_attempts']+extra['previous_attempts']+shear['previous_attempts']+margin['previous_attempts']+charge['previous_attempts']} 次前序尝试。原清单可计时进程累计 CPU {fmt(ledger['process_hours']['cpu'],1)} 小时、GPU {fmt(ledger['process_hours']['cuda'],1)} 小时，另有 {ledger['untimed_jobs']} 项缺时长。Jets 新组单计 CPU {fmt(jets['process_hours']['cpu'],1)} 小时、GPU {fmt(jets['process_hours']['cuda'],1)} 小时。其余追加干预计 {fmt(extra['process_hours']+shear['process_hours']+margin['process_hours']+charge['process_hours'],1)} 进程小时。并行进程时间相加会重复统计墙钟时间。任务正常退出与每条轨迹都有效是两项独立要求。"""+common_design()
+原清单有 {ledger['previous_attempts']} 次前序尝试，涉及 {ledger['jobs_retried']} 个任务。后续研究有 {sum(v['previous_attempts'] for v in ledger['follow_up'].values())} 次前序尝试。原清单可计时进程累计 CPU {fmt(ledger['process_hours']['cpu'],1)} 小时、GPU {fmt(ledger['process_hours']['cuda'],1)} 小时，另有 {ledger['untimed_jobs']} 项缺时长。Jets 新组单计 CPU {fmt(jets['process_hours']['cpu'],1)} 小时、GPU {fmt(jets['process_hours']['cuda'],1)} 小时。外部动作检查单计 CPU {fmt(ledger['follow_up']['cg_veto']['process_hours'],1)} 小时。其余追加干预计 GPU {fmt(extra['process_hours']+shear['process_hours']+margin['process_hours']+charge['process_hours'],1)} 进程小时。并行进程时间相加会重复统计墙钟时间。任务正常退出与每条轨迹都有效是两项独立要求。"""+common_design()
 
 
 def provisional(root,design):
     release=read(root/"wave10_manifest.json")
     require(release["jobs"]==32642 and release["status"]=="final" and not release["failed"],"Check core release")
     entries=[["[核心](wave10_manifest.json)",32642,"核心研究含内部交叉 22,187 项及独立复核 3,520 项等"]]
-    for k in (*design,"veto","shear","margin","charge","jets_precision"):
+    for k in (*design,"veto","shear","margin","charge","jets_precision","cg_veto"):
         p=root/"wave10_archive"/k/("step_manifest.json" if k=="failure" else "manifest.json")
         if not p.is_file():
             continue
-        desc={**design,"veto":"逐步特权否决诊断","shear":"受迫剪切流旋转实验","margin":"局部阈值与预见期","charge":"逐项与累计检查","jets_precision":"Jets 独立风险测量"}[k]
+        desc={**design,"veto":"逐步特权否决诊断","shear":"受迫剪切流旋转实验","margin":"局部阈值与预见期","charge":"逐项与累计检查","jets_precision":"Jets 独立风险测量","cg_veto":"外部同状态动作检查"}[k]
         n=read(p)["lock"]["jobs"] if k=="jets_precision" else read(p)["jobs"]
         if k=="return" and n<392:
             desc="仅发布先导，独立阶段未纳入"
@@ -1381,6 +1386,7 @@ def reproduction(partial):
                               "python scripts/check_wave10_rehearsal.py\n"
                               "python scripts/build_wave10_precision_packet.py --with-width\n"
                               "python scripts/build_wave10_crossing_packet.py --workers 4\n"
+                              "python scripts/build_wave10_native_packet.py\n"
                               "python scripts/build_wave10_device_packet.py\n"
                               "python scripts/build_wave10_replay_packet.py\n"
                               "python scripts/build_wave10_seed_packet.py\n"
@@ -1431,7 +1437,7 @@ python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
 python -I -S paper/wave10/review/earlier.py
-python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision
+python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision --with-native
 ~~~
 
 **一键重跑训练与模拟。** 以下示例需要 Linux、兼容计算环境、充足空间和分配给自己的八张卡。新目录须在仓库外且尚不存在。中断后沿用同样的设置并追加 `--resume`。训练重跑和公开记录的统计重算是两个不同步骤。

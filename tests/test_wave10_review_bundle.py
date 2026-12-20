@@ -120,7 +120,7 @@ def test_full_commands_cover_all_experiments():
     from scripts.build_wave10_report import reproduction
     for partial in (False,True):
         commands = reproduction(partial)
-        assert "--with-charge --with-precision" in commands
+        assert "--with-charge --with-precision --with-native" in commands
         assert ("build_wave10_review_bundle.py --existing" in commands) == (not partial)
-        for suffix in ("precision","charge","crossing"):
+        for suffix in ("precision","charge","crossing","native"):
             assert ("build_wave10_"+suffix+"_packet.py" in commands) == (not partial)

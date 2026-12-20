@@ -33,7 +33,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Do the cross-family calculations agree? | [Vote checks](../paper/wave10/review/MULTIPLICITY.md) | Exact counts, adjusted limits and sensitivity to errors shared by a training label |
 | Did the jobs, parents, fit identities and votes survive publication? | `python scripts/reproduce_wave10.py` | Assignment hashes, inputs, signed comparisons, alarms and release ledgers |
 | Can I regenerate the statistics? | `python scripts/reproduce_wave10.py --statistics --workers 8` | Checks the ledgers first, then rebuilds the supported tables and figures in a temporary directory |
-| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision` | Full Git history, no dispatch |
+| Can I reconstruct the simulation plan? | `python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision --with-native` | Full Git history, no dispatch |
 | Can I regenerate training and simulation traces? | [Simulation replay](WAVE10_SIMULATION_REPLAY.md) | Dedicated Linux storage, CPU, ROCm and a compatible accelerator set |
 
 For an intermediate checkout with open experiments, add `--partial` to the release or statistics checks. That switch provides no final certification. For an individual statistics group append, for example, `--only internal replication`, `--only cg_blocks` or `--only theory` to the statistics command. The statistical audit removes the output copies for each named product before rebuilding them. A failure aborts the check. Source ledgers stay in place. Comparisons require identical keys, recorded decisions, status counts and ordered rows. Float tolerances are 1e−10 absolute or 2e−8 relative. PNG and SVG outputs are regenerated and checked for valid file structure. Appearance is checked separately. [Platform notes](../results/wave10_archive/runtime/README.md) document three synthetic CPU tests, and how independently generated actuator fields are checked for identical flags.
@@ -226,7 +226,7 @@ Use only allocated cards and a fresh directory. Repeat with `--resume` for an id
 
 ### Matched Jets refits
 
-The full simulation plan includes 41,352 jobs. The historical 40,112, the 600 later intervention or rotation jobs and the 640 fresh Jets jobs retain separate ledgers. The switch `--with-precision` on the planning program adds 320 preparations and 320 training and evaluation assignments. It uses the new [Jets protocol](WAVE10_JETS_PRECISION.md). The earlier `precision` branch of the integration-step study is unchanged. The simulator starts with two preparations, runs the remaining 318, checks all input fingerprints, then runs two matched evaluations followed by the remaining 318. The full set of earlier input certificates must be available in the public archive for this isolated replay. A separate evaluation groups the deterministic linear fit and three trained observers on the exact same inputs as the untreated run.
+The full simulation plan includes 41,928 jobs. The historical 40,112, the 600 later intervention or rotation jobs, the 640 fresh Jets jobs and the 576 external controller checks retain separate ledgers. The switch `--with-precision` on the planning program adds 320 preparations and 320 training and evaluation assignments. It uses the new [Jets protocol](WAVE10_JETS_PRECISION.md). The earlier `precision` branch of the integration-step study is unchanged. The simulator starts with two preparations, runs the remaining 318, checks all input fingerprints, then runs two matched evaluations followed by the remaining 318. The full set of earlier input certificates must be available in the public archive for this isolated replay. A separate evaluation groups the deterministic linear fit and three trained observers on the exact same inputs as the untreated run.
 
 To use the released records alone, run the following commands from a complete checkout. The first verifies the compressed ledgers, the second recomputes the eight statistics products and one figure, and the third prepares the [standalone NumPy audit](../paper/wave10/review/REFITS.md).
 
@@ -315,3 +315,17 @@ python -m pytest -q tests/test_wave10_expansion.py tests/test_wave10_separation.
 ~~~
 
 The first reader checks the finite rational bounds in the [two-field proof](WAVE10_EXPANSION.md). The second forms a full complex Fourier series for the velocity flux and checks the polynomial residual after translation. The tests compare the simulated charge against the original velocity-gradient implementation. These examples use explicit sine and cosine states, independently of all randomized inputs.
+
+## External one-command comparison
+
+The [ControlGym protocol](WAVE10_CG_VETO_PROTOCOL.md) and [input audit](WAVE10_CG_VETO_INPUT_AUDIT.md) document the two historical KS field matches. Use `python scripts/export_wave10_cg_veto.py --inputs-only` with the public records to verify the ordered assignments. It checks the earlier 2,112-job ledger, both historical links, reset lists, fitting and sensor identities. The statistical stage requires all 576 assignments.
+
+~~~bash
+python scripts/export_wave10_cg_veto.py --check
+python scripts/summarize_wave10_cg_veto.py
+python scripts/build_wave10_native_packet.py
+~~~
+
+One branch reconstruction in NumPy checks the private trajectories before exporting. An additional [anonymous reader](../paper/wave10/review/NATIVE.md) checks the paired cost identities, individual starts, reversal counts and field digests using the compact public endpoints. These stages have different input requirements. The reader cannot reintegrate the private histories.
+
+The complete simulation command now includes `--with-native` on the underlying planner. ControlGym 1.0.0 must be installed in the selected Python environment. It recreates the parent export from the new run, preserving the same protocol and matching the new cohort to its own fits. Regenerated parameter digests may differ from those published. Input generation must reproduce both documented native collisions. The publication checks bind the original certificates. They do not accept a newly trained result as a substitute for those records.
