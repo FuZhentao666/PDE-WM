@@ -1,0 +1,1358 @@
+{
+  "data_sha256": "cc7b8536b7c5b16fa9f52268db592fa03463724d66a0db6e544316f9f25489a6",
+  "dates": [
+    20,
+    50,
+    250
+  ],
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "S1": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "S16": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "S2": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "S4": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "S8": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "T1": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "T16": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "T2": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "T4": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "T8": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "accepted": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        3,
+        64
+      ]
+    },
+    "adverse": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "alarm": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "alignment": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "amplification": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "cost": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "direction": {
+      "dtype": "float32",
+      "shape": [
+        12,
+        3,
+        64,
+        8
+      ]
+    },
+    "effort": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "fee": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        64
+      ]
+    },
+    "first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        64
+      ]
+    },
+    "first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        64
+      ]
+    },
+    "first_latent": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        64
+      ]
+    },
+    "first_physical": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        64
+      ]
+    },
+    "first_reference": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        64
+      ]
+    },
+    "gain": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "local_base": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        64
+      ]
+    },
+    "local_square": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "negative": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "net": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "nonzero": {
+      "dtype": "int64",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "proposed": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        64,
+        8
+      ]
+    },
+    "reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "square": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "target": {
+      "dtype": "float32",
+      "shape": [
+        12,
+        3,
+        64,
+        8
+      ]
+    },
+    "valid": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    },
+    "valid_branch": {
+      "dtype": "bool",
+      "shape": [
+        12,
+        3,
+        5,
+        64
+      ]
+    },
+    "zero": {
+      "dtype": "float64",
+      "shape": [
+        12,
+        5,
+        64
+      ]
+    }
+  },
+  "forecast": null,
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "2b89ff3be2d897ca94fef733f4f977d9c059a20dcf3a3f8764f42232b9886dd7",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:22:29.562260+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0000_2b89ff3be2",
+          "parent_pid": 163739,
+          "peak_bytes": 2117942272,
+          "peak_reserved": 3856662528,
+          "pid": 163762,
+          "precision": "double solver",
+          "records": "dc6f63328a61168e9cb2080479f53f3fd9ff96bb33025e1659023446d0a0de49",
+          "seconds": 201.31441810308024,
+          "start": "2026-12-20T09:19:08.247872+00:00",
+          "state": "complete",
+          "summary": "6f00675fcd15ba49256bea1fe410089ab9d5ebeac729c3c7f0c06a0ec81e39f2",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "single"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "054279d9bb63571dc9dc5e6216cee2cfe0e6d8abfcc51bab3008605964c10c36",
+        "force": "978a1f8b0f91e8e5f4becac255bbcd3ff6323fa6a1423aa0ab4fd43812903d70",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "24a69bdbdf54318ef768417b320d80fe1f12174d52f9f0ee0a951e4b10bc457b",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "fieldmodes_0000_2b89ff3be2",
+      "metrics": {
+        "alarms": 0,
+        "gain": 18.335943345645436,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "f92368fa1aabcf05e52f0768295b1a888031fb1a54518ec00eee60d828eadf84",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:25:53.704207+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0001_f92368fa1a",
+          "parent_pid": 163739,
+          "peak_bytes": 2117942272,
+          "peak_reserved": 3856662528,
+          "pid": 182974,
+          "precision": "double solver",
+          "records": "421cec1dab30680003c4144c28a93127f7665070850ec37c0ce9153c882ac03f",
+          "seconds": 201.420502029825,
+          "start": "2026-12-20T09:22:32.283732+00:00",
+          "state": "complete",
+          "summary": "171d5bee67148cbbfe714ce7d57ee4f6e8fedcbb3f9bf96a215553929affcdfc",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "mixed"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "30818fbfa28cca4e99e3fb7c0c248960e31dbddf0d44c7b2ff93b3baf6898a3c",
+        "force": "978a1f8b0f91e8e5f4becac255bbcd3ff6323fa6a1423aa0ab4fd43812903d70",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "9ed49befd7216adae4fb7dd32c113adb9f962f677b83f228a3ae6b14a9284475",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "fieldmodes_0001_f92368fa1a",
+      "metrics": {
+        "alarms": 0,
+        "gain": 19.328816584056234,
+        "invalid_targets": 0,
+        "losses": 1,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "f6ef9d2b44466bfd474d532bc7f5d72c31a830604c8d9a660a609d73a0fff692",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:26:50.690366+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0002_f6ef9d2b44",
+          "parent_pid": 163739,
+          "peak_bytes": 2139361280,
+          "peak_reserved": 3879731200,
+          "pid": 195226,
+          "precision": "double solver",
+          "records": "271613f2787b2280de41d6db86db5605e746196dec1542d9cd0a7a3b28f843be",
+          "seconds": 54.374340679030865,
+          "start": "2026-12-20T09:25:56.316059+00:00",
+          "state": "complete",
+          "summary": "e6bfe3f20c76508ef2f5e79657dda6fc228fa05889150b217ef181e74e0a2568",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "single"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "054279d9bb63571dc9dc5e6216cee2cfe0e6d8abfcc51bab3008605964c10c36",
+        "force": "bec5f97c8079b25fa0df9eda9de8fa5dfd82d7e38c1140201548c36c03ff337a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "77fa14356e0ac8355864b2bcb46cccede8cda8d532713b9a0f728fc3b60216af",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "fieldmodes_0002_f6ef9d2b44",
+      "metrics": {
+        "alarms": 0,
+        "gain": 14.971526784162148,
+        "invalid_targets": 0,
+        "losses": 4,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "a18f83a722c1bded5ff47dbf513efe1c7b323eea51ef90cf22275dd825e9152b",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:27:48.793930+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0003_a18f83a722",
+          "parent_pid": 163739,
+          "peak_bytes": 2139361280,
+          "peak_reserved": 3879731200,
+          "pid": 201935,
+          "precision": "double solver",
+          "records": "3aa5606dd9ca31757f9af172988505984454e7a6e877d3dbbabd681bb89280b9",
+          "seconds": 54.46367079298943,
+          "start": "2026-12-20T09:26:54.330290+00:00",
+          "state": "complete",
+          "summary": "6fd191eaf8d88aadd84a8e876116094a632cda1dc25b0996271b8cef34c9c018",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "mixed"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "30818fbfa28cca4e99e3fb7c0c248960e31dbddf0d44c7b2ff93b3baf6898a3c",
+        "force": "bec5f97c8079b25fa0df9eda9de8fa5dfd82d7e38c1140201548c36c03ff337a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "470aa9844712c705940ea40511c16e7fa7aba8cb600ecdc7b4d8924577607e86",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "fieldmodes_0003_a18f83a722",
+      "metrics": {
+        "alarms": 0,
+        "gain": 16.980366600140677,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "af571b74be0290e26d7a0f36071228cb5d2f1aa9c53ca74f44f5fdfcc7b92201",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:31:13.929344+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0004_af571b74be",
+          "parent_pid": 163739,
+          "peak_bytes": 2117942272,
+          "peak_reserved": 3856662528,
+          "pid": 207126,
+          "precision": "double solver",
+          "records": "c5682a0562d51e4049cabd022d768b07486848a9e42506e72333da96cc00b65b",
+          "seconds": 201.58030607900582,
+          "start": "2026-12-20T09:27:52.349061+00:00",
+          "state": "complete",
+          "summary": "fee305ed68255a0e458a58bdb3ab5e0895f1b197f1c592606c16a3264b014c10",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "single"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "054279d9bb63571dc9dc5e6216cee2cfe0e6d8abfcc51bab3008605964c10c36",
+        "force": "5fa65d4733ac5b94b9b12db0f62e0c2052a85135bb97918338f193ae16926940",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "24a69bdbdf54318ef768417b320d80fe1f12174d52f9f0ee0a951e4b10bc457b",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "fieldmodes_0004_af571b74be",
+      "metrics": {
+        "alarms": 0,
+        "gain": 18.32984769555414,
+        "invalid_targets": 0,
+        "losses": 4,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "12d5e064f029c8bb23d1a8e634c00f79bad75b03c908362c3f1cfa677ccc70f4",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:34:37.999548+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0005_12d5e064f0",
+          "parent_pid": 163739,
+          "peak_bytes": 2117942272,
+          "peak_reserved": 3856662528,
+          "pid": 229986,
+          "precision": "double solver",
+          "records": "a146634343bf3bcd9839712d928440b931ef7f285f26906cb2fe2883375732fa",
+          "seconds": 201.61647990811616,
+          "start": "2026-12-20T09:31:16.383089+00:00",
+          "state": "complete",
+          "summary": "f4abc8aa320b16a7349d45fe963d445a716e0ca9fcf3265bd3449ddc736138bb",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "mixed"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "30818fbfa28cca4e99e3fb7c0c248960e31dbddf0d44c7b2ff93b3baf6898a3c",
+        "force": "5fa65d4733ac5b94b9b12db0f62e0c2052a85135bb97918338f193ae16926940",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "9ed49befd7216adae4fb7dd32c113adb9f962f677b83f228a3ae6b14a9284475",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "fieldmodes_0005_12d5e064f0",
+      "metrics": {
+        "alarms": 0,
+        "gain": 18.856892315464954,
+        "invalid_targets": 0,
+        "losses": 1,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "643490d59b4fa6c2733516b3864f2444fbdaa04d7be0a941c18bd6eee49d51ac",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:35:34.857917+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0006_643490d59b",
+          "parent_pid": 163739,
+          "peak_bytes": 2139361280,
+          "peak_reserved": 3879731200,
+          "pid": 254622,
+          "precision": "double solver",
+          "records": "8a89c216c13dc7c831eab7aa85131d0a92935263d3cd929dd6d5516c771175e3",
+          "seconds": 54.43586657405831,
+          "start": "2026-12-20T09:34:40.422079+00:00",
+          "state": "complete",
+          "summary": "a768b84faa709677749404d030d816e38e58ae645134eea3e39a81b5087979b3",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "single"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "054279d9bb63571dc9dc5e6216cee2cfe0e6d8abfcc51bab3008605964c10c36",
+        "force": "c3fecd8cc9c55fa8f3ff096d9e7fe2c57b7d4d8d3fd712b2e0e0fbdfad700fc6",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "77fa14356e0ac8355864b2bcb46cccede8cda8d532713b9a0f728fc3b60216af",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "fieldmodes_0006_643490d59b",
+      "metrics": {
+        "alarms": 0,
+        "gain": 11.946001101143287,
+        "invalid_targets": 0,
+        "losses": 8,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "8e32a3af0b81158fb41c7745f0aa04c9b7531ed40de2a3965230956ad5a1d006",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:36:32.936015+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0007_8e32a3af0b",
+          "parent_pid": 163739,
+          "peak_bytes": 2139361280,
+          "peak_reserved": 3879731200,
+          "pid": 262329,
+          "precision": "double solver",
+          "records": "d53077965be1ff7296ae49cc9688c4d655db85e65cb4b7a42819a843f381657e",
+          "seconds": 54.49938469706103,
+          "start": "2026-12-20T09:35:38.436656+00:00",
+          "state": "complete",
+          "summary": "1521d0c5d553b9b05fccba0b30b2a7c3996a103cd9c153427eb381ffe6a87b71",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "mixed"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "30818fbfa28cca4e99e3fb7c0c248960e31dbddf0d44c7b2ff93b3baf6898a3c",
+        "force": "c3fecd8cc9c55fa8f3ff096d9e7fe2c57b7d4d8d3fd712b2e0e0fbdfad700fc6",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "470aa9844712c705940ea40511c16e7fa7aba8cb600ecdc7b4d8924577607e86",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "fieldmodes_0007_8e32a3af0b",
+      "metrics": {
+        "alarms": 0,
+        "gain": 15.205726127831706,
+        "invalid_targets": 0,
+        "losses": 4,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "44edcd3aea694f645e81088c5227c0207d25d6389fe217d8113b9f70425d8e3b",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:39:58.038484+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0008_44edcd3aea",
+          "parent_pid": 163739,
+          "peak_bytes": 2117942272,
+          "peak_reserved": 3856662528,
+          "pid": 269330,
+          "precision": "double solver",
+          "records": "eeebe92df65f158757726e801c24f326b5701bbafdeccd1f7ccc3d41f5691de6",
+          "seconds": 201.58584827487357,
+          "start": "2026-12-20T09:36:36.452671+00:00",
+          "state": "complete",
+          "summary": "725bf90ecbe20709089b2b23aaa99941051f125d1aaa0b734a58680c77cda6b2",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "single"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "054279d9bb63571dc9dc5e6216cee2cfe0e6d8abfcc51bab3008605964c10c36",
+        "force": "699d834d28033391f40970ffcc5a25d02eeb950163c3ec756ee75d593579e7fc",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "24a69bdbdf54318ef768417b320d80fe1f12174d52f9f0ee0a951e4b10bc457b",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "fieldmodes_0008_44edcd3aea",
+      "metrics": {
+        "alarms": 0,
+        "gain": 17.482875829097658,
+        "invalid_targets": 0,
+        "losses": 6,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "41fe3f61c16d0460d6aab221b298146ba1ff354f7c4232049c2c49ea540784f7",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:43:22.069190+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0009_41fe3f61c1",
+          "parent_pid": 163739,
+          "peak_bytes": 2117942272,
+          "peak_reserved": 3856662528,
+          "pid": 299133,
+          "precision": "double solver",
+          "records": "4d5d578661a1d975eb91206d744b384b2ffcafb7634354f6101b76509c5789cc",
+          "seconds": 201.58036118908785,
+          "start": "2026-12-20T09:40:00.488854+00:00",
+          "state": "complete",
+          "summary": "fdc5374860e729477c40029d8fb1e953dc3a120cc994b53853d04705e4b7d750",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "mixed"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "30818fbfa28cca4e99e3fb7c0c248960e31dbddf0d44c7b2ff93b3baf6898a3c",
+        "force": "699d834d28033391f40970ffcc5a25d02eeb950163c3ec756ee75d593579e7fc",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "9ed49befd7216adae4fb7dd32c113adb9f962f677b83f228a3ae6b14a9284475",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "fieldmodes_0009_41fe3f61c1",
+      "metrics": {
+        "alarms": 0,
+        "gain": 18.06709677074896,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "0d6737a573ed91765e63c5dc301d6501ca509c03a43d893b71dbb2fcc3d67eee",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:44:19.086020+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0010_0d6737a573",
+          "parent_pid": 163739,
+          "peak_bytes": 2139361280,
+          "peak_reserved": 3879731200,
+          "pid": 320229,
+          "precision": "double solver",
+          "records": "41775894d3fe7804bf23fb93ecc7b47a862461288a50caa5684d1e059099f609",
+          "seconds": 54.56329020485282,
+          "start": "2026-12-20T09:43:24.522757+00:00",
+          "state": "complete",
+          "summary": "e6b6778be49a229b2a0ff231e602b925cb2a3e285e06227f3dd613ce0c9fcbef",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "single"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "054279d9bb63571dc9dc5e6216cee2cfe0e6d8abfcc51bab3008605964c10c36",
+        "force": "20231d9069e3b5916a6f9ca4dce5f23ec7087685b8e1db982dd650839b845ebc",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "77fa14356e0ac8355864b2bcb46cccede8cda8d532713b9a0f728fc3b60216af",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "fieldmodes_0010_0d6737a573",
+      "metrics": {
+        "alarms": 0,
+        "gain": 11.653387458078829,
+        "invalid_targets": 0,
+        "losses": 9,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "1",
+          "configuration": "09cddbd0b62f6fb54611974e98639c51b942feac81b8521a790e673cfb6f804f",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:45:16.892133+00:00",
+          "executor": "734755cefdeb6e6e87b1d3daaebca7d798731acc16a6ab46934f57dbe7fb075a",
+          "git": "53008f6fc3e13aa5abd7fc24dd80b7c4ad2d479a",
+          "job": "fieldmodes_0011_09cddbd0b6",
+          "parent_pid": 163739,
+          "peak_bytes": 2139361280,
+          "peak_reserved": 3879731200,
+          "pid": 328182,
+          "precision": "double solver",
+          "records": "2a4acbe76f4550056f9e7c204be6ce58e5275d2c534c31c9273fee127972a0f7",
+          "seconds": 54.35465433797799,
+          "start": "2026-12-20T09:44:22.537508+00:00",
+          "state": "complete",
+          "summary": "0baca57336cef20d62af66688d1405054646026f5a341e36507f754bf29eb5d4",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "periods": [
+          20,
+          50,
+          250
+        ],
+        "policy": "veto",
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "mixed"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "30818fbfa28cca4e99e3fb7c0c248960e31dbddf0d44c7b2ff93b3baf6898a3c",
+        "force": "20231d9069e3b5916a6f9ca4dce5f23ec7087685b8e1db982dd650839b845ebc",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "470aa9844712c705940ea40511c16e7fa7aba8cb600ecdc7b4d8924577607e86",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "fieldmodes_0011_09cddbd0b6",
+      "metrics": {
+        "alarms": 0,
+        "gain": 14.061612076339195,
+        "invalid_targets": 0,
+        "losses": 2,
+        "valid": 64
+      },
+      "period_steps": 474176,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    }
+  ],
+  "label": "fieldmodes",
+  "scales": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "training": {},
+  "windows": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ]
+}

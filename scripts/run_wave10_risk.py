@@ -39,16 +39,20 @@ def read(p):
 def worker(folder):
     c=read(folder.parent/"config.json")
     label=folder.parent.name
+    if c.get("training"):
+        dest=Path(c["training"])
+        assert dest.parent==BASE and dest.name not in ("src","logs","checks","estimators")
+        os.environ.update(WAVE10_OUTPUT=str(dest),WAVE10_DATA=str(dest/"data"))
+    if (c.get("role")=="confirmation" or folder.parent.parent.parent.name=="v10" or
+            Path(c.get("training","")).name=="data10"):
+        from scripts.register_wave10_risk import authorize_worker
+        authorize_worker(folder,c)
     t=time.monotonic()
     status=dict(start=utc(),pid=os.getpid(),card=os.environ.get("RISK_SLOT",os.environ.get("HIP_VISIBLE_DEVICES")),
                 git=os.environ["RISK_COMMIT"],configuration=digest(c),job=label,attempt=folder.name,
                 parent_pid=os.getppid(),state="running")
     save(folder/"status.json",status)
     try:
-        if c.get("training"):
-            dest=Path(c["training"])
-            assert dest.parent==BASE and dest.name not in ("src","logs","checks","estimators")
-            os.environ.update(WAVE10_OUTPUT=str(dest),WAVE10_DATA=str(dest/"data"))
         import torch
         from pde_wm.wave10.common import sha
         torch.set_num_threads(1)
@@ -108,7 +112,7 @@ def roster(group):
     if group in ("rictrial","riccheck"):
         from pde_wm.wave10_risk_riccheck import config
         return config(group)
-    if group in ("banktrial","bankload","deposit","retrain","examine"):
+    if group in ("fieldtrial","fieldpulse","banktrial","bankload","deposit","retrain","examine"):
         from pde_wm.wave10_risk_assignment import config
         return config(group)
     if group in ("senstrain","sensx"):
@@ -145,18 +149,22 @@ def roster(group):
 
 
 def launch(group,cards,root,retry=False):
-    root.mkdir(exist_ok=True,parents=True)
+    from pde_wm.wave10_risk_io import success
+    token=None
     jobs=json.loads(json.dumps(roster(group),allow_nan=False))
     assert len(jobs)==len({digest(c) for c in jobs})
     if any(c.get("role")=="confirmation" for c in jobs):
         from scripts.register_wave10_risk import guard
-        guard(root,group,jobs)
+        token=guard(root,group,jobs)
+    else:
+        assert root.parent.name!="v10"
     kinds={c.get("backend","cuda") for c in jobs}
     assert len(kinds)==1 and kinds.issubset({"cpu","cuda"})
     cpu="cpu" in kinds
     assert all((slot<0)==cpu for slot in cards)
     commit=os.environ["RISK_COMMIT"]
     plan=dict(group=group,git=commit,jobs=jobs)
+    root.mkdir(exist_ok=True,parents=True)
     if (root/"plan.json").exists():
         assert read(root/"plan.json")==plan
     else:
@@ -172,7 +180,7 @@ def launch(group,cards,root,retry=False):
         tries=sorted(path.glob("attempt_*"))
         if tries:
             last=tries[-1]/"status.json"
-            if last.exists() and read(last)["state"]=="complete":
+            if success(tries[-1],strict=token is not None):
                 continue
             assert retry, "Incomplete previous attempt"
             if last.exists() and read(last)["state"]=="running":
@@ -188,6 +196,7 @@ def launch(group,cards,root,retry=False):
                     if time.time()-(dest/"run.log").stat().st_mtime>1800:
                         print("watch",card,dest.name,utc(),flush=True)
                     continue
+                save(dest/"parent_exit.json",dict(code=proc.returncode,pid=proc.pid,end=utc()))
                 print("exit",card,dest.parent.name,proc.returncode,utc(),flush=True)
                 del running[card]
                 if proc.returncode:
@@ -201,6 +210,8 @@ def launch(group,cards,root,retry=False):
             for key in ("CUDA_VISIBLE_DEVICES","ROCR_VISIBLE_DEVICES","HIP_VISIBLE_DEVICES"):
                 env.pop(key,None)
             env["RISK_SLOT"]=str(card)
+            if token is not None:
+                env.update(RISK_ADMISSION=token,RISK_PARENT=str(os.getpid()))
             if cpu:
                 env.update(HIP_VISIBLE_DEVICES="-1",ROCR_VISIBLE_DEVICES="-1",CUDA_VISIBLE_DEVICES="")
             else:

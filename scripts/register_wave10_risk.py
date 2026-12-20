@@ -50,8 +50,10 @@ def revision():
 
 
 def proof(group,expected):
-    mark=ROOT/"logs"/(design.VERSION+"_"+group+".exit")
-    need(mark.is_file() and mark.read_text().split()[0]=="0","No successful close "+group)
+    prefix=design.VERSION+"_"+group
+    marks=[p for p in (ROOT/"logs").glob(prefix+"*.exit")
+           if re.fullmatch(prefix+r"(r[0-9]+)?\.exit",p.name)]
+    need(marks and any(p.read_text().split()[:1]==["0"] for p in marks),"No successful close "+group)
     ready=entries(BASE/group,expected)
     need(digest([c for c,_,_ in ready])==digest(design.config(group)), "Mismatched schedule")
     return ready
@@ -132,12 +134,50 @@ def guard(root,group,jobs):
     need(sha(path)==lock["assignments"][group]["sha"] and jobs==read(path)["jobs"],
          "Roster differs from registration")
     need(not RELEASE.exists(),"Family already opened")
+    if group in ("deposit","retrain"):
+        need(not INPUT.exists(),"Input generation has already closed")
+    if group=="deposit":
+        need(not (BASE/"retrain").exists(),"Refitting has started")
     if group=="retrain":
         proof("deposit",lock["revision"])
     if group=="examine":
         audit=read(INPUT)
         need(audit["lock"]==sha(LOCK) and audit["pass"] and
              audit["history"]==lock["history"],"An input check did not pass")
+    return admission(group)
+
+
+def admission(group):
+    return digest(dict(lock=sha(LOCK),plan=sha(REG/(group+".json")),
+                       actual=sha(INPUT) if group=="examine" else None))
+
+
+def authorize_worker(folder,c):
+    """Require admission before touching data or initializing any training process."""
+    root=folder.parent.parent
+    group=root.name
+    need(os.environ.get("RISK_PARENT")==str(os.getppid()) and os.environ.get("RISK_ADMISSION")
+         and c.get("role")=="confirmation","No admitted parent")
+    need(root==BASE/group and group in ASSIGNED and not RELEASE.exists(),"Unauthorized family path or stage")
+    lock=validate()
+    need(re.fullmatch(r"attempt_[0-9]{3}",folder.name) and not (folder/"status.json").exists(),
+         "Cannot reuse an attempt directory")
+    need(os.environ["RISK_ADMISSION"]==admission(group),"Stale admission")
+    plan=root/"plan.json"
+    need(sha(plan)==lock["assignments"][group]["sha"],"Invalid plan bytes")
+    label=folder.parent.name
+    m=re.fullmatch(group+r"_([0-9]{4})_([0-9a-f]{10})",label)
+    need(m and m[2]==digest(c)[:10] and read(plan)["jobs"][int(m[1])]==c,"Mismatched job")
+    if group=="examine":
+        audit=read(INPUT)
+        need(audit["pass"] and audit["lock"]==sha(LOCK) and audit["history"]==lock["history"],
+             "Bad actual-input evidence")
+    else:
+        need(not INPUT.exists() and not (BASE/"examine").exists(),"Training has closed")
+        if group=="deposit":
+            need(not (BASE/"retrain").exists(),"Started refitting")
+        else:
+            need((BASE/"deposit"/"plan.json").is_file(),"No preparation plan")
 
 
 def actual():

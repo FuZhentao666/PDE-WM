@@ -16,6 +16,18 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
+def success(path,strict=False):
+    """A worker success followed by abnormal termination remains an attempt."""
+    state=read(path/"status.json") if (path/"status.json").exists() else {}
+    done=path/"parent_exit.json"
+    result=read(done) if done.exists() else None
+    if state.get("state")!="complete" or (path/"abnormal.json").exists():
+        return False
+    if result is None:
+        return not strict
+    return result["code"]==0 and state["pid"]==result["pid"]
+
+
 def entries(folder, expected=None):
     """Check the entire roster before yielding any outcomes."""
     plan = read(folder/"plan.json")
@@ -40,7 +52,11 @@ def entries(folder, expected=None):
                 assert status["git"] == revision and status["configuration"] == digest(c)
                 assert status["pid"] == launch["pid"] and int(status["card"]) == launch["gpu"]
                 assert status["attempt"] == trial.name and status["job"] == label
-            assert (status.get("state") == "complete") == (trial == chain[-1])
+            strict=c.get("role")=="confirmation"
+            assert success(trial,strict)==(trial==chain[-1])
+            for name in ("parent_exit","abnormal"):
+                if (trial/(name+".json")).exists():
+                    status[name]=read(trial/(name+".json"))
             attempts.append(status)
         assert sha(trial/"records.pt") == status["records"] and sha(trial/"summary.json") == status["summary"]
         receipts.append((c, trial, attempts))

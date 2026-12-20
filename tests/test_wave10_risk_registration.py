@@ -54,3 +54,35 @@ def test_closed_and_guard(tmp_path,monkeypatch):
     r.create(r.RELEASE,{})
     with pytest.raises(ValueError):
         r.guard(tmp_path/"examine","examine",jobs)
+
+
+def test_parent_failure_retained(tmp_path):
+    from pde_wm.wave10_risk_io import success
+    r.create(tmp_path/"status.json",dict(state="complete",pid=67))
+    assert success(tmp_path) and not success(tmp_path,True)
+    r.create(tmp_path/"parent_exit.json",dict(pid=67,code=0))
+    assert success(tmp_path,True)
+    r.create(tmp_path/"abnormal.json",dict(pid=67,code=131))
+    assert not success(tmp_path) and not success(tmp_path,True)
+
+
+def test_no_directory_on_denial(tmp_path,monkeypatch):
+    from scripts import run_wave10_risk as driver
+    p=tmp_path/"v10"/"examine"
+    monkeypatch.setattr(driver,"roster",lambda group:[dict(role="confirmation")])
+    def reject(*args):
+        raise ValueError("Denied")
+    monkeypatch.setattr(r,"guard",reject)
+    with pytest.raises(ValueError,match="Denied"):
+        driver.launch("examine",[0],p)
+    assert not p.exists()
+
+
+def test_no_direct_launch(tmp_path,monkeypatch):
+    from scripts import run_wave10_risk as driver
+    p=tmp_path/"v10"/"examine"/"foo"/"attempt_000"
+    r.create(p.parent/"config.json",dict(role="confirmation"))
+    monkeypatch.delenv("RISK_ADMISSION",raising=False)
+    with pytest.raises(ValueError,match="admitted"):
+        driver.worker(p)
+    assert not (p/"status.json").exists()

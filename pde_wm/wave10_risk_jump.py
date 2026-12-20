@@ -121,10 +121,11 @@ def execute(c,device="cuda"):
     rhs=op.rhs(raw.flatten(0,1),force)
     rates=v.inner(op,raw.flatten(0,1),rhs).view(4,2,n)
     gap=(rates[:,1]-rates[:,0])
-    good=~pre_bad & torch.isfinite(gap).all(0)
+    pre_bad|=~torch.isfinite(component).all(1)|~torch.isfinite(prior["lower"]+prior["upper"])
+    good=~pre_bad & torch.isfinite(gap).all(0) & torch.isfinite(jump)
     for test in (gap[0]-gap[1],2*(gap[2]-gap[3]),((after-held)*component).sum(-1)):
         torch.testing.assert_close(test[good],jump[good],atol=3.e-10,rtol=1.e-9)
-    assert (jump[good]>=prior["lower"][good]).all() and (jump[good]<=prior["upper"][good]).all()
+    outside=good&((jump<prior["lower"])|(jump>prior["upper"]))
     measured=[]
     pair=raw.flatten(0,1)
     for t in range(8):
@@ -132,20 +133,24 @@ def execute(c,device="cuda"):
         measured.append(op.energy(pair)[0].view(4,2,n))
     post=torch.stack(measured)
     post_alarm=(post>threshold).any((0,1,2))
-    invalid=~good|~torch.isfinite(post).all((0,1,2))
+    valid_step=torch.isfinite(post).all(2)
+    future_good=torch.stack((valid_step[:,0]&valid_step[:,1],valid_step[:,2]&valid_step[:,3]),1)
+    future_good=(~future_good).int().cumsum(0).eq(0)&(~pre_bad)[None,None]
+    invalid=~good|~future_good[-1].all(0)
+    sure=prior["sign"].ne(0)&~pre_bad
+    wrong=sure&good&(prior["sign"]*jump<=0)
     data=dict(switch=switch,action=action,fee=fee,initial=initial,post_force=after,
               component=component,rotation=rotation,prior_delta=op.energy(delta)[0],
               local=local,pre_cost=pre_cost,pre_energy=before,rate=gap,actual=jump,energy=post,
               alarm=pre_alarm|post_alarm|latent,invalid=invalid,pre_invalid=pre_bad,
+              rate_valid=good,future_valid=future_good,wrong=wrong,outside=outside,
               **prior,**{"nominal_"+k:q for k,q in known.items()})
     result={k:value.cpu() for k,value in data.items()}
-    sure=prior["sign"].ne(0)&good
-    wrong=sure&(prior["sign"]*jump<=0)
-    assert not wrong.any()
     if c.get("role")!="confirmation":
         print("jump",int(sure.sum()),int(wrong.sum()),flush=True)
     meta=dict(**p.info, invalid=int(invalid.sum()), alerts=int(data["alarm"].sum()),
-              certified=int(sure.sum()), wrong=int(wrong.sum()),
+              certified=int(sure.sum()), wrong=int(wrong.sum()),outside=int(outside.sum()),
+              unknown=int((sure&~good).sum()),
               hashes_result=hashes(result),period_steps=n*(12*2+4*2*8),
               kappa=KAPPA,band=BAND,seconds=time.monotonic()-tic)
     return result,meta

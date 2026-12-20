@@ -13,8 +13,9 @@ STEPS=[1,2,4,8]
 
 def check(x):
     s=x["sign"]
-    valid=~x["invalid"]
-    cert=(s!=0)&valid
+    pre=~x["pre_invalid"]
+    valid=pre&np.isfinite(x["actual"])&np.isfinite(x["rate"]).all(0)
+    cert=(s!=0)&pre
     f=x["post_force"]
     r=x["initial"]
     # Separate projection onto the old and rotated channel directions at equal amplitudes.
@@ -24,18 +25,27 @@ def check(x):
     change=f.reshape(len(f),2,2)-amp[:,None,None]*unit
     test=(change.reshape(len(f),4)*x["component"]).sum(-1)
     np.testing.assert_allclose(test[valid],x["actual"][valid],atol=1.e-10)
-    assert np.all(s[cert]*test[cert]>0)
-    assert np.all((x["lower"]<=test)[valid] & (x["upper"]>=test)[valid])
+    wrong=cert&valid&(s*x["actual"]<=0)
+    outside=valid&((x["actual"]<x["lower"])|(x["actual"]>x["upper"]))
+    if "rate_valid" in x:
+        np.testing.assert_array_equal(x["rate_valid"],valid)
+        np.testing.assert_array_equal(x["wrong"],wrong)
+        np.testing.assert_array_equal(x["outside"],outside)
     assert np.all((x["switch"]>=7)&(x["switch"]<=12))
     ep=x["energy"]
     assert ep.shape==(8,4,2,len(s))
     flux=ep[:,:,1]-ep[:,:,0]
     delta=np.stack((flux[:,0]-flux[:,1],flux[:,2]-flux[:,3]),axis=1)
     # Only paired differences on and after the switch enter these increments.
+    future_valid=np.logical_and.accumulate(np.isfinite(delta),axis=0)&pre[None,None]
+    if "future_valid" in x:
+        np.testing.assert_array_equal(future_valid,x["future_valid"])
     cum=delta.cumsum(0)[np.array(STEPS)-1]
     mean=(x["component"]*unit.reshape(len(f),4)).sum(-1)*1.05*(-math.sin(.4*math.pi)/(.4*math.pi)-1)
     np.testing.assert_allclose(mean[valid],x["mean"][valid],atol=1.e-10)
-    return dict(certificate=cert,observed=test,mean=mean,proxy=x["nominal_mean"],
+    return dict(certificate=cert,observed=x["actual"],mean=mean,proxy=x["nominal_mean"],
+                prior_valid=pre,wrong=wrong,outside=outside,unknown=cert&~valid,
+                future_valid=future_valid[np.array(STEPS)-1],
                 upper=x["upper"],lower=x["lower"],direction=s,valid=valid,alarm=x["alarm"],
                 next_excess=cum,delta=delta,pre_cost=x["pre_cost"],local=x["local"],
                 initial=x["initial"],after=x["post_force"],rotation=x["rotation"],

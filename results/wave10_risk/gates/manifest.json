@@ -1,0 +1,3116 @@
+{
+  "comparison": {},
+  "data_sha256": "7cd19b2330cdd04cc2f4da7843b643d586a7ffec9e7c11c96203e68f0cb0fd66",
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "contrast_accepted": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_advance_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "contrast_adverse": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_cap_steps": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_choose_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        500
+      ]
+    },
+    "contrast_cost": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_effort": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_fee": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_bad_iteration": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_invalid_cost": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_invalid_observation": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_latent": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_physical": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_reference": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_first_solve": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_gain": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_gap_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_gap_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_negative": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_nonzero": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_observe_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "contrast_peak_action": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_predicted_gain_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_predicted_gain_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_privileged_simulations_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "contrast_reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_residual_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_residual_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_stored_codes": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        15,
+        64
+      ]
+    },
+    "contrast_valid": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "contrast_zero": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        15,
+        64
+      ]
+    },
+    "direct_accepted": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_advance_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "direct_adverse": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_cap_steps": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_choose_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        500
+      ]
+    },
+    "direct_cost": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_effort": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_fee": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_bad_iteration": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_invalid_cost": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_invalid_observation": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_latent": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_physical": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_reference": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_first_solve": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_gain": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_gap_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_gap_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_negative": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_nonzero": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_observe_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "direct_peak_action": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_predicted_gain_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_predicted_gain_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_privileged_simulations_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "direct_reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_residual_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_residual_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_stored_codes": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        16,
+        64
+      ]
+    },
+    "direct_valid": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    },
+    "direct_zero": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        16,
+        64
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "2",
+          "configuration": "c37c83af7355651e9e317bf450aa11b6149d9611ec1fa4446c886ba13406cf1d",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:20:18.209550+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0000_c37c83af73",
+          "parent_pid": 132885,
+          "peak_bytes": 2178264064,
+          "peak_reserved": 2489319424,
+          "pid": 132892,
+          "precision": "double solver",
+          "records": "6f5decc6e37b05102fb41412203064d36fa5a35f0809a507eb45c3a0ee2dc6fc",
+          "seconds": 358.550416292157,
+          "start": "2026-12-20T09:14:19.659165+00:00",
+          "state": "complete",
+          "summary": "2ce4877aadc4debc96e9fb3479417c34b5b1ac8a5ffc4b3d9132623f0d39a867",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 390192012,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192035,
+        "proposal": "contrast",
+        "random": 421192019,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "923c5b7ba8c5e51ca8d5d5ea53f876bc8649e49c7fac88c6476fc61edb8124f0",
+          "short": "725621417eb7b2575396907df4519819a557399dfea15226f46b7ef6f8e27e1a",
+          "tail": "9bcd3a33a96967f11cde9404f4021f503ceae2dfc312f60369c16fb7ee9500ef",
+          "temporal": "d331e43a32077d712cc5b94a93dbdee8f955e79419475afcee30330355f4a5ff",
+          "value": "f9cc4614797458fd0830b29de719b7895ec20f1b39fad76211070bceba82016c"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ba39a72a1d34e2fcc29e983abd819c1bbace6c0d18ba15f9f5f255fccbcdfb4a",
+        "noise": "908ff4f8e09067d10986e0860758e89ab863979bd3290ee3a1d0cf75ffb13b3d",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "b63c3c49a85ad23e12547ee8e8d5e74e87c8b26a1c79f57f7af7d0acc5a29202",
+      "job": "gates_0000_c37c83af73",
+      "loop_seconds": 354.02614743984304,
+      "matching": {
+        "inputs": [
+          "8a2d984b5f9e2f88abf75ec21030660cf7d4e16b888b6e813f614c43db854803",
+          "fae5f367cf32d63ad69f6af58f5813b9d56c7212dbe394d9d0ad8a7e6b997cd9",
+          "b99b73733ba0dda7acfd44ec692a052889580661256215bf773d15e554d670e5"
+        ],
+        "rate": 0.0,
+        "scale": 0.0,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.08078165070363852
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 832000,
+      "row": 0,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "raw",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "4a866f5b2416eaa6f47c5ead6f37bd7c0cd112b7d877ead902c163fa84063304",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:20:30.872630+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0001_4a866f5b24",
+          "parent_pid": 132885,
+          "peak_bytes": 2239582720,
+          "peak_reserved": 2550136832,
+          "pid": 132893,
+          "precision": "double solver",
+          "records": "e98cc3e14dbbf3308a38fe4d69f79ef056898e4b615447273eef2b60fcbc2ed1",
+          "seconds": 371.2067934998777,
+          "start": "2026-12-20T09:14:19.665864+00:00",
+          "state": "complete",
+          "summary": "143da788264f47220197f009b2811146688345d3af1a921ea634bdcbf4b84e88",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "raw",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 390192012,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192035,
+        "proposal": "direct",
+        "random": 421192019,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "9ec56b11b862efb352296b5ee5cd2da5b403b361b6e55449abfb7019ae85dfca",
+          "short": "deaff5f0dd6d48ba360737627ef01ecfb513bf3c92e5877d61189157e7fecc16",
+          "tail": "70c7b4654bf800b6d14d362f09a09c078f5eaa2fab9110dfd360953699a82131",
+          "temporal": "263abe06411c2b3c3ab51dad0c79b882571bc8e38d584ee58228279ebf4009c1"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ba39a72a1d34e2fcc29e983abd819c1bbace6c0d18ba15f9f5f255fccbcdfb4a",
+        "noise": "908ff4f8e09067d10986e0860758e89ab863979bd3290ee3a1d0cf75ffb13b3d",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "b63c3c49a85ad23e12547ee8e8d5e74e87c8b26a1c79f57f7af7d0acc5a29202",
+      "job": "gates_0001_4a866f5b24",
+      "loop_seconds": 366.6365232102107,
+      "matching": {
+        "inputs": [
+          "72d5dc6f2e99aee903b87fec4ecbac3204678c92b2729901ec2f3a9668daefce",
+          "3bb96d7fbc45a28a5848a524657da2d7bb117649c2d2f0994fc33c5881891b04",
+          "b365d97113108705824334bec244fc680418507a3315bf07a77823fed8382309"
+        ],
+        "rate": 0.00030208333333333335,
+        "scale": 0.01900566640451935,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07470259556064002
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 864000,
+      "row": 0,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "direct",
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "2",
+          "configuration": "d36a8f5f9f384dd1f15dce72f1cce1ac5ca538f8a1350c46a9c4c6cc0731211e",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:21:59.677876+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0002_d36a8f5f9f",
+          "parent_pid": 132885,
+          "peak_bytes": 2220315136,
+          "peak_reserved": 2529165312,
+          "pid": 169419,
+          "precision": "double solver",
+          "records": "d447d9b07fe5d1a57a72cdd7b31dd408b01c90e9a0a90edf5d4e2071a3b28083",
+          "seconds": 97.95551265194081,
+          "start": "2026-12-20T09:20:21.722387+00:00",
+          "state": "complete",
+          "summary": "e63c3e079b00cf16191ec8fdbe066a9f7263171eb2f36eac3abb095b790a7720",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 391192015,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192038,
+        "proposal": "contrast",
+        "random": 422192022,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "653e26df199961379f8cdbe325b125d49d20156814fba2ea3280478743799c80",
+          "short": "988d2710e5f4af93a4c9fe8613e9226a3b4441ee66cb8d65ec4a09e9d2462f17",
+          "tail": "89a0f05df61760e3b54d960a795480cbdbf92779e983d31067a3b7e47b2476c9",
+          "temporal": "85290e8061273b8a379b8004a6d2dd996c93aa295e0dba1dc8734f8aea91a292",
+          "value": "2c47aa4045bc038b54ce51a1ef8b10e9a3447d7fe4f6e7038b244c896db1babd"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ca682592d3bc0fca78e4ac7101d8b246d47685731460a970c613198881b7b8e1",
+        "noise": "96479ce20eb92a5fc01671c04bf17c4a8e0f23639fd025269cf2c580582cc0d1",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1fed567b66c10e94ee215dc8a43688b3931e46836fbefd9c914e6507a2aa74dc",
+      "job": "gates_0002_d36a8f5f9f",
+      "loop_seconds": 93.40085054794326,
+      "matching": {
+        "inputs": [
+          "22bc8477b3545040de061436f668734affe7f0b4bb3d3059b8911cd364ac62b5",
+          "786be6393b29a91db35f288c23f4d2ed09f288c7a5c67f052db5bc02262af00c",
+          "4cd73ed96506c0f5061b378c4ec426afc08633bd6939247f6e94f7366eb9440e"
+        ],
+        "rate": 0.014,
+        "scale": 0.10639042621378957,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07620914664289948
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 832000,
+      "row": 1,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "raw",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "a4cd546ca717c48bbb696eac61b39832e5dc1473f5e480a7bdd3aad5dffb9c86",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:22:14.958633+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0003_a4cd546ca7",
+          "parent_pid": 132885,
+          "peak_bytes": 2284867584,
+          "peak_reserved": 2589982720,
+          "pid": 171814,
+          "precision": "double solver",
+          "records": "a5bcbf632f6c4601fa38c8b09b72c8f5cba8fa0fe4c2df7464ac61f00fb68307",
+          "seconds": 101.22555655892938,
+          "start": "2026-12-20T09:20:33.733101+00:00",
+          "state": "complete",
+          "summary": "0aeb9984bceb96e288717bc91eecca1da27c6a5c7c3b8ddec66c0703da6df659",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "raw",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 391192015,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192038,
+        "proposal": "direct",
+        "random": 422192022,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "300f513de47e23e438c680711173f455c9dd042525faf4161455dda46a2d6702",
+          "short": "91888323f35e1c3b023244df3679fb2dd0d0f7a02934060d5490ad3a8f4e87cc",
+          "tail": "30a44506844aa098133ec0f31ac9a79e297c939d1ef83a16d8ac18e0ec31fa95",
+          "temporal": "1d262a363f1abde253d69ebb50431d6c28da9e727e086014add4f5fbd2916dc2"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ca682592d3bc0fca78e4ac7101d8b246d47685731460a970c613198881b7b8e1",
+        "noise": "96479ce20eb92a5fc01671c04bf17c4a8e0f23639fd025269cf2c580582cc0d1",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1fed567b66c10e94ee215dc8a43688b3931e46836fbefd9c914e6507a2aa74dc",
+      "job": "gates_0003_a4cd546ca7",
+      "loop_seconds": 96.5658106689807,
+      "matching": {
+        "inputs": [
+          "83cb9f943cd196144f64ff36efdd55fc2211cffbf4e3cad14378a0ca7dc520f1",
+          "7ea124add23b4b7d69a0d98b74ea118200679016280bdf7e36643e4d40511c63",
+          "4b038a04f3b2a8be41a5301712b4f1aa6e0804f71382ffc2f8926eee77a8a4c2"
+        ],
+        "rate": 0.01621875,
+        "scale": 0.11376471202142474,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07441965137569176
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 864000,
+      "row": 1,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "direct",
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "2",
+          "configuration": "4028145742a44abfef7c6388bb3254d2d7f887f318da010a473ec1e6257e86fa",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:28:02.393234+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0004_4028145742",
+          "parent_pid": 132885,
+          "peak_bytes": 2178264064,
+          "peak_reserved": 2489319424,
+          "pid": 179240,
+          "precision": "double solver",
+          "records": "1c41f0f1dc80ba955b95edbbe9cc51823ff7169365814ffd45e90ac7df3523e1",
+          "seconds": 358.6387795980554,
+          "start": "2026-12-20T09:22:03.754485+00:00",
+          "state": "complete",
+          "summary": "3224a296a51a623b4abeafd358f0c366ecd2915b8ca4bc2550e23b1dee34e68c",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 390192251,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192274,
+        "proposal": "contrast",
+        "random": 421192258,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "923c5b7ba8c5e51ca8d5d5ea53f876bc8649e49c7fac88c6476fc61edb8124f0",
+          "short": "725621417eb7b2575396907df4519819a557399dfea15226f46b7ef6f8e27e1a",
+          "tail": "9bcd3a33a96967f11cde9404f4021f503ceae2dfc312f60369c16fb7ee9500ef",
+          "temporal": "d331e43a32077d712cc5b94a93dbdee8f955e79419475afcee30330355f4a5ff",
+          "value": "f9cc4614797458fd0830b29de719b7895ec20f1b39fad76211070bceba82016c"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "741ff5f88a1001928b98966b61132758428a53f995b0368c9a435c4307d3ad33",
+        "noise": "b05287aff6bb92baf06a0ad88bdac93f0ecfa16cfcf6aafcabcebe16087a2541",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "34ecc33062e356d97a53548290355f7ce726e783e0bafb536949be426ed9aafe",
+      "job": "gates_0004_4028145742",
+      "loop_seconds": 354.14534033695236,
+      "matching": {
+        "inputs": [
+          "8a2d984b5f9e2f88abf75ec21030660cf7d4e16b888b6e813f614c43db854803",
+          "fae5f367cf32d63ad69f6af58f5813b9d56c7212dbe394d9d0ad8a7e6b997cd9",
+          "b99b73733ba0dda7acfd44ec692a052889580661256215bf773d15e554d670e5"
+        ],
+        "rate": 0.0,
+        "scale": 0.0,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.08078165070363852
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 832000,
+      "row": 2,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "raw",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "1fd4c998fbdc007bf490e41cdb0f025162894ddb887d715b30b549f10d94d86e",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:28:29.308654+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0005_1fd4c998fb",
+          "parent_pid": 132885,
+          "peak_bytes": 2239582720,
+          "peak_reserved": 2550136832,
+          "pid": 180743,
+          "precision": "double solver",
+          "records": "71476629906bdb0ca9f745832c416d0483e919c6b0657164819457de2cb27646",
+          "seconds": 371.5431079431437,
+          "start": "2026-12-20T09:22:17.765575+00:00",
+          "state": "complete",
+          "summary": "b1b48af59b5b7c719e37122d3fea61021974e581c153e36aacea82deb29bb54f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "raw",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 390192251,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192274,
+        "proposal": "direct",
+        "random": 421192258,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "9ec56b11b862efb352296b5ee5cd2da5b403b361b6e55449abfb7019ae85dfca",
+          "short": "deaff5f0dd6d48ba360737627ef01ecfb513bf3c92e5877d61189157e7fecc16",
+          "tail": "70c7b4654bf800b6d14d362f09a09c078f5eaa2fab9110dfd360953699a82131",
+          "temporal": "263abe06411c2b3c3ab51dad0c79b882571bc8e38d584ee58228279ebf4009c1"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "741ff5f88a1001928b98966b61132758428a53f995b0368c9a435c4307d3ad33",
+        "noise": "b05287aff6bb92baf06a0ad88bdac93f0ecfa16cfcf6aafcabcebe16087a2541",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "34ecc33062e356d97a53548290355f7ce726e783e0bafb536949be426ed9aafe",
+      "job": "gates_0005_1fd4c998fb",
+      "loop_seconds": 366.9763052749913,
+      "matching": {
+        "inputs": [
+          "72d5dc6f2e99aee903b87fec4ecbac3204678c92b2729901ec2f3a9668daefce",
+          "3bb96d7fbc45a28a5848a524657da2d7bb117649c2d2f0994fc33c5881891b04",
+          "b365d97113108705824334bec244fc680418507a3315bf07a77823fed8382309"
+        ],
+        "rate": 0.00030208333333333335,
+        "scale": 0.01900566640451935,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07470259556064002
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 864000,
+      "row": 2,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "direct",
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "2",
+          "configuration": "fd893a0d80cfd6c06da6f905d8e2d8a90294c2afcdd64b3a062d2aa5660d9b63",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:29:44.183748+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0006_fd893a0d80",
+          "parent_pid": 132885,
+          "peak_bytes": 2220315136,
+          "peak_reserved": 2529165312,
+          "pid": 208312,
+          "precision": "double solver",
+          "records": "123e98ef285eebe5b67170c68e3a4c812396111d0cf6bd6712b2f78ad4741e06",
+          "seconds": 98.36022304091603,
+          "start": "2026-12-20T09:28:05.823551+00:00",
+          "state": "complete",
+          "summary": "b2dabda45a89ae2bd7b693058ca614670189ba04da6fa1b003e3a6e0d5763516",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 391192254,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192277,
+        "proposal": "contrast",
+        "random": 422192261,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "653e26df199961379f8cdbe325b125d49d20156814fba2ea3280478743799c80",
+          "short": "988d2710e5f4af93a4c9fe8613e9226a3b4441ee66cb8d65ec4a09e9d2462f17",
+          "tail": "89a0f05df61760e3b54d960a795480cbdbf92779e983d31067a3b7e47b2476c9",
+          "temporal": "85290e8061273b8a379b8004a6d2dd996c93aa295e0dba1dc8734f8aea91a292",
+          "value": "2c47aa4045bc038b54ce51a1ef8b10e9a3447d7fe4f6e7038b244c896db1babd"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ab7368e287d431662c3e23dfa393ab5b4fa37313bc23b2984adec04294a72fb2",
+        "noise": "6f7b902c86cb4b96c3d84c33b4720f8a91e057825710078499a43dfe06074fbf",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8af8d713c6dab005dbd21148cbae0a1dd8adb525b0d0fe0dd9b40a8434fe851f",
+      "job": "gates_0006_fd893a0d80",
+      "loop_seconds": 93.6844434258528,
+      "matching": {
+        "inputs": [
+          "22bc8477b3545040de061436f668734affe7f0b4bb3d3059b8911cd364ac62b5",
+          "786be6393b29a91db35f288c23f4d2ed09f288c7a5c67f052db5bc02262af00c",
+          "4cd73ed96506c0f5061b378c4ec426afc08633bd6939247f6e94f7366eb9440e"
+        ],
+        "rate": 0.014,
+        "scale": 0.10639042621378957,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07620914664289948
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 832000,
+      "row": 3,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "raw",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "5fcae4e4347e3b3f979d98c16744e9e689c0a7b02d2d5887d85799db8cea0214",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:30:16.055989+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0007_5fcae4e434",
+          "parent_pid": 132885,
+          "peak_bytes": 2284867584,
+          "peak_reserved": 2589982720,
+          "pid": 210673,
+          "precision": "double solver",
+          "records": "f8b864e143a4041ce3646e9f86b91b33a2da54a35d0bbd97273849402ef121f9",
+          "seconds": 102.2197544761002,
+          "start": "2026-12-20T09:28:33.836264+00:00",
+          "state": "complete",
+          "summary": "2ed44c57b4b050a1b7cfd8f152b89f608bd251485cb5ac37937515b973798f3f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "raw",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 391192254,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192277,
+        "proposal": "direct",
+        "random": 422192261,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "300f513de47e23e438c680711173f455c9dd042525faf4161455dda46a2d6702",
+          "short": "91888323f35e1c3b023244df3679fb2dd0d0f7a02934060d5490ad3a8f4e87cc",
+          "tail": "30a44506844aa098133ec0f31ac9a79e297c939d1ef83a16d8ac18e0ec31fa95",
+          "temporal": "1d262a363f1abde253d69ebb50431d6c28da9e727e086014add4f5fbd2916dc2"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ab7368e287d431662c3e23dfa393ab5b4fa37313bc23b2984adec04294a72fb2",
+        "noise": "6f7b902c86cb4b96c3d84c33b4720f8a91e057825710078499a43dfe06074fbf",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8af8d713c6dab005dbd21148cbae0a1dd8adb525b0d0fe0dd9b40a8434fe851f",
+      "job": "gates_0007_5fcae4e434",
+      "loop_seconds": 97.37713155103847,
+      "matching": {
+        "inputs": [
+          "83cb9f943cd196144f64ff36efdd55fc2211cffbf4e3cad14378a0ca7dc520f1",
+          "7ea124add23b4b7d69a0d98b74ea118200679016280bdf7e36643e4d40511c63",
+          "4b038a04f3b2a8be41a5301712b4f1aa6e0804f71382ffc2f8926eee77a8a4c2"
+        ],
+        "rate": 0.01621875,
+        "scale": 0.11376471202142474,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07441965137569176
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 864000,
+      "row": 3,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "direct",
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "2",
+          "configuration": "e3732b03c01cbd4840ef905f25615ae4e88be9c406bc379ab37af5c34c302f26",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:35:46.949018+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0008_e3732b03c0",
+          "parent_pid": 132885,
+          "peak_bytes": 2178264064,
+          "peak_reserved": 2489319424,
+          "pid": 217577,
+          "precision": "double solver",
+          "records": "8a0a9e670beffc9adc011485ab71502b5590a9cfdfeb6177d1833e0d4daaae01",
+          "seconds": 359.09662138298154,
+          "start": "2026-12-20T09:29:47.852418+00:00",
+          "state": "complete",
+          "summary": "c4c7ab01449d11cd11e10526a9869e595bfc837fed7fc6c37235d3f0f5f4fcc9",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 390192490,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192513,
+        "proposal": "contrast",
+        "random": 421192497,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "923c5b7ba8c5e51ca8d5d5ea53f876bc8649e49c7fac88c6476fc61edb8124f0",
+          "short": "725621417eb7b2575396907df4519819a557399dfea15226f46b7ef6f8e27e1a",
+          "tail": "9bcd3a33a96967f11cde9404f4021f503ceae2dfc312f60369c16fb7ee9500ef",
+          "temporal": "d331e43a32077d712cc5b94a93dbdee8f955e79419475afcee30330355f4a5ff",
+          "value": "f9cc4614797458fd0830b29de719b7895ec20f1b39fad76211070bceba82016c"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "353f8f4baa6e7d91aee7b35247b1607a3719a7af5587940b73ac67b52ca3f01b",
+        "noise": "7808d4b476d5c0584cc029c9cdf943dc74e16c475198511fea35d303690c06f8",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "e8c2c12ae0fcfff7f5ae6f55090cad214512ae83874163e6a4e8805d87290543",
+      "job": "gates_0008_e3732b03c0",
+      "loop_seconds": 354.40614186483435,
+      "matching": {
+        "inputs": [
+          "8a2d984b5f9e2f88abf75ec21030660cf7d4e16b888b6e813f614c43db854803",
+          "fae5f367cf32d63ad69f6af58f5813b9d56c7212dbe394d9d0ad8a7e6b997cd9",
+          "b99b73733ba0dda7acfd44ec692a052889580661256215bf773d15e554d670e5"
+        ],
+        "rate": 0.0,
+        "scale": 0.0,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.08078165070363852
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 832000,
+      "row": 4,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "raw",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "2b7f52a5c67fce65aa15e9f38e8213a5eb1b947ce8b98c715d4e5aba8c1103f4",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:36:31.357548+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0009_2b7f52a5c6",
+          "parent_pid": 132885,
+          "peak_bytes": 2239582720,
+          "peak_reserved": 2550136832,
+          "pid": 219096,
+          "precision": "double solver",
+          "records": "3b01edef0e8c6fcd03e14230baf67568fd4afd900a974e501d8e6333ea02dd5c",
+          "seconds": 371.4889981029555,
+          "start": "2026-12-20T09:30:19.868572+00:00",
+          "state": "complete",
+          "summary": "e0996bb3dc4b1ea801d5ab1ee7f12a4344da52a4badaf33b3c79c2388d6412a0",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "raw",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 390192490,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192513,
+        "proposal": "direct",
+        "random": 421192497,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "9ec56b11b862efb352296b5ee5cd2da5b403b361b6e55449abfb7019ae85dfca",
+          "short": "deaff5f0dd6d48ba360737627ef01ecfb513bf3c92e5877d61189157e7fecc16",
+          "tail": "70c7b4654bf800b6d14d362f09a09c078f5eaa2fab9110dfd360953699a82131",
+          "temporal": "263abe06411c2b3c3ab51dad0c79b882571bc8e38d584ee58228279ebf4009c1"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "353f8f4baa6e7d91aee7b35247b1607a3719a7af5587940b73ac67b52ca3f01b",
+        "noise": "7808d4b476d5c0584cc029c9cdf943dc74e16c475198511fea35d303690c06f8",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "e8c2c12ae0fcfff7f5ae6f55090cad214512ae83874163e6a4e8805d87290543",
+      "job": "gates_0009_2b7f52a5c6",
+      "loop_seconds": 366.88509862008505,
+      "matching": {
+        "inputs": [
+          "72d5dc6f2e99aee903b87fec4ecbac3204678c92b2729901ec2f3a9668daefce",
+          "3bb96d7fbc45a28a5848a524657da2d7bb117649c2d2f0994fc33c5881891b04",
+          "b365d97113108705824334bec244fc680418507a3315bf07a77823fed8382309"
+        ],
+        "rate": 0.00030208333333333335,
+        "scale": 0.01900566640451935,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07470259556064002
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 864000,
+      "row": 4,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "direct",
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "2",
+          "configuration": "cb9dd093b985b213f1754e1564391897dc681928225d4ced0fb7bea0f8f4d116",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:37:28.695154+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0010_cb9dd093b9",
+          "parent_pid": 132885,
+          "peak_bytes": 2220315136,
+          "peak_reserved": 2529165312,
+          "pid": 263599,
+          "precision": "double solver",
+          "records": "dbf00631f8959fecee6ac80f9241c7d9e99073004f81fc524b6fbf2446b24211",
+          "seconds": 98.77579964092001,
+          "start": "2026-12-20T09:35:49.919385+00:00",
+          "state": "complete",
+          "summary": "f594e0e75b486a9f86bbd5bb33970ab0c06f0b893c0765f018d24160a01a37d4",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 391192493,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192516,
+        "proposal": "contrast",
+        "random": 422192500,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "653e26df199961379f8cdbe325b125d49d20156814fba2ea3280478743799c80",
+          "short": "988d2710e5f4af93a4c9fe8613e9226a3b4441ee66cb8d65ec4a09e9d2462f17",
+          "tail": "89a0f05df61760e3b54d960a795480cbdbf92779e983d31067a3b7e47b2476c9",
+          "temporal": "85290e8061273b8a379b8004a6d2dd996c93aa295e0dba1dc8734f8aea91a292",
+          "value": "2c47aa4045bc038b54ce51a1ef8b10e9a3447d7fe4f6e7038b244c896db1babd"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "b2548c2429205aeac005fa0b11bd7f712bad76059b556ab843f63e2a3cb73f06",
+        "noise": "cf10750163325b2fe6b72dee6e0f6aedcb64f365e8aff456d71c6b9fa52d599d",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "aae4d1133b2801e9c05c418c3a582b42010bb8b94565295c91eaf6bb0fc5339e",
+      "job": "gates_0010_cb9dd093b9",
+      "loop_seconds": 93.98636498302221,
+      "matching": {
+        "inputs": [
+          "22bc8477b3545040de061436f668734affe7f0b4bb3d3059b8911cd364ac62b5",
+          "786be6393b29a91db35f288c23f4d2ed09f288c7a5c67f052db5bc02262af00c",
+          "4cd73ed96506c0f5061b378c4ec426afc08633bd6939247f6e94f7366eb9440e"
+        ],
+        "rate": 0.014,
+        "scale": 0.10639042621378957,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07620914664289948
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 832000,
+      "row": 5,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "arms": [
+        "quarter",
+        "half",
+        "threequarter",
+        "raw",
+        "bare",
+        "gate",
+        "constant",
+        "short",
+        "temporal",
+        "temporal_gate",
+        "penalty",
+        "true_short",
+        "true_gate",
+        "matched",
+        "threshold",
+        "random"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "3c3691b79e20773641010c41034cb8e1fc6a177409c964a7a23267b0391e44c6",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:15.406896+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "gates_0011_3c3691b79e",
+          "parent_pid": 132885,
+          "peak_bytes": 2284867584,
+          "peak_reserved": 2589982720,
+          "pid": 268432,
+          "precision": "double solver",
+          "records": "e3b9ed328c62b6edf35a3691bd986cf0238a27c2c1e4a451c704da66e0300e93",
+          "seconds": 101.47414552792907,
+          "start": "2026-12-20T09:36:33.932774+00:00",
+          "state": "complete",
+          "summary": "a8261c3a070ef6c20b04ebde2259f4df87af619250b80fb505dfd0208d931dc1",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "quarter",
+          "half",
+          "threequarter",
+          "raw",
+          "bare",
+          "gate",
+          "constant",
+          "short",
+          "temporal",
+          "temporal_gate",
+          "penalty",
+          "true_short",
+          "true_gate",
+          "matched",
+          "threshold",
+          "random"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 391192493,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192516,
+        "proposal": "direct",
+        "random": 422192500,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "calibration": "09206da504378f534708335f2f631d75d8b90a1d37b8ace2afa3d96afb92be19",
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "300f513de47e23e438c680711173f455c9dd042525faf4161455dda46a2d6702",
+          "short": "91888323f35e1c3b023244df3679fb2dd0d0f7a02934060d5490ad3a8f4e87cc",
+          "tail": "30a44506844aa098133ec0f31ac9a79e297c939d1ef83a16d8ac18e0ec31fa95",
+          "temporal": "1d262a363f1abde253d69ebb50431d6c28da9e727e086014add4f5fbd2916dc2"
+        }
+      },
+      "extra_true": [
+        "true_short",
+        "true_gate"
+      ],
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "b2548c2429205aeac005fa0b11bd7f712bad76059b556ab843f63e2a3cb73f06",
+        "noise": "cf10750163325b2fe6b72dee6e0f6aedcb64f365e8aff456d71c6b9fa52d599d",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "aae4d1133b2801e9c05c418c3a582b42010bb8b94565295c91eaf6bb0fc5339e",
+      "job": "gates_0011_3c3691b79e",
+      "loop_seconds": 96.62556645390578,
+      "matching": {
+        "inputs": [
+          "83cb9f943cd196144f64ff36efdd55fc2211cffbf4e3cad14378a0ca7dc520f1",
+          "7ea124add23b4b7d69a0d98b74ea118200679016280bdf7e36643e4d40511c63",
+          "4b038a04f3b2a8be41a5301712b4f1aa6e0804f71382ffc2f8926eee77a8a4c2"
+        ],
+        "rate": 0.01621875,
+        "scale": 0.11376471202142474,
+        "sha": "e44a1dd521726a9a88886ae0dd46f3c1cb28eec4b85b5d1b1269cef978395739",
+        "threshold": 0.07441965137569176
+      },
+      "optimizer": {},
+      "pair": {
+        "first_zero_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_zero_difference": 0.0
+      },
+      "period_steps": 864000,
+      "row": 5,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "direct",
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    }
+  ],
+  "label": "gates"
+}

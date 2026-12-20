@@ -25,6 +25,7 @@ SCALES = ("quarter","half","threequarter","raw")
 GATES = ("bare","gate","constant","short","temporal","temporal_gate","penalty","true_short","true_gate")
 MATCH = ("matched","threshold","random")
 BASELINE = ("state","fir")
+FIELD_CONTINUOUS = ("fieldjoint","fieldpulse")
 
 
 def plans():
@@ -73,13 +74,13 @@ def raw_choice(score, menu):
 def plan_choice(name, plan, z, field, menu, remaining, steps, terminal):
     mode, tail, window = name.split("_")
     m = int(window)
-    x = field if mode in ("field","fieldjoint") else z
+    x = field if mode in ("field",*FIELD_CONTINUOUS) else z
     if mode in ("field","menu"):
         score = plan.score(x,menu,remaining,m,terminal if tail=="value" else tail)
         act,index,ok = raw_choice(score,menu)
         return act,index,ok,score[:,0]-score.amin(-1),None
-    assert mode in ("joint","pulse","fieldjoint")
-    sol = plan.joint(x,remaining,m,tail,steps=steps,pulse=(mode=="pulse"))
+    assert mode in ("joint","pulse",*FIELD_CONTINUOUS)
+    sol = plan.joint(x,remaining,m,tail,steps=steps,pulse=mode in ("pulse","fieldpulse"))
     return sol.actions[:,0],None,sol.valid,sol.initial-sol.cost,sol
 
 
@@ -167,6 +168,10 @@ def execute(c,device="cuda"):
         random = torch.rand((h,n),generator=rng,dtype=torch.float64).to(device)
     truth = [i for i,a in enumerate(names) if a in ("true_short","true_gate")]
     info["extra_true"] = [names[i] for i in truth]
+    # Only the continuous true-field arms bypass the reader. A field menu
+    # still requires the reader's proposal, even though its score uses the field.
+    bypass = torch.tensor([name.split("_",1)[0] in FIELD_CONTINUOUS for name in names],
+                          device=device,dtype=torch.bool)[:,None]
     reader = p.readers[c["proposal"]]
     previous = torch.zeros(b*n,8,device=device)
     controlled = p.init.repeat(b,1,1)
@@ -208,6 +213,7 @@ def execute(c,device="cuda"):
             ev = timings.mark()
             u = menu[j]
             ok = torch.ones(n,dtype=torch.bool,device=device)
+            field_bad = torch.zeros_like(ok)
             na = u.new_full((n,),float("nan"))
             idx = torch.full((n,),-1,dtype=torch.long,device=device)
             gain = residual = gap = na
@@ -232,16 +238,18 @@ def execute(c,device="cuda"):
             else:
                 projected = None
                 if name.startswith("field"):
-                    projected = field.view(b,n,64,64)[j].flatten(1)@p.basis/len(p.basis)
+                    current = field.view(b,n,64,64)[j].flatten(1)
+                    projected = current@p.basis/len(p.basis)
+                    field_bad = ~torch.isfinite(current).all(-1)|~torch.isfinite(projected).all(-1)
                 act,index,ok,gain,sol = plan_choice(name,plan,z[j],projected,u,left,c["steps"],terminal)
                 if index is not None:
                     idx = index
                 if sol is not None:
                     residual,gap,first = sol.residual,sol.gap,sol.first_bad
             ok = ok & torch.isfinite(act).all(-1) & (act.abs()<=.30000002).all(-1)
-            chosen.append(torch.where(ok[:,None],act,0.))
+            chosen.append(torch.where((ok & ~field_bad)[:,None],act,0.))
             for k,v in dict(code=idx, predicted_gain=gain, gap=gap, residual=residual, bounds=bound,
-                            bad_iter=first, solve_bad=~ok).items():
+                            bad_iter=first, solve_bad=~ok, field_bad=field_bad).items():
                 record.setdefault(k,[]).append(v)
             timings.done(name,ev)
         ev = timings.mark()
@@ -255,9 +263,11 @@ def execute(c,device="cuda"):
         zero,physical = charge[0],charge[1:]
         fee = .01*action.square().mean(-1)
         record = {k:torch.stack(vs) for k,vs in record.items()}
-        bad = bad.view(b,n)|record["solve_bad"]|~torch.isfinite(physical+fee)
+        reader_bad,reader_latent = bad.view(b,n),lat.view(b,n)
+        bad = (reader_bad & ~bypass)|record["field_bad"]|record["solve_bad"]|~torch.isfinite(physical+fee)
         logs.append(dict(**record, cost=physical+fee, energy=physical, zero=zero, fee=fee, action=action,
-                         y=y.view(b,n,-1), proposal=proposal, latent=lat.view(b,n),
+                         y=y.view(b,n,-1), proposal=proposal, latent=reader_latent & ~bypass,
+                         bypass_bad=reader_bad & bypass, bypass_latent=reader_latent & bypass,
                          physical=(physical>threshold)|~torch.isfinite(physical),
                          reference=(zero>threshold)|~torch.isfinite(zero), bad=bad))
         timings.done("advance",ev)
@@ -283,9 +293,22 @@ def audit(c,r):
     assert r["action"].shape==(h,b,n,8) and (r["action"].abs()<=.30000002).all()
     assert torch.allclose(r["fee"], .01*r["action"].square().mean(-1))
     assert torch.allclose(r["cost"], r["energy"]+r["fee"], equal_nan=True)
-    assert torch.equal(r["y"][0], r["y"][0,:1].expand_as(r["y"][0]))
+    torch.testing.assert_close(r["y"][0], r["y"][0,:1].expand_as(r["y"][0]), equal_nan=True, rtol=0., atol=0.)
     assert torch.equal(r["physical"],(r["energy"]>100*r["initial"].clamp_min(1))|~torch.isfinite(r["energy"]))
     assert torch.equal(r["reference"],(r["zero"]>100*r["initial"].clamp_min(1))|~torch.isfinite(r["zero"]))
+    # Old development receipts and other stages predate the side diagnostics.
+    if any(k in r for k in ("bypass_bad","bypass_latent","field_bad")):
+        for k in ("bypass_bad","bypass_latent","field_bad"):
+            assert r[k].dtype == torch.bool and r[k].shape == (h,b,n)
+        pure = torch.tensor([a.split("_",1)[0] in FIELD_CONTINUOUS for a in c["arms"]])
+        uses_field = torch.tensor([a.startswith("field") for a in c["arms"]])
+        assert not r["field_bad"][:,~uses_field].any()
+        assert not (r["field_bad"] & ~r["bad"]).any()
+        assert not r["bypass_latent"][:,~pure].any()
+        assert not (r["bypass_bad"] & ~r["bypass_latent"]).any()
+        assert not r["latent"][:,pure].any()
+        actual = r["field_bad"]|r["solve_bad"]|~torch.isfinite(r["cost"])
+        assert torch.equal(r["bad"][:,pure],actual[:,pure])
     out = {}
     zero = r["zero"].sum(0)
     for j,name in enumerate(c["arms"]):

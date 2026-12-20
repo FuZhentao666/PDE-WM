@@ -40,6 +40,10 @@ def controls(c,x):
         if k in x:
             out[k+"_mean"]=x[k].double().mean(0).numpy()
             out[k+"_max"]=x[k].double().amax(0).numpy()
+    for flag in ("bypass_bad","bypass_latent","field_bad"):
+        if flag in x:
+            out["first_"+flag]=first(x[flag].numpy())
+            out["steps_"+flag]=x[flag].sum(0).numpy()
     t=x["elapsed"]
     for k in ("observe","advance","privileged_simulations"):
         out[k+"_ms"]=t[k].numpy() if k in t else np.zeros(h)
@@ -61,7 +65,7 @@ def collect(jobs,group,out):
     data={}
     proof=[]
     anchors={}
-    if group in ("gates","history","references"):
+    if group in ("gates","history","references","fieldpulse"):
         from pde_wm.wave10_risk_history import check_pair
         anchors={(c["env"],c["fit"]):p for c,p,_ in entries(ROOT/"v3/planning",PLAN)}
     for job in jobs:
@@ -130,14 +134,14 @@ def collect(jobs,group,out):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group",choices=("oracle","planning","references","gates","coverage","history"))
+    parser.add_argument("group",choices=("oracle","planning","references","gates","coverage","history","fieldpulse"))
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--history-revision")
     a=parser.parse_args()
     version,revision="v3",PLAN
     if a.group=="coverage":
         version,revision="v7",COVER
-    if a.group=="history":
+    if a.group in ("history","fieldpulse"):
         version,revision="v8",a.history_revision
         assert revision
     collect(entries(ROOT/version/a.group,revision),a.group,a.out)

@@ -15,7 +15,7 @@ VERSION="v10"
 VARIANTS=("base","weaker","phase_hold","amp_hold","phase_slow","mix_shift","mix_hidden")
 UNSEEN=("mix_shift","mix_hidden")
 PLANNERS=("menu_zero_4","menu_riccati_4","menu_value_4","pulse_zero_4","joint_zero_4",
-          "field_zero_4","fieldjoint_zero_4")
+          "field_zero_4","fieldpulse_zero_4","fieldjoint_zero_4")
 JOBS=("deposit","retrain","examine")
 
 
@@ -89,6 +89,9 @@ def pilots():
 
 
 def config(group):
+    if group in ("fieldtrial","fieldpulse"):
+        return [dict(c,arms=["fieldpulse_zero_4"]) for c in
+                control.config("planningtrial" if group=="fieldtrial" else "planning")]
     if group=="bankload":
         # Reuse the development holdout observer, earlier bank trial and known regimes.
         return [dict(c,variant=v,horizon=H,periods=list(DATES)) for c in pilots()
