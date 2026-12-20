@@ -39,3 +39,19 @@ python -B -m pytest -q tests/test_wave10_risk_start_audit.py tests/test_wave10_r
 python -B -m paper.wave10.review.risk_confirm_control results/wave10_risk output/review/risk-starts.zip output/checks
 python -B -m pytest -q tests/test_wave10_risk_confirm_control.py
 ```
+
+## 预测、分箱与配对排名
+
+[评分分解](../paper/wave10/review/risk_confirm_prediction.py)只接受完整发布后的输入。目的在于判断预测器区分的是条件还是起点。主判定仍使用登记的原分析。以下均为描述性补充。
+
+- forecasts 表对七种条件分别汇报，也给五个核心及两个未见条件各自的汇总。每条件同等数量。连续损失的正负取严格大于零，翻转与亏损的分类标签按登记分别定义。子组为前缀时已盈利的起点或单脉冲会被接受的起点，分组需要额外真值。子组不替代全分母。额外特权预测器均以 true 开头。其余预测器的输入来自传感器、所用模型和命令历史，其中 checked 路径上的命令本身受真值筛选。forecast_bins 按概率划十个等宽左闭右开区间，最后一区间含一。
+- 在每个拟合和条件内，写预测概率与二元结果的差为 e。先分解 Brier 为组内均值的平方与组内中心化误差，再按起点数加权。后者减去真实标签的组内方差，恰等于预测的组内方差减去两倍的组内协方差。负值表示相对于已知每组经验发生率，个体预测的协变部分足以抵消它的波动。这里的经验发生率事前未知。它只用来解释得分。
+- forecast_rank 将每种第 50 期主要事件和每个预测器的全部异类对分成四个互斥集合。同一条件与拟合内跨起点，跨条件但同一拟合同一起点，跨条件同一拟合不同起点，最后是所有跨拟合对。正例得分较高记 1，并列记 1/2。保留二倍分子和配对数，四类分子与分母各自相加应还原混合 AUROC。没有异类对时该部分未定义。跨条件同一起点的计数只包含事件结果发生改变的组合，并不表示所有起点均可干预。异类对共享起点，不能当作独立样本。
+- 每种拟合内配对的区间来自按完整拟合块重抽 20,000 次后重算的分子与分母之比。若有重抽样本分母为零则不报区间，记录这类次数。跨拟合对只报点估计。forecast_pairs 的正数为相对参照的误差降低，先在块内等权平均条件，再分别对 MAE 和 Brier 取四个简单预测器的最低值。另与每个方法含未投影增量直接配对。该表两种门槛只在[登记](WAVE10_RISK_PREREGISTRATION.md)规定的任务与条件上有检验含义。
+
+四项旧开发吞吐试跑，各任务一个拟合、256 个共享起点。Turb 基准与半幅，Jets 基准与固定相位。第 50 期投影前缀预报筛选路径反转，按混合、组内、同起点变条件依次得 Turb .832、.485、.978 和 Jets .878、.547、1。后一类有效对分别 182 和 162。同样条件下的单脉冲历史预测同起点变条件的方向得分只有 .504、.429。该预演没有独立推断意义。
+
+```bash
+python -B -m paper.wave10.review.risk_confirm_prediction results/wave10_risk output/review/risk-starts.zip output/checks
+python -B -m pytest -q tests/test_wave10_risk_confirm_prediction.py
+```
