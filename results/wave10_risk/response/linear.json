@@ -1,0 +1,1835 @@
+{
+  "jobs": [
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 458623103,
+        "n": 64,
+        "noise": 478623126,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "b47e13a012b8ae16f3fb0400f1bdce7d002007c7f13a02f100caff768788ad7a",
+      "name": "jump_0000_0282fbbfb5",
+      "original": "74457eec935205b192dbc7e50e223b139a0c73faff5e68cb11c0969ea9b2ac99",
+      "original_summary": "3f4e2aa20f58f374fba5493d43684033797bafc769b616f47122d33183585fde",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 459623106,
+        "n": 64,
+        "noise": 479623129,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "87b8e8cf779df4a54baf18a000e88c83ad28a478c46f12feb3bd21df243a957a",
+      "name": "jump_0001_00e2c7f7be",
+      "original": "7489db6056d54c9272e27f5a321faa87d502677acadd4f42c8913a72fbfbab1d",
+      "original_summary": "1e90f352096a7185cf0f6041ea985eac7759960a353193f961975eff972745e7",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 458623342,
+        "n": 64,
+        "noise": 478623365,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "0bd701ccb9836e10986b627dd71fde7e36b511c187033ce4a42893ed191f65fb",
+      "name": "jump_0002_54e7e6957b",
+      "original": "36837f2f77f8381daf329b94bb2980f9525db8b2366049a13cded3d69e4a9f05",
+      "original_summary": "b137f3c6f02732dc53e3f1bb3701ac85ac73a70b5c11f384e20cee0022df20a9",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 459623345,
+        "n": 64,
+        "noise": 479623368,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "66507dc6200a7ba72b5ca23e09837131a4f840de70610e0388c59d82caf74d63",
+      "name": "jump_0003_8137baaa2f",
+      "original": "8b2585611a5bc8b9e27c5bc7c584d402a57ea7b2d6eed0ba7dea29e79e16abf8",
+      "original_summary": "d0427f0b29197ff3e802381aed1c7e9b32650e69ed8f39f4750f2a24c1b4a431",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 458623581,
+        "n": 64,
+        "noise": 478623604,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "2292b17e76828867190ec13c1d9b9328dcdb4fbab1ac6816486e944be0a2b20b",
+      "name": "jump_0004_5f04fc1d64",
+      "original": "ba0cecd52de1b6e17fa0ef5dd4f4fe52fad7973524e8355a151df072231e47d8",
+      "original_summary": "47eed7f6fe6de41763f77d6354eb84b1522d7d6e916800a34c9253f24053c7e1",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 459623584,
+        "n": 64,
+        "noise": 479623607,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "9eaaf29ce830c1485ef32312a118f067104efceb4d81adeee80f38fb00d1a949",
+      "name": "jump_0005_5b421f94ac",
+      "original": "d6814ffbe3208b449fdd854e32da6238de113c1b9b0d9697d11ecb12bbf79af6",
+      "original_summary": "cc50ceec01bb6f3adfff702ef189f4e8cd360cbfb22d9003d6d59189f0ea6033",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 458623103,
+        "n": 64,
+        "noise": 478623126,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "b47e13a012b8ae16f3fb0400f1bdce7d002007c7f13a02f100caff768788ad7a",
+      "name": "jumpfine_0000_8109e58be7",
+      "original": "212b62dc4b084ccd5144643523e9a6e34e0bf45fc163f7025dd59e3f7b7244a6",
+      "original_summary": "886803e8f7dcd7860a2af0941e11e66c640c5a90dbdb59e13950a9dbc6fb97d0",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 459623106,
+        "n": 64,
+        "noise": 479623129,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "87b8e8cf779df4a54baf18a000e88c83ad28a478c46f12feb3bd21df243a957a",
+      "name": "jumpfine_0001_f77db382bd",
+      "original": "f1f1293ee50aef0bbdaf544eb03e64ea18d61388416f440b7199da852ac10a00",
+      "original_summary": "31bc73bdf8f6657735bab7026b622dbaed835e5ccb49332b241771699a28395d",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 458623342,
+        "n": 64,
+        "noise": 478623365,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "0bd701ccb9836e10986b627dd71fde7e36b511c187033ce4a42893ed191f65fb",
+      "name": "jumpfine_0002_683b578bfd",
+      "original": "c7809d6f056c03d97d038a2f2a896d0c3b965ac4554641a93b51014524eae66c",
+      "original_summary": "10c2b992d19e136538a89fbe2a8dff040d70c7a7205a1c3c7e01ccbdf3e04c44",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 459623345,
+        "n": 64,
+        "noise": 479623368,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "66507dc6200a7ba72b5ca23e09837131a4f840de70610e0388c59d82caf74d63",
+      "name": "jumpfine_0003_f54e0d8ef2",
+      "original": "2a10c330e50898b4b31da718ef976be13e95e6af04a362b4c472fbb0ca821ead",
+      "original_summary": "bb37dc25ca65441df866e73227a2cbef128930a6603dc774e75d78f620c08d39",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 458623581,
+        "n": 64,
+        "noise": 478623604,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "2292b17e76828867190ec13c1d9b9328dcdb4fbab1ac6816486e944be0a2b20b",
+      "name": "jumpfine_0004_2612b470bd",
+      "original": "00b502d40d6cc7fc5943cc0ecf789a1cf12ca94e0805d7e8d0282b5269a42de2",
+      "original_summary": "81184b5e7ad95becb0996f9c8ac56002f49baadc7aae8b0e8b3944242bb37d8f",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 459623584,
+        "n": 64,
+        "noise": 479623607,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "9eaaf29ce830c1485ef32312a118f067104efceb4d81adeee80f38fb00d1a949",
+      "name": "jumpfine_0005_97d9e61eb1",
+      "original": "2a8641438ddaa9ef4949401b11e7690934463c72c96b0fc824553745a607ecf0",
+      "original_summary": "ac48fa8992d6d7df1029e561c4f71a4a041fdabaacc0908f63fd58ccb1f52c64",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    }
+  ],
+  "ledger": "27ecee06885632be3573f2441cdebbbfa7daf44194d9ec803f426b82487ad016",
+  "links": [
+    [
+      "jumpfine_0000_8109e58be7_0000_0004",
+      "d100ee306a3a46f72ae896f92806d60bb05928d429b5bf7cbce830a7a6d6c515",
+      "e954b9b4e3d0fef332d5b148349cc5a357df1c20b740ad6ca553a74fda813086",
+      "c35353c112f54d0b550009c28b5eaeb7503969b0417795c1a20f1adae4192530",
+      94.0125243270304
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0004_0008",
+      "93917cab2fe35b6502be0922b8a2650614048a92a9cde9c05721642894ba628c",
+      "b4424f4a77bee8bb5c684f013151dd18f98354ed02ecc77efb054b78306ddb8e",
+      "080c21817d18ba6d95c2fba45ab32947887b0c2b4f88286e153c637c419a7a76",
+      84.73207090701908
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0008_0012",
+      "520212e07cde476f016018d1bc4f86f74b34dea098de37bb5744bfae595bd4d6",
+      "422beccb7eb54c87fbf4c5816d5c874bc5455906c77af3b3b1d8141d96ca7d4b",
+      "35d1aed9a7f336eac8c9bf770bbdd991594522f073dd6ab8a750538d523d7f75",
+      86.60004242998548
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0012_0016",
+      "6141ce4549b7e62c1dab8e77b9795b189e20d1584400b529778a63f76e67ce1e",
+      "c9e53621dc9ddf9775b6b39ee97942dcc7e17cb2904db6680fe8818291a8752c",
+      "04270cbeb7655834556c16f399448621af6c4ed3b559e0f3b6a098561045266f",
+      84.94576102402061
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0016_0020",
+      "c3ee387e6bf2c8d098b4a023137c3243c8833376e5bf89d2a55adc291bc5d6da",
+      "7608f1c153d315cadec8a5e08163560eb1b054056e88c3fd8334b06013a1cf3c",
+      "014d28757397c80f97bdca7cfda04bdb585882f7722a786cae40883d02ff3d10",
+      93.15437045018189
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0020_0024",
+      "9ba4e3ab0c6bd113ec9adc45a77ff41f64ea280dda80825ec39569ae42014b61",
+      "5ba56185b892ea3eb56ae517cfc195980db6a0e0ac0261dd8bb7cacaceea243d",
+      "555cef31658a480517c716171196c2a1eb7b75a107539a5ab01bca05dccb5e24",
+      82.90514507004991
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0024_0028",
+      "90459a6411b425cade7ab79a70a43632c06ae541901d6293ce0e5619173da785",
+      "7695180deb3fd6ad61b5ff88cf962e468075845ba560f42fc7c7194d49ea64f8",
+      "e13d2137c3595b403c467666729aebc82bc309acc3448c1568eb9225f8e46fe0",
+      94.57198347803205
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0028_0032",
+      "50e47f272cd7cf0e43f0b1c60e94d5bad72d460e62d4d4dbef480b11c6190570",
+      "c5aa32db5db334b4b0a0dd95e82ed3a036bd40b4fa55400f761852348af6033f",
+      "344a402554c232f8f96e9737b040915ca137dc775c1600ef743376c4a294ac83",
+      86.99680017493665
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0032_0036",
+      "f928c06e065256585eb5ba5c4b7ede5d0f039e8a8b03d852f8fe365b49138b05",
+      "13e135fbe31706677009389a3584520127a673aea588a4c9992b2c08c9cd4f36",
+      "3196165ff0dac9234ad7c7ec326799b81ea32e2b9b94b650bf89d8e3e32d2413",
+      87.2045700228773
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0036_0040",
+      "3d813fc4d907074aea605931d6f709f529b862bd3e17d1322009ac9f47f1eedf",
+      "fce28fda1c12cab6f35fadfae8f9a60300963dc0a36f33552358ba7fc2f58129",
+      "f4bdec28bb1919533085f1372b1b8a2cbc4f3a25954a65346356cd3012adfa22",
+      88.91184664797038
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0040_0044",
+      "d45fb2d278515cda4f0a7a02aef1a0d940ab011618fa75d372eb8d8f2bfda776",
+      "43837f54b22a400313bbfdf2e755f2abee1e5f32546afe4723691e04ebb1b333",
+      "247e971d204d60368c0cfa0ee90c95df94c01150edaa25ce5d7eb448d10a9c00",
+      89.68251680606045
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0044_0048",
+      "e8eb2b230a57e0835f12912efe2f94c2599c2eb3a3fb35de0a6af2cd6d32ea3e",
+      "efea5bde7c8253f3f43cb281ae6c597bf504539d5316c73df432ad92b9ce1f81",
+      "376bf69b312edade34b5e0d014ecb6da97b342ecedbe75c8225b7a1598d337ba",
+      85.96450840681791
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0048_0052",
+      "a2903f95082de0ee8d0678afa8f283bbd7d240dde4240fbaef7f1cb9e448f738",
+      "d64914feb2941d950b98b7cfe43bd028b7a463c80b57eebd08b610e0464d9a7d",
+      "f1eae4f90303f0d758a95ec8e6507d36ec59e1539307bb4925c9184e19c7315a",
+      86.89244831120595
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0052_0056",
+      "4f67ac89b03c99c9bb2f5c6f2e6d1d1829ff6f26ef646c6425d115b64317dd80",
+      "a86a4d4d84e3d0edaff3f80e709c24b96676f4eea375d750b4775bf37a0b0a0c",
+      "aee476f0ca52490304a29ccb188db5fa77e1bfec6d8f8c04b6a55697e325309f",
+      85.70401765499264
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0056_0060",
+      "17f8a96a352ad9be1ed1437ea7f924d7610bba98d0a18ecac13abc01d5cab04e",
+      "fb980591ad7944b53e7e1201fc56ff34ea929f706481e624f0640b25c03773d0",
+      "3e7986bd0c6015daef978933d49e1809b19a2a755810d27361394475f71730fa",
+      78.65820237784646
+    ],
+    [
+      "jumpfine_0000_8109e58be7_0060_0064",
+      "205fa25cee0f3c93f0a131afe1ef5f3b2de4e3edd87e0bf8858d2ab0ec8cb879",
+      "c06641d2dff4c59948d69eada5f8d6584b6902541fe46b12b94f927c3a32645a",
+      "c1dcd5380337fdf41c031092c33b41605c525b91ba21e93cd0e0b105b29a374e",
+      86.08695686305873
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0000_0004",
+      "f7cd57cf1ce1306370a237ab042908e13faf1cff45d824beff6b9de8b9e87e2f",
+      "2ce377f1a0009f762ba39183ee645d5d91bad0f151a58b45df18bb4e5cd2c301",
+      "b598d5ffbdeb135df78d75f603cd412df2c4869e2f4deab1a2df0a1f2649c146",
+      88.07614291692153
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0004_0008",
+      "d8f97c069091927ef1a4c8b703db16a35e5de8fc715ce93c781749da2e3dc566",
+      "73b1312d45f7ea2bd64726b4ec2c7937c847b3e131c88f4efbc1d0cac828e890",
+      "736d39e1ad7dc2352fa1d5d193d62aa9563009f26e0cbc57394dfbe59af37324",
+      89.3734839251265
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0008_0012",
+      "edbc66395cf057a6877cbba03b2a8fbc9a3eeb25b868e7e70edd819230c34f8c",
+      "111942603855245adf7677082d0b5f2d3b01e7c6ce6ec20821d0a04fdfb781f3",
+      "d5f20303babbb27c19a339f9534276dd116b8c0bddd05042cd75ec7a3fe5bafa",
+      88.64890818716958
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0012_0016",
+      "987fa82b357ddc8edb0b2380aa30d31e087cf7150ff76bceb201f4ac1820452f",
+      "ca63ea5c48b5b8deb3df7d9f1cd300defcc637dd2554fef16684789b1efa52bb",
+      "0f3c0352f21e0c2565139292d0ac6ff0fc0be9a58ab3dc45afcbfbecb3b45a32",
+      84.83940221299417
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0016_0020",
+      "2853766b8e7eee0ba7cbae15b175be662416248aed4ebd6c72518ad2902039f4",
+      "2618bdd73105e6418c430a980cd3c4fbbd84a566b9fd145a7cffcb028838f830",
+      "effd615c918cd7f69187319628c2928109b3dd88e15aa30174a257ed0f6e70a2",
+      87.86126804398373
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0020_0024",
+      "3ddcab7768985723882e0ab7636014575b955623b1a00f00843406bf333f0cff",
+      "565ebe79b4533cbd44d83dedc77b3b95152d6508069d1105ee2d1841ce3191fc",
+      "5fa989673cc129d20287cda7c1434aa66f2df6befccc9eebec52327bbc50aac8",
+      85.4604688489344
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0024_0028",
+      "30a41a9f733ba67fb2bc9337069248a4c2b55b1227c90c921f857f4d0f379575",
+      "cbc192d249ad2de047631f10cd3d68c29a7c8b30dfe0d50e42958353d33b5fac",
+      "0e2cf34d958a75fe2b7cbce8c88c8ba8b1d23c6a65ff3eeae593f5db364599a1",
+      88.0900629630778
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0028_0032",
+      "ee50f821e92270a7b71299ee21b036043c0fb6121963f43db3ec37f4ebba6c2b",
+      "b131ae0ae646daedfa2bd46614a0e79f4c91e746f6180da44f0c90830ec9eac7",
+      "a2e561c2ed5a247a8563169a504ed47f7d4c7232a9a27aee3068f86cb8ec108a",
+      85.59892418794334
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0032_0036",
+      "ae08713326ddad1e1ea961b0119012edecc5a540f58e04e2e410c8c40a2d048d",
+      "8f021f8e040a848634f6c483f24a1dcf716a3c4d399e725606aab5eb4f7ce82b",
+      "55364dd0906bc9bce16ffc2a589509db3d89d74c17c3d7efa9f80ba7484c79c1",
+      88.82842792989686
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0036_0040",
+      "0a3f4b13138c37b72c9da90b3707ac48d0338b1879253fe0772d2efb9d9339c7",
+      "c05fc4f5ae844f66cdfd0c648edd79da86c8c6b48243320fb00d6acf93eec161",
+      "46d06c8108149dc5ed0cc4dd779cbe43aff6f691acee99200b4680b971dcaa63",
+      82.538988401182
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0040_0044",
+      "9fe9a456b646e21fc8073c0dee95e46c80ec2c3435bfe6c0504d4b816d80d083",
+      "5694d402f1115214ed19163b44f10e97c3bbe79d412dc9390837fa430fc41f06",
+      "a114a7dbb12c1dc4084aac0e15af0d807d452df16bf758c8b4495f7549ffa242",
+      95.11870309105143
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0044_0048",
+      "879525e4b828768c42d58cc439a533b866745824fd1137d8e4f722c18062ac9b",
+      "1375b2bbcb89feadad1db5a9141420adf307a293111f0e0c469c182273158846",
+      "c2e01c016c0b6fd4a0fccde5ed55ed3a87914898bb1f558750dcddc7d63267e5",
+      85.7453301558271
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0048_0052",
+      "33034485c6a362ec7ced7ff7969f205a03d323e994c3344a83a39881f0f71955",
+      "4a9f1d5010db6fd28391267e2315dec8154eb072d7719c4bf77514d3da4b2388",
+      "5c6cc3d5c351b9a1f0bf2d375f0125599e8df9de6276058ffee6f1759b731dc9",
+      91.18854173389263
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0052_0056",
+      "db14eb39e2f4e69c838a187a371cec34943f48a90736e52f07acf40e5635078b",
+      "b4e410b2523cdb33da1b742538bfdbff6ca1bcb2ff87d3a7a927519ad5e9397a",
+      "870e1ad45ba8dc9f25284d774e320f784560cdd728ae3e755ea1e818892dc120",
+      87.59451437997632
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0056_0060",
+      "d9a299b7ec5a5a0a7b460dd7d0bbbc860cd3b8c4922977853f0d4addc8f3c114",
+      "7acd007785529b07d614c2cb3bcae92f46547bf98d56a18d8524136f7787dfc0",
+      "4f0f3f8af7d66ab66ad39f68747bb9548c9affc169ef2d48728d043185592c47",
+      89.39633744908497
+    ],
+    [
+      "jumpfine_0002_683b578bfd_0060_0064",
+      "71d615ba9bde4e444449f571961714458f8ff68f20652daa24bcdf7799ecc992",
+      "0886a1f97c8e665ba48c1a19b8a7d6e295b25d2b2daaf8c8fd03f5665c60b898",
+      "6535e438b0e84d321f9fa06263f697ba2212993991806238f7e48a6b56c3675b",
+      89.21967497793958
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0000_0004",
+      "5d4918ce14904d8eb57b217604ecaa2ad60abb635ba89f68b922e4917318559d",
+      "5143ac3cb2fee11a8a7c883f330feb4a7713b3ced4f035f2edfef0c36b09e714",
+      "0f878eecd3177eecc1ab552ff516df8e46ca88fda3fffafebdd2c34532ed2ebe",
+      82.49913604394533
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0004_0008",
+      "ec3b7faea7927f38621603657aa94f96211d50b36aa8aee16905efb88e6bbf6d",
+      "87cefa231b2ca33019231e51b87f88ce73f9794d393e3f18fc2d6e3a5be04dd2",
+      "ffe4438e6c947358c912bb43116ae7cddf2fa4793df3e9c5992f89ac89e200ad",
+      91.25444037211128
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0008_0012",
+      "a9071eb1d914bfeb6c687810ab190aa4a1ad86c3a03bfb89ba189b3de935366b",
+      "43cf55ed995df49dbd804317192ff00ee7b692e89207e2e9a3d3ce359e449826",
+      "465142496be305b2384efad34f03ab9f4d7bed1782e2285ce3c9a369e704feb6",
+      83.90736235212535
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0012_0016",
+      "d7e30fb6b6fadeffdcb947a094e6d309e56c7efd141976de2aa4a27a065f0369",
+      "56109a6a25bfe709a4f39a98372862c74081a698c3192cf1d37fa472ce1c1a4b",
+      "e012ee9f811ff78639e5503378b5d4bbe52325c43b30b978582c3978f97eab67",
+      81.53720419295132
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0016_0020",
+      "32a58f5bd3ef059de50627bdf6b12b78091df2d6d5f154e8b1fb9d195f8ce1bd",
+      "abed0d63eb673d306c1f15cdeb3da5b19ae45fa1b96033337177e294c7d8e338",
+      "53257969c077ec27cad18906eeb838971ab09312691bd7095114fc4a704c631b",
+      85.10150563297793
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0020_0024",
+      "a3846e7496fe99bab2d5f05cd10e86f9885b3e781feafa9e3cf1c9be3d17f05b",
+      "9c5aae768e60ef389cd7b3e3b1e13aab00929925c64be2ff746b1bd6a09100e9",
+      "bca847472445b1707886d6db0a06ebd30c3ddfc87d4285ddcf6996129fca3448",
+      88.79455659096129
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0024_0028",
+      "e74577cb100a3d8faa94a270fc59d7cd61caa8d365c7421342040bb1f335f76a",
+      "252210a84a3586c34b44346639c76ed84fa4c6d3e2297760a4ab6827fec36d55",
+      "d33c2d10186ec7236ce5c758432ae79762c793424600e41887611125ada0bdac",
+      81.8226817259565
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0028_0032",
+      "7c7af3befcb3cda9721c8c355b5b4d615791c073839ee30a65d59bd2942e1221",
+      "c92520042e5854751c966884be9d6ebcbdfc10226b13fe18a7dc8fc408646cb8",
+      "ed081a7d7b0fd91151ca37fd0352ba246e55392b98b12f0d9f5fc9f339409755",
+      83.89890808495693
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0032_0036",
+      "c7b54f0df9291a3f029a16da5b8aa8f9f25459c700c0aac06a9b5956fbebf601",
+      "21897a2fc122ce00cc4d370f4f0905b7a4c7409e203dceda7862ae65a592e2ef",
+      "0a34a15210bb620c4a6a5a10c17c943911c432f3d9822ea557ffac6e1e519c08",
+      84.73005609004758
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0036_0040",
+      "ee8f452fa48253ef80ebc80b0a3c0d6a8f32ea6d94c556e46c4af5fbf64956ba",
+      "badb88484c55eddf87c9c7018ac203efde22d6c89ffb4081ca1cf39bac4b4905",
+      "2875b0182e1c45f4c95a9c9fe173bb6198d7e7c015a3a8cb45c21f13e7a92ac2",
+      81.16151853604242
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0040_0044",
+      "0f46e2ce4b0a01f0c95fd47748d77e63f365561aa698abc9970076a7581c6e6d",
+      "f3a231091f3a2771bab9f0660bed1eb25ab78e102779bb39c8155c097f5f088f",
+      "f95a1c8bec682d3555c0963394884a55ada77a47709878c78427b7b2b2c6e296",
+      78.92423886898905
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0044_0048",
+      "ff5b91e6dd13322de5ffb6000f2b0dbfca00319deecc77a6bc26a64a1e0c7e01",
+      "9ce53fe47ef17cc76976c1b0f3746a3f6086665c2835b9fc01d2f3b1642e8d14",
+      "3da2892f270ce0e0dc45e7594fe6df89c8a01289efbc52023f402b8eda8bf013",
+      83.82009737100452
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0048_0052",
+      "967cd0d125425ce749b9a85d9dd67ec3e0da985abf64052688b95bd0cb3b532b",
+      "99f5051fed191f03f1de40268c72fb6318fa3a4e289705178b546264a20a7a84",
+      "55e7ae004ae143b450b13a0fa5d9fe68bc7bd2a7840b1c6d798ce39345119ab3",
+      87.76982430787757
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0052_0056",
+      "608a4daf293541ee33425c2ac86be959e099544a38597b6c74d4ccc31cda9ad0",
+      "824b3c3e742bacba2871d685d061a8bd30fc6cc1c98adafb21221558aac0e830",
+      "9b6037b43fc58e5e13faedfeb8b37d9f2dece6ac81ebf67847866af1ce039bc6",
+      86.73513937811367
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0056_0060",
+      "242c3f74bd667bd34844848c138f3a380205e358ecb4361f1644f3e354dd289c",
+      "30672828a75ea62711002eb67bafa8bccf31790f2f0924f2fee2fa9b22b3ede3",
+      "6a43e805f4baedc5b93be26cf623a313db8d89240c83d3f1c2b41842551eafcd",
+      86.77881396911107
+    ],
+    [
+      "jumpfine_0004_2612b470bd_0060_0064",
+      "faac8498954cf327a617cce1f4811bd80338a0b925c89063da1c93d2c4314e71",
+      "512563de4d19be02c81121d8822c116ef2fca77d495187cc14dac803530bb74e",
+      "bdc7a0fe138dd7da5814c3a911474c12d264b80f7b9ed64a72fc4f99250507ce",
+      86.69878383004107
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0000_0004",
+      "24635372fe1495cf4227dbf0216124e3f57c4067bd1ed770f73ddf5122ab50a2",
+      "712af77134667ae62a7da629d7722556b0d97e9d8f9554424f4988cf97d04197",
+      "7257b1f438a0d35bb2b9c0886b84bd420080229a59d9ba0b3386d3a60411afe9",
+      22.745846633799374
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0004_0008",
+      "708dd70e318513e3f65c1134dcaecacf62f2a3db974a8067211bf584b55bb350",
+      "47a6fe451ab71fa580dc4525254d620d7b2acb63b6cc1549816d547fc36854f6",
+      "f10a9527a51cd4b3591d2d9050f30071fe2a96841d8249ebd764bac09693aab8",
+      21.21132558793761
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0008_0012",
+      "91e1fcee131f8d3e2940bab9accd0a669d1505374ec807095318747349b344ea",
+      "71809e35a7befe39274a35b96cd93bc0c1bc4fc88ef841182dd2242fa5df256f",
+      "0774bf8c9bec76a65783dc6bc6ef04012856f23c38a300e97c6ada63a2c2c2cc",
+      21.4242843890097
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0012_0016",
+      "19575c8c43dc911f4eda136f5bd31f644ed3facd953c72a76024d7f6c4f76801",
+      "6457f30095faafad7a823d620f934464420909b10e30503bf013a014e48edfe3",
+      "4c9fe68b6b364472b29226379b3d0b9907577fa055e0ac8089d7e0708e320129",
+      19.920700503047556
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0016_0020",
+      "873cd553c7c04827f57341a84f5b2fd4cb643dc26a4b0bb430b54d87816aac76",
+      "fd26463b2298463b7e63c7df771a0536ca72da15ffc58423973b9ea161a0ef4a",
+      "9868858f7d16fb7b7771cfb393ce50dce9980ec86016814e6244be48f724fbd3",
+      22.37656907713972
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0020_0024",
+      "361afe4d9a0b353bba7bf2c0d059fa13866d75a5bf5d7c11315ff977efd6a355",
+      "8bad38a66e9090cf01044ae831230a1a76a6a6841b3a31a1034a6dd10bcc0609",
+      "03a47b69fdf8c5320e7d158e1114faef4f83b133b7717066d65c7e7e9fb1aff6",
+      21.521813372150064
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0024_0028",
+      "e01ca31c2a22df07c7d10bb10c7bdc120342e4982544dc8c81335c27bec3c8c7",
+      "929668227b45a14f063bfbbea0d446eaf1f78339c761a85bcd857be80c706571",
+      "f583708700a3d8da92d3eda420122b8bbb828ed2c53bac2b9eb25a706a4cdd3c",
+      20.706397785805166
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0028_0032",
+      "9864e9fdc137918734477e229e34435489b0bf0d277c7e32846595e4e556b0e3",
+      "ff58064c1076b142bf71c497dc1f82c497fb38032c25151e237a33f258a88ef2",
+      "13a093bef2f8591112a5626954370d4b3237d8376a6336877d04d212928a0076",
+      24.03673882293515
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0032_0036",
+      "cfbfcf653f007921ac90613492342863ffc1814425f7a6280d55d8d3c7ce783d",
+      "18b8e4390a31756ffb707706ff12f77c60fd4cbc32edcfb9071f8b83d6a00baf",
+      "9da9e18decff8bfabffd09f568889c41aa86fcf50da727e2d58d98fb24ce1475",
+      21.807738615898415
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0036_0040",
+      "43ee880e06ce10f29af1e585626e3c04ed35b2251feff66e2ed9afc46a57b154",
+      "4775a8c77d5363f2164bbbaa20d96156410c628a090eb8e5b45f95eff69f3d9a",
+      "589d581d450f79bb39cf108b9f475e07506486d96bab018f51e7ad4003fa3905",
+      21.26775800785981
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0040_0044",
+      "5185298bbc9540b170a0ec56abe831dd5f94d4e643a23a5e373d55767cd61c4c",
+      "74b7581f8371ceb316bc6ab8da5d0248e54329e182358e344ce5a0190f4c16da",
+      "7e501f9cc9ea8c6d77b1f0490f9f75c92656bfe62186dc53daf4a83b40009d66",
+      22.071065152063966
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0044_0048",
+      "6734391fe1014be1a70373dc0b8f0928e729876f4af3f3d0ae6d294bc0abbf17",
+      "02296e1103af1e33725bbe8de49896eb2beeef371de7eeee1b0daebce4f6e80e",
+      "cca5dc769c2ae51bad68df47cbd8330e0e78bf365427d6457a3d68af1fee5137",
+      21.35197649197653
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0048_0052",
+      "c5a65121ebf41ca50317c8fa3008c43cc9a527905566d18883cae1305b698a01",
+      "7daa872b9702c89f287c77b92c73e73ef61bbdc777fc8deca1692a96ca255a0b",
+      "df749085d5372cb4e76c6de58a923bc3934c36f4fdab3355abce87bd17f60947",
+      24.094526384957135
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0052_0056",
+      "8ec4a9b2c2ec95f31c1007c8d0d946e0b673569fc56ead60055aa63fa86815d4",
+      "c6f5f3ba3d9a0db0c225afee7d316e4f6a1bd8fa81ab2d3c0c0de274dffed327",
+      "caba2968b6c4c25a532b31cc973b572f7ada4c01646ac5457a22710236d07697",
+      21.00206284178421
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0056_0060",
+      "f00b1a79c36950fb065a043fddcf9573b0ad413f5e232e445a1034b7fbbb74b3",
+      "7c3ddbd45ad38bab2eaa91533be46fcf0d28bbcf46bec5381043439c283cad60",
+      "8a8316ff6c38164b753652ccdb54771d756b6899780595e7e82f54ea99058cec",
+      21.36398181784898
+    ],
+    [
+      "jumpfine_0001_f77db382bd_0060_0064",
+      "cafb7bd6171e38b17027bf643f5eb98f52e84f2e0e11d2d115f5c0dba123cf1e",
+      "a7eb93dea9ade601a0e09c6166da9a2117eecb6243f2254c0fef5f22c77f01b0",
+      "d509bfb8b2d60cc28be0069375237523374c49eac8185c88863812516fcfe556",
+      22.586439501028508
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0000_0004",
+      "94cc0b1618b99fbac8ffae3d1ca24e3c1b53dcb10ac7cf5982c79aee60edb007",
+      "e350712d497f65d75ed5b0180fcc28cb71a8a1b6d2e90c6b81dd50688aa8fdfc",
+      "84fff64ba49cb2a4246f14753804a3725336e8ce1d2d91d6074d5a6545ceb1f5",
+      22.90258878003806
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0004_0008",
+      "044aab9eb60c5173a0ff7ef3ceab0801856b3336d46a7130ae993d75f135e384",
+      "97a1e8f30bb55eb5fb4473946443b3e163e30e414aca644d2d4eaac4e0759891",
+      "16cc4b82a0c5f6660d03a14f1bd3adc3b8bdfd44751d017dce79135f650df305",
+      20.65305792214349
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0008_0012",
+      "ed753a57ea92af153e755a4d7492ff59169cd4051d3a37b66832f988bfedf839",
+      "84e3cbbb3f5d9d7ecce946a71ce4d48f49dc09de2297cc2d249fd141cc5e2169",
+      "db10e41f057a39d7348130d74ff9daaea303aa9b60e0ffbe01bb8b2ec4826430",
+      20.531127606984228
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0012_0016",
+      "2b34bb6d1686efa6a6dddc582c5961049b6ebbbd41ffd4a74509f7b1da3391c9",
+      "d1526994a6dfbd52a2bd75fa1f286143d7d68bfd38f21e299b358b7995b9ff97",
+      "6fadaf2e66b5be61199abdf32c0dd07118e968bf7224bd7d193b6f54be211fea",
+      20.217743831919506
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0016_0020",
+      "ec45fdac0a57116b9d9a14ce7a7c63a2e085d228185efdefe1fc4e07b67935db",
+      "1bd7f5c74be1dd7ea33a7d315cd2d5fa29a94e4e6aae59b296bd74759587ef0a",
+      "51ff9bed2f5c41e0daa08f578ae6fddc3588878e87681ae097e682b28d95a43a",
+      22.334867636905983
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0020_0024",
+      "b4e876db9cab7e619452d7de50b089981576acbb31b2e7ca06ed4da1a060fbe9",
+      "5b5047ec18ffa19b440b32e5d1d573f0be0e49b521ae101d283461a29f91ebb0",
+      "fe936a5498fd32eaf026650c274e5faacdb9b7e8d749370f4137306a5fdf024a",
+      23.421683894004673
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0024_0028",
+      "8481e19f247121469bcab317609f88dc63e1404049c495dc6c2038043c9da7de",
+      "a2a60c2b8fa4dd45c48bc1a2e242c9765da91365ec2b7d7b664385f0e1317f1a",
+      "91ef4774e044f50705f853048a49a8f9a4c5b54f7d893e4e19de3ee4759affc6",
+      21.9844384258613
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0028_0032",
+      "c89e3a968201555c4889d5e37448280ccf7e23df60f7d22e641587fc0f3e4c21",
+      "dbe404ba509ecaa8206940bb081a4f12780686a4ef6169989d2166de0585085d",
+      "160809cd6b36c048ee2dcad8a65449d805af1b406e25672f2a161d32c3dc4bd3",
+      21.283285192213953
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0032_0036",
+      "327ea842b87f25f7bf4101702e401732eb2920616d7c8a6960f7771d0637e8b3",
+      "e7f7b00b2222f5fdf0d95c29eb29b83aeed648bf6c772ee3f25e85dbfe2bab32",
+      "fa1797d90d993def430312a9c0aa058052d04dd78f378c908cb87a6fde61970d",
+      23.327245957916602
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0036_0040",
+      "7130c46a1681f8eb299db370da48271f14060e22ccc7c00bbfa09b35e6b9a661",
+      "5555cf8cbd07b4f086b7a988afb22410c9776b9a8d2b07f4db04c08ce1d5a13c",
+      "0bd082350a4ad28bfdde34d85c0126fc3a69d8998ee7d035914457968175fd3b",
+      20.46471748012118
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0040_0044",
+      "6310097526eaf7127371ba6742d5497f2ae56d9b59ae3257b20211f92af2c8c3",
+      "15ce13218105f85b73c78067ab67b21ca888d0d2adeeb37977ae074a06f1ee71",
+      "12314faf107a74dbcb6261760f5789a536aab9b5451cd6f5f14b7057bad26f31",
+      21.604824100853875
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0044_0048",
+      "9b6570bdc5fa2930ff7d94da20403c2a12556380eaf37e26fa95fd6d216c1463",
+      "4e8eebbc4b604345c8444087c5580c9367e2768fe0fc4f78cdadae886aa3d4be",
+      "7dd7221fbd7199218658e5337e342a8496b0b73f786dc36a2e86be4da1ba8846",
+      20.426768702920526
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0048_0052",
+      "31e594ee9648f5dab074041ea1e7dfd3dbc3fcdeeead9d64877e100f563e4497",
+      "460a0968d3f56f4e7c4796b0d98966878724fac353a7c68a367910e961f1022a",
+      "f567cc7aa64a579f42a0802b1adc179bd66391eb9b99cc031a33bb09e67ea4e1",
+      22.759864827850834
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0052_0056",
+      "6f8b160f06baa1e3efe0dbcdb66a90c14aa2be0b2651fcfb0c723657ef027b91",
+      "50213c89e7a6d6383169b10df8aabc19404c84411dc62f40143c2524e4eb3a25",
+      "209b631f8a765ca7f84750a539c0f5af1d71286e27612624d106ac783ff80ddb",
+      23.775301038986072
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0056_0060",
+      "b1731a0ae2fd8ca648ddf10d3060457ca9e0ede9c945c7bc78dc1d6b59c07a29",
+      "62016df31690912c7e78433df6ba33e6401ea908250392fa316789de2f412ae6",
+      "d085f833022a1d35c96595419cb171611808d1d14596da07d557fb5b9fd3aad6",
+      23.491037731058896
+    ],
+    [
+      "jumpfine_0003_f54e0d8ef2_0060_0064",
+      "7bed14c03fe20146b4296a11f471fce8ef5c2fb2e6796a63c8c10d94f00e1e75",
+      "22e69db280ae680539aa4a5ce967a4e0756633c9714cf802fd5d80f345966219",
+      "1afcfe6ec5f46246e7739486aa7a95b5b96b81bb40ecf57bd00b7d8817bad675",
+      22.69962332607247
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0000_0004",
+      "1b30e90639161711fd9bed75c051913828d6d52ddd8d7cc10bb896161885cc0d",
+      "7063d4117ab3b317f22ef2c6132b4eae27951a744ec69545d132e8313b61a4ba",
+      "452b20020025df5e478e3e2c979d83971a1c30e0aaa752cfca347c6c58811111",
+      21.793358149938285
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0004_0008",
+      "5ff02a6d4ab12fe60ba7009ff104e3ba5be27e38e393432104aa992ce84560dd",
+      "e1b84bcb601817ef7765231023876df588dd87662ec14c8e1e51b024316136e7",
+      "7fe9f0db0aa79ea164bcf7dd5dc2efc811b410c59403d4882420abb04b360904",
+      22.34590069204569
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0008_0012",
+      "56b369703a04684f346a4ddc619e798079da59ccf1abf9fe82fff67954996792",
+      "32b092af29832dc7d2ac618d0bbeaaf6bb34c0ec6f01efa26ef5125b04d9c7fa",
+      "598e8076528223a426c1f2bb6092fb5a80b79386228bbdb6398b523320544c18",
+      22.812247520079836
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0012_0016",
+      "84c70cb8aa4be1c114ab0ef168000bc0377c0962911e271379d90e4503b250ba",
+      "2847494a93bcabd7d74ca259b275da93fee7d362ef69ec8d90839faf72dc158e",
+      "c860a1f32c2531951212c1ea2e23c2644a31f4ca5a9b6576f8149dd837a89fcc",
+      21.660051005892456
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0016_0020",
+      "c6d576ddac734bab962a500286de6f2986312c76a519e86d99e204b3950d7c3e",
+      "929d3d9d8eb453d8ed84aa79fedd7395c3aba1eb9be0470fba8d842d1fbc1157",
+      "a30ff86b09879c45e79b5a27c52056fa3f2b06d366e8ffba136e4f04abd2965b",
+      22.156540520023555
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0020_0024",
+      "bc29b34f674e99eb7302ef317f8a248eb34b703e75c02ca2aa4e6f13d0cdee84",
+      "7e0634b95d6ea27bdeec055549afa283b0989652efd5f0c50e8f0007eff69034",
+      "5e7bdfe396983b1dffbcef3fc325b361c20b181472e27331dc9a2949a841b67f",
+      23.233694483991712
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0024_0028",
+      "bd328269ac9458d8727538eac48c65642337036004f4b3e9bafd45b40718fcf3",
+      "892d9729851de23de090b65680728d0f485786a5164106720c0a75b94ae5225e",
+      "063bc790b36ab14329442cb164daeefd2aadf852bd55cd42be859e3b5068f1db",
+      21.68536674999632
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0028_0032",
+      "344c3d40df6a683f502e15babacb6594be53544737e4f4e754b86e879af84fd6",
+      "5cec6a2d4bc2ab72d1e28c86f0d1d11559fffdb8a61a3221d0bb373584c897ec",
+      "77f5fff7a0406d278d240e7c90eda70a14cf0a3aecc5546977949f899f815129",
+      21.805890075163916
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0032_0036",
+      "3f4d3b3a350451005983cd3830cd69d99177321c13b54ed960386eadddf2fc5b",
+      "4cc1db757cb4d298a50a8be15269aee3a549a63b9c709a1c78a9fc847d35c00b",
+      "ff8b52747c3accd328f902d570fc3a95add19b73b8393ea3a761f2522f39aa0e",
+      20.756936175050214
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0036_0040",
+      "65d1f12ae86ee3e9e14591f05f618b7fcf2c713b1da7f29d909503f5b0880280",
+      "7b3844f483a9eb515c385caf46d1915965420c1942c6b6a56c204a91f3f0b6de",
+      "a95101e49b83b66eba7b6d3ef08eb9ce1c4c86112fc3db2b839bca5c5e324e23",
+      22.126468973001465
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0040_0044",
+      "59df805fd6f50e3a49eba1d788b75a915d7c24cf4c90e0c75d07bbf257e10954",
+      "53de1dce92698ba7f2c79a9e640d40db544f6d9a95810a4c110ab278f4fef73a",
+      "bd207c69c651b9f18e1952873c70486146cebaa8fe17a4b72dafdfbcc0dfc0d8",
+      21.582730520982295
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0044_0048",
+      "982cca13e125414c94427076aa5a0615dbe34efc6b3db86e94ab326d674f3c31",
+      "be2a74273134680906e464f015e2418ffbbb3e6076338ef914abca84052af5b9",
+      "eb8351fb306c0873e708bb9eab47c6c069bfe2c072feb52d03bc5d0093b336cb",
+      20.655641400022432
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0048_0052",
+      "22b325d104f8b3627de7eb01dab2474d5073976cb866a9e2de99842ac0a7343e",
+      "42748edf138723a3460d7dcf2c91b94627830060718bc4418970e763b098f7e1",
+      "54e5289644df074d8a4de4dd202fa4f0ad52a8d23f7d8ca200df8e3c183a461b",
+      21.53769054915756
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0052_0056",
+      "e9f40cb8b9e7a43f5b746c521e8a010acf9a1a32619fd2a0bc883fab0cb6329f",
+      "062640047ca652f933164dc857b5695aba921ac954956fce3542a451eece8f3e",
+      "b887f7b24ff096db3db86e58cfa9edc52b34283c8273d258827cb7a3c867e1ab",
+      20.321230193134397
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0056_0060",
+      "747535e81897ec742cb8927954b9c899a78d4c77815c3fa680037ad01793ac77",
+      "ceeca68a928076be9842ef1e9eed7396ac8890dfcfe6a181f8f1c699a2a76a8d",
+      "bc48df7c686c2c52fdefeb1d0420fe86d188622d8e0f684439affb5e7ebf8ec5",
+      21.83529764506966
+    ],
+    [
+      "jumpfine_0005_97d9e61eb1_0060_0064",
+      "639d0bb0cda046a37cbea227c9fc5f8fa81c2c2335acd5e8049ad6d64d85bc61",
+      "31db904ccc19ed11c8493d7b54491af229335bd3aad1148068a2e2f6e119079f",
+      "48966f6f016b8dec6cc815be69b8c2871e40eb4328bd5380dede9df77a0d1455",
+      21.908366587013006
+    ],
+    [
+      "jump_0000_0282fbbfb5_0000_0004",
+      "a1ef7b8913ef75567b5af6f63e90e8f3551e683b08cee91ce0590aca8cfdc327",
+      "65e293ee0726184528493f34145bd26e3dc0250ca2147feeb6044eb9ea12d618",
+      "adf6644b59adf850a3e64a24d1db67a603a773ead6848e2ebc1c902f331811ea",
+      8.974903004942462
+    ],
+    [
+      "jump_0000_0282fbbfb5_0004_0008",
+      "f1bc50df1a90b16ede2d35f31adcc36152c16f618ee6e0a3e477028df76b1f13",
+      "ac58fbbbc3b143e15e1e43be21f9b1acc190e6970bc4edb886c8b21fdf049fce",
+      "7a8b63d99451931aefc6717de85560b8b40e4613601b54978e63b11650f548ed",
+      9.049611521884799
+    ],
+    [
+      "jump_0000_0282fbbfb5_0008_0012",
+      "32f01524c5a54ca927ea541efcfb49d7e9ba2f6a1e01235ccf72dc2148a4816b",
+      "178e79c6b4e6b5b370b687cc50e0878ef8786060d0c0f03410864d302fddcd88",
+      "ef549857606872acb55be7a30d05a8b4ea73c05f747cfe5e1c721f6d752a52b7",
+      8.638160155853257
+    ],
+    [
+      "jump_0000_0282fbbfb5_0012_0016",
+      "4f8bae37011a7613bd565f13ec7d008a58e5dc8f1a2c8202e0da8984c4dc94c0",
+      "eec0c11d0930f76b9c3a7d06a4231c538049a9b47e4cf1970f9f8ff7cb06e91f",
+      "49ae89d66350db45d4a51b7f090ff561a5896c552c836ceb414acbd6c381265e",
+      8.63256588904187
+    ],
+    [
+      "jump_0000_0282fbbfb5_0016_0020",
+      "1eea1c3fa6185c6dd5f847106e7b60085f6bf69d0137941bcc18ce13b63f20b1",
+      "9eed116dbd5b0069a4cf758bee2e2e27c7dee30b156d04dceb6038fd9e4b2c02",
+      "4d5d6084e6897c1a60b69b22f399c0801993309435073bc42920ed6805691af7",
+      10.171246509999037
+    ],
+    [
+      "jump_0000_0282fbbfb5_0020_0024",
+      "76188120876cdcccf42cce12760d5a9ff964343034e664a7cb73ca90141e5a43",
+      "ee0f5c6baac0ed880f2a0df6fa02178d61d8584752a18ae7ef2a6fd931670c59",
+      "12b7bfa25da0aa529a0b9e6a381b9e42c2569e3aca7cf872f1bd998d8539a2ef",
+      10.811551664024591
+    ],
+    [
+      "jump_0000_0282fbbfb5_0024_0028",
+      "6a90d1c8c95b1f8dfaa9e7f7c70ec1e37c2a7933a5e09a686f755f707a8e81e1",
+      "580f9951178e0b09be2ea7e54d514caf2d5023b5520b386ea0c9e0525219d97a",
+      "5cefc63bf0d7c974a7b2538d2c7345b0b92e54715d315fec8f9705e8f1a1d7a1",
+      9.41477811196819
+    ],
+    [
+      "jump_0000_0282fbbfb5_0028_0032",
+      "34471f1be229622bd5069aa1ffe8b025ea0ff127c13a337b0596bf26993827b3",
+      "a2f6217d95e624312ef3b47cca390a8605e9cdd9c3e843aaba3b75d9dade3d3e",
+      "cfa28c67642ae1263198e941092cc6bd2a29bec054a26ded9a8b760186b5233d",
+      9.612342116888613
+    ],
+    [
+      "jump_0000_0282fbbfb5_0032_0036",
+      "63540e593c89c180dc17a9464676f42c0c54623f3158f697a15b2db569b6438d",
+      "637ed94742c0d75cbf3248842d075a32679509fdb2beb0f9612116e0badb806b",
+      "dc4c92d10e4b8fefcea8527ae70cade830cc3955dd209cf4c4435e027ec7c3f7",
+      8.779481336008757
+    ],
+    [
+      "jump_0000_0282fbbfb5_0036_0040",
+      "06c881efcb83c9056a5a7a3e512e39544c2c1fade37c9a9009a88087cb26f60b",
+      "3e79271dacd4f7d22d8a893c2177cee13f2002a8bb05c5413e4879cc0518e8f2",
+      "aeb88cb74797550b97be3125c112585264a8f1eabf73397e48b870c36193eddd",
+      8.628863715101033
+    ],
+    [
+      "jump_0000_0282fbbfb5_0040_0044",
+      "44edbc47c75c2741e6bced8c72280e7c39ef232dd44ab5c109a4eeac0209ab64",
+      "401c912d23c7108d91b05617910d1ab0371634a47ebf6f8544358c71f54bb73d",
+      "c950fb4cf38317dbd50d5d37c076ec39ceba9499b4a93c74af36f43885c8e3b3",
+      8.716530018951744
+    ],
+    [
+      "jump_0000_0282fbbfb5_0044_0048",
+      "3f448d1a653e4aa0e3984f1bfb0e14e8607b461cbd704d42a37bd337e45b8db7",
+      "d60b9c28d33ca359ff001e7be478509673a1d117b9d348399aa67f2690193df6",
+      "95c8ac73cce8b6cd7e0a322737a666c08d7b5088817fcfe03915abd277209d69",
+      9.764483286999166
+    ],
+    [
+      "jump_0000_0282fbbfb5_0048_0052",
+      "233f5dfd1c6a73d40d38b4e0b2cb42fb205d5739e6f92e2de6c4cfb49eecc55e",
+      "61aac412fc4a21eee49eeede03250fdcc220355af48414933da725c172d00529",
+      "3a531d557b5d6ec03d7b2d45c557afc1367653813703b711768688434b4d856e",
+      10.405748232034966
+    ],
+    [
+      "jump_0000_0282fbbfb5_0052_0056",
+      "c80f987958449d918478af074f842d3806230bacd9a00a21bc6f94537072353a",
+      "bdb27e43fbfcb733c6d4542af593293fdb95ec264cc28c323d108c5e0a8291d9",
+      "d2adb6df227f4b23e687c759eebfa57181f36899f8a198b5d69ff165adcdb241",
+      8.468225177144632
+    ],
+    [
+      "jump_0000_0282fbbfb5_0056_0060",
+      "7870fa19e4544cafff1d0fc064a1faff4b0da27e96546115aa3ad83994fab996",
+      "e33f52389b7d9cd69f5185b6043eaa7e2b855494d48da270c58fd364954b0aa1",
+      "f72e926bae851d79770adee65840779b8f8960bc7ba7825e4a8df50c2df52067",
+      9.117539159022272
+    ],
+    [
+      "jump_0000_0282fbbfb5_0060_0064",
+      "d3abf67f2c5d6bca0b08f4ec95609307ea448f2d8c8fc95c8c3dab10edf021e6",
+      "70d4446b9b23447bfe87601c56b88c831efe903688d03f107d6cb3c2b75ab483",
+      "c3dd62025ce0871fc09db227adfbb4b2737302e267347ff5416d917e7ec45b31",
+      8.607184597058222
+    ],
+    [
+      "jump_0002_54e7e6957b_0000_0004",
+      "18cfa45a252a2a13d165499fe4c70c804f4d0d226970ec923a39d7b4dd51b5fa",
+      "4a06e88f485a06ae739d7b6fccb95d866e0c41c44d623043a7ccac2b8f09e8f8",
+      "99d5adee781599193a54b0a43cd55eb6f4862c6bb2a7d8e4fdac7e3e294d2680",
+      10.176470092963427
+    ],
+    [
+      "jump_0002_54e7e6957b_0004_0008",
+      "726211d3264303563039a687879ef873c4e69a598de5ec03a20d54996d1b5841",
+      "843cb9a990ecc032c68d67f539d3d6af8b148a9ebfc6848748acedb15b98d1c3",
+      "07930f2788984490109801122ea161e641d94baa04ebbab16089048df1216c6f",
+      9.244877023855224
+    ],
+    [
+      "jump_0002_54e7e6957b_0008_0012",
+      "7a7433cc19c84dbef7ec4c6c3404ec9225af908af43dde12cb5bb27cd1c63977",
+      "4792fa496e75e8e44feb5049e2f02631e1a37b36f6a009dc99f972c3599ffa77",
+      "70340ef34f263add435646bd4f8e9a2f089f4be5581bb6565f7dd05a8a08fc3c",
+      9.606703971978277
+    ],
+    [
+      "jump_0002_54e7e6957b_0012_0016",
+      "961b15eae112ac276e84944e767ff2a521c96423c33779cd9c6d173c24959e70",
+      "6076aeac308562cadc816d1b2fcf70fa1eeb089bdde1de9a6f191736586b7c63",
+      "eedab58e8b18d6b9c6f3ee08bb44ff938dab259e09d830138c4d2561692dc3ad",
+      10.040524102980271
+    ],
+    [
+      "jump_0002_54e7e6957b_0016_0020",
+      "94d90e6de835b2b06512ac8a7d3793082e91013884363754ed7551258f7c2b55",
+      "ce9ce96cd1036e11202b5ad683fa0c7df4dbc8b380c23c8829d28d6725ddb661",
+      "9a96082ce4d80a1d46307bb431acfdcb2e8c90a3ec0748dc5701a44cc39e0325",
+      9.715460635954514
+    ],
+    [
+      "jump_0002_54e7e6957b_0020_0024",
+      "6783d8b68218ce63eb3e7582e0b4747183bbd8782a11a0ab326fad84ffbbfb26",
+      "478d866851fb924586763416965e3ad8586a9fcdff0100a7dea17840b2fdef48",
+      "c09f4a317f789f03b358a7a5fa96d9f98aaa27b0f0288964a0f4ffe8268b8949",
+      8.3304407550022
+    ],
+    [
+      "jump_0002_54e7e6957b_0024_0028",
+      "a3ab55ae1edf4b8ed4b857fc402b60938680061f450124081bf71697622d4d95",
+      "c63b65f5f34414944b019098a7c0d6fbbff29ecc1728ce5a41020b2e670ed1ea",
+      "cb3186aa9d0840b4d8e3da228a435008b78088888ada92e8f2e943d579144eff",
+      8.648699930170551
+    ],
+    [
+      "jump_0002_54e7e6957b_0028_0032",
+      "e1781314e4c14a8dc781bcf1a290bc614405de218d05bd5badfb9944d3b526eb",
+      "5f52004e11356903cd335fcbbf6aa371e91864d5ee6d5ec47f32dd52c84b7674",
+      "2d32df05120566df4ea8dc9fefbb52ec9da2307ebf9bf0834999cf9c79c5ddd8",
+      9.59634854295291
+    ],
+    [
+      "jump_0002_54e7e6957b_0032_0036",
+      "b5e50e69f1b84f6c7d8a131ae9ad6bd118a905a2cf6547d80bc0ecfba89c9b09",
+      "13ad03f87389e7d5299f597f06fd8fb1af82909bd4b55f8e0305b2a0db918a63",
+      "60c46e2126f7aaabab24d9f8cadd75925f5683d635882dd17f6e2a28016b4864",
+      9.284652773058042
+    ],
+    [
+      "jump_0002_54e7e6957b_0036_0040",
+      "a1fe6a938a43277903d9047331a9858b45114571738423830f0c26c175249d53",
+      "f9e119ea7411e50698a6b649aac7026f3a30900fd1a4218ffe1e82ef183ec29d",
+      "3595d129e1acd72e395f0706ec6e9894e82ed363d19e276053e07a092d558b8e",
+      9.39778146892786
+    ],
+    [
+      "jump_0002_54e7e6957b_0040_0044",
+      "5a151385158b3d7cc06562f5bf4fd98273414145074cfda047b4a720a793b751",
+      "7366a13c76e1d1fdb38ea82ce0fa6cc7a582e456e0957b97216228bae00e26a8",
+      "ac9103537eedd9973e975d1d6c3b8a499e65642c8b8c3f7a2aba4416b595a55e",
+      8.715489740017802
+    ],
+    [
+      "jump_0002_54e7e6957b_0044_0048",
+      "ca2ee4a7bb9dc89ef500010f3f302d5c7821c9c5f999bf93e07d1ff9fa186dea",
+      "5d3e9c33d52cfa564e6b1befcfd67351535259b92600084a7ddc2eeb17f69bd7",
+      "44db7025fc906707d4e73a376f965a4b43ed01b3b64e6b4806c23e5d001cae79",
+      8.94752929196693
+    ],
+    [
+      "jump_0002_54e7e6957b_0048_0052",
+      "79198760b6c0540a378a9dfd0a9860787712055685465357889646940db76919",
+      "8c093a508e2cebde96b29fb7f2edf66a9d53c177e7d49c927d1c5d4375168d6b",
+      "e73485cfe1dec22474a65f3bafc5063b95282bad8ff0c2622edb601a0a6925c2",
+      9.430200438015163
+    ],
+    [
+      "jump_0002_54e7e6957b_0052_0056",
+      "a47e94891acccce48e5abf680cbfd53b161ef6669871dc39dd47f288c160ee7d",
+      "ab39ad23985d8b29dbf1841308ac04b4711f02245f385c4dbc66acf4bee25782",
+      "5653d736d685984118e2f7ee810919fc073859dd45f9cdf43f3b37873db3d21f",
+      8.34163411706686
+    ],
+    [
+      "jump_0002_54e7e6957b_0056_0060",
+      "c2e109ddf13e7102eba67bc8736cdaada772b062358e605a31ac021160f7efaf",
+      "682e612c87dcce5ee50226fbc2b294b0c314fbb42bf28b69ae7031d6828180fc",
+      "f9e48ebeaca9e18f8989fea00c7b4e0ab3f59c8b40834a87d95d6b6b054e6cf9",
+      8.813237478025258
+    ],
+    [
+      "jump_0002_54e7e6957b_0060_0064",
+      "e6adffeff074241b3ddfe8793a431055b1823abd612cc934ccff8db9990d3fba",
+      "d3d0e46b1d0427694dc86cfcfe27350fafd4398dcbaa2518ee934addbeed7b00",
+      "bc5a4a46a4237961c9c9c067cc1fa57db2029a93d891da7df70bac51ac7a7390",
+      8.579349213046953
+    ],
+    [
+      "jump_0004_5f04fc1d64_0000_0004",
+      "63969da37a3329ab17f4ab7c9a317add6b24c930d27826e3b9dd58c347ee5b2c",
+      "bc146c16d720e22fc744b68adbba86a01f74d33df149ad749b7623d98884cf44",
+      "4efbeb9358295bc8b6e66631faee8c00d70d368083dbc8758e0ac242ca32da18",
+      9.108522802125663
+    ],
+    [
+      "jump_0004_5f04fc1d64_0004_0008",
+      "7fc8f6e6459797349468bfb868305a37bad73aaefd05c248a7864921ecc6cb99",
+      "181be5004357d81f04c2253bbc25df39595964e9ce9df74cfcf673d8f7cf8253",
+      "01c13f1edfc8f6772d9f17b375da62c431937f9a1928d3af38351496feb8bf3f",
+      9.09084217203781
+    ],
+    [
+      "jump_0004_5f04fc1d64_0008_0012",
+      "1eceb0191c9f753086be0ce1f46bd981bbc771f741bce1d7340695da27d424cd",
+      "8fb244f8bd1115ed23dca004df4f200a0a2134c2d49131297d4e1d3f3c85db94",
+      "a16cdf0f21792d96efcac6b29e07a8390b4d6ea26546abbf0825ece4ba635325",
+      8.937408178113401
+    ],
+    [
+      "jump_0004_5f04fc1d64_0012_0016",
+      "309a019104796ec5d47dfb316d82d24d46e2643c34b0684f5b4edb966fde87d3",
+      "6b47b0764aa0ccde799006f1abb5b2a5c4b6791ee72a3d676d6ef03602a427c5",
+      "9309d976bafba56857a3a183cc67a00d2e8a9fed4fd1798eb740828cc3e9819a",
+      9.189608640037477
+    ],
+    [
+      "jump_0004_5f04fc1d64_0016_0020",
+      "7462e11e639adf92a956bbb441a13bca13d178e901cd0626b9eab77d1b3b72e8",
+      "a50ed650374a721e85fd74f9db83d9c67c9908a70625490e19451c545be481a5",
+      "7fb317158bdf19e2a8a5e6719d0fe812d7915ae70a2c7638faca4f7a1d78d9fd",
+      9.01063954597339
+    ],
+    [
+      "jump_0004_5f04fc1d64_0020_0024",
+      "b73a03975de575c784d509ca404ee4d789b00e91cb56101112c3f1588a7a0bc5",
+      "0fe72b0e9e0f1622b2727d0099ef1f8ff599e896cfe93a54fa527e25549b9595",
+      "7b433b32c6767711b77207c366e1e145d3286883de6b9b9f5df8edf87c2b7b24",
+      9.051214528968558
+    ],
+    [
+      "jump_0004_5f04fc1d64_0024_0028",
+      "c6b91a44608d4472d620c13aa9eea9d42079fa182659731ff37319d116e142b0",
+      "101bb3470134ee04de494366d277cbf6c6ef0ff6d1bdda20148a3b3e2275046b",
+      "9ef0e0648315b9ac5029622596c8d6f9b8f9c18900508a65ce33323932c0e734",
+      9.583381726872176
+    ],
+    [
+      "jump_0004_5f04fc1d64_0028_0032",
+      "92d951a9b64a368f9084104a38b1c3a3df112ed2fb0ea4fd143cadc8a1c65447",
+      "8ccb9548e951c838a0aebc83995f337ee5cc1710874180b0bf4e43d3e1d50cf5",
+      "3d254647307741d85b39b3e146bdc714fe8c908b435f9607b33e0b7a91d49b13",
+      8.996673320885748
+    ],
+    [
+      "jump_0004_5f04fc1d64_0032_0036",
+      "4cdb83d055eb54144bc0514e8fe88d09486536aae059ccdb659b352c09f8bbd9",
+      "023df216a0a0e5ea26cf479b9716476d51c74dfe7e5064bfc078bc06cfc2d5a4",
+      "2254a3342b68a01e4b7ba596002b5a46cf0e32e2807ad5c7acb54e80e0768ecf",
+      8.681197948055342
+    ],
+    [
+      "jump_0004_5f04fc1d64_0036_0040",
+      "d43fa3ee5d0163cf7760a4321fc877f8f1a7a24bef90d376e89407a6bb1c5db5",
+      "b1f8d84193f3bae2e4353b6ec9d28135a7769ca67b1c59deabf9bf59b73f2428",
+      "5309116296623c7ed499c1e9c904809ea20b27934232784c5afe5cad85451bb9",
+      9.4781163118314
+    ],
+    [
+      "jump_0004_5f04fc1d64_0040_0044",
+      "b5bd9460875614c5bff0442062d48a4bf56b3f534321a85cb370e989047cc5ba",
+      "3484e80dcb1b343338f31c1f3a18f925b6ff60d2f52ec59eccd63a4e17cb0a1c",
+      "f1ec3cd22dd01c765b17f77f9529ec440dae512036ab3e57915daf310f01d79b",
+      10.211228505009785
+    ],
+    [
+      "jump_0004_5f04fc1d64_0044_0048",
+      "d378e03baf4170e5a7ddbcbded839a3a7bf0a71cee08f17d2ebeb9de2aa40d84",
+      "a07be6124b8a417678f2dd35a9590e2854c5f0cdc597d4187ec127a11ad565bd",
+      "2daddca8fad741e96b7538291d0ea93a26915165d93c9bec6ff12bb91e266cdb",
+      8.353663301095366
+    ],
+    [
+      "jump_0004_5f04fc1d64_0048_0052",
+      "06e85e9985e920db2391f64a8cdd006b067cd3db70eea1b6be4a0b114a89e057",
+      "f9def6e5d7d85c211441140f7e92bf92f5a6a50c143a12bbf5df827e44748629",
+      "ce36c18a5790f9c7a5336a408da0a795e47399696b038b9920e6c95ccd55320f",
+      9.638527643866837
+    ],
+    [
+      "jump_0004_5f04fc1d64_0052_0056",
+      "629fe20edc21a2eeac73a21602b039fc5e7ace56aadb817c934dc0cb46080019",
+      "9e6621326e65c1a793b1eadfea121d3e7f3ca9331f15360af8218f2b2d93a347",
+      "53ea9ecda2e450ac866f641086b3cf7e022bbf41c451101e4bbfe413c1d582e3",
+      8.910772250965238
+    ],
+    [
+      "jump_0004_5f04fc1d64_0056_0060",
+      "11ef87697a5f601ed59e28c808996e59b3c3a28ddecbe17c66e0537f9749b9a4",
+      "35dbb60836c21384e64a9ee2989181f1a2ec6f59fd4ecf90c47755cb17a3c6e4",
+      "83504be9c13431ce37149459b89fc0ee7cd1d209ced861a7f127431c81146dbe",
+      8.95382590405643
+    ],
+    [
+      "jump_0004_5f04fc1d64_0060_0064",
+      "4b2b13b46e72bc4fd7190b5d6c15d377cc43a0db677aa70272fa0f3044166c20",
+      "f2e0ed4562cf048274e5fb61ec9e1de573d0f9d9dc4a4480fc9196cdb39993b6",
+      "9be84900a2f7adb65cfab4e6a9ce54099c8348cc50a8d915ad9c02c22ad4d5c1",
+      9.155184441013262
+    ],
+    [
+      "jump_0001_00e2c7f7be_0000_0004",
+      "e5104f6d117c64fcbba063089420e80064cdf44a669222ddbc9a5b388915641f",
+      "4acbbb459353368dbb768f0e27bc0669a64892c0ccbe95864ac106c7a6922ec4",
+      "59a4ca0ef91c62f59e510bdd3f42a30b04a06b7759dbac111182db4affdb4dd0",
+      2.246636616997421
+    ],
+    [
+      "jump_0001_00e2c7f7be_0004_0008",
+      "480ebe43df515ad85371f74483946f19447536e4d4d2bc345211f9a2341fcb4b",
+      "c260656aea1feb38b82afaa12f95e9bdfd4c7e8aa37f49466adab1a3e0b1d882",
+      "2e217295f4db4d7f1f311d32ab6d9fec240c88c37f197dd7bf32eb4403e01fa3",
+      2.142749614082277
+    ],
+    [
+      "jump_0001_00e2c7f7be_0008_0012",
+      "cdbba5e4a45e38591f5678f943db368592c077d6c051cccd45f35441e4d82c90",
+      "3c4a974bb71e42065524f968f1a047150de8f2da298ca115493b57917f762265",
+      "cd2995a07d345b4933dfe67428c43aae59f6f1b1192b5d9da31b4bd1a91a422e",
+      2.170115126064047
+    ],
+    [
+      "jump_0001_00e2c7f7be_0012_0016",
+      "6c843bd585747237f964855a4a8d8c270143d0f027a042cf8e72d6d63afd0a72",
+      "25396767b1c482e55cb6cf61e4452d1bce0c0334aea7aee27e7c1e0b9ea2a442",
+      "9dde4448fa03733e6229ecde827efa60644bf7532c963d2c081483f0afdb6017",
+      2.6061516429763287
+    ],
+    [
+      "jump_0001_00e2c7f7be_0016_0020",
+      "e3fa2f3f3699dcd9fee5d2c0364fddb26d13246a7389fb01b150b03ae1daa6f0",
+      "29f35c8c4ea2fd2cc97e3df79629d928df7d5357ffb3f2685804eb807eb304e2",
+      "189a0ab7bdbe7ffa9a2b0407d8bcd9ee4e2cd7ff0a274255b2f004b936fb2562",
+      2.3639406070578843
+    ],
+    [
+      "jump_0001_00e2c7f7be_0020_0024",
+      "a5a94287116a50010bde961fd673fee2e2d04ecb3e6fc31ba73090d71febc583",
+      "196e61040236882249691b4a95ee7d4a0135f4212a6f7aa9017d937ed7f057ed",
+      "7b3a9138bb0c405126ef140f1a528a49c4227e3c0876c72cea500540c51413fb",
+      2.2866812699940056
+    ],
+    [
+      "jump_0001_00e2c7f7be_0024_0028",
+      "8b73c21a673d7fb15ab49e9033e36ef1eaa837035865ed2a0db598f98203841e",
+      "0cce75216089f65151b6d3911c74e293187b0b862c7d3fd087c247a404f80599",
+      "2136eb11f1aacd38e5f7281ad94fc19b0f7524b2517fb6d4d7ee57adb2b7202b",
+      2.234605652047321
+    ],
+    [
+      "jump_0001_00e2c7f7be_0028_0032",
+      "fcfc2ece2ab3ccf57aad94c86e25b7439c8f8336fc92881814fc245d2b7b0f3c",
+      "360bea15bfc16e0416e308b38ee1bc7cdd3f545e487a1b7b4f7ee5019fd695c1",
+      "45a947be5d8f858c9faf93d18dfb17c27a5363029710f11f5d604110896a3e93",
+      2.264433124102652
+    ],
+    [
+      "jump_0001_00e2c7f7be_0032_0036",
+      "ff9ba4810d2dcc547e2c439f4969e45684158eb062a2477edfba9e605e22fb04",
+      "758b7285a72b8c4e187c86938a079930097789ccf6ca55696ed756318e58ef5e",
+      "1e44d85a1da4011f2eca8b0f02087e69d155773741750af1c0dceef68fe81635",
+      2.1785827837884426
+    ],
+    [
+      "jump_0001_00e2c7f7be_0036_0040",
+      "3dfa5c83699a7e20ea0d82f2967a4e65e365e2e448085829df1fe22199f5bdd0",
+      "2e9d82c76bd4214c9ddabc546acad13fae4426dc8715fe03d0d2c7b1dd8ac151",
+      "5ea74eeaf50bd6ea529a27c8cc482831f204be3ada564347282145b88ddfad16",
+      2.222634394885972
+    ],
+    [
+      "jump_0001_00e2c7f7be_0040_0044",
+      "e688b7e4791d73f98cf9ca1a305093e080e93fbae5d29e55be38f5c2268989b5",
+      "b294fa6552679c55ba4988712e8f7c82b17bee0d940819b0681fe3471fdec6ee",
+      "0846cee3ecbdabfaf79dab2b3ac699aefd633b49113c5dd8523986dea320ff17",
+      2.1458391698542982
+    ],
+    [
+      "jump_0001_00e2c7f7be_0044_0048",
+      "97c5972a84d6c01580b25932e343457091036f8d6d677516455716719e00b7af",
+      "0a4a560a9fdfe467b1446871fdf8fdd4de0ba255fb4adde6fe0f0e88606bcdcf",
+      "aca83d522f923b38a189840416cf77487b9ad8fc293e3aec1052ff1f518993f1",
+      2.2633643860463053
+    ],
+    [
+      "jump_0001_00e2c7f7be_0048_0052",
+      "0644844c07f4dcab4c02946e4ae73e46314feb21290a790fdcf770e7e889e744",
+      "ab6321397b7f1ad6882ee8e8a3eaa07bfec855861b71f8fe8bbaceccc934dd98",
+      "0a3660a5adddf40e41a2e5b5c71a45517f4be89655511afbd504eda2d4299fb3",
+      2.5409880199003965
+    ],
+    [
+      "jump_0001_00e2c7f7be_0052_0056",
+      "9b6ae68de1b8e171d3e279e52aafcd7bff992e06e449f879abd0a53a7bff400e",
+      "481f07032bd474a6c4d3e5638c0285e8f5514d8de2e0497efdf4479640cb3c34",
+      "25988538862eff1f847a5814288ac2b1feebd00942fc2a37ed211e64a95689b4",
+      2.454644378973171
+    ],
+    [
+      "jump_0001_00e2c7f7be_0056_0060",
+      "8b7286e2b6a1e5159e4e205187c948ff6339c613d59f55ffe0643ff61c64c24c",
+      "2b78dfe39c1ed9f4e93baae2ad2bb0a0ccbaa2ca0bad452dbb75506d5d5e438c",
+      "02c2e9b625d3b511b6c8eec4b61c417ac244533835f80cbd320af2ee2c8637ec",
+      2.5276033631525934
+    ],
+    [
+      "jump_0001_00e2c7f7be_0060_0064",
+      "fecf6f830fc2618530b115dfab61dded9ac875bd38aa17d58562afebd70aa554",
+      "b8e6fedb2005fc2e9aebef4e459e49eee99806187fcdbd15e7d8950bf6cec9e5",
+      "011eca2703da2838060b2ee173e6747e920c7b318fcaea380036f8fd354f00a5",
+      2.488139786059037
+    ],
+    [
+      "jump_0003_8137baaa2f_0000_0004",
+      "aa0d0b6026ee03e39f96dfea5da51e509254014cba9dc93e11355545a8539e9a",
+      "3c3529b63d7f2407cd9c2c0dd74b1ad1536080ff438028e19d2867570ac63c06",
+      "0d5ac7b663c45205039ac847f66fc239a788bf0c6647e8becc14498242095834",
+      2.2426611280534416
+    ],
+    [
+      "jump_0003_8137baaa2f_0004_0008",
+      "0a66326aaa7afa9d5b10ec046f8f93de89e235c43c1667748a0888e98767712b",
+      "5a5f8108f3c8ee4777f5d0eaeeb48ba2c8084bff04c968a7731f4a575862cdd4",
+      "bc6c3756b29142f8d5500fbdf8ac8867f797f05aec61fa898b4feac6c8958dd6",
+      2.372281607007608
+    ],
+    [
+      "jump_0003_8137baaa2f_0008_0012",
+      "6f4e4fad1dd58672b8dce2cce44768266aa3040c5a55de07e10f0037ce408145",
+      "6a15f69282d0a312f39bba54388337481861899edc2d98f1f9c3281dc7924c02",
+      "9375671d2a791c0e3fb225f10096d4fb322570e234a8a15e45b3d33fef4812c1",
+      2.6496223260182887
+    ],
+    [
+      "jump_0003_8137baaa2f_0012_0016",
+      "b3862e5872510dc6cf761db458ae3b3c28b5d375ee9a01240e295a9ee078d84b",
+      "7e1d2852e83214cdaf516c5b4b1b6eb49d4a2a1720ee729073dd3cad3350d1f8",
+      "64691f7c41e4b973a42d7034ea5057456061e7c6f0cc4fb4ac8250279b41fb79",
+      2.220429371111095
+    ],
+    [
+      "jump_0003_8137baaa2f_0016_0020",
+      "4e2195e85ec41d2b07d81222a6d1b75978165c4576de7fafa1850126aa2c53a8",
+      "28b35c1eece08ccb50677743fa4ed31cc183c1af004066608a2e8189095657af",
+      "6fad25c6df074671e23707f8cb26eeb311eac5abcf44affd30ae615eea95537a",
+      2.2256045050453395
+    ],
+    [
+      "jump_0003_8137baaa2f_0020_0024",
+      "8d57f1328b474e2e87472d8b503067dc37d5ff938b79dc65e4da376a0e61691d",
+      "eef75a84e504fef4970d447936e893496a3d70c31006113bbfbd15ac8a560405",
+      "f632195c4833f429a2204ba03be83e2f773c2c81b240ae7f97d41ddc0196385b",
+      2.3204305830877274
+    ],
+    [
+      "jump_0003_8137baaa2f_0024_0028",
+      "32e6084c1e156ea347c7aeb55749b8d4a049c340eb668ff46e0c07a569e4809f",
+      "557f94c0dac08343637c5ca949f036ed238f836148807c764c43b5f643d05247",
+      "76e25686969bb4a08bad34cd4d0b34e2c2b706b47e4af804463088c26174c4ca",
+      2.2134942221455276
+    ],
+    [
+      "jump_0003_8137baaa2f_0028_0032",
+      "dc41242a4150ece3ff549a7ff60e3083c7153a67e189f7a9d3d24ed827f3f1da",
+      "c57e3690bfba8a193c5bbae9f4f9e928a879f3bdad7d6162b2b2c95f8776a790",
+      "add842281945ab0bc7c2d8485814edfb8bce3e6ce8fede9aa693a4b9fbc187d5",
+      2.2025158959440887
+    ],
+    [
+      "jump_0003_8137baaa2f_0032_0036",
+      "af9308374dd745870d7beb3cbbae6051ad5f1f87694d6a276a3152444ad126a9",
+      "e6a70e96dcf97a14e4816797bab2d1b4115045844daed9345a3caa0bb7b666d1",
+      "8d6f003e67c783d83e31392380a746e0047775df566d4723603c0abac59fee56",
+      2.234153371071443
+    ],
+    [
+      "jump_0003_8137baaa2f_0036_0040",
+      "68a49bb0859a5dca4acbcc8f3bf0abe7dd222d0b150be075c5c19115b9b94153",
+      "5dae422347e783846ded13bcea51813e74c2d5a374216127bf5b23268c47f71c",
+      "6abb169f1f1bbb2f7e95ebf1fe6b04574a3239c49890e0770803ec0d2a197c55",
+      2.5804121769033372
+    ],
+    [
+      "jump_0003_8137baaa2f_0040_0044",
+      "65a5ed44e7a5edad9307598d7a9dafed1f81865715ba26d2cfd8e81a5b43cdec",
+      "937811b4b5ebcdb5d7bbb146ad05876b76c4bcb19eaa85dbeef2de0ad3e29684",
+      "f3c745c05a8358bc36d71777c877b51631645f09912387fae9db1d8ef71552c6",
+      2.250898740021512
+    ],
+    [
+      "jump_0003_8137baaa2f_0044_0048",
+      "62415aee71bd639da546ac70a1b6c3d23cc10c46f8f87fdd807b0be4dcb9a78f",
+      "a58dbe192ebc105519f9eb5f890288a201b2eef46e83ea187985be7447bfb36a",
+      "40a1f37d914d1062908ac541078553c500c634d0232dddf4ae45e01692a5a0b2",
+      2.356054046889767
+    ],
+    [
+      "jump_0003_8137baaa2f_0048_0052",
+      "f5675e63958ec1a6093ad37769cb7d7cbcef89cd0ed859d3cc445c620d29c21b",
+      "239ede94bd2d726c5b7e7412efb1a1241bf16c83a967cdef7fcb080868dbad3e",
+      "a7fcca4369a62e0cc721e8cabf3cd7779ec17c5c27d6832ce943c2282da2569b",
+      2.715535613009706
+    ],
+    [
+      "jump_0003_8137baaa2f_0052_0056",
+      "fe9399a855b255c96437abd548cf66e47959da2953a99d94f18525ffb244fc83",
+      "6bffabd13c9aec8464156123dcca2dd9b3592bd31bb42c2ad50aa804e2911a26",
+      "db346fabbd74319ee01438141c96be148d7699bf3f262bdd62026a607ffa5f37",
+      2.2482072340790182
+    ],
+    [
+      "jump_0003_8137baaa2f_0056_0060",
+      "3a1a5bc7df121a4500fe7ee99221ecaa75143aa2fc277fd1a054239549b15794",
+      "8c6035c30023f3ee228391ecf73570ed691877cfeafaead6552dbe84a9f858f3",
+      "d574cae4aa2ba09a74d64159e5a8153a778f1c7df5e0fa5ef55d60f4595c78e3",
+      2.5785315139219165
+    ],
+    [
+      "jump_0003_8137baaa2f_0060_0064",
+      "747a5daf64abdcf8cfa0d6888e1050bf8c3836445240ab56c2e13db2df937443",
+      "bc0362b92c647dd8849e77058a170b03563259c490a5f335ea209a9f0f7807ef",
+      "47cb8353cdc97cc4f21d1a43bf1ca3f8e49fd6b948267b6f3a70af1819941888",
+      2.3748304250184447
+    ],
+    [
+      "jump_0005_5b421f94ac_0000_0004",
+      "f589a67a747d51a98551c2462d4cd36eb1b0c7dbd2687362650879d3defcf392",
+      "89607e7653db40fb60de623143beae792d25343991cb55a101b0fe7803276a36",
+      "48cc0100fb21aa1ff9b8e522c6552f0727d4c7a1bbd8c06ecd149fac281131b3",
+      2.5712944720871747
+    ],
+    [
+      "jump_0005_5b421f94ac_0004_0008",
+      "d44063f3ade862dd42bd34cb925d81fee66c2b3902831af1d22ed02b9f590168",
+      "1e151045b83aed989f3a048ef52f2f37ebe6ab2801d5900450a1aa454eab8eb9",
+      "ddb91a5603a7772334b1cdfac7bdabed86ac590fc14e30ff568dd3ba340460f3",
+      2.351817354094237
+    ],
+    [
+      "jump_0005_5b421f94ac_0008_0012",
+      "42c8b91f82d8974b35ae78771615a66480aa7f12c86959e528fe3b4b053be46a",
+      "adb883e910ee679b64c697286bb80a0367e43ce04d3062ddcb01bc8ab88c44ca",
+      "df6b32c2c37e5676f2b43cff8f94110c5d0fd5d39e236e2d3aa33958c8cb323f",
+      2.4126523740123957
+    ],
+    [
+      "jump_0005_5b421f94ac_0012_0016",
+      "f3ff70ae401e740243f2f5903607bdee608146ac40b5e7afd39f4c996a567065",
+      "44a13a321818c10b662dece95347b8cebfbe506bbec96d85a70d53db8a1d1b53",
+      "ea5cd5b39d109e937dce03620a3b4f64a8d145f02cabe8484fe0ea8a55c8120f",
+      2.2419618719723076
+    ],
+    [
+      "jump_0005_5b421f94ac_0016_0020",
+      "7112f1ff98821db206bf76ccedd5f23453ed54ffedb0d2dbb110a973ee01be81",
+      "90c0b2e89bef2264f9e8ba403cf08ef8ee9bba8dc2279bb42e2a6b4908a3ce2f",
+      "f87a3d1fb95223dffdae07b58844a929c5c55a4cba78ccdc86db989393f54adb",
+      2.3158807659056038
+    ],
+    [
+      "jump_0005_5b421f94ac_0020_0024",
+      "834fd2612e311bd948c435b90d7ef119c81f694621006579f50e4e1bd67426ca",
+      "e3d68fdab7bf866eba97538d485b539562f0f79f0f95cd6b3a881c9fcce077c7",
+      "cf1ab5ed3256d48890d60c9fa5ee5a0dca74a5bfeece056baedec61480ded1bf",
+      2.358708592830226
+    ],
+    [
+      "jump_0005_5b421f94ac_0024_0028",
+      "65b7862045b3794d39dd8fd10445f7e49303b550db603e9d387813ca60fb1d54",
+      "72cefdfa4fe9155ebf038f70ca6320416470feb05a71960361d1f8f76cc5f824",
+      "12262b2a46c45eba5cde5ec6def7001de342ab47dcd168b08c0abd3c986a31c5",
+      2.225031467154622
+    ],
+    [
+      "jump_0005_5b421f94ac_0028_0032",
+      "121f39f72c1d7cac896c949ce56d8fd39340dbe7062e9402f501d2052f65dbf0",
+      "8a9e63ed17ee85ed973594f91eddfbdf71fbc7b0f0ef39197d66cdc1f99e790f",
+      "b2e740e2e281dbd7259d5d39b6a50cf9ce8d9e388eac41e06fb23689a7b692f2",
+      2.2247046639677137
+    ],
+    [
+      "jump_0005_5b421f94ac_0032_0036",
+      "e0359aa6b544544151b561406bf92773e989edb089c7d3cfb437823dd81153e3",
+      "6f12b7a1f580d61978d6691a656604dffa50404fca2dfeca9b907628fd86aba6",
+      "05350c2d02ca6383db5aebabcd3d19e395e6e759eb5ae50c7a6e1b6856ca6e9f",
+      2.2628667659591883
+    ],
+    [
+      "jump_0005_5b421f94ac_0036_0040",
+      "1c672d81ae917a880d7960d567347337170c1599d12274f865b924298f98cb66",
+      "59b10fbfaed3db6e5c01ba7cd63e7934227e3b576d8ee1741ee29878f7cf2226",
+      "798d0a692dcc3d0277ebe76f257522b9860cd97c4cc3ddfd5694e51f06305c85",
+      2.2550270359497517
+    ],
+    [
+      "jump_0005_5b421f94ac_0040_0044",
+      "eb7e02e24228fd829cbd14092897f27948a22456b565c5c25d6d9da011f75adb",
+      "01a1a6beb19bbe4944a0ef619bdd8dabe35d8213ec5fe0c863a97f640ef0c09f",
+      "2424eef92f6402ab91a444cab2fd719c2cad51ea538d39d98fd4d4c62b6ef4a5",
+      2.1612542860675603
+    ],
+    [
+      "jump_0005_5b421f94ac_0044_0048",
+      "50e1755df604edcd3aa685425689c71cf097bd35677e86e71fc5bb949e82bebe",
+      "711e50a707681a4b342c0bb93ef528ddc25bb2710b239e28f1673e31c3574556",
+      "52dc934035017af6db9cc09c0094af6c0f82a41b9c6c510c5e7ec96b35d47086",
+      2.4851145481225103
+    ],
+    [
+      "jump_0005_5b421f94ac_0048_0052",
+      "0292e3d49d5dd6a5e04418be711e9bcbb7c2951382e43692fa04ba372eedf51b",
+      "52e2ca3456e2029ba50ac85d44f507970902b92395133af6832d02386e42d0c8",
+      "6fa350eaba39e4fecd91f066f07353909521a35ae15961256c9b33c600a10203",
+      2.3148360869381577
+    ],
+    [
+      "jump_0005_5b421f94ac_0052_0056",
+      "a3a0b884617a43eebb933b221f301282e5893de3088f01cf21466a6de10be9c3",
+      "678a008886e20c96e5b0f0d7a1a14131e051d33acc8c4dc2933be057a0c4acbf",
+      "0e5a6f33dfee1fd8918a469612165391cb66548df9747c5e767ea88c6b332021",
+      2.163527989992872
+    ],
+    [
+      "jump_0005_5b421f94ac_0056_0060",
+      "4ea922db64f0580d2ba7c9771c9084dc08c05509b587b9cb3d630448fb0b8930",
+      "393d2c620ef183f78346171da3a1726943ce2282ca5ae8877113df868521436a",
+      "3031631571db306cde7be28ae71810f0e51225bfeae5d72926c8fc8eae947aab",
+      2.261449124896899
+    ],
+    [
+      "jump_0005_5b421f94ac_0060_0064",
+      "67a18d8f42debc160987680b4e18b0179242f15b198b40093cd92bbcc3b05788",
+      "cf7954cb52e40cf2581225c10ec21120dd070deed53295a0f400bf8ed7f3f90c",
+      "f3e1ff65a9e81fae761c0a1b6a73a05fd1fed0182fc5686369afaa677a7c4ae8",
+      2.60827791900374
+    ]
+  ],
+  "reader": "957f9a3631964ee1ffcf9752673ed7aaf73d275748853c40d4789fed161882d7",
+  "revision": "f1727f33ff54df8ffa02b8fcd25ad2ad4dc76b20",
+  "sha256": "8b4ce663b4a3405e28c4118cf0a731438bd91961b47cf304ebed0b15a4e8fbbf",
+  "size": 4
+}
