@@ -79,3 +79,14 @@ python -B -m paper.wave10.review.risk_receipts verify results/wave10_risk output
 ```
 
 可在未接触确认记录的独立工作树运行 `python -B -m pytest -q tests/test_wave10_risk_receipts.py`。两个合成文件用于检查缺少登记时拒读、ZIP 的顺序与时间、重名、路径、损坏、漏行和覆盖尝试，另检查失去计时的异常尝试及缺失量的比较。完整性检验只证明所提供文件之间的一致性。
+
+## 匿名的八项检验
+
+[导出程序](../scripts/build_wave10_confirmation_packet.py)只接受已解封、原始逐起点数组清单齐全、尝试链与发布收据一致的结果。它从两项任务中分别提取传感器历史与特权筛选历史的末期支付、未控制分母、失败标志、局部通过情况、预测概率，另取 Turb 规划比较与第 50 期提案的单期节省、尾部代价、计价标志和预测。只放入数字、说明及代码。排除远程机器、目录、权重标识、种子、项目修订号和来源路径。与原有匿名包分别保存，不覆盖。
+
+```sh
+python -B -m scripts.build_wave10_confirmation_packet
+python -B -m pytest -q tests/test_wave10_confirmation_packet.py
+```
+
+在独立目录解压 paired-tests.zip，以 `python -B -I read.py --out checked` 从这些数字计算八项主检验。程序只依赖 Python 和 NumPy。另一个实现逐块验证数值、精确概率、区间和通过状态，包内不提供预期结果。原发布链在导出阶段核验，脱机匿名复算只能从所附数据开始。成本与标签的一致性不能证明拟合独立、模拟器正确或特征生成无泄漏。
