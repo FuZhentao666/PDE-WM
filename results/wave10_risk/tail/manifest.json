@@ -1,0 +1,2928 @@
+{
+  "arms": [
+    "local",
+    "hold",
+    "bound",
+    "preview"
+  ],
+  "data_sha256": "36966afde50ae7bf4b9d35e81e224bcd980706199b9030b52399011fad3842b5",
+  "fields": {
+    "drytail_jets_accepted": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_action": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "drytail_jets_actual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_age": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_bound_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_bound_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_branch": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "drytail_jets_checked": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_cost": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_energy": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_executed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "drytail_jets_fixed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "drytail_jets_forecast_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_free": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_future": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_hold": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_hold_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_immediate": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_latent": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_limits": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        2
+      ]
+    },
+    "drytail_jets_local": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_offered": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_part_anchor": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_jets_part_canonical": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_jets_part_interval": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        2
+      ]
+    },
+    "drytail_jets_part_matrix": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        5,
+        5
+      ]
+    },
+    "drytail_jets_part_r": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_jets_part_radius": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        3
+      ]
+    },
+    "drytail_jets_part_residual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_jets_part_status": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_jets_part_substeps": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_jets_physical": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_preview": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_ref": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        2
+      ]
+    },
+    "drytail_jets_threshold": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ]
+    },
+    "drytail_jets_truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_unique": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_jets_y": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        4,
+        36
+      ]
+    },
+    "drytail_turb_accepted": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_action": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "drytail_turb_actual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_age": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_bound_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_bound_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_branch": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "drytail_turb_checked": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_cost": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_energy": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_executed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "drytail_turb_fixed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "drytail_turb_forecast_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_free": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_future": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_hold": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_hold_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_immediate": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_latent": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_limits": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        2
+      ]
+    },
+    "drytail_turb_local": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_offered": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_part_anchor": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_turb_part_canonical": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_turb_part_interval": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        2
+      ]
+    },
+    "drytail_turb_part_matrix": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        5,
+        5
+      ]
+    },
+    "drytail_turb_part_r": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_turb_part_radius": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        3
+      ]
+    },
+    "drytail_turb_part_residual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_turb_part_status": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_turb_part_substeps": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "drytail_turb_physical": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_preview": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_ref": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        2
+      ]
+    },
+    "drytail_turb_threshold": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ]
+    },
+    "drytail_turb_truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_unique": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "drytail_turb_y": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        4,
+        16
+      ]
+    },
+    "guard_jets_accepted": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_action": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8
+      ]
+    },
+    "guard_jets_actual": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_age": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_bad": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_bound_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_bound_take": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_branch": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "guard_jets_checked": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_cost": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_energy": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_executed": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8
+      ]
+    },
+    "guard_jets_fixed": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "guard_jets_forecast_bad": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_free": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_future": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_hold": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_hold_take": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_immediate": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_latent": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_limits": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        2
+      ]
+    },
+    "guard_jets_local": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_offered": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_part_anchor": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_jets_part_canonical": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_jets_part_interval": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6,
+        2
+      ]
+    },
+    "guard_jets_part_matrix": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6,
+        5,
+        5
+      ]
+    },
+    "guard_jets_part_r": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_jets_part_radius": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6,
+        3
+      ]
+    },
+    "guard_jets_part_residual": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_jets_part_status": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_jets_part_substeps": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_jets_physical": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_preview": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_ref": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        2
+      ]
+    },
+    "guard_jets_threshold": {
+      "dtype": "float64",
+      "shape": [
+        59
+      ]
+    },
+    "guard_jets_truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_unique": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_jets_y": {
+      "dtype": "float32",
+      "shape": [
+        59,
+        8,
+        4,
+        36
+      ]
+    },
+    "guard_turb_accepted": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_action": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8
+      ]
+    },
+    "guard_turb_actual": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_age": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_bad": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_bound_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_bound_take": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_branch": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "guard_turb_checked": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_cost": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_energy": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_executed": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8
+      ]
+    },
+    "guard_turb_fixed": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "guard_turb_forecast_bad": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_free": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_future": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_hold": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_hold_take": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_immediate": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_latent": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_limits": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        2
+      ]
+    },
+    "guard_turb_local": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_offered": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_part_anchor": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_turb_part_canonical": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_turb_part_interval": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6,
+        2
+      ]
+    },
+    "guard_turb_part_matrix": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6,
+        5,
+        5
+      ]
+    },
+    "guard_turb_part_r": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_turb_part_radius": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6,
+        3
+      ]
+    },
+    "guard_turb_part_residual": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_turb_part_status": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_turb_part_substeps": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4,
+        6
+      ]
+    },
+    "guard_turb_physical": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_preview": {
+      "dtype": "bool",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_ref": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        2
+      ]
+    },
+    "guard_turb_threshold": {
+      "dtype": "float64",
+      "shape": [
+        59
+      ]
+    },
+    "guard_turb_truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_unique": {
+      "dtype": "int64",
+      "shape": [
+        59,
+        8,
+        4
+      ]
+    },
+    "guard_turb_y": {
+      "dtype": "float32",
+      "shape": [
+        59,
+        8,
+        4,
+        16
+      ]
+    },
+    "reach_jets_accepted": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_action": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16,
+        8
+      ]
+    },
+    "reach_jets_age": {
+      "dtype": "int64",
+      "shape": [
+        3,
+        16
+      ]
+    },
+    "reach_jets_bad": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_cost": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_energy": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_executed": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16,
+        8
+      ]
+    },
+    "reach_jets_future": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        8,
+        16,
+        4
+      ]
+    },
+    "reach_jets_hidden": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        128
+      ]
+    },
+    "reach_jets_history": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16,
+        4
+      ]
+    },
+    "reach_jets_incoming": {
+      "dtype": "complex128",
+      "shape": [
+        3,
+        16,
+        43,
+        22
+      ]
+    },
+    "reach_jets_initial_free": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_jets": {
+      "dtype": "complex128",
+      "shape": [
+        3,
+        8,
+        43,
+        22
+      ]
+    },
+    "reach_jets_latent": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_mask": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        36
+      ]
+    },
+    "reach_jets_noise": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        8,
+        16,
+        36
+      ]
+    },
+    "reach_jets_physical": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_previous": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        8
+      ]
+    },
+    "reach_jets_proposed": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_reference": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_jets_reference_field": {
+      "dtype": "complex128",
+      "shape": [
+        3,
+        16,
+        43,
+        22
+      ]
+    },
+    "reach_jets_sensors": {
+      "dtype": "int64",
+      "shape": [
+        3,
+        36,
+        2
+      ]
+    },
+    "reach_jets_threshold": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        16
+      ]
+    },
+    "reach_jets_y": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        36
+      ]
+    },
+    "reach_jets_zero": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_accepted": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_action": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16,
+        8
+      ]
+    },
+    "reach_turb_age": {
+      "dtype": "int64",
+      "shape": [
+        3,
+        16
+      ]
+    },
+    "reach_turb_bad": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_cost": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_energy": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_executed": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16,
+        8
+      ]
+    },
+    "reach_turb_future": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        8,
+        16,
+        4
+      ]
+    },
+    "reach_turb_hidden": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        128
+      ]
+    },
+    "reach_turb_history": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16,
+        4
+      ]
+    },
+    "reach_turb_incoming": {
+      "dtype": "complex128",
+      "shape": [
+        3,
+        16,
+        43,
+        22
+      ]
+    },
+    "reach_turb_initial_free": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_jets": {
+      "dtype": "complex128",
+      "shape": [
+        3,
+        8,
+        43,
+        22
+      ]
+    },
+    "reach_turb_latent": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_mask": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        16
+      ]
+    },
+    "reach_turb_noise": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        8,
+        16,
+        16
+      ]
+    },
+    "reach_turb_physical": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_previous": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        8
+      ]
+    },
+    "reach_turb_proposed": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_reference": {
+      "dtype": "bool",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "reach_turb_reference_field": {
+      "dtype": "complex128",
+      "shape": [
+        3,
+        16,
+        43,
+        22
+      ]
+    },
+    "reach_turb_sensors": {
+      "dtype": "int64",
+      "shape": [
+        3,
+        16,
+        2
+      ]
+    },
+    "reach_turb_threshold": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        16
+      ]
+    },
+    "reach_turb_y": {
+      "dtype": "float32",
+      "shape": [
+        3,
+        16,
+        16
+      ]
+    },
+    "reach_turb_zero": {
+      "dtype": "float64",
+      "shape": [
+        3,
+        492,
+        16
+      ]
+    },
+    "taudit_jets_accepted": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_action": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "taudit_jets_actual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_age": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_bound_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_bound_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_branch": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "taudit_jets_checked": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_cost": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_energy": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_executed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "taudit_jets_fixed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "taudit_jets_forecast_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_free": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_future": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_hold": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_hold_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_immediate": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_latent": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_limits": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        2
+      ]
+    },
+    "taudit_jets_local": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_offered": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_part_anchor": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_jets_part_canonical": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_jets_part_interval": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        2
+      ]
+    },
+    "taudit_jets_part_matrix": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        5,
+        5
+      ]
+    },
+    "taudit_jets_part_r": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_jets_part_radius": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        3
+      ]
+    },
+    "taudit_jets_part_residual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_jets_part_status": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_jets_part_substeps": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_jets_physical": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_preview": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_ref": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        2
+      ]
+    },
+    "taudit_jets_threshold": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ]
+    },
+    "taudit_jets_truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_unique": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_jets_y": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        4,
+        36
+      ]
+    },
+    "taudit_turb_accepted": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_action": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "taudit_turb_actual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_age": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_bound_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_bound_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_branch": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "taudit_turb_checked": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_cost": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_energy": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_executed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8
+      ]
+    },
+    "taudit_turb_fixed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        8,
+        2
+      ]
+    },
+    "taudit_turb_forecast_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_free": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_future": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_hold": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_hold_take": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_immediate": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_latent": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_limits": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        2
+      ]
+    },
+    "taudit_turb_local": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_offered": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_part_anchor": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_turb_part_canonical": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_turb_part_interval": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        2
+      ]
+    },
+    "taudit_turb_part_matrix": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        5,
+        5
+      ]
+    },
+    "taudit_turb_part_r": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_turb_part_radius": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6,
+        3
+      ]
+    },
+    "taudit_turb_part_residual": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_turb_part_status": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_turb_part_substeps": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4,
+        6
+      ]
+    },
+    "taudit_turb_physical": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_preview": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_ref": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        2
+      ]
+    },
+    "taudit_turb_threshold": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ]
+    },
+    "taudit_turb_truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_unique": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        8,
+        4
+      ]
+    },
+    "taudit_turb_y": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        4,
+        16
+      ]
+    },
+    "warm_jets_accepted": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_action": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2,
+        8
+      ]
+    },
+    "warm_jets_age": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        2
+      ]
+    },
+    "warm_jets_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_cost": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_energy": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_executed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2,
+        8
+      ]
+    },
+    "warm_jets_future": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        2,
+        4
+      ]
+    },
+    "warm_jets_hidden": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        128
+      ]
+    },
+    "warm_jets_history": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2,
+        4
+      ]
+    },
+    "warm_jets_incoming": {
+      "dtype": "complex128",
+      "shape": [
+        1,
+        2,
+        43,
+        22
+      ]
+    },
+    "warm_jets_initial_free": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_jets": {
+      "dtype": "complex128",
+      "shape": [
+        1,
+        8,
+        43,
+        22
+      ]
+    },
+    "warm_jets_latent": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_mask": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        36
+      ]
+    },
+    "warm_jets_noise": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        2,
+        36
+      ]
+    },
+    "warm_jets_physical": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_previous": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        8
+      ]
+    },
+    "warm_jets_proposed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_reference": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_jets_reference_field": {
+      "dtype": "complex128",
+      "shape": [
+        1,
+        2,
+        43,
+        22
+      ]
+    },
+    "warm_jets_sensors": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        36,
+        2
+      ]
+    },
+    "warm_jets_threshold": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        2
+      ]
+    },
+    "warm_jets_y": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        36
+      ]
+    },
+    "warm_jets_zero": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_accepted": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_action": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2,
+        8
+      ]
+    },
+    "warm_turb_age": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        2
+      ]
+    },
+    "warm_turb_bad": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_cost": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_energy": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_executed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2,
+        8
+      ]
+    },
+    "warm_turb_future": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        8,
+        2,
+        4
+      ]
+    },
+    "warm_turb_hidden": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        128
+      ]
+    },
+    "warm_turb_history": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2,
+        4
+      ]
+    },
+    "warm_turb_incoming": {
+      "dtype": "complex128",
+      "shape": [
+        1,
+        2,
+        43,
+        22
+      ]
+    },
+    "warm_turb_initial_free": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_jets": {
+      "dtype": "complex128",
+      "shape": [
+        1,
+        8,
+        43,
+        22
+      ]
+    },
+    "warm_turb_latent": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_mask": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        16
+      ]
+    },
+    "warm_turb_noise": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        2,
+        16
+      ]
+    },
+    "warm_turb_physical": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_previous": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        8
+      ]
+    },
+    "warm_turb_proposed": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_reference": {
+      "dtype": "bool",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    },
+    "warm_turb_reference_field": {
+      "dtype": "complex128",
+      "shape": [
+        1,
+        2,
+        43,
+        22
+      ]
+    },
+    "warm_turb_sensors": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        16,
+        2
+      ]
+    },
+    "warm_turb_threshold": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        2
+      ]
+    },
+    "warm_turb_y": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        2,
+        16
+      ]
+    },
+    "warm_turb_zero": {
+      "dtype": "float64",
+      "shape": [
+        1,
+        20,
+        2
+      ]
+    }
+  },
+  "groups": [
+    "warm",
+    "reach",
+    "drytail",
+    "taudit",
+    "guard"
+  ],
+  "label": "tail",
+  "ledger": "9a4ee78e9179c624b62fd5540cad68b5878e16fdcc8665ad1a0dc2728cd722d3",
+  "policy": "a1d903370a23e09d5a095e97cea76171ea485510",
+  "source": "d0835ad2601a127ab66ee01729133343098ed204"
+}
