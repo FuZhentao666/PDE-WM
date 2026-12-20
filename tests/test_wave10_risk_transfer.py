@@ -114,6 +114,10 @@ def test_geometry_causal_and_order(variant):
     r=len(c["arms"])
     q=g.audit(c,a)
     assert not q["invalid"] and q["periods"]==(3*r+1)*6
+    from scripts.reduce_wave10_risk_transfer import point
+    y=point(a)
+    assert y["mse"].shape==(2*r,2) and y["direction0"].shape==(2*r,2,8)
+    assert (y["accepted"][:r]==3).all()
     op,w,force,maps,sites,eps,info=u
     # An unbatched replay of one raw and one checked path with separate command calls.
     for j in (0,r):
