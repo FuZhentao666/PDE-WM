@@ -1,0 +1,13 @@
+scheme,arm,n,first_command_max,replay_steps,strict_steps,old_paid,replay_paid,closed_paid,replay_old_paid,replay_new_paid,closed_old_paid,closed_new_paid,replay_at_old_failure_alarm,replay_at_old_failure_invalid,replay_before_alarm_invalid,replay_physical,old_alarm_first,old_both_next,old_same_observation,old_solve_later,old_lag_min,old_lag_median,old_lag_max,closed_alarm_first,closed_both_next,closed_same_observation,closed_solve_later,closed_lag_min,closed_lag_median,closed_lag_max,paid_energy_missing,paid_energy_median,paid_high_missing,paid_high_median,paid_transport_missing,paid_transport_median,physical_energy_missing,physical_energy_median,physical_high_missing,physical_high_median,physical_transport_missing,physical_transport_median
+g128s40,joint_riccati_4,192,0,93611,90989,19,0,0,0,0,0,0,19,0,0,33,19,19,0,0,35,44,56,0,0,0,0,,,,0,147.81161212,0,0.0014051766464,0,1.8806313926,0,113.09856212,0,0.0013644127775,0,1.6359803604
+g128s40,pulse_riccati_4,192,0,94269,92270,13,0,0,0,0,0,0,13,0,0,25,13,13,0,0,34,43,58,0,0,0,0,,,,0,149.55102074,0,0.0014955368759,0,1.8927278928,0,112.86993889,0,0.0020414274708,0,1.6324930635
+g128s40,joint_zero_4,192,0,96000,96000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,,,,0,,0,,0,,0,,0,,0,
+g128s20,joint_riccati_4,192,0,93611,90989,19,28,24,19,9,11,13,19,19,0,33,19,19,0,0,35,44,56,24,24,0,0,14,20.5,48,19,,19,,19,,0,113.09856136,0,0.0013644038472,0,3.2719606841
+g128s20,pulse_riccati_4,192,0,94269,92270,13,20,19,13,7,7,12,13,13,0,25,13,13,0,0,34,43,58,19,17,1,1,11,16,46,13,,13,,13,,0,112.86994513,0,0.0020414410738,0,3.2649861867
+g128s20,joint_zero_4,192,0,96000,96000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,,,,0,,0,,0,,0,,0,,0,
+g64s40,joint_riccati_4,192,0,93611,90989,19,0,0,0,0,0,0,19,0,0,33,19,19,0,0,35,44,56,0,0,0,0,,,,0,147.599021,0,0,0,0.9422122672,0,112.91468031,0,0,0,0.81753827924
+g64s40,pulse_riccati_4,192,0,94269,92270,13,0,0,0,0,0,0,13,0,0,25,13,13,0,0,34,43,58,0,0,0,0,,,,0,148.26387862,0,0,0,0.9460037483,0,112.74053686,0,0,0,0.81704227349
+g64s40,joint_zero_4,192,0,96000,96000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,,,,0,,0,,0,,0,,0,,0,
+g64s20,joint_riccati_4,192,0,93611,90989,19,0,0,0,0,0,0,19,0,0,33,19,19,0,0,35,44,56,0,0,0,0,,,,0,147.59903334,0,0,0,1.8844245255,0,112.9146794,0,0,0,1.635076528
+g64s20,pulse_riccati_4,192,0,94269,92270,13,0,0,0,0,0,0,13,0,0,25,13,13,0,0,34,43,58,0,0,0,0,,,,0,148.26388366,0,0,0,1.8920074866,0,112.74056172,0,0,0,1.6340844988
+g64s20,joint_zero_4,192,0,96000,96000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,,,,0,,0,,0,,0,,0,,0,
