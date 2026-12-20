@@ -230,3 +230,14 @@ def test_all_order_triples_with_censoring_missing_and_ties():
     del raw["wide"]
     with pytest.raises(ValueError,match="Missing paired"):
         compute.joint_events(raw)
+
+
+def test_export_waits_for_last_receipt_before_opening_any(tmp_path,monkeypatch):
+    jobs=[{"configuration":{"experiment_id":name}} for name in ("ready","pending")]
+    monkeypatch.setattr(export.worker,"assignments",lambda *_:jobs)
+    monkeypatch.setattr(export.worker,"version",lambda:export.SOURCE)
+    (tmp_path/"ready").mkdir()
+    (tmp_path/"ready"/"receipt.json").write_bytes(b"unreadable")
+    with pytest.raises(ValueError,match="Wait for all distance assignments"):
+        export.export(None,None,tmp_path,tmp_path/"release")
+    assert not (tmp_path/"release").exists()

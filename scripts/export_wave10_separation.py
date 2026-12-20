@@ -67,7 +67,7 @@ def read(path):
 def export(parents,veto,work,out):
     need(worker.version()==SOURCE,"Different replay implementation")
     jobs=worker.assignments(parents,veto)
-    need(all((work[j["configuration"]["experiment_id"]]/"receipt.json").is_file() for j in jobs),
+    need(all((work/j["configuration"]["experiment_id"]/"receipt.json").is_file() for j in jobs),
          "Wait for all distance assignments")
     rows=[]
     examples=[]
