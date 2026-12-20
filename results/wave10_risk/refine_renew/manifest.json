@@ -1,0 +1,18 @@
+{
+  "data_sha256": "34263dea260e27b63cfe0ecb4c507bd0a88c34634515b0864419a9e0a963f18c",
+  "exits": {
+    "patch28_refine.exit": "0 2026-12-21T00:23:39+08:00"
+  },
+  "fields": {
+    "signs": {
+      "dtype": "int64",
+      "shape": [
+        384,
+        1
+      ]
+    }
+  },
+  "label": "refine",
+  "ledger": "8dbe185a2336f3aa9d1ff7e73ea9bc4e78304b88e96e55c58eae3610b95e9682",
+  "revision": "692b10af51b9d01bb703af14f64ea00bdf5ef804"
+}

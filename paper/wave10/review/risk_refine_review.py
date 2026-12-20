@@ -137,9 +137,13 @@ def report(root,out):
         print(k,len(rows))
 
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("root",type=Path)
-    p.add_argument("out",type=Path)
-    args=p.parse_args()
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root",type=Path)
+    parser.add_argument("out",type=Path)
+    args=parser.parse_args(argv)
     report(args.root,args.out)
+
+
+if __name__=="__main__":
+    main()

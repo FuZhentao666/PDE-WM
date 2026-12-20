@@ -23,3 +23,13 @@ def test_complete_subdivision_accounts_for_holds_and_forced_early():
     del arcs[0,0]
     with pytest.raises(ValueError):
         r.recombine([-4,7],[1],[],3,arcs)
+
+
+def test_command_line_preserves_the_polynomial_module(monkeypatch,tmp_path):
+    observed=[]
+    def inspect(root,out):
+        assert root==tmp_path and out==tmp_path/"out"
+        observed.append(r.p.z.a.near(0,r.Z))
+    monkeypatch.setattr(r,"report",inspect)
+    r.main([str(tmp_path),str(tmp_path/"out")])
+    assert observed==[0]
