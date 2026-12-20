@@ -20,7 +20,7 @@ def sha(path):
         return hashlib.file_digest(f,"sha256").hexdigest()
 
 
-def panel(root,name):
+def panel(root,name,*,label=None):
     """Validate shapes, hashes and numeric dtypes before combining any groups."""
     folder=Path(root)/name
     m=json.loads((folder/"manifest.json").read_bytes())
@@ -34,7 +34,10 @@ def panel(root,name):
                 name+" invalid array "+k)
     if "ends" in m:
         require(tuple(m["ends"])==ENDS,name+" outcome clocks")
-    require(m.get("label",name)==name,name+" wrong label")
+    if label is None:
+        require(m.get("label",name)==name,name+" wrong label")
+    else:
+        require(m.get("label")==label,name+" wrong internal label")
     return m,x
 
 
