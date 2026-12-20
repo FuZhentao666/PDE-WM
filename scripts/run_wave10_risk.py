@@ -100,6 +100,9 @@ def worker(folder):
 def roster(group):
     if group in ("smoke","exact"):
         return tree_jobs(group)
+    if group in ("senstrain","sensx"):
+        from pde_wm.wave10_risk_sensor import config
+        return config(group)
     if group in ("histtrial","history"):
         from pde_wm.wave10_risk_history import config
         return config(group)

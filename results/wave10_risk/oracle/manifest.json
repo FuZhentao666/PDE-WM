@@ -1,0 +1,1155 @@
+{
+  "comparison": {
+    "jets": {
+      "feedback": {
+        "first_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "first_invalid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_command_diff": 0.0,
+        "max_cost_diff": 0.0
+      },
+      "zero": {
+        "first_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "first_invalid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_command_diff": 0.0,
+        "max_cost_diff": 0.0
+      }
+    },
+    "turb": {
+      "feedback": {
+        "first_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "first_invalid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_command_diff": 0.0,
+        "max_cost_diff": 0.0
+      },
+      "zero": {
+        "first_difference": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "first_invalid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "max_command_diff": 0.0,
+        "max_cost_diff": 0.0
+      }
+    }
+  },
+  "data_sha256": "3d2612564b62a80fb51c665eba72d7455b2ea70f31824f0870b4659267186db8",
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "menu_adverse": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_cap_steps": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_cost": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_effort": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_fee": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_decision_bad": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        3,
+        8
+      ]
+    },
+    "menu_first_forecast_alarm": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        3,
+        8
+      ]
+    },
+    "menu_first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_invalid_cost": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_latent": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_physical": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_first_reference": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_gain": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_negative": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_nonzero": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_peak_action": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        8
+      ]
+    },
+    "menu_physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_valid": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "menu_zero": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        5,
+        8
+      ]
+    },
+    "opt_adverse": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_cap_steps": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_cost": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_effort": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_fee": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_decision_bad": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_first_forecast_alarm": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_invalid_cost": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_latent": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_physical": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_first_reference": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_gain": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_negative": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_nonzero": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_objective_max": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_objective_mean": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_peak_action": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    "opt_physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_residual_max": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_residual_mean": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_start_cost_max": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_start_cost_mean": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_strict_descent": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        2,
+        8
+      ]
+    },
+    "opt_valid": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    },
+    "opt_zero": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        5,
+        4,
+        8
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "access": {
+        "feedback": "native_lattice_full_field",
+        "preview_for_planners": true,
+        "simulator": "panel_exact_discretization",
+        "uses_learned_weights": false
+      },
+      "arms": [
+        "zero",
+        "feedback",
+        "pulse2",
+        "joint2"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "a1cda8fb420e30a0db6dad3d599ed204c2c2fb0cd19ed3892f5d1fff393e47c5",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:12:10.031867+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "oracle_0000_a1cda8fb42",
+          "parent_pid": 75866,
+          "peak_bytes": 1064033280,
+          "peak_reserved": 1117782016,
+          "pid": 75873,
+          "precision": "double solver",
+          "records": "0d68813609afc6cfa05242fd742d8e2d9da24c5c6a53a64a206614eaee56aa28",
+          "seconds": 598.318786320975,
+          "start": "2026-12-20T09:02:11.713112+00:00",
+          "state": "complete",
+          "summary": "6ed146533ec3e3fec7573786795472eba2180752ba5ea866befe12dc39174fcc",
+          "version": "2.7.1"
+        }
+      ],
+      "budget": {
+        "feedback": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "joint2": {
+          "adjoints": 20000,
+          "extra_periods": 39960,
+          "forecast_periods": 39960,
+          "forward_periods": 43960,
+          "gradient_periods": 39960,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "pulse2": {
+          "adjoints": 20000,
+          "extra_periods": 39960,
+          "forecast_periods": 39960,
+          "forward_periods": 43960,
+          "gradient_periods": 39960,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "zero": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        }
+      },
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 372256044,
+        "lr": 0.1,
+        "n": 8,
+        "noise": 392256067,
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "oracle",
+        "steps": 4,
+        "suite": "opt",
+        "variant": "base",
+        "window": 2
+      },
+      "elapsed": 593.9538023909554,
+      "fit": [
+        511013,
+        601
+      ],
+      "gradient_steps": 79920,
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "0080cb64f87e801f4813a165ef0934e2368709e1eae314632a8ef555d7e71a07",
+        "noise": "d6b05ff61a2af2251b69ae6b91f570f7feb923993a9fb0496c2fb461953531ab",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "a1e974b477fac20f51cc27899b30b68cee3536e7dc8476bc77d49ea745d5717d",
+      "job": "oracle_0000_a1cda8fb42",
+      "period_steps": 95920,
+      "row": 0,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "opt",
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "access": {
+        "feedback": "native_lattice_full_field",
+        "preview_for_planners": true,
+        "simulator": "panel_exact_discretization",
+        "uses_learned_weights": false
+      },
+      "arms": [
+        "zero",
+        "feedback",
+        "pulse2",
+        "joint2"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "db12d1f81a193f8815e191428d47fc6991852f761336e0e00533cf0a90253fb6",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:14:43.224000+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "oracle_0001_db12d1f81a",
+          "parent_pid": 75866,
+          "peak_bytes": 435512320,
+          "peak_reserved": 465567744,
+          "pid": 115822,
+          "precision": "double solver",
+          "records": "f8ecf65735e7f4dbe7e30de370fa992d197ab65783eaf4d0b6b62739583214a5",
+          "seconds": 149.43630268005654,
+          "start": "2026-12-20T09:12:13.787721+00:00",
+          "state": "complete",
+          "summary": "5f977dfc67e9c1ab9e3935587210f8d862cfefc77abe2091465f27071c59dfcc",
+          "version": "2.7.1"
+        }
+      ],
+      "budget": {
+        "feedback": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "joint2": {
+          "adjoints": 20000,
+          "extra_periods": 39960,
+          "forecast_periods": 39960,
+          "forward_periods": 43960,
+          "gradient_periods": 39960,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "pulse2": {
+          "adjoints": 20000,
+          "extra_periods": 39960,
+          "forecast_periods": 39960,
+          "forward_periods": 43960,
+          "gradient_periods": 39960,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "zero": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        }
+      },
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 373256047,
+        "lr": 0.1,
+        "n": 8,
+        "noise": 393256070,
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "oracle",
+        "steps": 4,
+        "suite": "opt",
+        "variant": "base",
+        "window": 2
+      },
+      "elapsed": 145.21014281082898,
+      "fit": [
+        511013,
+        601
+      ],
+      "gradient_steps": 79920,
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "af524b7420b8142602f11f67e99f2be9db8f3b42b90c6f46601089d49c778bd1",
+        "noise": "1f1483c8868428ab0009a5a0deaed1f07a130a2ee97cf1ea212c132c615debd7",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "2dcdb00bc6caa3c01d01efc6065643c806c6b86fc189bb29e4f9901e678a1a94",
+      "job": "oracle_0001_db12d1f81a",
+      "period_steps": 95920,
+      "row": 1,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "opt",
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "access": {
+        "feedback": "native_lattice_full_field",
+        "preview_for_planners": true,
+        "simulator": "panel_exact_discretization",
+        "uses_learned_weights": false
+      },
+      "arms": [
+        "zero",
+        "feedback",
+        "menu1",
+        "menu2_zero",
+        "menu2_feedback"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "8a64ef9cf59b97a1e5b4255d65fe4105fe9f9c73137b927ac4550aba8b2e9e96",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:15:44.612306+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "oracle_0002_8a64ef9cf5",
+          "parent_pid": 75866,
+          "peak_bytes": 288795648,
+          "peak_reserved": 318767104,
+          "pid": 136421,
+          "precision": "double solver",
+          "records": "80307f51a532d3f055f6edc45c631cd18c32af82f9c185e1639d47baebd7f03f",
+          "seconds": 58.795617499854416,
+          "start": "2026-12-20T09:14:45.816715+00:00",
+          "state": "complete",
+          "summary": "7d33f798d4d57cdd92c1ed92c107837918af80175c1e04474a178422706dc8cb",
+          "version": "2.7.1"
+        }
+      ],
+      "budget": {
+        "feedback": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "menu1": {
+          "adjoints": 0,
+          "extra_periods": 16000,
+          "forecast_periods": 20000,
+          "forward_periods": 20000,
+          "gradient_periods": 0,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 0
+        },
+        "menu2_feedback": {
+          "adjoints": 0,
+          "extra_periods": 35960,
+          "forecast_periods": 39960,
+          "forward_periods": 39960,
+          "gradient_periods": 0,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 0
+        },
+        "menu2_zero": {
+          "adjoints": 0,
+          "extra_periods": 35960,
+          "forecast_periods": 39960,
+          "forward_periods": 39960,
+          "gradient_periods": 0,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 0
+        },
+        "zero": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        }
+      },
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 372256044,
+        "n": 8,
+        "noise": 392256067,
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "oracle",
+        "suite": "menu",
+        "variant": "base",
+        "window": 2
+      },
+      "elapsed": 54.57959703402594,
+      "fit": [
+        511013,
+        601
+      ],
+      "gradient_steps": 0,
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "0080cb64f87e801f4813a165ef0934e2368709e1eae314632a8ef555d7e71a07",
+        "noise": "d6b05ff61a2af2251b69ae6b91f570f7feb923993a9fb0496c2fb461953531ab",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "a1e974b477fac20f51cc27899b30b68cee3536e7dc8476bc77d49ea745d5717d",
+      "job": "oracle_0002_8a64ef9cf5",
+      "period_steps": 107920,
+      "row": 0,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "menu",
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "access": {
+        "feedback": "native_lattice_full_field",
+        "preview_for_planners": true,
+        "simulator": "panel_exact_discretization",
+        "uses_learned_weights": false
+      },
+      "arms": [
+        "zero",
+        "feedback",
+        "menu1",
+        "menu2_zero",
+        "menu2_feedback"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "124d18a9f03b3531867838b07ed99675587af176c50552e631d8dc4eba942d8d",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:16:06.201815+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "oracle_0003_124d18a9f0",
+          "parent_pid": 75866,
+          "peak_bytes": 289420288,
+          "peak_reserved": 318767104,
+          "pid": 142750,
+          "precision": "double solver",
+          "records": "589cdaebb2f4b8df2e4fd2ae9ff4954e12f396c2f5bb719955c246210d4f6c03",
+          "seconds": 18.36738795088604,
+          "start": "2026-12-20T09:15:47.834449+00:00",
+          "state": "complete",
+          "summary": "5a1a6bbdf718e2f1431d4e3a9fb76acd62f686601a39a70852bf700c2f49dd3c",
+          "version": "2.7.1"
+        }
+      ],
+      "budget": {
+        "feedback": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        },
+        "menu1": {
+          "adjoints": 0,
+          "extra_periods": 16000,
+          "forecast_periods": 20000,
+          "forward_periods": 20000,
+          "gradient_periods": 0,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 0
+        },
+        "menu2_feedback": {
+          "adjoints": 0,
+          "extra_periods": 35960,
+          "forecast_periods": 39960,
+          "forward_periods": 39960,
+          "gradient_periods": 0,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 0
+        },
+        "menu2_zero": {
+          "adjoints": 0,
+          "extra_periods": 35960,
+          "forecast_periods": 39960,
+          "forward_periods": 39960,
+          "gradient_periods": 0,
+          "objectives": 20000,
+          "paid_periods": 4000,
+          "separate_execution_periods": 0
+        },
+        "zero": {
+          "adjoints": 0,
+          "extra_periods": 0,
+          "forecast_periods": 0,
+          "forward_periods": 4000,
+          "gradient_periods": 0,
+          "objectives": 0,
+          "paid_periods": 4000,
+          "separate_execution_periods": 4000
+        }
+      },
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 373256047,
+        "n": 8,
+        "noise": 393256070,
+        "proposal": "oracle",
+        "scheme": "low",
+        "stage": "oracle",
+        "suite": "menu",
+        "variant": "base",
+        "window": 2
+      },
+      "elapsed": 14.1057845170144,
+      "fit": [
+        511013,
+        601
+      ],
+      "gradient_steps": 0,
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "af524b7420b8142602f11f67e99f2be9db8f3b42b90c6f46601089d49c778bd1",
+        "noise": "1f1483c8868428ab0009a5a0deaed1f07a130a2ee97cf1ea212c132c615debd7",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "2dcdb00bc6caa3c01d01efc6065643c806c6b86fc189bb29e4f9901e678a1a94",
+      "job": "oracle_0003_124d18a9f0",
+      "period_steps": 107920,
+      "row": 1,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "menu",
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    }
+  ],
+  "label": "oracle"
+}

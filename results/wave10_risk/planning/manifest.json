@@ -1,0 +1,1407 @@
+{
+  "comparison": {},
+  "data_sha256": "e337073f8ef134da8ff64bfd74959848e995e67d171b4c003ea49961e1828ade",
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "contrast_accepted": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_advance_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "contrast_adverse": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_cap_steps": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_choose_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        500
+      ]
+    },
+    "contrast_cost": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_effort": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_fee": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_bad_iteration": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_invalid_cost": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_invalid_observation": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_latent": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_physical": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_reference": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_first_solve": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_gain": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_gap_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_gap_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_negative": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_nonzero": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_observe_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "contrast_peak_action": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_predicted_gain_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_predicted_gain_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_privileged_simulations_ms": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        500
+      ]
+    },
+    "contrast_reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_residual_max": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_residual_mean": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_stored_codes": {
+      "dtype": "int64",
+      "shape": [
+        6,
+        37,
+        64
+      ]
+    },
+    "contrast_valid": {
+      "dtype": "bool",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    },
+    "contrast_zero": {
+      "dtype": "float64",
+      "shape": [
+        6,
+        5,
+        37,
+        64
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "arms": [
+        "raw",
+        "menu_zero_1",
+        "menu_riccati_1",
+        "menu_value_1",
+        "menu_zero_2",
+        "menu_riccati_2",
+        "menu_value_2",
+        "menu_zero_4",
+        "menu_riccati_4",
+        "menu_value_4",
+        "menu_zero_8",
+        "menu_riccati_8",
+        "menu_value_8",
+        "menu_zero_16",
+        "menu_riccati_16",
+        "menu_value_16",
+        "joint_zero_1",
+        "pulse_zero_2",
+        "joint_zero_2",
+        "pulse_zero_4",
+        "joint_zero_4",
+        "pulse_zero_8",
+        "joint_zero_8",
+        "pulse_zero_16",
+        "joint_zero_16",
+        "pulse_riccati_4",
+        "joint_riccati_4",
+        "field_zero_1",
+        "field_riccati_1",
+        "field_value_1",
+        "field_zero_4",
+        "field_riccati_4",
+        "field_value_4",
+        "field_zero_16",
+        "field_riccati_16",
+        "field_value_16",
+        "fieldjoint_zero_4"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "0",
+          "configuration": "ccd4abe516714b32c2cad6f51ae4add0bb359ca1eb759357f962dad97f92b3ff",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:08:49.911182+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "planning_0000_ccd4abe516",
+          "parent_pid": 69200,
+          "peak_bytes": 3499901952,
+          "peak_reserved": 3959422976,
+          "pid": 69208,
+          "precision": "double solver",
+          "records": "a7ebd681c65e12e172f0d8ba2957b93e8b97cd1eea6f1e10b31412d73ed28639",
+          "seconds": 517.3707344578579,
+          "start": "2026-12-20T09:00:12.540482+00:00",
+          "state": "complete",
+          "summary": "4bf7dbd133335c101231457131b909fec90c3f0553c078efa6b24d09abbf63d6",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw",
+          "menu_zero_1",
+          "menu_riccati_1",
+          "menu_value_1",
+          "menu_zero_2",
+          "menu_riccati_2",
+          "menu_value_2",
+          "menu_zero_4",
+          "menu_riccati_4",
+          "menu_value_4",
+          "menu_zero_8",
+          "menu_riccati_8",
+          "menu_value_8",
+          "menu_zero_16",
+          "menu_riccati_16",
+          "menu_value_16",
+          "joint_zero_1",
+          "pulse_zero_2",
+          "joint_zero_2",
+          "pulse_zero_4",
+          "joint_zero_4",
+          "pulse_zero_8",
+          "joint_zero_8",
+          "pulse_zero_16",
+          "joint_zero_16",
+          "pulse_riccati_4",
+          "joint_riccati_4",
+          "field_zero_1",
+          "field_riccati_1",
+          "field_value_1",
+          "field_zero_4",
+          "field_riccati_4",
+          "field_value_4",
+          "field_zero_16",
+          "field_riccati_16",
+          "field_value_16",
+          "fieldjoint_zero_4"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 390192012,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192035,
+        "proposal": "contrast",
+        "random": 421192019,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "923c5b7ba8c5e51ca8d5d5ea53f876bc8649e49c7fac88c6476fc61edb8124f0",
+          "short": "725621417eb7b2575396907df4519819a557399dfea15226f46b7ef6f8e27e1a",
+          "tail": "9bcd3a33a96967f11cde9404f4021f503ceae2dfc312f60369c16fb7ee9500ef",
+          "temporal": "d331e43a32077d712cc5b94a93dbdee8f955e79419475afcee30330355f4a5ff",
+          "value": "f9cc4614797458fd0830b29de719b7895ec20f1b39fad76211070bceba82016c"
+        }
+      },
+      "extra_true": [],
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ba39a72a1d34e2fcc29e983abd819c1bbace6c0d18ba15f9f5f255fccbcdfb4a",
+        "noise": "908ff4f8e09067d10986e0860758e89ab863979bd3290ee3a1d0cf75ffb13b3d",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "b63c3c49a85ad23e12547ee8e8d5e74e87c8b26a1c79f57f7af7d0acc5a29202",
+      "job": "planning_0000_ccd4abe516",
+      "loop_seconds": 512.0014322591014,
+      "optimizer": {
+        "action_weight": 0.01,
+        "feedback_radius_first": 0.9844884093420945,
+        "feedback_radius_max": 0.990001957302384,
+        "horizon": 500,
+        "limit": 0.3,
+        "max_gain_coefficient": 2.3281724383498363,
+        "max_input_condition": 8.361957646588063,
+        "max_value_coefficient": 48.44806341519428,
+        "min_input_eigenvalue": 0.02148535138330248,
+        "open_radius": 1.0065866490891247,
+        "scheduled_offset": false,
+        "state_weight": 0.5,
+        "timing": "post"
+      },
+      "period_steps": 1216000,
+      "row": 0,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "arms": [
+        "raw",
+        "menu_zero_1",
+        "menu_riccati_1",
+        "menu_value_1",
+        "menu_zero_2",
+        "menu_riccati_2",
+        "menu_value_2",
+        "menu_zero_4",
+        "menu_riccati_4",
+        "menu_value_4",
+        "menu_zero_8",
+        "menu_riccati_8",
+        "menu_value_8",
+        "menu_zero_16",
+        "menu_riccati_16",
+        "menu_value_16",
+        "joint_zero_1",
+        "pulse_zero_2",
+        "joint_zero_2",
+        "pulse_zero_4",
+        "joint_zero_4",
+        "pulse_zero_8",
+        "joint_zero_8",
+        "pulse_zero_16",
+        "joint_zero_16",
+        "pulse_riccati_4",
+        "joint_riccati_4",
+        "field_zero_1",
+        "field_riccati_1",
+        "field_value_1",
+        "field_zero_4",
+        "field_riccati_4",
+        "field_value_4",
+        "field_zero_16",
+        "field_riccati_16",
+        "field_value_16",
+        "fieldjoint_zero_4"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "d5a4453bf8047691dc3e8375d6bc334a8272eefbd93460b4fd3b4a0a3ae27db4",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:02:43.912868+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "planning_0001_d5a4453bf8",
+          "parent_pid": 69200,
+          "peak_bytes": 3597371392,
+          "peak_reserved": 4057989120,
+          "pid": 69209,
+          "precision": "double solver",
+          "records": "f71d9ff5308cf6ff3a80d8d6034029381b18f8147a7069295a5be92df3ccd2c7",
+          "seconds": 151.36503974092193,
+          "start": "2026-12-20T09:00:12.547859+00:00",
+          "state": "complete",
+          "summary": "f340f56e2ebcd65fb0f52197e2954e27e24caac05297d03628d70119e873e77f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw",
+          "menu_zero_1",
+          "menu_riccati_1",
+          "menu_value_1",
+          "menu_zero_2",
+          "menu_riccati_2",
+          "menu_value_2",
+          "menu_zero_4",
+          "menu_riccati_4",
+          "menu_value_4",
+          "menu_zero_8",
+          "menu_riccati_8",
+          "menu_value_8",
+          "menu_zero_16",
+          "menu_riccati_16",
+          "menu_value_16",
+          "joint_zero_1",
+          "pulse_zero_2",
+          "joint_zero_2",
+          "pulse_zero_4",
+          "joint_zero_4",
+          "pulse_zero_8",
+          "joint_zero_8",
+          "pulse_zero_16",
+          "joint_zero_16",
+          "pulse_riccati_4",
+          "joint_riccati_4",
+          "field_zero_1",
+          "field_riccati_1",
+          "field_value_1",
+          "field_zero_4",
+          "field_riccati_4",
+          "field_value_4",
+          "field_zero_16",
+          "field_riccati_16",
+          "field_value_16",
+          "fieldjoint_zero_4"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 391192015,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192038,
+        "proposal": "contrast",
+        "random": 422192022,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "653e26df199961379f8cdbe325b125d49d20156814fba2ea3280478743799c80",
+          "short": "988d2710e5f4af93a4c9fe8613e9226a3b4441ee66cb8d65ec4a09e9d2462f17",
+          "tail": "89a0f05df61760e3b54d960a795480cbdbf92779e983d31067a3b7e47b2476c9",
+          "temporal": "85290e8061273b8a379b8004a6d2dd996c93aa295e0dba1dc8734f8aea91a292",
+          "value": "2c47aa4045bc038b54ce51a1ef8b10e9a3447d7fe4f6e7038b244c896db1babd"
+        }
+      },
+      "extra_true": [],
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ca682592d3bc0fca78e4ac7101d8b246d47685731460a970c613198881b7b8e1",
+        "noise": "96479ce20eb92a5fc01671c04bf17c4a8e0f23639fd025269cf2c580582cc0d1",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1fed567b66c10e94ee215dc8a43688b3931e46836fbefd9c914e6507a2aa74dc",
+      "job": "planning_0001_d5a4453bf8",
+      "loop_seconds": 145.83855749596842,
+      "optimizer": {
+        "action_weight": 0.01,
+        "feedback_radius_first": 0.9963280253914156,
+        "feedback_radius_max": 1.0404073433590062,
+        "horizon": 500,
+        "limit": 0.3,
+        "max_gain_coefficient": 196.764684499373,
+        "max_input_condition": 5.764635730141598,
+        "max_value_coefficient": 30521.20482012628,
+        "min_input_eigenvalue": 0.008165103051581569,
+        "open_radius": 1.0377247649696275,
+        "scheduled_offset": false,
+        "state_weight": 0.5,
+        "timing": "post"
+      },
+      "period_steps": 1216000,
+      "row": 1,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "arms": [
+        "raw",
+        "menu_zero_1",
+        "menu_riccati_1",
+        "menu_value_1",
+        "menu_zero_2",
+        "menu_riccati_2",
+        "menu_value_2",
+        "menu_zero_4",
+        "menu_riccati_4",
+        "menu_value_4",
+        "menu_zero_8",
+        "menu_riccati_8",
+        "menu_value_8",
+        "menu_zero_16",
+        "menu_riccati_16",
+        "menu_value_16",
+        "joint_zero_1",
+        "pulse_zero_2",
+        "joint_zero_2",
+        "pulse_zero_4",
+        "joint_zero_4",
+        "pulse_zero_8",
+        "joint_zero_8",
+        "pulse_zero_16",
+        "joint_zero_16",
+        "pulse_riccati_4",
+        "joint_riccati_4",
+        "field_zero_1",
+        "field_riccati_1",
+        "field_value_1",
+        "field_zero_4",
+        "field_riccati_4",
+        "field_value_4",
+        "field_zero_16",
+        "field_riccati_16",
+        "field_value_16",
+        "fieldjoint_zero_4"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "262f603cf1ff9f6bb33d7394c40b6a3773fd792e64e525812f5b9100387b5e0c",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:11:26.073806+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "planning_0002_262f603cf1",
+          "parent_pid": 69200,
+          "peak_bytes": 3499901952,
+          "peak_reserved": 3959422976,
+          "pid": 78744,
+          "precision": "double solver",
+          "records": "aec85eb4a9961d219bc21646c33a0043ea7e13a31f82fe5b82a820f61b2d9de9",
+          "seconds": 517.4990820710082,
+          "start": "2026-12-20T09:02:48.574751+00:00",
+          "state": "complete",
+          "summary": "a97a9a3adb6c183a25ee5ac38e3f528da9a25ea3ba55417b8fa01ea6b8421031",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw",
+          "menu_zero_1",
+          "menu_riccati_1",
+          "menu_value_1",
+          "menu_zero_2",
+          "menu_riccati_2",
+          "menu_value_2",
+          "menu_zero_4",
+          "menu_riccati_4",
+          "menu_value_4",
+          "menu_zero_8",
+          "menu_riccati_8",
+          "menu_value_8",
+          "menu_zero_16",
+          "menu_riccati_16",
+          "menu_value_16",
+          "joint_zero_1",
+          "pulse_zero_2",
+          "joint_zero_2",
+          "pulse_zero_4",
+          "joint_zero_4",
+          "pulse_zero_8",
+          "joint_zero_8",
+          "pulse_zero_16",
+          "joint_zero_16",
+          "pulse_riccati_4",
+          "joint_riccati_4",
+          "field_zero_1",
+          "field_riccati_1",
+          "field_value_1",
+          "field_zero_4",
+          "field_riccati_4",
+          "field_value_4",
+          "field_zero_16",
+          "field_riccati_16",
+          "field_value_16",
+          "fieldjoint_zero_4"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 390192251,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192274,
+        "proposal": "contrast",
+        "random": 421192258,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "923c5b7ba8c5e51ca8d5d5ea53f876bc8649e49c7fac88c6476fc61edb8124f0",
+          "short": "725621417eb7b2575396907df4519819a557399dfea15226f46b7ef6f8e27e1a",
+          "tail": "9bcd3a33a96967f11cde9404f4021f503ceae2dfc312f60369c16fb7ee9500ef",
+          "temporal": "d331e43a32077d712cc5b94a93dbdee8f955e79419475afcee30330355f4a5ff",
+          "value": "f9cc4614797458fd0830b29de719b7895ec20f1b39fad76211070bceba82016c"
+        }
+      },
+      "extra_true": [],
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "741ff5f88a1001928b98966b61132758428a53f995b0368c9a435c4307d3ad33",
+        "noise": "b05287aff6bb92baf06a0ad88bdac93f0ecfa16cfcf6aafcabcebe16087a2541",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "34ecc33062e356d97a53548290355f7ce726e783e0bafb536949be426ed9aafe",
+      "job": "planning_0002_262f603cf1",
+      "loop_seconds": 512.1021222369745,
+      "optimizer": {
+        "action_weight": 0.01,
+        "feedback_radius_first": 0.9795002700762141,
+        "feedback_radius_max": 0.9829264824921088,
+        "horizon": 500,
+        "limit": 0.3,
+        "max_gain_coefficient": 2.1768607020101163,
+        "max_input_condition": 8.034156614141816,
+        "max_value_coefficient": 18.790587940535996,
+        "min_input_eigenvalue": 0.021718457200987966,
+        "open_radius": 1.0048921682431151,
+        "scheduled_offset": false,
+        "state_weight": 0.5,
+        "timing": "post"
+      },
+      "period_steps": 1216000,
+      "row": 2,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "arms": [
+        "raw",
+        "menu_zero_1",
+        "menu_riccati_1",
+        "menu_value_1",
+        "menu_zero_2",
+        "menu_riccati_2",
+        "menu_value_2",
+        "menu_zero_4",
+        "menu_riccati_4",
+        "menu_value_4",
+        "menu_zero_8",
+        "menu_riccati_8",
+        "menu_value_8",
+        "menu_zero_16",
+        "menu_riccati_16",
+        "menu_value_16",
+        "joint_zero_1",
+        "pulse_zero_2",
+        "joint_zero_2",
+        "pulse_zero_4",
+        "joint_zero_4",
+        "pulse_zero_8",
+        "joint_zero_8",
+        "pulse_zero_16",
+        "joint_zero_16",
+        "pulse_riccati_4",
+        "joint_riccati_4",
+        "field_zero_1",
+        "field_riccati_1",
+        "field_value_1",
+        "field_zero_4",
+        "field_riccati_4",
+        "field_value_4",
+        "field_zero_16",
+        "field_riccati_16",
+        "field_value_16",
+        "fieldjoint_zero_4"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "0",
+          "configuration": "5588b65a0168516e211cfc77d15399c34608bc67265266d40d17fe687a5b1355",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:11:23.598940+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "planning_0003_5588b65a01",
+          "parent_pid": 69200,
+          "peak_bytes": 3597371392,
+          "peak_reserved": 4057989120,
+          "pid": 101940,
+          "precision": "double solver",
+          "records": "e992fc74eaa78d0433a7a19f72a7296c6964c438a68bfe309ae9c01f59ed2d5f",
+          "seconds": 150.97143200901337,
+          "start": "2026-12-20T09:08:52.627534+00:00",
+          "state": "complete",
+          "summary": "392b7da43a167de47088655fcf39d8df82a8241c19f296b8d0888f25f641f052",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw",
+          "menu_zero_1",
+          "menu_riccati_1",
+          "menu_value_1",
+          "menu_zero_2",
+          "menu_riccati_2",
+          "menu_value_2",
+          "menu_zero_4",
+          "menu_riccati_4",
+          "menu_value_4",
+          "menu_zero_8",
+          "menu_riccati_8",
+          "menu_value_8",
+          "menu_zero_16",
+          "menu_riccati_16",
+          "menu_value_16",
+          "joint_zero_1",
+          "pulse_zero_2",
+          "joint_zero_2",
+          "pulse_zero_4",
+          "joint_zero_4",
+          "pulse_zero_8",
+          "joint_zero_8",
+          "pulse_zero_16",
+          "joint_zero_16",
+          "pulse_riccati_4",
+          "joint_riccati_4",
+          "field_zero_1",
+          "field_riccati_1",
+          "field_value_1",
+          "field_zero_4",
+          "field_riccati_4",
+          "field_value_4",
+          "field_zero_16",
+          "field_riccati_16",
+          "field_value_16",
+          "fieldjoint_zero_4"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 391192254,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192277,
+        "proposal": "contrast",
+        "random": 422192261,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "653e26df199961379f8cdbe325b125d49d20156814fba2ea3280478743799c80",
+          "short": "988d2710e5f4af93a4c9fe8613e9226a3b4441ee66cb8d65ec4a09e9d2462f17",
+          "tail": "89a0f05df61760e3b54d960a795480cbdbf92779e983d31067a3b7e47b2476c9",
+          "temporal": "85290e8061273b8a379b8004a6d2dd996c93aa295e0dba1dc8734f8aea91a292",
+          "value": "2c47aa4045bc038b54ce51a1ef8b10e9a3447d7fe4f6e7038b244c896db1babd"
+        }
+      },
+      "extra_true": [],
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ab7368e287d431662c3e23dfa393ab5b4fa37313bc23b2984adec04294a72fb2",
+        "noise": "6f7b902c86cb4b96c3d84c33b4720f8a91e057825710078499a43dfe06074fbf",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8af8d713c6dab005dbd21148cbae0a1dd8adb525b0d0fe0dd9b40a8434fe851f",
+      "job": "planning_0003_5588b65a01",
+      "loop_seconds": 145.502038752893,
+      "optimizer": {
+        "action_weight": 0.01,
+        "feedback_radius_first": 0.9967673303117447,
+        "feedback_radius_max": 1.0450125460527284,
+        "horizon": 500,
+        "limit": 0.3,
+        "max_gain_coefficient": 219.17490863620705,
+        "max_input_condition": 5.837642030510177,
+        "max_value_coefficient": 44785.12727454564,
+        "min_input_eigenvalue": 0.007963453230574716,
+        "open_radius": 1.0409519208884515,
+        "scheduled_offset": false,
+        "state_weight": 0.5,
+        "timing": "post"
+      },
+      "period_steps": 1216000,
+      "row": 3,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "arms": [
+        "raw",
+        "menu_zero_1",
+        "menu_riccati_1",
+        "menu_value_1",
+        "menu_zero_2",
+        "menu_riccati_2",
+        "menu_value_2",
+        "menu_zero_4",
+        "menu_riccati_4",
+        "menu_value_4",
+        "menu_zero_8",
+        "menu_riccati_8",
+        "menu_value_8",
+        "menu_zero_16",
+        "menu_riccati_16",
+        "menu_value_16",
+        "joint_zero_1",
+        "pulse_zero_2",
+        "joint_zero_2",
+        "pulse_zero_4",
+        "joint_zero_4",
+        "pulse_zero_8",
+        "joint_zero_8",
+        "pulse_zero_16",
+        "joint_zero_16",
+        "pulse_riccati_4",
+        "joint_riccati_4",
+        "field_zero_1",
+        "field_riccati_1",
+        "field_value_1",
+        "field_zero_4",
+        "field_riccati_4",
+        "field_value_4",
+        "field_zero_16",
+        "field_riccati_16",
+        "field_value_16",
+        "fieldjoint_zero_4"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "0",
+          "configuration": "cb8400fd519d1d986fe3e1ed53acc2108f77fb66d8314198af83f467d02bc06f",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:20:03.985503+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "planning_0004_cb8400fd51",
+          "parent_pid": 69200,
+          "peak_bytes": 3499901952,
+          "peak_reserved": 3959422976,
+          "pid": 110482,
+          "precision": "double solver",
+          "records": "082544e10ba10e7b5d47a5e6958759b9eeb44bca4d8f83024a326704c3231ec9",
+          "seconds": 517.3310594270006,
+          "start": "2026-12-20T09:11:26.654483+00:00",
+          "state": "complete",
+          "summary": "441af275bd2a1c767904487d5f4f96fe03829f1f39daadbbfd9a4a7930d6699f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw",
+          "menu_zero_1",
+          "menu_riccati_1",
+          "menu_value_1",
+          "menu_zero_2",
+          "menu_riccati_2",
+          "menu_value_2",
+          "menu_zero_4",
+          "menu_riccati_4",
+          "menu_value_4",
+          "menu_zero_8",
+          "menu_riccati_8",
+          "menu_value_8",
+          "menu_zero_16",
+          "menu_riccati_16",
+          "menu_value_16",
+          "joint_zero_1",
+          "pulse_zero_2",
+          "joint_zero_2",
+          "pulse_zero_4",
+          "joint_zero_4",
+          "pulse_zero_8",
+          "joint_zero_8",
+          "pulse_zero_16",
+          "joint_zero_16",
+          "pulse_riccati_4",
+          "joint_riccati_4",
+          "field_zero_1",
+          "field_riccati_1",
+          "field_value_1",
+          "field_zero_4",
+          "field_riccati_4",
+          "field_value_4",
+          "field_zero_16",
+          "field_riccati_16",
+          "field_value_16",
+          "fieldjoint_zero_4"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 390192490,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 410192513,
+        "proposal": "contrast",
+        "random": 421192497,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "923c5b7ba8c5e51ca8d5d5ea53f876bc8649e49c7fac88c6476fc61edb8124f0",
+          "short": "725621417eb7b2575396907df4519819a557399dfea15226f46b7ef6f8e27e1a",
+          "tail": "9bcd3a33a96967f11cde9404f4021f503ceae2dfc312f60369c16fb7ee9500ef",
+          "temporal": "d331e43a32077d712cc5b94a93dbdee8f955e79419475afcee30330355f4a5ff",
+          "value": "f9cc4614797458fd0830b29de719b7895ec20f1b39fad76211070bceba82016c"
+        }
+      },
+      "extra_true": [],
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "353f8f4baa6e7d91aee7b35247b1607a3719a7af5587940b73ac67b52ca3f01b",
+        "noise": "7808d4b476d5c0584cc029c9cdf943dc74e16c475198511fea35d303690c06f8",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "e8c2c12ae0fcfff7f5ae6f55090cad214512ae83874163e6a4e8805d87290543",
+      "job": "planning_0004_cb8400fd51",
+      "loop_seconds": 511.93173315702006,
+      "optimizer": {
+        "action_weight": 0.01,
+        "feedback_radius_first": 0.9789330258190738,
+        "feedback_radius_max": 0.9877648583358425,
+        "horizon": 500,
+        "limit": 0.3,
+        "max_gain_coefficient": 1.8615255284044023,
+        "max_input_condition": 7.892700203659215,
+        "max_value_coefficient": 22.909060411302043,
+        "min_input_eigenvalue": 0.022314864261737156,
+        "open_radius": 1.006657295116418,
+        "scheduled_offset": false,
+        "state_weight": 0.5,
+        "timing": "post"
+      },
+      "period_steps": 1216000,
+      "row": 4,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "arms": [
+        "raw",
+        "menu_zero_1",
+        "menu_riccati_1",
+        "menu_value_1",
+        "menu_zero_2",
+        "menu_riccati_2",
+        "menu_value_2",
+        "menu_zero_4",
+        "menu_riccati_4",
+        "menu_value_4",
+        "menu_zero_8",
+        "menu_riccati_8",
+        "menu_value_8",
+        "menu_zero_16",
+        "menu_riccati_16",
+        "menu_value_16",
+        "joint_zero_1",
+        "pulse_zero_2",
+        "joint_zero_2",
+        "pulse_zero_4",
+        "joint_zero_4",
+        "pulse_zero_8",
+        "joint_zero_8",
+        "pulse_zero_16",
+        "joint_zero_16",
+        "pulse_riccati_4",
+        "joint_riccati_4",
+        "field_zero_1",
+        "field_riccati_1",
+        "field_value_1",
+        "field_zero_4",
+        "field_riccati_4",
+        "field_value_4",
+        "field_zero_16",
+        "field_riccati_16",
+        "field_value_16",
+        "fieldjoint_zero_4"
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "4",
+          "configuration": "348ffe85ca2dcf77b694b14328df541a0a9802b957aeb256e6ba1333ee9a61bb",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:14:02.791289+00:00",
+          "executor": "5b7d831e6eedc32dd8a1b675792e3d8e72b4bfecff4a0f67c7e53c95b684ca59",
+          "git": "7b60c2699f5a6673b289f51642f2a934ce8f8f94",
+          "job": "planning_0005_348ffe85ca",
+          "parent_pid": 69200,
+          "peak_bytes": 3597371392,
+          "peak_reserved": 4057989120,
+          "pid": 111024,
+          "precision": "double solver",
+          "records": "7971e7dc602f53132e88e027dbda13e1a7839d0b7aa4a0ef74c378b16e6439aa",
+          "seconds": 152.12765250098892,
+          "start": "2026-12-20T09:11:30.663662+00:00",
+          "state": "complete",
+          "summary": "e5d31f45802d19bb432247be7259aedd11aa46d3d0cc49851cf63ebaad215036",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw",
+          "menu_zero_1",
+          "menu_riccati_1",
+          "menu_value_1",
+          "menu_zero_2",
+          "menu_riccati_2",
+          "menu_value_2",
+          "menu_zero_4",
+          "menu_riccati_4",
+          "menu_value_4",
+          "menu_zero_8",
+          "menu_riccati_8",
+          "menu_value_8",
+          "menu_zero_16",
+          "menu_riccati_16",
+          "menu_value_16",
+          "joint_zero_1",
+          "pulse_zero_2",
+          "joint_zero_2",
+          "pulse_zero_4",
+          "joint_zero_4",
+          "pulse_zero_8",
+          "joint_zero_8",
+          "pulse_zero_16",
+          "joint_zero_16",
+          "pulse_riccati_4",
+          "joint_riccati_4",
+          "field_zero_1",
+          "field_riccati_1",
+          "field_value_1",
+          "field_zero_4",
+          "field_riccati_4",
+          "field_value_4",
+          "field_zero_16",
+          "field_riccati_16",
+          "field_value_16",
+          "fieldjoint_zero_4"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 391192493,
+        "models": "outputs/wave10_risk/estimators/h126",
+        "n": 64,
+        "noise": 411192516,
+        "proposal": "contrast",
+        "random": 422192500,
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "estimates": {
+        "models": "d5849f30afec6fa6aebbfc5dfa8b9e60d75ea04be1f77a98567b9c380b323281",
+        "weights": {
+          "ridge": "653e26df199961379f8cdbe325b125d49d20156814fba2ea3280478743799c80",
+          "short": "988d2710e5f4af93a4c9fe8613e9226a3b4441ee66cb8d65ec4a09e9d2462f17",
+          "tail": "89a0f05df61760e3b54d960a795480cbdbf92779e983d31067a3b7e47b2476c9",
+          "temporal": "85290e8061273b8a379b8004a6d2dd996c93aa295e0dba1dc8734f8aea91a292",
+          "value": "2c47aa4045bc038b54ce51a1ef8b10e9a3447d7fe4f6e7038b244c896db1babd"
+        }
+      },
+      "extra_true": [],
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "b2548c2429205aeac005fa0b11bd7f712bad76059b556ab843f63e2a3cb73f06",
+        "noise": "cf10750163325b2fe6b72dee6e0f6aedcb64f365e8aff456d71c6b9fa52d599d",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "aae4d1133b2801e9c05c418c3a582b42010bb8b94565295c91eaf6bb0fc5339e",
+      "job": "planning_0005_348ffe85ca",
+      "loop_seconds": 146.789262926206,
+      "optimizer": {
+        "action_weight": 0.01,
+        "feedback_radius_first": 0.9974979391883763,
+        "feedback_radius_max": 1.0340991632150585,
+        "horizon": 500,
+        "limit": 0.3,
+        "max_gain_coefficient": 196.38955074949985,
+        "max_input_condition": 5.640793131781585,
+        "max_value_coefficient": 44433.38669380205,
+        "min_input_eigenvalue": 0.008045357538591964,
+        "open_radius": 1.0351128912249115,
+        "scheduled_offset": false,
+        "state_weight": 0.5,
+        "timing": "post"
+      },
+      "period_steps": 1216000,
+      "row": 5,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "suite": "contrast",
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    }
+  ],
+  "label": "planning"
+}

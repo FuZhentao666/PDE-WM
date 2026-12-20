@@ -144,12 +144,12 @@ def _observer(c):
     return tuple(v.SOURCES[c["fit"]])
 
 
-def _fit_group(panels):
+def _fit_group(panels, sample=_sample):
     blocks = frozenset(_observer(c) for c, _ in panels)
     seeds = frozenset(c[k] for c, _ in panels for k in ("initial", "noise"))
     _need(len(panels) == len(blocks)*len(PANELS) and len(seeds) == 2*len(blocks),
           "Keep all six paired conditions of each training fit")
-    data = [_sample(c, r) for c, r in panels]
+    data = [sample(c, r) for c, r in panels]
     counts = dict(fit_size=np.array(sum(c["n"] for c, _ in panels)),
                   fit_starts=np.array(sum(c["n"] for c, _ in panels if c["variant"] == "base")),
                   fit_blocks=np.array(len(blocks)), fit_invalid=np.zeros(_SHAPE, dtype=np.int64),
@@ -222,11 +222,15 @@ def _coefficients(head):
 
 def evaluate(model, c, y):
     """Score an unseen observer and starts. Return a pickle-free numeric NPZ payload."""
+    return _evaluate(model, c, y, _sample)
+
+
+def _evaluate(model, c, y, sample):
     _need(c["env"] in model, "Missing environment-specific fit")
     group = model[c["env"]]
     _need(not group.seeds.intersection((c["initial"], c["noise"])), "Training seed overlap")
     _need(_observer(c) not in group.observers, "Hold out the entire fitted observer")
-    design, out = _sample(c, y)
+    design, out = sample(c, y)
     pred = np.full((*_SHAPE, c["n"]), np.nan)
     prob = np.full_like(pred, np.nan)
     primary = METHODS.index(PRIMARY)
