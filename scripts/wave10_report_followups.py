@@ -1468,7 +1468,8 @@ def native_checks(a):
     policies = lookup(rows(d/"policies.csv"),"task proposal rule horizon objective")
     details = lookup(rows(d/"checks.csv"),"task proposal rule horizon objective")
     links = rows(d/"links.csv")
-    require(len(policies)==216 and len(details)==72 and len(links)==2 and
+    joint = lookup(rows(d/"matching.csv"),"task proposal")
+    require(len(joint)==18 and len(policies)==216 and len(details)==72 and len(links)==2 and
             {int(q["seed"]) for q in links}=={4258148171,4268248023},"Missing external outcomes")
     gain,events = [],[]
     def interval(row,key,n=2,mult=1):
@@ -1497,6 +1498,16 @@ def native_checks(a):
                 hits.extend((f"{count} / {clean}",interval(z,"reversal_rate",2,100),z["majority"]))
             gain.append([*label,*changes])
             events.append([*label,*hits])
+            pair = joint[env,m]
+            both,p,n,neither = (int(pair[k]) for k in ("both","project_only","native_only","neither"))
+            require(pair["horizon"]=="100" and pair["starts"]=="8192" and min(both,p,n,neither)>=0 and
+                    both+p+n+neither==8192 and
+                    both+p==int(details[env,m,"project","100","project"]["reversals"]) and
+                    both+n==int(details[env,m,"native","100","native"]["reversals"]) and
+                    0<=int(pair["both_majority"])<=int(pair["separate_majorities"])<=32 and
+                    0<=int(pair["linked_both"])<=int(pair["linked"])==(2 if env=="cg_ks" else 0) and
+                    math.isclose(both/8192,float(pair["both_rate"]),abs_tol=1.e-10),"Inconsistent cross-tab")
+    common = joint["cg_ks","fir"]
     return f"""### 在三个外部系统中逐步核对同一状态的动作
 
 [方案](../docs/WAVE10_CG_VETO_PROTOCOL.md)在前两轮外部研究之后确定，使用原 32 组拟合，每个任务再分配 8,192 个初态。初次核对在闭环前遇到 KS 初态重复。[逐项回查](../docs/WAVE10_CG_VETO_INPUT_AUDIT.md)找到两组单精度完全相等的场，分别对应其他块的训练集、测试集。双精度均有区别。保留全部起点，撤回 KS 初态与所有历史场不重合的说法。该项不增加原外部方向检验的次数。
@@ -1510,6 +1521,8 @@ def native_checks(a):
 每项反转都要求局部比较全部通过、局部总节省为正，且全程代价高于从起点一直用零动作。每列按全部 8,192 个起点计算，同时列出没有控制与参考报警的反转数。多数块要求 256 个起点中至少 129 个反转。平均收益为正和个别轨迹反转可以同时出现。
 
 {table(["任务","提案","项目总数 / 无报警","反转率 %","多数块","原生总数 / 无报警","反转率 %","多数块"],events)}
+
+事后按相同起点做[交叉统计](wave10_archive/cg_veto/matching.csv)。ControlGym KS 上，FIR 在两种规则下都反转的有 {int(common['both']):,} 个，占 {interval(common,"both_rate",2,100)}%，在 {common["both_majority"]}/32 个拟合块中达到多数。另有 {common["project_only"]} 个只在项目规则下反转，{common["native_only"]} 个只在原生规则下反转。两处历史重复中有 {common["linked_both"]} 个共同反转。两条受控轨迹可以不同。该交集不构成跨规则的多数保证，也没有新增验证性检验。详见[外部结果](../docs/WAVE10_CG_VETO_RESULTS.md)。
 
 ![两种时点下的局部节省、实际收益及反转](wave10_figures/cg_veto.png)
 

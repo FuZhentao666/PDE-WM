@@ -1,0 +1,36 @@
+{
+  "lock": {
+    "git_commit": "2b68b2393e870ee4ba74ea11b99f57a22aef0783",
+    "source_sha256": "acd56a95c342509b747ac23c5300cb80dab436594a4c821a39cce4355024c3b3",
+    "config_sha256": "8a03829746a586aabaa43e40b3068fef507182ec8b1de133d606127a244b1f33",
+    "plan_id": "05dc105e2c9767f2bcef36d916ca559d7167469a4dbb4c61af1398aa052e164f",
+    "protocol_sha256": "1b6b7eddbc2eebb6b6c0a921e99b22d4252ab767dd28546f8d0f948a44635d0a",
+    "jobs": 576,
+    "strict_lock": {
+      "git_commit": "b0d0573d826ea6d406985ae844f237ea42364820",
+      "source_sha256": "0f96e217e11d9f869ef77e03c72f0d8e7fdec22f01104b48e079c9a0bb6a27c9",
+      "config_sha256": "8a03829746a586aabaa43e40b3068fef507182ec8b1de133d606127a244b1f33",
+      "plan_id": "05dc105e2c9767f2bcef36d916ca559d7167469a4dbb4c61af1398aa052e164f",
+      "protocol_sha256": "1b6b7eddbc2eebb6b6c0a921e99b22d4252ab767dd28546f8d0f948a44635d0a",
+      "jobs": 576
+    },
+    "audit_sha256": "3a603a92e7fe2fff811cd19a889095050add05979dbc27b78893604563604c99",
+    "expected_links": "705242ec8fae149891206e3bbbd23007fbfbdb551253a8d94c733e691b85cd5c"
+  },
+  "jobs": 576,
+  "shards": {
+    "cg_burgers": {
+      "jobs": 192,
+      "sha256": "270532c9aa3a57e095c720ad2e911251100290ef50a83928b424ceea79a9483f"
+    },
+    "cg_ac": {
+      "jobs": 192,
+      "sha256": "15e81b041c867518ac49a971e918ed7111039d7cc90cd2100c69cbce03dd609a"
+    },
+    "cg_ks": {
+      "jobs": 192,
+      "sha256": "decc7f16f667165f4b748ef80e6e2d9108aad59021d35519769f61fb965e7a35"
+    }
+  },
+  "preflight_sha256": "0a4c1e0c88194dce0d89ceddb1f6a2ded8d323a329fed3a5ebf3ddefbb9f7414"
+}

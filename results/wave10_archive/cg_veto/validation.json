@@ -1,0 +1,22 @@
+{
+  "jobs": 576,
+  "blocks": 96,
+  "proposal_starts": 147456,
+  "assigned_starts": 24576,
+  "historically_disjoint": false,
+  "shared_f32": 2,
+  "original_arms": 480,
+  "privileged": 96,
+  "native_replays": 2304,
+  "seed": 20261217,
+  "resamples": 20000,
+  "preflight": "0a4c1e0c88194dce0d89ceddb1f6a2ded8d323a329fed3a5ebf3ddefbb9f7414",
+  "rows": {
+    "links": 2,
+    "blocks": 6912,
+    "policies": 216,
+    "checks": 72,
+    "failures": 57,
+    "matching": 18
+  }
+}

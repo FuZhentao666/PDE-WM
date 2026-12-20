@@ -71,6 +71,10 @@ def test_complete_arrays_and_alarms(tmp_path):
     x = setup()
     tables = r.evaluate(x)
     s.recount(x,tables["checks"])
+    a = tables["matching"][0]
+    assert a["both"]==32*129 and a["neither"]==32*127 and a["native_only"]==a["project_only"]==0
+    assert a["separate_majorities"]==a["both_majority"]==32
+    assert tables["matching"][-1]["linked"]==2
     r.write(tmp_path,tables)
     r.compare(tmp_path,tmp_path)
     # Exercise the presentation path from the synthetic table, never an in-progress roster.
@@ -106,3 +110,20 @@ def test_paired_invalid_and_truncation():
     x["last_norm2"][0,0,3,0,0] = .25
     with pytest.raises(ValueError,match="last native"):
         r.check_trace(x,0,3,0,r.ARMS[3])
+
+
+def test_intersection_is_stricter_than_two_majorities():
+    x = setup()
+    check = [dict(task="cg_burgers",proposal="contrast",rule=r0,horizon=100,
+                  reversals=32*129,majority=32) for r0 in r.CLOCKS]
+    j = r.ARMS.index(("contrast","native"))
+    for k in ("native","native_local"):
+        x[k][0,:,j,1] = np.roll(x[k][0,:,j,1],127,axis=1)
+    row = r.matched(x,0,"contrast",check,[],r.weights())
+    assert row["both"]==64 and row["neither"]==0
+    assert row["project_only"]==row["native_only"]==32*127
+    assert row["separate_majorities"]==32 and row["both_majority"]==0
+    assert row["both_rate"]==row["both_rate_lo"]==row["both_rate_hi"]==2/256
+    x["native"][0,2,j,1,127] = np.nan
+    with pytest.raises(ValueError,match="margin"):
+        r.matched(x,0,"contrast",check,[],r.weights())

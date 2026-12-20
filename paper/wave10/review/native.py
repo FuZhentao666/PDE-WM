@@ -22,8 +22,8 @@ DATES = ("physical","latent","numerical","bad_proposal","bad_free","module")
 COMMON = ("project","native","norm2","final","steps","nonzero")
 TRIAL = ("project_local","project_min","project_bad","native_local","native_min","native_bad",
          "disagree_early","disagree_end","last_norm2","sum_field_delta","last_field_delta")
-TABLES = ("links","blocks","policies","checks","failures")
-COUNTS = (2,6912,216,72,57)
+TABLES = ("links","blocks","policies","checks","failures","matching")
+COUNTS = (2,6912,216,72,57,18)
 FILES = ("endpoints.npz",*(x+".csv" for x in TABLES))
 DRAWS = 20000
 SEED = 20261217
@@ -312,6 +312,38 @@ def failures(x,t,j):
     return q
 
 
+def matched(x,t,m,checked,overlaps,draws):
+    """Post hoc H100 intersection by the assigned block and start, without selecting successful pairs."""
+    task = TASKS[t]
+    h = ENDS.index(100)
+    events = []
+    for r in CLOCKS:
+        j = ARMS.index((m,r))
+        z,a = x[r][t,:,0,h],x[r][t,:,j,h]
+        local = x[r+"_local"][t,:,j,h]
+        event = (percentage(z-a,z)<0)&np.isfinite(local)&(local>0)&(x[r+"_bad"][t,:,j,h]==0)
+        row, = (v for v in checked if v["task"]==task and v["proposal"]==m and
+                v["rule"]==r and v["horizon"]==100)
+        need(int(event.sum())==row["reversals"] and int((event.sum(1)>128).sum())==row["majority"],
+             "Inconsistent matched margin")
+        events.append(event)
+    p,n = events
+    both = p&n
+    linked = np.zeros_like(both)
+    for row in overlaps:
+        if row["task"]==task:
+            b = row["block"]
+            i = row["seed"]-assigned(b)[2]*10000-3000*t-2000
+            need(0<=i<256 and not linked[b,i],"Unexpected linked position")
+            linked[b,i] = True
+    return dict(task=task,proposal=m,horizon=100,starts=p.size,both=int(both.sum()),
+                project_only=int((p&~n).sum()),native_only=int((n&~p).sum()),neither=int((~(p|n)).sum()),
+                both_majority=int((both.sum(1)>128).sum()),
+                separate_majorities=int(((p.sum(1)>128)&(n.sum(1)>128)).sum()),
+                linked=int(linked.sum()),linked_both=int((linked&both).sum()),
+                **estimates({"both_rate":mean(both)},draws))
+
+
 def evaluate(x):
     todo = dict(links=validate(x),blocks=[],policies=[],checks=[],failures=[])
     draws = weights()
@@ -342,6 +374,8 @@ def evaluate(x):
                         if d is not None:
                             one.update({k:None if not np.isfinite(a[i]) else a[i] for k,a in d.items()})
                         todo["blocks"].append(one)
+    todo["matching"] = [matched(x,t,m,todo["checks"],todo["links"],draws)
+                        for t in range(len(TASKS)) for m in METHODS]
     for row in todo["blocks"]:
         for k in diagnostic_keys:
             row.setdefault(k,None)

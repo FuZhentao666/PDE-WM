@@ -27,7 +27,7 @@ PACKETS={
     "charges":("charges.py","panel.npz","reference.csv","inventory.json"),
     "field":("field_check.py","field_trial.py","fields.npz","trials.npz","reference.csv","inventory.json"),
     "native":("native.py","endpoints.npz","links.csv","blocks.csv","policies.csv","checks.csv",
-              "failures.csv","inventory.json"),
+              "failures.csv","matching.csv","inventory.json"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
     "feedback":("feedback.py","feedback.npz","costs.csv","poles.csv","signs.csv","tests.csv","inventory.json"),
     "multiplicity":("multiplicity.py","inventory.json","reference.csv","replication.csv",

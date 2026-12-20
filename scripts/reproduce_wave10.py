@@ -450,7 +450,7 @@ class Rebuild:
                     files = "risk_blocks.csv risk.csv trace.csv timing.csv prefix.csv validation.json"
                     self.rebuild(paths(panel,files),"summarize_wave10_width","--out",panel)
             elif suite == "cg_veto":
-                names = "links.csv blocks.csv policies.csv checks.csv failures.csv validation.json"
+                names = "links.csv blocks.csv policies.csv checks.csv failures.csv matching.csv validation.json"
                 self.rebuild(paths(d,names),script,*out)
                 self.rebuild((fig/"cg_veto.png",),"plot_wave10_native",*base,"--out",fig)
             elif suite == "charge":
