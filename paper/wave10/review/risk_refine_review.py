@@ -46,8 +46,8 @@ def inventory(root):
     versions=review.sources()
     del versions["wave10_risk_patch.py"]
     versions["wave10_risk_refine.py"]=RUNNER
-    m,store=rt.panel(root,"refine")
-    ledger=json.loads(gzip.decompress((root/"refine"/"receipts.json.gz").read_bytes()))
+    m,store=rt.panel(root,"refine_renew",label="refine")
+    ledger=json.loads(gzip.decompress((root/"refine_renew"/"receipts.json.gz").read_bytes()))
     need(any(status.split()[0]=="0" for status in m["exits"].values()) and m["revision"]==REV and
          m["ledger"]==a.rr.digest(ledger) and store["signs"].shape==(384,1),"incomplete refinement")
     items={k:{} for k in left}
