@@ -15,7 +15,7 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
-    if version=="reveal20":
+    if version in ("reveal20","reveal21"):
         from pde_wm import wave10_risk_reveal
         return wave10_risk_reveal,"reveal_development"
     if version=="angle19":

@@ -97,3 +97,34 @@ def test_duplicate_suffix_and_bad_trace():
     dummy={k:dict(steps=0,status="upstream",shared=100,last=100,values={}) for k in q}
     with pytest.raises(ValueError):
         r.check(dict(group=101,inputs=r.fingerprint(q),seed=r.seed(101,0),prefix=head["state"],runs=dummy),head)
+
+
+def test_wider_scalar_equivalence():
+    q=r.a.phase.read(r.a.FIXED,"jets")
+    w=np.repeat(r.a.field(q["initial"])[:,None],2,axis=0)
+    z=r.a.forcing(q["before"][0])[None].repeat(2,axis=0)
+    z[1,0]+=r.a.command(q["action"],r.a.field(q["jets"]))
+    args=(w,[31*r.v.UNIT]*2,z,r.GAP)
+    a,ra=r.v.step(*args)
+    b,rb=r.wide.step(*args,r.m.fft)
+    np.testing.assert_array_equal(a,b)
+    assert ra==rb
+    with pytest.raises(ValueError):
+        r.wide.physical(np.repeat(w,3,axis=1),r.m.fft)
+
+
+def test_scalar_threshold_extended():
+    # A single shear with peak 11.25 retains a norm below eight and vanishing transport.
+    z=np.zeros((1,1,2,64,64),np.int64)
+    for k in (4,8):
+        z[:,:,0,k,0]=45*r.m.Q//16
+    z=r.m.real_field(z)
+    with pytest.raises(ValueError,match="grid omega"):
+        r.m.slope(z,np.zeros_like(z))
+    result,_=r.wide.slope(z,np.zeros_like(z),r.m.fft)
+    err=(result/r.m.Q+z/r.m.Q*r.m.R2/100)
+    assert np.max(np.abs(err))<1.e-12
+    # Largest allowed scalar product and its negative fit in int64.
+    for x in (38*r.m.Q,-38*r.m.Q):
+        for y in (8*r.m.Q,-8*r.m.Q):
+            assert int(r.m.mul(np.int64(x),np.int64(y)))==x*y//r.m.Q

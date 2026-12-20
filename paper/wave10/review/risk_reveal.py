@@ -10,9 +10,9 @@ import json
 import time
 import numpy as np
 if __package__:
-    from . import risk_angle as a
+    from . import risk_angle as a, risk_scalar as wide
 else:
-    import risk_angle as a
+    import risk_angle as a, risk_scalar as wide
 
 m,v,need=a.m,a.v,a.need
 M=1<<60
@@ -181,7 +181,7 @@ def simulate(w,head,current,rows,shared,base,transform):
         if t in drives:
             f=drives[t]
         try:
-            state,r,p,e=a.tick(state,r,f,GAP,p,e,transform)
+            state,r,p,e=wide.tick(state,r,f,GAP,p,e,transform)
         except ValueError as exc:
             if str(exc)=="state norm":
                 failure="state norm"

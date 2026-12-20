@@ -58,7 +58,7 @@ def execute(c,target):
     op=kernel.Transform(LIB)
     q=r.a.phase.read(INPUT,"jets")
     source={}
-    for module in (r,r.a,r.m,r.v,kernel):
+    for module in (r,r.a,r.m,r.v,r.wide,kernel):
         source[Path(module.__file__).name]=sha(Path(module.__file__))
     source["risk_rkguard.py"]=sha(Path(r.__file__).with_name("risk_rkguard.py"))
     source[kernel.SOURCE.name]=sha(kernel.SOURCE)
