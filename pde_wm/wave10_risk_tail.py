@@ -17,6 +17,9 @@ def roster(name, parent=None):
                      n=2 if trial else 16, prefix=20 if trial else 492,
                      precision="complex128 state and float32 observer")
                 for q in panel.config("factors") if q["variant"]=="base" and (not trial or q["fit"]==0)]
+    if name in ("drytail", "taudit", "guard"):
+        from pde_wm import wave10_risk_tail_feedback as evaluation
+        return evaluation.roster(name, parent)
     raise ValueError(name)
 
 
@@ -120,4 +123,7 @@ def reach(c):
 def execute(c,target):
     if c["stage"] in ("warm","reach"):
         return reach(c)
+    if c["stage"] in ("drytail", "taudit", "guard"):
+        from pde_wm import wave10_risk_tail_feedback as evaluation
+        return evaluation.execute(c, target)
     raise ValueError(c["stage"])
