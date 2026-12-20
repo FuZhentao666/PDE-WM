@@ -1,0 +1,9 @@
+{
+  "git_commit": "c943d7433baf6e400a1e0f9a1783b9e0750b64c8",
+  "source_sha256": "acb1a8f41dfcaa4349ee34bb7f69ad0a3e963ba7cfb5d9fd77f14cc4c2b1b7ba",
+  "protocol": "4cc7244f3eb48f869f3c4c21ebb1324631ee32b903c001cefd8366c1b27cf3ff",
+  "parent": "cbba370d84acaf695c39acb65d2447602be83286eacf2fd1c3afe9b48cf8d090",
+  "config_sha256": "d0e9931c35586a90d95dcdd38458e17f4dfd4e5dd1a5e07a9b64c9e7249a73c6",
+  "jobs": 320,
+  "periods_per_complete": 1664000
+}
