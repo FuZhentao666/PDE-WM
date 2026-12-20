@@ -19,3 +19,35 @@
 | ultra_full | 256² | 85 | 160 | 40 | 256² 四倍步数，仅 H100 |
 
 前四行和 ultra 固定独立复算得到的第 50 期决策前真场，按傅里叶系数零填充到新网格。比较 full 或 ultra_full 检查从初态加密的额外影响。这里给出的 full 表示整段原命令回放，不是重新规划。各未来先共同计入第 50 期本地变化，再按自己的真实外力继续，分支两两共用相同外力。先报告第 50、60、80、100 期，长组再报 200、500。失效后保留未定义的结果。任何起点的换号都应报告，不能用平均误差替代。
+
+## 两个 H100 试跑的独立结果
+
+输入、方法和到达历史在[小型复算包](../results/wave10_risk/flux_demo/)中。[数值表](../results/wave10_risk/development/flux_demo.csv)同时保留所有五条未来及每个记录时点。表中为第 50 期脉冲相对该期零命令的累计含费增量。d0 为旧方案的实际后续外力，d1 为首次重抽的后续外力。每个单元格使用完全相同的固定前 49 条命令和同一条第 50 期提案。
+
+| 网格 | Jets d0 | Jets d1 | Turb d0 | Turb d1 |
+| --- | ---: | ---: | ---: | ---: |
+| low | −0.197359 | +0.286753 | −4.704114 | −0.214390 |
+| time | −0.197359 | +0.286753 | −4.704164 | −0.214385 |
+| wide | −0.197180 | +0.286661 | −1.612496 | +0.321584 |
+| fine | −0.197180 | +0.286661 | −1.612522 | +0.321569 |
+| full | −0.197268 | +0.286572 | −5.475183 | +0.302849 |
+| ultra | −0.197180 | +0.286661 | −1.484855 | +0.657432 |
+| ultra_full | −0.197268 | +0.286572 | −5.835358 | −0.029599 |
+
+Jets 的另三条重抽未来在七种设置下也全部增费，原未来在全部设置下省费。第 50 期的即时节省在 0.0309872 到 0.0309875 之间。没有无效项。同一条真实局部改善可以对应正负两种持续到 H100 的结果。这个例子与实现层面选择什么预测器无关。这里没有估计符号概率，也没有给连续 PDE 的严格正概率证明。
+
+Turb d1 在原网格下省费，保持相同原网格到达场、仅在第 50 期起空间加密会转为增费。在 256² 且从初态加密时又变为省费。扩大网格会改变前缀状态和后续分离，两种起始时刻需分别列出。不能把其符号差完全归于时间步，或选择一个分辨率把所有对照写成支持结论。
+
+Linux 端 14 项用时合计 2,761.80 进程秒。与原梯度形式的独立 64² 积分相比，H100 的最大绝对费用差为 Turb 7.63 × 10⁻¹³ 以内、Jets 1.83 × 10⁻¹⁴ 以内。全部 56 组端点的能量差分恒等式最大误差小于 2.36 × 10⁻¹⁴。Windows 独立重算两组 64² 全部能量记录，与 Linux 通量程序的最大绝对差为 Turb 6.90 × 10⁻¹³、Jets 1.82 × 10⁻¹⁵ 以内。有限差异较小不构成更长时间或连续极限的误差上界。
+
+## 复算
+
+最小包使用 NumPy 和 SciPy。数据只有两个已见的开发起点、执行器场、控制、驱动和各端点核验信息。输入已投影，不含模型文件。第 50 期费用不从汇总表读取。使用 --scheme 改变积分方式。所有加密模式都能从相同输入重新积分。
+
+```bash
+python -B -m paper.wave10.review.risk_future_flux results/wave10_risk/flux_demo/jets.npz --env jets --scheme low
+python -B -m paper.wave10.review.risk_future_flux results/wave10_risk/flux_demo/turb.npz --env turb --scheme fine
+python -B -m paper.wave10.review.risk_future_flux_review results/wave10_risk output/checks --pilot --repeat
+```
+
+[独立通量](../paper/wave10/review/risk_future_flux.py)及[输入抽取](../pde_wm/wave10_risk_flux.py)为 7c900ea。[汇总](../scripts/reduce_wave10_risk_flux.py)及[复核](../paper/wave10/review/risk_future_flux_review.py)为 2e27d9b。按[旧开发作业](WAVE10_RISK_FUTURES.md)相同的归档方式部署。独立版本 flux15 的首组使用 --group demo 和 --workers 10。完整组使用 --group replay，从已完成的 future14/suffix 读取。汇总入口 python -m scripts.reduce_wave10_risk_flux 加一个全新输出目录，首组额外使用 --pilot。输入与原始记录的哈希逐项绑定。若任一失效，保留旧尝试后再按原配置恢复。

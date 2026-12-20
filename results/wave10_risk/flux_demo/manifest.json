@@ -1,0 +1,1386 @@
+{
+  "data_sha256": "736d5fd804ccd171893a4b5fd65d880350341ea449cacac29f0a07d37b9fc8d4",
+  "dates": [
+    50,
+    60,
+    80,
+    100
+  ],
+  "descriptor": {
+    "jets": [
+      100.0,
+      0.05,
+      10
+    ],
+    "turb": [
+      1000.0,
+      0.1,
+      40
+    ]
+  },
+  "fields": {
+    "delta": {
+      "dtype": "float64",
+      "shape": [
+        14,
+        51,
+        5
+      ]
+    },
+    "fee": {
+      "dtype": "float64",
+      "shape": [
+        14
+      ]
+    },
+    "origin_energy": {
+      "dtype": "float64",
+      "shape": [
+        14,
+        1
+      ]
+    },
+    "original": {
+      "dtype": "float64",
+      "shape": [
+        14,
+        51,
+        5,
+        4
+      ]
+    },
+    "reference": {
+      "dtype": "float64",
+      "shape": [
+        14,
+        51,
+        5
+      ]
+    },
+    "steps": {
+      "dtype": "int64",
+      "shape": [
+        14
+      ]
+    },
+    "trace": {
+      "dtype": "float64",
+      "shape": [
+        14,
+        51,
+        5,
+        4
+      ]
+    },
+    "valid": {
+      "dtype": "bool",
+      "shape": [
+        14,
+        51,
+        5
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-1",
+          "configuration": "26cadeb283a1016bdb90d2565cb9137c144004eae088b8ffd366dfc580b364ca",
+          "device": "cpu",
+          "end": "2026-12-20T11:44:12.191305+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0000_26cadeb283",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:44:14.710348+00:00",
+            "pid": 595643
+          },
+          "parent_pid": 595615,
+          "pid": 595643,
+          "precision": "complex128 flux",
+          "records": "c8f116be0ac0b7be5047288c3de4f17604ee7245a8e38f5eeb81cc8d6eb1fb71",
+          "seconds": 1035.9075034209527,
+          "start": "2026-12-20T11:26:56.284314+00:00",
+          "state": "complete",
+          "summary": "cf2ebc346240952703edc1eed08df713f394e75c141fda0282066ebf0872f16f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "ultra_full",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "ultra_full",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "41cfb09eb7989e735dc5ce0b734a32b9149cef77f2f221236a48455d0cecdb69",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "31d62fe1986b671873e8fa1803e3754b4233be4f31adcba92fe9fa247bc87ea7",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "a8b144d5470ea22c814cf008367739ce9dfd1216ce2ab5e6a3cb2c5172ebca95",
+          "trace": "ef9fae8fc3064028a93f74910202e7654de9b335612aa403cecaceb8d0ed1785",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 88160
+      },
+      "job": "demo_0000_26cadeb283"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-2",
+          "configuration": "4b95f70f0674ff4b0752f98b62f7afe488f7dd593db0a18d8d277b5331978c17",
+          "device": "cpu",
+          "end": "2026-12-20T11:30:35.094853+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0001_4b95f70f06",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:30:36.725972+00:00",
+            "pid": 595636
+          },
+          "parent_pid": 595615,
+          "pid": 595636,
+          "precision": "complex128 flux",
+          "records": "76826e9e4b33bf440166fd62bad9e1be347ae55444ffd7b8b48fe6802489c571",
+          "seconds": 218.9317375558894,
+          "start": "2026-12-20T11:26:56.163660+00:00",
+          "state": "complete",
+          "summary": "eeba798ce440643f7f77ecbde46344fd75d063f9fa6ce6bb346eec52364cf336",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "ultra_full",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "ultra_full",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "0e2cd4704c3dc271008ba71fb6c38f8215fe6d11ca9be0ee850b97e9a2b6f623",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "899ace708fdc39ca2816d0fdf7e4e60cdc28a294cb1eda1eeef840912b3311ae",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "6a62c0d0d412ca57911bbf46d9ecde3fc08b092808d4a5d697de60380fd2b48a",
+          "trace": "1712c3022cb311c8cbdbd1e9b658337e35def4db87c791ae5270d137a7afe54e",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 22040
+      },
+      "job": "demo_0001_4b95f70f06"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-3",
+          "configuration": "c4af3e78b84c926ec0005386c8b697628b084a47e110d7fb506bc95666d7f454",
+          "device": "cpu",
+          "end": "2026-12-20T11:43:52.839553+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0002_c4af3e78b8",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:43:56.728742+00:00",
+            "pid": 595639
+          },
+          "parent_pid": 595615,
+          "pid": 595639,
+          "precision": "complex128 flux",
+          "records": "367633ef3594f0188285e4662d6705d20fbba77117a06f97c113449e9c9075c3",
+          "seconds": 1016.6090900648851,
+          "start": "2026-12-20T11:26:56.231003+00:00",
+          "state": "complete",
+          "summary": "c39749da4aaf56c7f488a55ac22569628b171c49f3e0b1498d00ab86e9a1978c",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "ultra",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "ultra",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "31541f83c0551dd9a4255ed682281b4ec5356bf235491dfea14c8d24f2ef7e89",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "bddb8856495c4b6822681598128c99d9a55ac746d396961c9540fad3cad5526b",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "3fac19303d3e280dcddd7ee21b773f7ceb8aba2e93c9c6f5925a49e3adf526db",
+          "trace": "21001f4135d210e622609ac53ff251083f0cf119d247278fe12bcd0f1c73a317",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 82280
+      },
+      "job": "demo_0002_c4af3e78b8"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-4",
+          "configuration": "37e85491bb8b2e4205107011fa48aa3671a71fdbb3c282c9839b5d3e7e53d92a",
+          "device": "cpu",
+          "end": "2026-12-20T11:30:19.593835+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0003_37e85491bb",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:30:21.854894+00:00",
+            "pid": 595637
+          },
+          "parent_pid": 595615,
+          "pid": 595637,
+          "precision": "complex128 flux",
+          "records": "ae53dff08cf6cba78f3b5a5fec03707171b3abc8cfb274058064001c395cbad5",
+          "seconds": 203.27324842498638,
+          "start": "2026-12-20T11:26:56.321082+00:00",
+          "state": "complete",
+          "summary": "b3516fe3b64af99aa23b5959a4b3462b9788c2c86ea6e33305af999804f72632",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "ultra",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "ultra",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "1cdeea36facab99885ceabc54ca433c208b1b6a51f9f8c7a1c9c80b1c32df81b",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "68e5ca4f6ba27c5fc994da51f3dd54ce7528cdde4e39fbde9ba50bcaf7eace28",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "5ebf93d2faff7d3a6a164dbe6f3b278512e650be2b86a130367ab663146a8c37",
+          "trace": "f97b0120a7e7d177c148592950460efcc67b3f89ee9c1849a347847d30f8592f",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 20570
+      },
+      "job": "demo_0003_37e85491bb"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-5",
+          "configuration": "ee01b8083bd6eb07794c282a8ef5471864afc6c075f42ba2035a095b5a6a0fd1",
+          "device": "cpu",
+          "end": "2026-12-20T11:28:12.534895+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0004_ee01b8083b",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:28:14.041652+00:00",
+            "pid": 595641
+          },
+          "parent_pid": 595615,
+          "pid": 595641,
+          "precision": "complex128 flux",
+          "records": "ee3b316efb985701ec855130722e0b1d725510389e377dffabc5addd4b72cccd",
+          "seconds": 76.40299433399923,
+          "start": "2026-12-20T11:26:56.132390+00:00",
+          "state": "complete",
+          "summary": "dd5826e9c66fe298f392348880424b6f16f1e3b4e828c4d5fb73a319c4829129",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "full",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "full",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "5d5de62f8b1db0cc259b9f7d54106bdb21a79de3ea5e3d4b7035f94025ca1170",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "cd274f09da612880a0aa16be6256ca10034348250d5d40b1f7b955002488120a",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "1dfd0a94949a4a5eef4e10904fda4b732a19a9bcfc0e2134bf7e922f174fc1d6",
+          "trace": "c0f61b56d5e0dc77bd89f7300de978764229250530db08a441228d849077b1bf",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 44080
+      },
+      "job": "demo_0004_ee01b8083b"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-6",
+          "configuration": "5638256ad69e317f4cec560db90bb9edac49a63a879ed508223025b1d233e947",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:19.240459+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0005_5638256ad6",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:22.126743+00:00",
+            "pid": 595635
+          },
+          "parent_pid": 595615,
+          "pid": 595635,
+          "precision": "complex128 flux",
+          "records": "8c0e080853c95d1b97509fb722e5fe6054bf9a7146d86af0390323604b6ca097",
+          "seconds": 23.0966839119792,
+          "start": "2026-12-20T11:26:56.144252+00:00",
+          "state": "complete",
+          "summary": "b1b57a7f21aba4c4359e75792f74f925ee1e0a0adc4ed48cce746cee56b6c5e2",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "full",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "full",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "227c06edd2b03e259fd4200c6434cd689547e78ed02c59ea7dd95f98e00eb809",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "f7d39d5ab1fcce5becd012746769d0163d75cd8ff0ed27a536f4c0650a604834",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "a61b5f96804fc9ebf8499eba0362ce6d3ef0a18ec180bce2269e2211fd55c5da",
+          "trace": "c53ebc935b36d2e794e514988097babbb91562d7eba89e22bb861aea82bd4749",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 11020
+      },
+      "job": "demo_0005_5638256ad6"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-7",
+          "configuration": "9151d0f33bb62203632353faa4a257e568b770014f44e7b3e48e546ffe346700",
+          "device": "cpu",
+          "end": "2026-12-20T11:28:16.408726+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0006_9151d0f33b",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:28:21.954344+00:00",
+            "pid": 595640
+          },
+          "parent_pid": 595615,
+          "pid": 595640,
+          "precision": "complex128 flux",
+          "records": "63749c9164e7686e062c731ba705a820bfbec3945c79176e02131b93b7868a1c",
+          "seconds": 80.22261160588823,
+          "start": "2026-12-20T11:26:56.186671+00:00",
+          "state": "complete",
+          "summary": "19dcfb359e63134aeaca6cde5418176c045751f4db2874f99a24d21ad30a2912",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "fine",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "fine",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "366c1bfe503178fdda597d5d1887540de3cde027b15fa4bb52b8c7a774906e33",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "bddb8856495c4b6822681598128c99d9a55ac746d396961c9540fad3cad5526b",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "4f3bdda2459a8446e5bc8a2f56a5ec9e75bf1de14c4456230db05289b603c84d",
+          "trace": "e0042bca985f541f593fcf43fe460c6523e8423934e6f6eabb1438f17d128ea1",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 42120
+      },
+      "job": "demo_0006_9151d0f33b"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-8",
+          "configuration": "e0ae9c8daabb126a8e3f6f1751a80d5b71f9006d15e6d30bec3060fba0aab06d",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:16.865490+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0007_e0ae9c8daa",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:18.421954+00:00",
+            "pid": 595642
+          },
+          "parent_pid": 595615,
+          "pid": 595642,
+          "precision": "complex128 flux",
+          "records": "5caf8512aa84a5db94aac50e1f3bd501fb41089c6e0af6e18a7270d4b97904c1",
+          "seconds": 20.590530443936586,
+          "start": "2026-12-20T11:26:56.275498+00:00",
+          "state": "complete",
+          "summary": "4487fbb40a5261f7e8b4ccee77a598d50b5fb1d369e373132765a35126bf1997",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "fine",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "fine",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "59077671d89565bab951465d47f0ef9d0ef9b2279b96ca040d7573d5018187df",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "5e7ac2bba95ef907de20d0e5c26eba05e94ae3f1193f72dc2ca70b9c62041d80",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "4e2eb6c254d449a95e26ddc92afa1dede449779ad7ffab3b401792ef5095a291",
+          "trace": "c8ed79a2e548de6b60f81b73df52780fe07287eff18f4edc8fa912b97c09d80d",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 10530
+      },
+      "job": "demo_0007_e0ae9c8daa"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-9",
+          "configuration": "5a090c19f6af2237040c42bcbf1140fe0e2a0435e43577c155c992d3cb98f5a5",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:38.666774+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0008_5a090c19f6",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:40.401986+00:00",
+            "pid": 595638
+          },
+          "parent_pid": 595615,
+          "pid": 595638,
+          "precision": "complex128 flux",
+          "records": "be526a5fb06641af0d8ae2be26ff320830d1c8c7e3047f989beb3ef4d705683d",
+          "seconds": 42.28454530099407,
+          "start": "2026-12-20T11:26:56.382841+00:00",
+          "state": "complete",
+          "summary": "7b1c59c2123c6cf688bb367ed469216b236a5501b9ac8058e350356f514a0255",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "wide",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "wide",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "eff3f33d86fe5b50c8b1ba3087f42754e4b5ce3759fe7c290b24542a7d9065a1",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "bddb8856495c4b6822681598128c99d9a55ac746d396961c9540fad3cad5526b",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "6a62c0d0d412ca57911bbf46d9ecde3fc08b092808d4a5d697de60380fd2b48a",
+          "trace": "56d43698f432cbe6bd55c16c26df6ddc7f915add050dace10b3c4b0ee952fef4",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 22040
+      },
+      "job": "demo_0008_5a090c19f6"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-10",
+          "configuration": "498a66c28c2b7b3c7a208bb58ad8a14ee41309536045321db3b913b4d91d834d",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:06.693937+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0009_498a66c28c",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:10.058392+00:00",
+            "pid": 595634
+          },
+          "parent_pid": 595615,
+          "pid": 595634,
+          "precision": "complex128 flux",
+          "records": "30232557052be1f0f5bb55003a300825a407860ae63785dd6ec809e1b801e93a",
+          "seconds": 10.485827372176573,
+          "start": "2026-12-20T11:26:56.208737+00:00",
+          "state": "complete",
+          "summary": "faffb70b2aa5b66280c57488ae96ceda15029ab46e6be14a3773698bec5647ed",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "wide",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "wide",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "c66f827eab9d72dbdd3dd23846935613afe1e1395857cecf3701f4dde9262035",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "5e7ac2bba95ef907de20d0e5c26eba05e94ae3f1193f72dc2ca70b9c62041d80",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "2bb342f7851e75583f698d5439c23a25b53905a7f9f3276abd2eb5203f77551b",
+          "trace": "6ed052a1ff7d9423542d2802f6970c2ad465378aedcbab0ecc89b5d608338805",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 5510
+      },
+      "job": "demo_0009_498a66c28c"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-10",
+          "configuration": "a1a368ff623104c47db86469ebf91bb2fc8ba9458942424ae350fad039aef9ef",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:28.697690+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0010_a1a368ff62",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:30.408074+00:00",
+            "pid": 595727
+          },
+          "parent_pid": 595615,
+          "pid": 595727,
+          "precision": "complex128 flux",
+          "records": "dff753b85f7eed827cd012fea6ecab8d0e7eb9f2cb3ad57630820ffb1ac4b86d",
+          "seconds": 17.05469644907862,
+          "start": "2026-12-20T11:27:11.643616+00:00",
+          "state": "complete",
+          "summary": "a4763db52ecc50b5e3e921c88f5fc9f70dac13aaed04169ee3f10512c815c660",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "time",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "time",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "87163eb706d6e92f7163199ac4b4b5438c51d8ff24a3bd43d828c588f0716e30",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "bddb8856495c4b6822681598128c99d9a55ac746d396961c9540fad3cad5526b",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "4f3bdda2459a8446e5bc8a2f56a5ec9e75bf1de14c4456230db05289b603c84d",
+          "trace": "df4a986321fccbaefdea1c07070c6c9f34edffec295ca7b2ff0a2bcc73d06ae9",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 42120
+      },
+      "job": "demo_0010_a1a368ff62"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-8",
+          "configuration": "6179bb85e354ce974d3849a8a0d4979332ae003ae93ef5714783570c05c9014e",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:24.941384+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0011_6179bb85e3",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:28.358670+00:00",
+            "pid": 595813
+          },
+          "parent_pid": 595615,
+          "pid": 595813,
+          "precision": "complex128 flux",
+          "records": "c7602910d6711766d847c135395a1776cbb32f2ea0b30c513cd98aec0ed48dd5",
+          "seconds": 4.856228374876082,
+          "start": "2026-12-20T11:27:20.085675+00:00",
+          "state": "complete",
+          "summary": "035115ddc3638fd6ab6330e9c3711a73c5e0c772a63a74af020fe41f0fe5963f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "time",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "time",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "c3b7d4f4be0e209b616b19fd6d245918c4eaaf1b4a8aaa81256b77a59a396319",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "b1846a7c3a239ae6aad283a85ba6d4909b59c0de16ad3965ac0ce622ecef8067",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "4e2eb6c254d449a95e26ddc92afa1dede449779ad7ffab3b401792ef5095a291",
+          "trace": "da3b6fc87b2423c363ac4154b8159731bd4146aaef9f6432277bd9e8056125f8",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 10530
+      },
+      "job": "demo_0011_6179bb85e3"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-6",
+          "configuration": "72938d5efe3084a40946716f8aea4d473dd91348d5e7c2a10fc7bb55fb16b90d",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:33.458891+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0012_72938d5efe",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:35.618336+00:00",
+            "pid": 595832
+          },
+          "parent_pid": 595615,
+          "pid": 595832,
+          "precision": "complex128 flux",
+          "records": "557f5fa280a73acf4b2639085a94fc235a9e854026ea57fe880e95b738f782b6",
+          "seconds": 9.623308157781139,
+          "start": "2026-12-20T11:27:23.836147+00:00",
+          "state": "complete",
+          "summary": "8b6f64ffd1cdadac98fa57372a364321ea274a31136b0404a6a95b9305d1388f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "turb",
+        "fit": 0,
+        "job": "probe_0000_768085ad54",
+        "origin": 63,
+        "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+        "precision": "complex128 flux",
+        "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "low",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "turb",
+          "fit": 0,
+          "job": "probe_0000_768085ad54",
+          "origin": 63,
+          "original_config": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "precision": "complex128 flux",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "low",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374"
+        },
+        "input_ids": {
+          "action": "d16ff63d66cd1516d0b59bd0b979f1f179eb599de0b9836f564ba960d5f41bd7",
+          "after": "1509abb37e5c3f3f8d3a2e2a97676edaaab032d603c5241dd43639b10a039e92",
+          "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+          "control": "78cacb057e98c9db57848ae09d320569a8617c38585550de77a4e93af10a8bcb",
+          "initial": "48398bb28571d01eaad4df9929da899a5a3edf9cbe9e921adfb8967dc2d1485f",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+        "output_ids": {
+          "delta": "b202baf9b58c74330c46c27a14f361a02b236f91d3d26c3bf462eb336ecf8138",
+          "fee": "ecfa2c67b52a4df46f9ca0798811b9dce806ba8e36dea4d71a12b86f5fd32434",
+          "origin_energy": "bddb8856495c4b6822681598128c99d9a55ac746d396961c9540fad3cad5526b",
+          "original": "5b06f50b5d60921529510e74ea12986c37cf6a56093b97d95fc762934d568478",
+          "reference": "3eed1d291faf7ecf33ebfb5c79d1040fc4d319d9fff4dc019a8502fb30cd1229",
+          "steps": "6a62c0d0d412ca57911bbf46d9ecde3fc08b092808d4a5d697de60380fd2b48a",
+          "trace": "143ff8ebc56043397b5eff44555b0549d9c8b63fcbda3e339d224e1796354f20",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 22040
+      },
+      "job": "demo_0012_72938d5efe"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-8",
+          "configuration": "6d73035606021e8d7d4f445ec63368a0321e7d5b97a05d557fec1acc36a88358",
+          "device": "cpu",
+          "end": "2026-12-20T11:27:32.487279+00:00",
+          "executor": "f8e80ade5b8f94bf93f2fcb88f3feaeaaea1522926118f4a4ec9a526b9e462bc",
+          "git": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+          "job": "demo_0013_6d73035606",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:27:34.741719+00:00",
+            "pid": 595867
+          },
+          "parent_pid": 595615,
+          "pid": 595867,
+          "precision": "complex128 flux",
+          "records": "a84e9290b51ee7f5307857908f3a8546a102e9d6995f48e0ea5ef4b8d7e809f1",
+          "seconds": 2.4589956011623144,
+          "start": "2026-12-20T11:27:30.028950+00:00",
+          "state": "complete",
+          "summary": "48805c6a27a9f11f720f8b58d83ea63cf48d7d35b118b246e1703081a65b0035",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "attempt": "attempt_000",
+        "backend": "cpu",
+        "env": "jets",
+        "fit": 0,
+        "job": "probe_0001_9886d76e47",
+        "origin": 63,
+        "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+        "precision": "complex128 flux",
+        "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+        "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+        "role": "flux_development",
+        "scheme": "low",
+        "source": "probe",
+        "stage": "replay",
+        "stop": 100,
+        "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+      },
+      "info": {
+        "config": {
+          "attempt": "attempt_000",
+          "backend": "cpu",
+          "env": "jets",
+          "fit": 0,
+          "job": "probe_0001_9886d76e47",
+          "origin": 63,
+          "original_config": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "precision": "complex128 flux",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "role": "flux_development",
+          "scheme": "low",
+          "source": "probe",
+          "stage": "replay",
+          "stop": 100,
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048"
+        },
+        "input_ids": {
+          "action": "b6bdb7ca090b7f6f2fb2d233dfb9bfbff21314966b6a94d6f88e99dd4c206544",
+          "after": "cf0fbdad6baa7163cd8458789a1a0edec586cff4469c4ac5bd9e42bc47fc672c",
+          "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+          "control": "770e7c048c38058282021e9a92dde445ebc77357be52513746fcea91061ee395",
+          "initial": "9924144b646992127ddbbab5db863064ce2731d636a2ee66805fc2b952038423",
+          "jets": "77d7233a20c95a835adda0d924092d8745ac74c3a3ce73e2c2aba1bba87dfe66"
+        },
+        "invalid": 0,
+        "origin": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+        "output_ids": {
+          "delta": "235344416d655281e9b8b36dd24e2d1898babbf99b94b66565c5f6cdb8a8ca04",
+          "fee": "491bd6672823bd6bce50e228de8cdc8ad4dfdea4118842b3507f60e8ad6e9e9c",
+          "origin_energy": "b1846a7c3a239ae6aad283a85ba6d4909b59c0de16ad3965ac0ce622ecef8067",
+          "original": "92ac67b74274c9bbc221900c4f43b002d29db18409352e00c482df08f1b1183f",
+          "reference": "5a74ebc7faed24c1d97c6544640e509051c0ee5152aa379df1e16cd40b59321e",
+          "steps": "2bb342f7851e75583f698d5439c23a25b53905a7f9f3276abd2eb5203f77551b",
+          "trace": "c451adf7b28bbaebdd729aca20e1cb2d21b520d59bf4eba66caf2f23953c3064",
+          "valid": "fdfce74cd813a98ee354f8e6eb7b061de960e4de895dce347603374b44688d8b"
+        },
+        "solver": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+        "source": "90082d882187351cbdf405173893471fc5bc58ad073616e401f5ccf9fcc98a4b",
+        "steps": 5510
+      },
+      "job": "demo_0013_6d73035606"
+    }
+  ],
+  "label": "flux_demo",
+  "receipt": "43b461665e5bbb233316689b0d8779e6e09bdab7665a9529c9a35a44b4ddf6bd",
+  "revision": "7c900ea5d8bd51bdd049f3b1491ab52bb95f84b8",
+  "schemes": {
+    "fine": [
+      128,
+      42,
+      2
+    ],
+    "full": [
+      128,
+      42,
+      2
+    ],
+    "low": [
+      64,
+      21,
+      1
+    ],
+    "time": [
+      64,
+      21,
+      2
+    ],
+    "ultra": [
+      256,
+      85,
+      4
+    ],
+    "ultra_full": [
+      256,
+      85,
+      4
+    ],
+    "wide": [
+      128,
+      42,
+      1
+    ]
+  }
+}
