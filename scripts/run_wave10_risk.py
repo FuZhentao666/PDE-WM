@@ -40,7 +40,7 @@ def worker(folder):
     c=read(folder.parent/"config.json")
     label=folder.parent.name
     t=time.monotonic()
-    status=dict(start=utc(),pid=os.getpid(),card=os.environ.get("HIP_VISIBLE_DEVICES"),
+    status=dict(start=utc(),pid=os.getpid(),card=os.environ.get("RISK_SLOT",os.environ.get("HIP_VISIBLE_DEVICES")),
                 git=os.environ["RISK_COMMIT"],configuration=digest(c),job=label,attempt=folder.name,
                 parent_pid=os.getppid(),state="running")
     save(folder/"status.json",status)
@@ -48,22 +48,32 @@ def worker(folder):
         import torch
         from pde_wm.wave10.common import sha
         torch.set_num_threads(1)
-        assert torch.cuda.device_count()==1
-        status.update(device=torch.cuda.get_device_name(),version=torch.__version__,
+        cpu=c.get("backend","cuda")=="cpu"
+        if not cpu:
+            assert torch.cuda.device_count()==1
+        status.update(device="cpu" if cpu else torch.cuda.get_device_name(),version=torch.__version__,
                       precision="double solver",executor=sha(Path(__file__)))
         if c["stage"]=="tree":
             from pde_wm.wave10_risk_tree import execute
         elif c["stage"]=="labels":
             from pde_wm.wave10_risk_panels import execute
+        elif c["stage"]=="control":
+            from pde_wm.wave10_risk_control import execute
+        elif c["stage"]=="ks":
+            from pde_wm.wave10_risk_ks import execute
+        elif c["stage"]=="oracle":
+            from pde_wm.wave10_risk_oracle import execute
         else:
             raise ValueError("Unsupported job type")
         print("start",label,utc(),flush=True)
-        result,meta=execute(c)
-        torch.cuda.synchronize()
+        result,meta=execute(c,device="cpu" if cpu else "cuda")
+        if not cpu:
+            torch.cuda.synchronize()
         torch.save(result,folder/"records.pt")
         save(folder/"summary.json",meta)
         status.update(state="complete",records=sha(folder/"records.pt"),summary=sha(folder/"summary.json"),
-                      peak_bytes=torch.cuda.max_memory_allocated(),peak_reserved=torch.cuda.max_memory_reserved())
+                      peak_bytes=0 if cpu else torch.cuda.max_memory_allocated(),
+                      peak_reserved=0 if cpu else torch.cuda.max_memory_reserved())
     except BaseException as exc:
         status.update(state="failed",error=str(exc)[:1200],type=type(exc).__name__)
         traceback.print_exc()
@@ -77,7 +87,15 @@ def worker(folder):
 def roster(group):
     if group in ("smoke","exact"):
         return tree_jobs(group)
-    from pde_wm.wave10_risk_panels import config
+    if group in ("kstrial","ksdev","cgtrial","cgdev"):
+        from pde_wm.wave10_risk_ks import config
+        return [c for c in config("ks"+group[2:]) if (c["backend"]=="cpu")==group.startswith("cg")]
+    if group in ("planningtrial","planning","references","gatetrial","tune","gates"):
+        from pde_wm.wave10_risk_control import config
+    elif group in ("oracle","otrial"):
+        from pde_wm.wave10_risk_oracle import config
+    else:
+        from pde_wm.wave10_risk_panels import config
     return config(group)
 
 
@@ -85,6 +103,10 @@ def launch(group,cards,root,retry=False):
     root.mkdir(exist_ok=True,parents=True)
     jobs=json.loads(json.dumps(roster(group),allow_nan=False))
     assert len(jobs)==len({digest(c) for c in jobs})
+    kinds={c.get("backend","cuda") for c in jobs}
+    assert len(kinds)==1 and kinds.issubset({"cpu","cuda"})
+    cpu="cpu" in kinds
+    assert all((slot<0)==cpu for slot in cards)
     commit=os.environ["RISK_COMMIT"]
     plan=dict(group=group,git=commit,jobs=jobs)
     if (root/"plan.json").exists():
@@ -130,7 +152,11 @@ def launch(group,cards,root,retry=False):
             env=dict(os.environ)
             for key in ("CUDA_VISIBLE_DEVICES","ROCR_VISIBLE_DEVICES","HIP_VISIBLE_DEVICES"):
                 env.pop(key,None)
-            env["HIP_VISIBLE_DEVICES"]=str(card)
+            env["RISK_SLOT"]=str(card)
+            if cpu:
+                env.update(HIP_VISIBLE_DEVICES="-1",ROCR_VISIBLE_DEVICES="-1",CUDA_VISIBLE_DEVICES="")
+            else:
+                env["HIP_VISIBLE_DEVICES"]=str(card)
             command=[sys.executable,"-u",str(Path(__file__).resolve()),"--worker",str(dest)]
             with (dest/"run.log").open("xb") as f:
                 child=subprocess.Popen(command,env=env,stdout=f,stderr=subprocess.STDOUT)
