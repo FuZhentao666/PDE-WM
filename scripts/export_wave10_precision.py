@@ -54,14 +54,17 @@ def tick(mask):
     return np.where(mask.any(-1), mask.argmax(-1)+1, -1)
 
 
-def paid_arrays(trace, metrics, initial, n=s.N, ends=s.ENDS):
+def paid_arrays(trace, metrics, initial, n=s.N, ends=s.ENDS, *, policies=None):
     """Recompute first alarms and every prefix from ordered FP32 observations."""
     import torch
     from pde_wm.wave10.common import tensor_id
     from pde_wm.wave10 import panel
-    a, h = 5, max(ends)
+    # The registered five-arm export always uses the default. The separate
+    # packing check needs the identical arithmetic on two four-arm panels.
+    configured = s.POLICIES if policies is None else policies
+    a, h = 1+len(configured), max(ends)
     expect = (a*n, h)
-    labels = ["zero", *map(panel.arm_id, s.POLICIES)]
+    labels = ["zero", *map(panel.arm_id, configured)]
     need(trace["pair_id"] == metrics["rows"]["zero"]["pair_id"] and trace["labels"] == labels
          and list(metrics["rows"]) == labels, "Panel changed")
     t = trace["trace"]
@@ -223,10 +226,11 @@ def content(arrays, idx):
     return {k: np.asarray(v[idx]) for k, v in arrays.items()}
 
 
-def validate_arrays(arrays, aborted):
-    need(set(arrays) == set(PLAN), "Missing result arrays")
+def validate_arrays(arrays, aborted, *, arms=5):
+    need(set(arrays) == set(PLAN) and arms in (4,5), "Missing result arrays")
     for k, (shape, dtype) in PLAN.items():
-        need(arrays[k].shape == shape and arrays[k].dtype.str == dtype, "Bad array "+k)
+        expected = (arms, *shape[1:]) if shape else shape
+        need(arrays[k].shape == expected and arrays[k].dtype.str == dtype, "Bad array "+k)
     first, code, cost = (arrays[k] for k in ("first", "code", "costs"))
     need(arrays["aborted"] == int(aborted) and np.all((first == -1) | ((first > 0) & (first <= 500)))
          and np.all(np.isin(code, (0, 3, 6, 7, 8))) and not np.isinf(cost).any() and
