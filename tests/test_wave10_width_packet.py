@@ -46,8 +46,22 @@ def test_anonymous_grouping_reader(monkeypatch,tmp_path):
     for k,v in w.ref.blank(True).items():
         data[k][199]=v
     monkeypatch.setattr(w,"records",lambda folder,history:synthetic(data))
-    stats.summarize(tmp_path)
-    packed,expected=packet.grouping(tmp_path,None,data)
+    archive=tmp_path/"panel_width"
+    archive.mkdir()
+    stats.summarize(archive)
+    packed,expected=packet.grouping(archive,None,data)
+    original=tmp_path/"jets_precision"
+    original.mkdir()
+    (original/"validation.json").write_text('{"numerical_aborts":1}',encoding="ascii")
+    w0=[dict(horizon=v["horizon"],arm="union",failure=v["P"],failure_blocks=v["P_blocks"])
+        for v in expected["risk"]]
+    stats.write_csv(original/"counts.csv",w0)
+    from scripts.wave10_report_followups import width
+    assert "81,920" in width(tmp_path) and "N→F" in width(tmp_path)
+    w0[0]["failure"]="0"
+    stats.write_csv(original/"counts.csv",w0)
+    with pytest.raises(ValueError,match="Different parent union"):
+        width(tmp_path)
     verified=audit.verify_width(data,packed,expected)
     assert verified["risk"][-1]["added_R_NF"]==2
     assert verified["risk"][-1]["zero_disagree"]==1

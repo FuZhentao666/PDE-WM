@@ -1163,6 +1163,60 @@ def precision(a):
 [统计摘要](wave10_archive/jets_precision/validation.json) · [首次报警](wave10_archive/jets_precision/first.csv) · [逐块计数](wave10_archive/jets_precision/risk_blocks.csv) · [逐块代价和尾部](wave10_archive/jets_precision/policy_blocks.csv) · [全部配对](wave10_archive/jets_precision/paired.csv) · [独立复核](../paper/wave10/review/REFITS.md)。"""
 
 
+def width(a):
+    d=a/"panel_width"
+    if not (d/"validation.json").is_file():
+        return ""
+    meta=read(d/"validation.json")
+    original=read(a/"jets_precision/validation.json")
+    require((meta["blocks"],meta["starts"],meta["pairs"],meta["new_independent_tests"])==(320,81920,16,0)
+            and meta["periods"]==1664000*(320-meta["numerical_aborts"])
+            and meta["numerical_aborts"]==original["numerical_aborts"],"Incomplete numerical regrouping")
+    counts=lookup(rows(a/"jets_precision/counts.csv"),"horizon arm")
+    risks=lookup(rows(d/"risk.csv"),"horizon")
+    prefix=lookup(rows(d/"prefix.csv"),"left right arm horizon metric")
+    series=lookup(rows(d/"trace.csv"),"left right arm signal")
+    require((len(risks),len(prefix),len(series))==(5,400,80),"Missing panel comparison")
+    risk=[]
+    for h in ("20","50","100","200","500"):
+        r=risks[h,]
+        require(r["P"]==counts[h,"union"]["failure"] and r["P_blocks"]==counts[h,"union"]["failure_blocks"]
+                and r["starts"]=="81920" and r["blocks"]=="320","Different parent union")
+        line=[h,*[r[k]+" / "+r[k+"_blocks"] for k in ("P","R","NF")]]
+        for left,right in (("P","R"),("P","NF"),("R","NF")):
+            add,loss=[r[k+"_"+left+"_"+right] for k in ("added","lost")]
+            require(int(r[left])+int(add)-int(loss)==int(r[right]),"Unpaired risk change")
+            line.append(add+" / "+loss)
+        risk.append([*line,r["zero_disagree"]])
+    track=[]
+    labels={"PR":("zero","contrast","state","direct","fir"),
+            "RN":("zero","contrast","state","direct"),
+            "RF":("zero","fir","contrast","state"),"NF":("zero","contrast","state")}
+    for pair,names in labels.items():
+        for name in names:
+            key=(*pair,name)
+            parts=[series[key+(k,)] for k in ("action","field","effort","cumulative","alarm")]
+            require(all(x["starts"]=="81920" and int(x["missing"])==meta["numerical_aborts"]*256 and
+                        sum(int(x[q]) for q in ("same_bytes","different_bytes","missing_blocks"))==320
+                        for x in parts),"Wrong denominator")
+            ends=[prefix[key+("500",k)] for k in ("paid","reference","gain")]
+            track.append([pair[0]+"→"+pair[1],NAMES[name],*(x["changed"] for x in parts),
+                          *(x["changed"] for x in ends),fmt(ends[-1]["max_abs"],4)])
+    return f"""#### 同一批 Jets 模型改变并行分组后的差异
+
+[技术复核](../docs/WAVE10_PANEL_WIDTH.md)在读取新控制结果前确定。P 是原来的五策略评测，R 在同一复核进程中重复五策略，N 同时执行零控制、C、S、D，F 同时执行零控制、FIR、C、S。每块的三次调用顺序循环轮换。合并组取 N 的 C、S、D 和 F 的 FIR。各自沿用同次计算的零控制，任一零控制失败均计入合并组。训练中止的 {meta['numerical_aborts']} 块全部计失败，缺失轨迹不计作一致。
+
+前三个结果列为失败起点数 / 涉及块数，后三个比较列为后者相对前者新增 / 不再失败的起点数。最后一列是 N 与 F 的零控制失败状态不同的起点数。每行分母都是 81,920 个起点和 320 块。原风险上限只使用 P。
+
+{table(["期数","P","R","合并组","P→R","P→合并组","R→合并组","零控制不一致"],risk)}
+
+以下各列均比较相同起点。前五列数字统计到第 500 期至少有一次记录值不同的起点。随后三列统计第 500 期总成本、零控制分母和收益的差异数。末列为收益差绝对值的最大值，单位为百分点。有任何一侧缺失时不报最大值。P→R 检查重算，R→N 和 R→F 同时涉及批次宽度及可能的位置变化，N→F 保持同一宽度。
+
+{table(["对照","策略","动作","场代价","动作代价","累计","报警","末期代价","分母","收益","最大差"],track)}
+
+相同的记录值不能证明未记录网格场逐位相同。字节比较另列，可区分数值相等但位型不同的记录。这些结果只覆盖本平台和指定的策略排列。[时序与指纹](wave10_archive/panel_width/trace.csv) · [首次差异](wave10_archive/panel_width/timing.csv) · [各期成本与收益](wave10_archive/panel_width/prefix.csv) · [按块失败](wave10_archive/panel_width/risk_blocks.csv) · [独立复算](../paper/wave10/review/REFITS.md)。"""
+
+
 def block_risk(a):
     data=lookup(rows(a/"evidence/block_risk.csv"),"env arm")
     require(len(data)==15,"Wrong number of risk targets")
