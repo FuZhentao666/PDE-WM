@@ -15,6 +15,9 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
+    if version=="scan17":
+        from pde_wm import wave10_risk_scan
+        return wave10_risk_scan,"scan_development"
     if version=="phase16":
         from paper.wave10.review import risk_one_phase
         return risk_one_phase,"phase_development"
