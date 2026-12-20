@@ -45,6 +45,10 @@ def worker(folder):
                 parent_pid=os.getppid(),state="running")
     save(folder/"status.json",status)
     try:
+        if c.get("training"):
+            dest=Path(c["training"])
+            assert dest.parent==BASE and dest.name not in ("src","logs","checks","estimators")
+            os.environ.update(WAVE10_OUTPUT=str(dest),WAVE10_DATA=str(dest/"data"))
         import torch
         from pde_wm.wave10.common import sha
         torch.set_num_threads(1)
@@ -59,6 +63,9 @@ def worker(folder):
             from pde_wm.wave10_risk_panels import execute
         elif c["stage"]=="control":
             from pde_wm.wave10_risk_control import execute
+        elif c["stage"]=="refit":
+            from pde_wm.wave10_risk_refit import execute
+            status.update(precision="original training protocol")
         elif c["stage"]=="ks":
             from pde_wm.wave10_risk_ks import execute
         elif c["stage"]=="oracle":
@@ -87,6 +94,12 @@ def worker(folder):
 def roster(group):
     if group in ("smoke","exact"):
         return tree_jobs(group)
+    if group in ("modepilot","modes","fieldmodes"):
+        from pde_wm.wave10_risk_modes import config
+        return config(group)
+    if group in ("preparetrial","fittrial"):
+        from pde_wm.wave10_risk_refit import config
+        return config(group)
     if group in ("kstrial","ksdev","cgtrial","cgdev"):
         from pde_wm.wave10_risk_ks import config
         return [c for c in config("ks"+group[2:]) if (c["backend"]=="cpu")==group.startswith("cg")]

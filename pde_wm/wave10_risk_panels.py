@@ -47,7 +47,7 @@ class Panel:
         self.device=device
         variant=c["variant"]
         self.spec=spec=v.settings(env,c["scheme"])
-        self.op=op=r.Flow(spec,device,variant)
+        self.op=op=r.Flow(spec,device,"damping" if variant=="shift_damp" else variant)
         self.g=g=op.n
         bank,self.proof=v.inputs(env,c["initial"],c["noise"],n,h)
         self.fit=tuple(c["refit"]) if "refit" in c else v.SOURCES[c["fit"]]
@@ -58,7 +58,11 @@ class Panel:
         self.initial=op.energy(self.init)[0]
         self.noise=bank["noise"].transpose(0,1).contiguous().to(device)
         self.sites=bank["sites"].to(device)
-        self.readout=bank["original_readout"].to(device)
+        readout,antenna=bank["original_readout"],bank["jets"]
+        if variant in ("single","mixed"):
+            from pde_wm.wave10_risk_modes import replacement
+            antenna,readout,_=replacement(antenna,spec["period"],variant)
+        self.readout=readout.to(device)
         if variant in ("layout","shift_damp"):
             self.sites=(self.sites+self.sites.new_tensor(c.get("shift",[5,7])))%64
         drive=bank["drive"].transpose(0,1).contiguous()
@@ -66,7 +70,7 @@ class Panel:
             drive=drive*.5
         if variant=="hold":
             drive=drive[:1].expand_as(drive)
-        self.maps=s.spatial_map(bank["jets"],g,device)
+        self.maps=s.spatial_map(antenna,g,device)
         source=s.spatial_map(s.forcing_basis(),g,device)
         self.force=s.linear_combination(drive.reshape(-1,4).to(device),source,g).reshape(h,n,g,-1)
         self.scales=torch.tensor(SCALES,device=device,dtype=torch.float64)
