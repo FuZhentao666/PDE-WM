@@ -941,3 +941,9 @@ Every one of the 24,576 policy and scheme records showed guarded distance growth
 ## 2026-12-20 09:00 CST · Validation before comparing panel widths
 
 At 798f7c5 the exporter was tested with artificial, full-size 256-start, 500-period traces and a deliberately damaged record, independently of the prospective outcomes. Windows and Linux passed the 74 related width and precision tests across the two implementations. The summary code separates positions where a tensor's bytes changed, numerical discrepancies, missing costs, and failures added or lost by regrouping. It checks that an earliest disagreement among three histories affects at least two of the three pairs. Tests cover a missing zero reference, a failed preparation, repeated policies and differences that disappear by the last period. The technical budget is now 2,064 scheduled checks, 1,282 of them already reconstructible at this point. The 41,352 scientific assignments and the preregistered Jets risk calculation are unchanged.
+
+## 2026-12-20 09:04 CST · Independent verification of numerical grouping
+
+The standalone reader reproduces all 16 comparisons of paired records, 80 first-discrepancy distributions, 400 horizon and metric combinations and both zero references in the regrouped failure calculation. A separate 320-block synthetic test injected a change of denominator, a latent alarm, a byte change, an unavailable training block and malformed receipts. The expected discrepancies were recovered and malformed evidence rejected. No fresh control endpoint was inspected. 152 relevant tests passed on Windows.
+
+The [charge input certificate](wave10_archive/charge/preflight.json.gz) is included to link the upcoming Jets release to all 76,488 earlier starts. This is an input-only record with 64 banks produced before the charge evaluation. It does not assert completion of the charge experiment. Partial verification uses the presence of an actual release manifest to distinguish the two.

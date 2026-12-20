@@ -34,6 +34,10 @@ def verify(data):
         need(arr.shape == shape and arr.dtype.str == dtype, "Wrong size or type for "+k)
     merged = np.concatenate([data["earlier"], data["initial"].reshape(-1, 32)])
     need(len(np.unique(merged.view("V32"))) == 414408, "Reused inputs")
+    return verify_charges(data)
+
+
+def verify_charges(data):
     a = data["first"]
     m = data["code"]
     abort = data["aborted"] == 1
@@ -200,8 +204,166 @@ def compare(path, values):
     need(not todo, "Missing estimate")
 
 
+# Optional grouping study. Its inputs are differences from the original panel.
+WIDTH = {"costs": ((320, 13, 5, 256, 4), "<u4"), "first": ((320, 13, 256, 4), "<u2"),
+         "code": ((320, 13, 256), "|u1"), "when": ((320, 16, 256, 5), "<i2"),
+         "fingerprints": ((320, 18, 5, 32), "|u1")}
+W_GROUPS = {"P": (0,1,2,3,4), "R": (0,1,2,3,4), "N": (0,1,2,3), "F": (0,4,1,2)}
+W_START = {"P": 0, "R": 5, "N": 10, "F": 14}
+W_ORDERS = ("RNF", "RFN", "NRF", "NFR", "FRN", "FNR")
+W_PAIRS = [(x,y,i) for x,y in ("PR", "RN", "RF", "NF") for i in W_GROUPS[y] if i in W_GROUPS[x]]
+W_SIGNALS = ("action", "field", "effort", "cumulative", "alarm")
+
+
+def width_decode(parent, packed):
+    need(set(packed)==set(WIDTH), "Missing grouping measurements")
+    for k,(shape,dt) in WIDTH.items():
+        need(packed[k].shape==shape and packed[k].dtype.str==dt, "Wrong grouping array "+k)
+    ok = ~parent["aborted"].astype(bool)
+    for k in WIDTH:
+        if k!="when":
+            need(not packed[k][~ok].any(), "Measurements on an aborted block")
+    t = packed["when"]
+    need(np.all(t[~ok]==-2) and np.all((t[ok]==-1)|((t[ok]>0)&(t[ok]<=500))),
+         "Wrong grouping discrepancy time")
+    schedule = np.array([*W_GROUPS["R"],*W_GROUPS["N"],*W_GROUPS["F"]])
+    values = {}
+    for key in ("first","costs","code"):
+        original = parent[key]
+        bits = original[:,schedule].view(packed[key].dtype)
+        reconstructed = np.bitwise_xor(packed[key],bits).view(original.dtype)
+        values[key] = np.concatenate([original,reconstructed],axis=1)
+    for label in "RNF":
+        base = W_START[label]
+        other = {k:v[:,base:base+len(W_GROUPS[label])] for k,v in values.items()}
+        verify_charges(dict(**other,aborted=parent["aborted"]))
+    return values
+
+
+def width_risks(first):
+    per_block, pooled = [], []
+    for horizon in HORIZONS:
+        bad = ((first>0)&(first<=horizon)).any(-1)
+        failures = {"P":bad[:,:5].any(1), "R":bad[:,5:10].any(1),
+                    "NF":bad[:,10:14].any(1)|bad[:,14]|bad[:,15]}
+        for l,r in (("P","R"),("P","NF"),("R","NF")):
+            failures["added_"+l+"_"+r] = failures[r]&~failures[l]
+            failures["lost_"+l+"_"+r] = failures[l]&~failures[r]
+        failures["zero_disagree"] = bad[:,10]!=bad[:,14]
+        total = dict(horizon=horizon,blocks=320,starts=81920)
+        columns = {}
+        for k,f in failures.items():
+            columns[k] = np.count_nonzero(f,axis=1)
+            total[k] = int(np.count_nonzero(f))
+            total[k+"_blocks"] = int(np.count_nonzero(columns[k]))
+        pooled.append(total)
+        for i,(ds,seed) in enumerate(ASSIGNED):
+            per_block.append(dict(block=i,dataset=ds,training=seed,order=W_ORDERS[i%6],horizon=horizon,
+                                  **{k:int(col[i]) for k,col in columns.items()}))
+    return per_block,pooled
+
+
+def width_signals(values, packed):
+    summary, timing = [], []
+    tick, prints = packed["when"],packed["fingerprints"]
+    # If two histories agree through t, their relationship with a third
+    # history agrees through t as well, including matched NaNs.
+    for p in (0,1,2):
+        m = tick[:,[i for i,(x,y,k) in enumerate(W_PAIRS) if x!="P" and k==p]]
+        a,b,c = np.split(np.where(m<0,501,m),3,axis=1)
+        need(np.all((a>=np.minimum(b,c))&(b>=np.minimum(a,c))&(c>=np.minimum(a,b))),
+             "Inconsistent comparison triangle")
+    for index,(l,r,p) in enumerate(W_PAIRS):
+        i,j = (W_START[x]+W_GROUPS[x].index(p) for x in (l,r))
+        dates = tick[:,index]
+        u,v = values["first"][:,i],values["first"][:,j]
+        earlier = np.minimum(np.where(u==-1,501,u),np.where(v==-1,501,v))
+        changed = (dates[...,4,None]>0)&(dates[...,4,None]<=earlier)
+        need(np.all((u==v)|changed) and np.all((values["code"][:,i]==values["code"][:,j])|changed[...,2]),
+             "Unreported change of alarm")
+        for col,name in enumerate(W_SIGNALS):
+            key = dict(left=l,right=r,arm=POLICIES[p],signal=name)
+            times = dates[...,col]
+            equal = np.all(prints[:,i,col]==prints[:,j,col],axis=-1)
+            seen = (times>0).any(-1)
+            absent = (times==-2).all(-1)
+            need(not (equal&seen).any(), "Equal fingerprints with unequal values")
+            if col in (1,2,3):
+                pos = 0 if col==3 else col
+                x,y = (values["costs"][:,slot,:,:,pos] for slot in (i,j))
+                unequal = (x!=y)&~(np.isnan(x)&np.isnan(y))
+                pending = (times[:,None]<1)|(times[:,None]>np.array(HORIZONS)[None,:,None])
+                need(not (pending&unequal).any(), "Unreported change of cost")
+            bins = np.bincount((times.ravel()+2).astype(int))
+            timing.extend(dict(**key,period=d-2,starts=int(n)) for d,n in enumerate(bins) if n>0)
+            summary.append(dict(**key,starts=81920,changed=int(bins[3:].sum()),
+                                changed_blocks=int(seen.sum()),missing=int(bins[0]),
+                                same_bytes=int((equal&~absent).sum()),different_bytes=int((~equal&~absent).sum()),
+                                missing_blocks=int(absent.sum()),earliest=int(times[times>0].min()) if seen.any() else None))
+    return summary,timing
+
+
+def width_prefixes(costs):
+    rows = []
+    for l,r,p in W_PAIRS:
+        for col,name in enumerate(("paid","field","effort","gain","reference")):
+            for j,horizon in enumerate(HORIZONS):
+                pair = []
+                for group in (l,r):
+                    position = 0 if name=="reference" else W_GROUPS[group].index(p)
+                    pair.append(costs[:,W_START[group]+position,j,:,col%4].astype(np.float64))
+                x,y = pair
+                bad_x,bad_y = np.isnan(x),np.isnan(y)
+                changed = (x!=y)&~(bad_x&bad_y)
+                valid = not (bad_x|bad_y).any()
+                rows.append(dict(left=l,right=r,arm=POLICIES[p],horizon=horizon,metric=name,starts=x.size,
+                                 changed=int(np.count_nonzero(changed)),
+                                 changed_blocks=int(np.count_nonzero(np.any(changed,axis=1))),
+                                 invalid=int((bad_x|bad_y).sum()),one_invalid=int((bad_x!=bad_y).sum()),
+                                 left_mean=None if bad_x.any() else float(x.mean()),
+                                 right_mean=None if bad_y.any() else float(y.mean()),
+                                 difference=float((y-x).mean()) if valid else None,
+                                 max_abs=float(np.max(np.abs(x-y))) if valid else None))
+    return rows
+
+
+def verify_width(parent,packed,report):
+    values = width_decode(parent,packed)
+    risk_blocks,risk_total = width_risks(values["first"])
+    traces,timing = width_signals(values,packed)
+    result = dict(risk_blocks=risk_blocks,risk=risk_total,trace=traces,timing=timing,
+                  prefix=width_prefixes(values["costs"]))
+    need(result.keys()==report.keys(), "Missing width table")
+    for k,rows in result.items():
+        need(len(rows)==len(report[k]), "Wrong length of "+k)
+        for line,expected in zip(rows,report[k],strict=True):
+            need(line.keys()==expected.keys(), "Grouping columns changed")
+            for field,value in line.items():
+                raw=expected[field]
+                if isinstance(value,float):
+                    need(math.isclose(float(raw),value,rel_tol=1.e-12,abs_tol=1.e-12),"Grouping value changed")
+                else:
+                    need(raw==("" if value is None else str(value)), "Grouping count or label changed")
+    return result
+
+
+def width_packet(path,parent,out):
+    with np.load(path/"width.npz",allow_pickle=False) as z:
+        need(len(z.files)==len(WIDTH),"Repeated width field")
+        packed = {key:z[key] for key in z.files}
+    report = json.loads((path/"width.json").read_bytes())
+    result = verify_width(parent,packed,report)
+    if out:
+        (out/"width.json").write_bytes((json.dumps(result,indent=2,allow_nan=False)+"\n").encode())
+    print("Verified sixteen technical comparisons on 320 blocks at five horizons")
+    print("H500 failures by grouping", {k:result["risk"][-1][k] for k in ("P","R","NF")})
+
+
 def metadata(path):
-    hashes = {k: sha256((path/k).read_bytes()).hexdigest() for k in ("panels.npz", "risk.json", "reference.csv")}
+    files = ["panels.npz","risk.json","reference.csv"]
+    if (path/"width.npz").exists() or (path/"width.json").exists():
+        files.extend(["width.npz","width.json"])
+    hashes = {k: sha256((path/k).read_bytes()).hexdigest() for k in files}
     return dict(assignment=ASSIGNED, arms=list(POLICIES), horizons=list(HORIZONS), events=list(EVENTS[:-1]),
                 charges=["paid", "state", "effort", "gain"], splits=list(SPLITS), sizes=SPLITS, sha256=hashes)
 
@@ -223,6 +385,8 @@ def main(path, out=None):
         out.mkdir(exist_ok=False, parents=True)
         dump(out/"recomputed.csv", values)
         (out/"risk.json").write_bytes((json.dumps(actual, indent=2)+"\n").encode())
+    if (path/"width.npz").exists():
+        width_packet(path,data,out)
     print("Verified", len(values), "paired and single-policy summaries with 20000 draws")
     print("Failed starts", limit["failures"], "of 81920. Blocks affected", limit["affected"], "of 320")
     print("Upper 95% limit", limit["rounded_20"], "strictly below 1%", limit["below_one_percent"])

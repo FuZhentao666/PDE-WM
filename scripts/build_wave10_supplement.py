@@ -60,7 +60,7 @@ def components(results,folder,partial):
         from scripts import build_wave10_replay_packet as replay
         from scripts import build_wave10_seed_packet as seeds
         from scripts import check_wave10_multiplicity as tests
-        refits.build(results,folder/"refits-audit.zip")
+        refits.build(results,folder/"refits-audit.zip",with_width=True)
         charges.build(results,folder/"charges-audit.zip")
         intervention.build(results,folder/"interventions-audit.zip")
         distances.build(results,folder/"interventions-audit.zip",folder/"distances-audit.zip")

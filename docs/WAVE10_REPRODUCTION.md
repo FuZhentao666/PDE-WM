@@ -228,10 +228,28 @@ To use the released records alone, run the following commands from a complete ch
 ~~~bash
 python scripts/export_wave10_precision.py --verify
 python scripts/reproduce_wave10.py --statistics --only jets_precision
-python scripts/build_wave10_precision_packet.py
+python scripts/build_wave10_precision_packet.py --with-width
 ~~~
 
 For a new simulation, set `WAVE10_PRECISION` to its absolute `outputs/wave10_precision` directory before invoking the exporter. Give the exporter a fresh `--out` directory and pass `--history results/wave10_archive` to it and to `summarize_wave10_precision.py`. The input history flag takes a directory of earlier certificates. The exporter additionally requires the full per-period records and fit metadata. The archive includes each ordered start's costs, gains and first alarms in ten shards, along with the corresponding assignment and training receipts. Public readers check these endpoints. They cannot reconstruct an observer's internal states between observations.
+
+### Sensitivity to grouping the same five policies
+
+The public statistics command for Jets above also reconstructs the [panel width comparison](WAVE10_PANEL_WIDTH.md). This separate computation uses the original fits and contributes no new samples. The [NumPy reader](../paper/wave10/review/REFITS.md) verifies both sets of results from the anonymous packet. A standalone packet of just the original 320 blocks can be built by omitting `--with-width`.
+
+For a fresh technical replay, complete all 640 Jets assignments first. Keep the data, fits and job directories in the same place. Use the same accelerator environment. Execute these commands from the original simulation working directory with the registered sources and published locks. The first two invocations use the driver and locks at 08678ec with the driver revision set to c943d74. The export and analysis require the current scripts. Set the two absolute paths to the **same** parent directory used by the new precision run and a **different** fresh width directory, respectively. Keep the earlier certificates in the analysis archive. Use only assigned cards.
+
+~~~bash
+export WAVE10_PRECISION="$PWD/outputs/wave10_precision"
+export WAVE10_WIDTH="$PWD/outputs/wave10_width"
+export WAVE10_COMMIT=c943d7433baf6e400a1e0f9a1783b9e0750b64c8
+python "$PINNED/scripts/replay_wave10_width.py" --pilot --cards 0 1
+python "$PINNED/scripts/replay_wave10_width.py" --cards 0 1 2 3 4 5 6 7
+python "$CURRENT/scripts/export_wave10_width.py" --workers 12 --out "$NEW/panel_width"
+python "$CURRENT/scripts/summarize_wave10_width.py" --out "$NEW/panel_width" --history "$HISTORY"
+~~~
+
+Here `PINNED` and `CURRENT` are paths to the two source trees, `NEW` contains the new parent export in `jets_precision` and `HISTORY` points to the three archived input certificates. The reader checks the full parent schedule before release. Each slot in `panel_width` stores a reversible difference from its parent for the same policy. If a regenerated run has different underlying data, it must use its own corresponding parent and certificates. Recover the first times, 400 endpoint comparisons and failure changes from `timing.csv`, `prefix.csv` and `risk_blocks.csv`. No bound from these repeated controls replaces the registered estimate.
 
 ### One-period mechanism checks after the veto export
 

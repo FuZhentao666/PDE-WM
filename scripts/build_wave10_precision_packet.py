@@ -67,12 +67,30 @@ def reference(folder):
                      per_block=[int(r["failure"]) for r in grouped], precision=validation["precision"])
 
 
-def package(data, ref, risk, out):
+def grouping(folder,history,original):
+    from scripts import export_wave10_width as w, summarize_wave10_width as summary
+    arrays={k:np.empty(sh,dtype=kind) for k,(sh,kind) in audit.WIDTH.items()}
+    n=0
+    for i,(row,values,when) in enumerate(w.records(folder,history=history)):
+        need(row["configuration"]["block"]==i and row["parent_arrays"]==
+             w.array_hash(extract.content({k:original[k] for k in extract.PLAN},i)),"Different parent")
+        for k,v in w.encode(values,when).items():
+            arrays[k][i]=v
+        arrays["fingerprints"][i]=summary.fingerprints(row)
+        n+=1
+    need(n==320,"Incomplete panel width checks")
+    return arrays,{k:list(read(folder,k)) for k in summary.TABLES}
+
+
+def package(data, ref, risk, out, width=None):
     out.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=out.parent) as td:
         folder = Path(td)/"data"
         folder.mkdir()
         write_arrays(folder/"panels.npz", data)
+        if width is not None:
+            write_arrays(folder/"width.npz",width[0])
+            (folder/"width.json").write_bytes((json.dumps(width[1],sort_keys=True,allow_nan=False)+"\n").encode())
         audit.dump(folder/"reference.csv", ref)
         for src, dst in (("refits.py", "refits.py"), ("REFITS.md", "README.md")):
             (folder/dst).write_bytes((SOURCE/src).read_bytes().replace(b"\r\n", b"\n"))
@@ -82,15 +100,16 @@ def package(data, ref, risk, out):
         tmp = folder.parent/"packet.zip"
         write_packet(folder, tmp)
         with ZipFile(tmp) as z:
-            need(z.testzip() is None and len(z.namelist()) == 6, "Missing reader or inputs")
+            need(z.testzip() is None and len(z.namelist()) == (6 if width is None else 8), "Missing reader or inputs")
         tmp.replace(out)
     print(out.name, out.stat().st_size, sha256(out.read_bytes()).hexdigest())
 
 
-def build(results, out, history=None):
+def build(results, out, history=None, *, with_width=False):
     folder = results/"wave10_archive/jets_precision"
     data = pack(folder, history if history is not None else folder.parent)
-    package(data, *reference(folder), out)
+    extra=grouping(folder.parent/"panel_width",history,data) if with_width else None
+    package(data, *reference(folder), out, extra)
 
 
 if __name__ == "__main__":
@@ -98,5 +117,6 @@ if __name__ == "__main__":
     p.add_argument("--results", type=Path, default=ROOT/"results")
     p.add_argument("--out", type=Path, default=ROOT/"output/review/refits-audit.zip")
     p.add_argument("--history", type=Path)
+    p.add_argument("--with-width",action="store_true",help="Include the separate technical comparison")
     a = p.parse_args()
-    build(a.results, a.out, a.history)
+    build(a.results, a.out, a.history, with_width=a.with_width)

@@ -1376,7 +1376,7 @@ def reproduction(partial):
                               "python scripts/build_wave10_distance_packet.py\n"
                               "python scripts/build_wave10_charge_packet.py\n"
                               "python scripts/check_wave10_refit_inputs.py\n"
-                              "python scripts/build_wave10_precision_packet.py\n"
+                              "python scripts/build_wave10_precision_packet.py --with-width\n"
                               "python scripts/build_wave10_crossing_packet.py --workers 4\n"
                               "python scripts/build_wave10_device_packet.py\n"
                               "python scripts/build_wave10_replay_packet.py\n"

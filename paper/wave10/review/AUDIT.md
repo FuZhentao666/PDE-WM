@@ -29,7 +29,7 @@ Use one or more names with `--only` to restrict the calculation. Each component 
 | majority | Dependence of the observed reversal count on the number of starts and loss margins |
 | rotation | Raw control charges for a rotating flow and the paired changes of policy differences |
 | distances | Link 24,576 path records to interventions. Check free and paid distances, event ordering, block intervals and 48 complete examples. |
-| refits | Verify the five-policy failure union, the confidence bound and all 1,000 descriptive summaries on 320 fresh Jets fits. |
+| refits | Verify the five-policy failure union, the confidence bound and all 1,000 descriptive summaries on 320 fresh Jets blocks. Separately check regrouping on the same fits, all 16 pairs and both zero references. |
 | charges | Rebuild 192 matched panels for two and four charge comparisons. Count common reversals across three schemes on fresh starts. |
 | interventions | True successor comparisons, withdrawals, first cost-order reversal, fractions of the command and joint two-period checks |
 | feedback | Feedback through the previous command, poles, effect sizes and independent block counts |
