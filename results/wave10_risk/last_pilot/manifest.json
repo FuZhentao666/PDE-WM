@@ -1,0 +1,230 @@
+{
+  "arms": [
+    "local",
+    "known",
+    "hold1",
+    "guard1",
+    "preview1"
+  ],
+  "data_sha256": "543bb1678456c6eea77600f62dc511f7b2b80b498e63c289b0f9b051782958bc",
+  "exits": {
+    "trial": {
+      "last23_trial.exit": "0 2026-12-20T22:18:23+08:00"
+    }
+  },
+  "fields": {
+    "accepted": {
+      "dtype": "bool",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "action": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5,
+        8
+      ]
+    },
+    "actual": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "age": {
+      "dtype": "int64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "bad": {
+      "dtype": "bool",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "cost": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "energy": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "executed": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5,
+        8
+      ]
+    },
+    "fields": {
+      "dtype": "float64",
+      "shape": [
+        19,
+        2,
+        43,
+        22
+      ]
+    },
+    "free": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "future": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        4
+      ]
+    },
+    "hold": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "immediate": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "latent": {
+      "dtype": "bool",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "local": {
+      "dtype": "bool",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "offered": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "physical": {
+      "dtype": "bool",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "proof": {
+      "dtype": "int64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "ref": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        2
+      ]
+    },
+    "threshold": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "unique": {
+      "dtype": "int64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "unknown": {
+      "dtype": "int64",
+      "shape": [
+        4,
+        8,
+        5
+      ]
+    },
+    "y": {
+      "dtype": "float32",
+      "shape": [
+        4,
+        8,
+        5,
+        16
+      ]
+    }
+  },
+  "label": "last_pilot",
+  "ledger": "da2ed247b495cb1efea5c9ce731f3046c5eef11306a0e684077a0aeb38e69274",
+  "revision": "fd0796a515c9aa2f23894af30975cf8341a22860"
+}

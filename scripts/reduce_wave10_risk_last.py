@@ -52,7 +52,8 @@ def assemble(out,pilot):
     assert len(ledger)==(4 if pilot else 48)
     label="last_pilot" if pilot else "last"
     packed=dict(**combine(data),fields=np.concatenate(fields,axis=0))
-    seal(out,packed,dict(label=label,arms=study.RULES,revision=REV,exits=exits,ledger=digest(ledger)))
+    seal(out,packed,dict(label=label,arms=study.RULES,revision=REV["trial"] if pilot else REV,
+                         exits=exits,ledger=digest(ledger)))
     raw=json.dumps(ledger,sort_keys=True,allow_nan=False,separators=(",",":")).encode()
     with (out/"receipts.json.gz").open("xb") as f:
         f.write(gzip.compress(raw,mtime=0))

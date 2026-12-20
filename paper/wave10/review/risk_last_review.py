@@ -42,7 +42,8 @@ def inventory(root,pilot=False):
     meta,x=rt.panel(root,label)
     fields=x.pop("fields")
     jobs=json.loads(gzip.decompress((root/label/"receipts.json.gz").read_bytes()))
-    need(rr.digest(jobs)==meta["ledger"] and meta["revision"]==REV and tuple(meta["arms"])==ARMS,"receipts")
+    version=REV["trial"] if pilot else REV
+    need(rr.digest(jobs)==meta["ledger"] and meta["revision"]==version and tuple(meta["arms"])==ARMS,"receipts")
     expected=PILOT if pilot else {(i,j) for i in range(3) for j in range(16)}
     need(set(source)=={(i,j) for i in range(3) for j in range(16)} and len(jobs)==len(expected),"roster")
     need(all(len(a)==len(jobs) for a in x.values()),"histories")
