@@ -15,6 +15,9 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
+    if version=="swap29":
+        from pde_wm import wave10_risk_swap
+        return wave10_risk_swap,wave10_risk_swap.LABEL
     if version=="patch28":
         from pde_wm import wave10_risk_refine
         return wave10_risk_refine,wave10_risk_refine.LABEL
