@@ -68,3 +68,14 @@ python -B -m pytest -q tests/test_wave10_risk_confirm_prediction.py
 python -B -m paper.wave10.review.risk_confirm_resolution results/wave10_risk output/review/risk-starts.zip output/checks
 python -B -m pytest -q tests/test_wave10_risk_confirm_resolution.py
 ```
+
+## 只读发布与算力核对
+
+[打包与收据复核](../paper/wave10/review/risk_receipts.py)完全独立于训练和积分的入口。以下命令只能在整组结束、原版本生成发布收据和汇总后运行。第一行使用原机已解封的登记目录和汇总目录。它先重查登记、收据、尝试链、配置、逐块绑定和独立八项检验，再核对每个数值文件内容并按固定顺序和固定元数据生成 ZIP。只写新文件。第二行在已转移的复核目录重算原登记主分析和所有描述性区间，记录不同任务、设备与作业种类的工时和显存。不含模型训练及作业排队，异常尝试的缺失计时另列。一个作业可能共用一次观察或批量推进多个方法，不能将总时长除以方法数解释为单次推理延迟。
+
+```sh
+python -B -m paper.wave10.review.risk_receipts pack outputs/wave10_risk/v10/registration outputs/wave10_risk/reduced/confirm145 output/review/risk-starts.zip
+python -B -m paper.wave10.review.risk_receipts verify results/wave10_risk output/checks
+```
+
+可在未接触确认记录的独立工作树运行 `python -B -m pytest -q tests/test_wave10_risk_receipts.py`。两个合成文件用于检查缺少登记时拒读、ZIP 的顺序与时间、重名、路径、损坏、漏行和覆盖尝试，另检查失去计时的异常尝试及缺失量的比较。完整性检验只证明所提供文件之间的一致性。
