@@ -1,0 +1,25 @@
+{
+  "data_sha256": "52b1a9beef4596b35fa572982c2df05e63e908611870d495d9733ab395efa2ec",
+  "exits": {
+    "main": {
+      "renew24_main.exit": "0 2026-12-20T22:45:19+08:00"
+    },
+    "test": {
+      "renew24_test.exit": "0 2026-12-20T22:43:10+08:00"
+    }
+  },
+  "fields": {
+    "arrivals": {
+      "dtype": "float64",
+      "shape": [
+        143,
+        2,
+        43,
+        22
+      ]
+    }
+  },
+  "label": "renew",
+  "ledger": "8067f10ff44f866c69652e907dbb06c3213c501277c08910eedb47de66274146",
+  "revision": "93419bd90db68bcb74378221d289367e4074556e"
+}
