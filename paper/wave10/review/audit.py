@@ -31,7 +31,7 @@ PACKETS={
                     "phase.csv","return.csv","cg_blocks.csv","ks_blocks.csv","signed_replay.csv"),
 }
 BASE=("primary","paths","rotation")
-NUMERIC=("check_shear","horizons","ratio","transport","margins","driven","rollout","windows","preview","flips","joint","critical","contraction","expansion","two_step")
+NUMERIC=("check_shear","horizons","ratio","transport","earlier","margins","driven","rollout","windows","preview","flips","joint","critical","contraction","expansion","two_step")
 MATCH=("completion","completion_pairs","majority_size","majority_blocks","majority_margins","orientation","weights","weight_blocks","block_risk")
 EXTRA=("completion","majority","ballots","weights")
 DERIVED=("ballot-inputs.npz","assigned.csv")

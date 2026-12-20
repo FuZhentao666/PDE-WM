@@ -18,6 +18,8 @@ The post hoc majority calculation requires the second offline packet. Run `pytho
 
 For the finite-horizon comparison run `python -I -S horizons.py`. It uses standard Python, reconstructs each quadratic form from individual costs and checks the independent coefficient representation using fractions. The finite tests include an exactly singular two-mode case.
 
+Run `python -I -S earlier.py` to enclose the worst expected cost ratios for a signal arriving one decision earlier. This also verifies every prefix in a two-mode example and the first reversal at 48.
+
 Run `python -I -S ratio.py` to check the bracket for the uniform excess-cost constant, the finite 500-decision two-mode example, and a sequence of lower bounds using rational arithmetic. The large-index entries are inequalities. No extremely long rollout is required.
 
 Run `python -I -S transport.py` to verify rational finite-horizon weight inequalities and the nearly extremal normal cyclic shifts. The limit calculation uses the first free successor as input. Every positive-parameter instance is invertible. These calculations complement the proof and are separate from the spatial Fourier comparison.

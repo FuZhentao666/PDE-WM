@@ -58,6 +58,7 @@
 | 固定预测长度何时不够 | [受迫剪切流与预测期极限](WAVE10_PREVIEW.md) · [整数与区间核算](../paper/wave10/review/preview.py) · [全部 500 种长度](../results/wave10_archive/theory/preview.csv) | 受力恒定，系统参数随计分期限变化。长预测给定真状态。有限算例的单位动作限制不活跃。没有证明湍流中的通用预测长度 |
 | 局部余量和非线性会怎样改变界 | [一般推导](WAVE10_LOCAL_MARGIN.md) · [精确分数](../paper/wave10/review/margins.py) · [实验方案](WAVE10_MARGIN_PROTOCOL.md) | 要求实际后继满足条件。限制范数、限制任意两条轨迹的距离和线性是不同要求。受驱基准仅检验局部规则 |
 | 逐期获利且过半起点获利时，平均收益能否为负 | [随机相位构造](WAVE10_PHASE_FLIPS.md) · [完整枚举](../results/wave10_archive/theory/flips.json) · [独立读取](../paper/wave10/review/flips.py) | 等概率的 32,768 条有限外力路径，严格局部改进。其尾界针对指定分布下的重新抽样 |
+| 首次观测更准确是否必然有利 | [提前一期的精确上界](WAVE10_EARLIER.md) · [逐期成本](../results/wave10_archive/theory/earlier.csv) · [整数区间核验](../paper/wave10/review/earlier.py) | 正确条件分布与精确当期最优，无外力。分母是晚一期收到观测的期望成本。两个测点同样精确可以产生相反价值 |
 | 引入输运后上限怎样变化 | [固定期限紧界与剪切构造](WAVE10_TRANSPORT_BOUND.md) · [有理数证明核对](../paper/wave10/review/transport.py) · [代价曲线](../results/wave10_archive/theory/transport.csv) | 无外力非扩张线性转移，允许动作限幅。逐期最优比值上确界 (H+1)²/(4H)。专用传感器和高频输入，不能解释湍流中的发生率 |
 | 局部优化的最坏亏损有多大 | [统一常数](WAVE10_RATIO.md) · [精确边界](../results/wave10_archive/theory/ratio.json) · [有限轨迹](../results/wave10_archive/theory/ratio.csv) | 自伴非扩张、无外力、逐期无约束真最优。与零控制比较。上确界跨系统和期限，不能约束一般受迫系统 |
 | 受迫、有界输入 | [多步判据](WAVE10_FORCED.md) · [旋转实验方案](WAVE10_SHEAR_PROTOCOL.md) · [三求解器与去平流结果](WAVE10_SHEAR_RESULTS.md) | 单模剪切流的阈值、噪声界和连续增益比较均有指定信息集。非线性横向背景会破坏该不变子空间 |

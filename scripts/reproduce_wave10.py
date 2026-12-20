@@ -252,6 +252,7 @@ class Rebuild:
                 self.rebuild((d/"greedy.json",d/"greedy.csv",fig/"greedy.png"), "check_wave10_greedy", *base)
                 self.rebuild((d/"horizons.csv",),"check_wave10_horizons",*base)
                 self.rebuild((d/"ratio.json",d/"ratio.csv",fig/"ratio.png"),"check_wave10_ratio",*base)
+                self.rebuild((d/"earlier.json",d/"earlier.csv",fig/"earlier.png",fig/"probe_choice.png"),"check_wave10_earlier",*base)
                 self.rebuild((d/"margins.json",),"check_wave10_margins",*base)
                 self.rebuild((d/"driven.json",d/"driven.csv"),"check_wave10_driven",*base)
                 self.rebuild((d/"rollout.json",d/"rollout_windows.csv",d/"rollout_paths.csv",fig/"rollout.png"),

@@ -235,3 +235,14 @@
 [Bousselmi、Hendrickx 与 Glineur，SIAM Journal on Optimization 34(3), 3033–3063 (2024)](https://doi.org/10.1137/23M1575391)刻画一组输入和输出能否由同一个范数受限的线性算子连接。[预印本定理 3.1](https://arxiv.org/pdf/2302.08781#page=6)还允许给出伴随算子的输入和输出。只保留正向数据且算子范数至多为 1 时，输入的 Gram 矩阵减去输出的 Gram 矩阵必须半正定。本文[仿射证明](WAVE10_AFFINE_LIMIT.md)在每一时刻都直接使用这一必要条件。
 
 区别在于控制比较的结构。每个零输入步骤同时作用于多条撤去不同数目动作的历史。临界尺度的能量预算使上述矩阵按时间加权后迹趋于零，第一行累积误差也趋于零。由此得到平移不变的极限内积与首个增量的等式。线性插值和半正定规划已有文献依据。本文的新结论限于这些撤控比较对应的极限与严格不等式。
+
+## 信息更早到达，决策一定更好吗
+
+| 论文与公开材料 | 设定及直接重合 | 对本工作的限制 |
+| --- | --- | --- |
+| Blackwell，[Equivalent Comparisons of Experiments](https://doi.org/10.1214/aoms/1177729032)，Annals of Mathematical Statistics 1953 | 对统计实验的信息顺序及决策风险作一般比较 | 额外外生信号可以忽略时，按相同目标重新优化不会变差。须明确区分当期目标与全程目标 |
+| Wang 等，[Value of Information in Networked Control Systems Subject to Delay](https://doi.org/10.1109/CDC45484.2021.9683717)，CDC 2021，[原文](https://arxiv.org/pdf/2104.03355) | 带延迟的多回路 LQG 控制，共同考虑通信代价与控制性能，按信息价值调度传输 | 延迟与控制的关联已有定量研究。此处固定了不含通信价格的条件单步优化规则 |
+| Sayin、Akyol 与 Başar，[Hierarchical Multistage Gaussian Signaling Games](https://doi.org/10.1016/j.automatica.2019.05.024)，Automatica 2019，[原文](https://arxiv.org/pdf/1609.09448) | 发送者和接收者目标不同的线性二次高斯动态博弈，通过条件估计的协方差研究信息结构，涉及通信和反馈控制 | 后验矩阵作为设计变量以及二次问题中的谱分解均有先例。在这里接收者的局部目标与评价时长不同，比较任意有限二阶矩先验下的迟早顺序 |
+| Li 与 Pozzi，[Information avoidance and overvaluation](https://doi.org/10.1016/j.ress.2026.113070)，Reliability Engineering & System Safety 第 277 卷，期次为 2027 年 1 月，[原文](https://arxiv.org/pdf/2106.04984) | 设施管理的序贯决策问题，基于信念的约束使信息价值可能为负 | 负信息价值本身没有优先权主张。本项目无信念安全约束，但每一时刻的策略必须最小化当前代价 |
+
+这些是理论推导与示例的比较，未执行上述作者的程序。另见前文 Tzoumas 等在全程 LQG 中对估计误差的矩阵加权，以及 LQGNet 在失配下的实证结果。[本项目的精确式](WAVE10_EARLIER.md)在动力学、先验和后验均正确时仍给出有正有负的方向权重。紧界比较早一期与晚一期的期望成本。分母、允许的策略、不同信息之间的顺序缺一不可。

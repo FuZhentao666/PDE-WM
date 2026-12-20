@@ -752,6 +752,40 @@ H500 的上界为 {upper:.4f} 倍，带均匀横向流速的黏性剪切算例�
 ![剪切输运下的累计代价比](wave10_figures/transport_bound.png)"""
 
 
+def earlier(a):
+    cert=read(a/"theory/earlier.json")
+    curve=lookup(rows(a/"theory/earlier.csv"),"horizon")
+    caps=cert["bounds"]["500"]
+    v=cert["probes"]
+    first,last=curve["1",],curve["500",]
+    gap=[i for i in range(1,501) if float(curve[str(i),]["early_over_late"])>1]
+    require(len(curve)==500 and cert["first_loss"]==48 and gap==list(range(48,501)) and
+            cert["spatial"]["grids"]==[2048,4096] and v["grids"]==[64,128] and
+            all(abs(float(v["final"][k][0])-float(last["probe_"+k]))<1.e-13 for k in v["final"]) and
+            abs(float(cert["final"][0])-float(last["early_over_late"]))<1.e-13 and
+            all(abs(float(v["gains"][k][0])-(1.-float(last["probe_"+k])/float(last["probe_late"])))<1.e-13
+                for k in v["gains"]),"Observation timing check")
+    values=[]
+    for i,(name,k) in enumerate(zip(["均不读","只读 A","只读 B","两个都读"],["late","first","second","both"],strict=True)):
+        gain=100*float(v["gains"][k][0]) if k!="late" else 0.
+        values.append([name,v["mse"][i],fmt(first["probe_"+k],6),fmt(last["probe_"+k],6),fmt(gain,4)])
+    return f"""### 准确观测提前一期到达，为什么可能付出更高代价
+
+同一个无外力黏性剪切流有两个点测量，首次只读任意一个，初始场的均方误差都减半。从第二期起四种控制器都读两个测点。先验是四种等概率初态，每个动作都按正确的条件分布精确优化当期代价。下表的对照为首期不读、第二期起完整观测。收益按期望代价之比计算。
+
+{table(["首期测点","初始均方误差","首期期望代价","500 期期望代价","相对晚一期收益 %"],values)}
+
+**首期只读 B 比同时读两个更省。** 加入 A 后初始估计完全准确，500 期反而多付 {100*(float(v["full_over_second"][0])-1):.3f}%。从第一期算起，增加 A 的累计效应在前三期有利，从第四期起至第五百期均不利。固定假设下，提前知道一个状态方向的价值由一个可能不定的二次型决定。追求全程最优的控制器若能忽略提前到达的外生信号，最优值不会变差。
+
+![两个同等精度测点的长期价值](wave10_figures/probe_choice.png)
+
+**最坏代价比。** 无外力线性非扩张系统，固定正定动作费，精确条件单步最优且无限幅。信息最多提前一期时，500 期的期望代价比上确界分别为半正定自伴 {float(caps["positive"][0]):.6f}、自伴 {float(caps["symmetric"][0]):.6f}、一般线性 {float(caps["general"][0]):.4f}。这三个数的分母是晚一期才得到信息的控制器。另一组两频剪切流构造中，提前收到一比特准确观测使首期代价降低 {100*(1-float(first["early_over_late"])):.2f}%，从第 48 期开始累计反转，500 期多付 {100*(float(last["early_over_late"])-1):.2f}%。两者都胜过全程零控制。更改首次观测的误码率后，初始均方误差降得越多，500 期的代价越高。
+
+[假设与证明](../docs/WAVE10_EARLIER.md) · [逐期结果](wave10_archive/theory/earlier.csv) · [区间核验](wave10_archive/theory/earlier.json)。这是可直接构造的机制反例，不估计高维湍流中这种反转的频率。
+
+![提前观测的时间效应与理论最坏界](wave10_figures/earlier.png)"""
+
+
 def local_margin(a):
     from fractions import Fraction
     data=read(a/"theory/margins.json")
@@ -1392,6 +1426,7 @@ python -I -S paper/wave10/review/flips.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
 python -I -S paper/wave10/review/transport.py
+python -I -S paper/wave10/review/earlier.py
 python scripts/replay_wave10_supplements.py --with-core --with-veto --with-shear --with-margin --with-charge --with-precision
 ~~~
 
@@ -1433,7 +1468,7 @@ def report(root,partial):
            primary(a),followups.block_risk(a),followups.precision(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.drive_signs(a),followups.margin(a),followups.charge(a),followups.separation(a),
            ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),followups.epoch_replay(a),followups.multiplicity(a),
-           theory(a),ratio(a),transport(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),earlier(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts if s.strip())+"\n",root)
 
 

@@ -157,7 +157,7 @@ def verify(src, out, workers=1, quick=False):
         if quick:
             need(set(core["checks"]) == {"primary"}, "Short run coverage")
         else:
-            need(len(core["checks"]) == 31 and core["linked_votes"] == 6112 and
+            need(len(core["checks"]) == 32 and core["linked_votes"] == 6112 and
                  core["paired_stream_votes"] == 1728 and core["paired_device_votes"] == 480,
                  "Incomplete vote checks")
             subprocess.run([*cmd, dynamics/"crossing.py", "--out", out/"physics.json", "--workers", str(workers)],

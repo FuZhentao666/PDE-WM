@@ -11,7 +11,7 @@ No network, accelerator, fitted model or deep learning library is needed for thi
 ## What to look at first
 
 * `checked/tables/primary/primary.csv` gives the original comparisons, including comparisons that went against the learning objective. Risk and interval outputs appear in the same directory. A missing relative gain prevents an ordinary mean. The paired direction test counts a whole refit and its assigned test batch once.
-* `checked/tables/verified.json` records the readers that ran. A full audit runs 31. Inspect `checked/tables/logs` for the exact numerical comparisons. The three vote checks use overlapping evidence. Do not add them to obtain a sample size.
+* `checked/tables/verified.json` records the readers that ran. A full audit runs 32. Inspect `checked/tables/logs` for the exact numerical comparisons. The three vote checks use overlapping evidence. Do not add them to obtain a sample size.
 * `checked/tables/refits/risk.json` reports failures through each horizon, their first times and the upper confidence limit across 320 new Jets blocks. The original test family stays fixed.
 * `checked/tables/charges/recomputed.csv` contains all estimates for the two selectors on fresh starts. In the agreement table each row intersects the ordered solver masks before counting events.
 * `checked/physics.json` reports 15,552 prespecified and 3,384 additional descriptive checks and lists errors for the independently integrated examples. These examples check a single physical interval at the supplied state.

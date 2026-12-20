@@ -68,7 +68,7 @@ python -I output/review/review-materials/verify.py --out output/review/checks --
 
 The first command builds four deterministic archives in a temporary directory, checks their membership and attribution, unpacks the assembled ZIP and reruns the review command in isolation before publishing the bundle. The last two commands show how to repeat the check elsewhere. With separately generated `supplement.zip`, `crossing.zip`, `inputs.zip` and `example.zip` available, `--existing output/review` on the builder packs these exact copies and repeats verification. The [review guide](../paper/wave10/review/GUIDE.md) explains the quick mode, full calculation and two optional PyTorch exercises.
 
-The full command uses Python and NumPy for 31 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+The full command uses Python and NumPy for 32 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
 
 ### Build the statistical and theory archive alone
 
@@ -78,7 +78,7 @@ Use
 python scripts/build_wave10_supplement.py
 ~~~
 
-The builder reads the published records, creates all twelve component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects fifteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
+The builder reads the published records, creates all twelve component packets, includes ordered block decisions, weighting, missing-data and majority checks and collects sixteen self-contained finite theory readers. It verifies the actual ZIP in an isolated process before publishing it. To repeat that verification on another CPU, extract the ZIP and run the driver.
 
 ~~~bash
 python -m zipfile -e output/review/supplement.zip output/review/offline
@@ -183,6 +183,8 @@ Three independent, standard-library checks cover [the shear examples](WAVE10_GRE
 python -I -S paper/wave10/review/check_shear.py
 python -I -S paper/wave10/review/horizons.py
 python -I -S paper/wave10/review/ratio.py
+python -I -S paper/wave10/review/earlier.py
+python scripts/check_wave10_earlier.py
 ~~~
 
 For [transport](WAVE10_TRANSPORT_BOUND.md), [local margins](WAVE10_LOCAL_MARGIN.md), [arbitrary common forcing](WAVE10_DRIVEN_BOUND.md), [truncated comparisons](WAVE10_ROLLOUT.md), [finite window bounds](WAVE10_WINDOW_BOUND.md) and [steady preview](WAVE10_PREVIEW.md) run the following independent checks. The last calculation covers all 500 integer plan lengths. Neither these examples nor their schedules are random draws from a fitted population.

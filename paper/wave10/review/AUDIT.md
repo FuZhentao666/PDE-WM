@@ -39,7 +39,7 @@ When ballots, feedback and multiplicity run together, the driver aligns the deci
 
 ## Finite theory checks
 
-These fifteen readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
+These sixteen readers use only the Python standard library. They verify concrete witnesses, bounds or matrix calculations. They do not prove the analytical theorems. Use `python -I -S windows.py` for a single standalone example.
 
 | Name | Calculation |
 | --- | --- |
@@ -47,6 +47,7 @@ These fifteen readers use only the Python standard library. They verify concrete
 | horizons | The signature of finite-horizon quadratic forms |
 | ratio | Sharp constant for self-adjoint dynamics |
 | transport | General linear contractions and transport |
+| earlier | One-period advance in information, spectral bounds in three classes and a certified reversal in a viscous shear |
 | margins | Nonlinear dynamics and the strength of immediate improvement |
 | driven | Sharp finite ratios under a common drive and an effort floor |
 | rollout | Pulse comparisons at 250,500 decision and length pairs on two equilibria |
