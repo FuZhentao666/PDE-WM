@@ -98,8 +98,18 @@ def test_external_horizon_and_tie_handling(tmp_path):
               ("contrast","state","direct","fir","adaptive_linear","field"))]
     write(tmp_path/"native/checks.csv",tab)
     write(tmp_path/"native/links.csv",[dict(precision="f32")]*2)
+    match = [dict(task=e,proposal=m,horizon=100,both=800,project_only=201,native_only=201,
+                  both_rate=800/8192,both_rate_lo=.01,both_rate_hi=.20,both_majority=3,
+                  both_over_100bp=400) for e,m in product(
+                  ("cg_ks","cg_ac","cg_burgers"),("contrast","state","direct","fir","adaptive_linear","field"))]
+    write(tmp_path/"native/matching.csv",match)
     text=brief.render(tmp_path,{"native"},False)
     assert text.count("1,001 (999)")==36 and "At 100 decisions" in text
+    assert "800 reversals" in text and "On 400 starts" in text
+    match[3]["project_only"]=202
+    write(tmp_path/"native/matching.csv",match)
+    with pytest.raises(ValueError,match="margins"):
+        brief.render(tmp_path,{"native"},False)
     tab[33]["clean_reversals"]=1002
     write(tmp_path/"native/checks.csv",tab)
     with pytest.raises(ValueError,match="external reversal"):
@@ -124,3 +134,24 @@ def test_fixed_and_feedback_order_and_single_fit(tmp_path):
     write(path,changes)
     with pytest.raises(ValueError,match="paired replay"):
         brief.render(tmp_path,{"replay"},False)
+
+
+def test_selected_case_does_not_count_starts_twice(tmp_path):
+    spec = ((64,21,40),(128,42,40),(128,42,80),(128,42,160),
+            (192,63,80),(192,63,160),(256,84,80),(256,84,160))
+    path=tmp_path/"field/recomputed.csv"
+    tab=[dict(method=mode,grid=n,cutoff=k,steps=s,slot=i,horizon=500,
+              valid=1,gain=-1 if i==15 else 2,individual_bad=0,cumulative_bad=0,
+              immediate_pp=2,preview_pp=1,reversal=int(i==15),
+              physical=int(i==0),untreated_alarm=int(i==0),readout_alarm=0)
+         for mode,grids in (("flux",spec),("gradient",(spec[0],spec[2]))) for n,k,s in grids
+         for i in (range(16) if mode=="flux" else (15,))]
+    tab[-1].update(valid=0,gain="",reversal=0)
+    write(path,tab)
+    text=brief.render(tmp_path,{"field"},False)
+    assert "flux | 256 | 84 | 80 | -1 | 1 | 1 | 0 | 16" in text
+    assert "gradient | 128 | 42 | 80 | undefined | 0 | 0 | 1 | 1" in text
+    tab[-1]["reversal"]=1
+    write(path,tab)
+    with pytest.raises(ValueError,match="field event"):
+        brief.render(tmp_path,{"field"},False)

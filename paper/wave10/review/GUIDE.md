@@ -13,7 +13,8 @@ No network, accelerator, fitted model or deep learning library is needed for thi
 Open `checked/tables/FINDINGS.md` for a summary made from the recomputed tables. With `--quick`, read `first/tables/FINDINGS.md` for the original comparisons only.
 
 * `checked/tables/primary/primary.csv` gives the original comparisons, including comparisons that went against the learning objective. Risk and interval outputs appear in the same directory. A missing relative gain prevents an ordinary mean. The paired direction test counts a whole refit and its assigned test batch once.
-* `checked/tables/native/links.csv` lists the two KS historical field matches found at single precision. Use `native/checks.csv` for the project and native rule on each external task.
+* `checked/tables/native/links.csv` lists the two KS historical field matches found at single precision. Use `native/checks.csv` for the two marginal rates per proposal and `native/matching.csv` for loss magnitudes, the same-start intersection and fixed-path changes in scoring.
+* `checked/tables/field/recomputed.csv` gives all 650 rows at five horizons for the selected full-field case and its block. The same start appears in ten settings. No new independent trials are claimed.
 * `checked/tables/verified.json` records the readers that ran. A full audit runs 35. Inspect `checked/tables/logs` for the exact numerical comparisons. The three vote checks use overlapping evidence. Do not add them to obtain a sample size.
 * `checked/tables/refits/risk.json` reports failures through each horizon, their first times and the upper confidence limit across 320 new Jets blocks. The original test family stays fixed.
 * `checked/tables/replay/transitions.csv` splits changes in gain by alarms on both runs. Pair outcomes by training label and start before pooling. This is a post hoc breakdown of the original crossed data.

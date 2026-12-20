@@ -247,6 +247,62 @@ def native(out):
     yield ("All proposals use existing fits or their field projection. Two KS starts "
            "[match earlier fields](native/links.csv) at single precision and remain in all "
            "denominators. See [paired changes and adverse rates](native/policies.csv).")
+    m = rows(out/"native/matching.csv")
+    if len(m)!=18:
+        raise ValueError("Missing matched comparisons")
+    fir = select(m,task="cg_ks",proposal="fir",horizon="100")
+    both,above,majority = [int(fir[k]) for k in ("both","both_over_100bp","both_majority")]
+    if not (0<=above<=both==count(fir["both_rate"],8192) and 0<=majority<=32):
+        raise ValueError("Inconsistent matched FIR losses")
+    for rule in ("project","native"):
+        own = select(tab,task="cg_ks",proposal="fir",rule=rule,objective=rule)
+        if both+int(fir[rule+"_only"])!=int(own["reversals"]):
+            raise ValueError("Mismatched FIR margins")
+    rate=interval(fir,("both_rate","both_rate_lo","both_rate_hi"),100,2)
+    yield ""
+    yield (f'For KS FIR, a [post hoc match](native/matching.csv) finds {both:,} reversals '
+           f'on the same starts under both rules ({rate}%, resampling 32 whole blocks). '
+           f'In {majority} blocks a majority of starts meet both criteria. '
+           f'On {above:,} starts each overrun exceeds 1% of its corresponding reference.')
+
+
+def field_case(out):
+    tab = [r for r in rows(out/"field/recomputed.csv") if r["horizon"]=="500"]
+    spec = ((64,21,40),(128,42,40),(128,42,80),(128,42,160),
+            (192,63,80),(192,63,160),(256,84,80),(256,84,160))
+    if len(tab)!=130:
+        raise ValueError("Missing field replay")
+    yield "## Does a selected case persist on a finer grid?"
+    yield ""
+    yield ("[These replays](field/recomputed.csv) use the full field and check each of four future "
+           "charges. The start was selected after viewing the longer checks. No new starts or tests "
+           "are added. Flux runs cover its 16-start block. Gradient runs cover that start alone. "
+           "The gain and reversal refer to the selected start at 500 decisions. The alarm and invalid "
+           "counts cover every start in the row, with overlaps allowed.")
+    yield ""
+    yield line(["Form","Grid width","Kept mode","Substeps","Gain (%)","Reversal","Alarms","Invalid","Starts"])
+    yield line(["---"]*9)
+    for mode,grids in (("flux",spec),("gradient",(spec[0],spec[2]))):
+        slots = range(16) if mode=="flux" else (15,)
+        for n,k,s in grids:
+            subset = [select(tab,method=mode,grid=str(n),cutoff=str(k),steps=str(s),slot=str(i))
+                      for i in slots]
+            errors=alarms=0
+            for a in subset:
+                if a["valid"] not in ("0","1") or (a["valid"]=="1")!=bool(a["gain"]):
+                    raise ValueError("Unexpected field validity")
+                valid = a["valid"]=="1"
+                if valid and (a["individual_bad"]!="0" or a["cumulative_bad"]!="0"):
+                    raise ValueError("Negative local charge difference")
+                event = valid and float(a["gain"])<0 and min(float(a[x]) for x in
+                        ("immediate_pp","preview_pp"))>0
+                if int(a["reversal"])!=int(event):
+                    raise ValueError("Inconsistent field event")
+                errors += int(not valid)
+                alarms += any(a[x]=="1" for x in ("physical","untreated_alarm","readout_alarm"))
+            chosen = subset[-1]
+            gain = format(float(chosen["gain"]),".5g") if chosen["gain"] else "undefined"
+            yield line([mode,n,k,s,gain,chosen["reversal"],alarms,errors,len(subset)])
 
 
 def render(out, checked, complete):
@@ -255,7 +311,7 @@ def render(out, checked, complete):
                 "Gain compares cumulative cost with taking zero from the initial state. "
                 "The local checks instead start at the current controlled state."]
     for name, section in (("primary",primary), ("completion",completion), ("paths",withdrawals),
-                          ("interventions",veto), ("charges",charges), ("refits",refits),
+                          ("interventions",veto), ("charges",charges), ("field",field_case), ("refits",refits),
                           ("replay",replay), ("native",native)):
         if name in checked:
             sections.append("\n".join(section(out)))
