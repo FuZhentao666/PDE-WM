@@ -83,7 +83,7 @@ def roster(group):
 
 def launch(group,cards,root,retry=False):
     root.mkdir(exist_ok=True,parents=True)
-    jobs=roster(group)
+    jobs=json.loads(json.dumps(roster(group),allow_nan=False))
     assert len(jobs)==len({digest(c) for c in jobs})
     commit=os.environ["RISK_COMMIT"]
     plan=dict(group=group,git=commit,jobs=jobs)
