@@ -443,6 +443,8 @@ class Rebuild:
                 files = "first.csv counts.csv risk_blocks.csv policy.csv policy_blocks.csv paired.csv paired_blocks.csv validation.json"
                 self.rebuild(paths(d, files), "summarize_wave10_precision", *out)
                 self.rebuild((fig/"jets_precision.png",), "plot_wave10_precision", *base, "--out", fig)
+                if (a/"rehearsal/assignment.json").is_file():
+                    self.rebuild((a/"rehearsal/comparison.csv",),"check_wave10_rehearsal","--archive",a)
                 if (a/"panel_width/manifest.json").is_file():
                     panel = a/"panel_width"
                     files = "risk_blocks.csv risk.csv trace.csv timing.csv prefix.csv validation.json"

@@ -251,6 +251,17 @@ python "$CURRENT/scripts/summarize_wave10_width.py" --out "$NEW/panel_width" --h
 
 Here `PINNED` and `CURRENT` are paths to the two source trees, `NEW` contains the new parent export in `jets_precision` and `HISTORY` points to the three archived input certificates. The reader checks the full parent schedule before release. Each slot in `panel_width` stores a reversible difference from its parent for the same policy. If a regenerated run has different underlying data, it must use its own corresponding parent and certificates. Recover the first times, 400 endpoint comparisons and failure changes from `timing.csv`, `prefix.csv` and `risk_blocks.csv`. No bound from these repeated controls replaces the registered estimate.
 
+### Reconstructing a specific published fit on CPU
+
+[This check](WAVE10_REFIT_REHEARSAL.md) fixes block zero independently of the measured results. To run the example without a checkout use the [anonymous instructions](../paper/wave10/review/SIMULATION.md). With a checkout the following command launches an isolated process that sees only the example sources and an input ledger. It needs a fresh destination, the two archives from the full bundle, PyTorch and NumPy. Run the second command to verify the stored CPU comparison against all parent identity links. It uses the archived numerical evidence and leaves the newly generated traces separate.
+
+~~~bash
+python scripts/check_wave10_rehearsal.py --launch /scratch/assigned-block --example output/review/example.zip --inputs output/review/inputs.zip
+python scripts/check_wave10_rehearsal.py --archive results/wave10_archive
+~~~
+
+A fresh run can only be compared on the same data if its input check passes. In a review archive, extract `refits-audit.zip` from `supplement.zip` and the example sources from `example.zip`. To compare the new output, pass the `attempt_001/cpu` subdirectory to the example's `from_seed.py compare --run` option. Matching the seeds does not synchronize random minibatches from different device generators. These are software checks on one assigned block, separate from estimation across new data.
+
 ### One-period mechanism checks after the veto export
 
 The [fixed intervention](WAVE10_CROSSING_PROTOCOL.md) adds calculations on the existing 192 flow, block and solver assignments. They share 4,096 starts. Their outputs are separate from the registered comparisons. The first command below uses only new synthetic fields of the same dimensions. It compares the gradient and flux implementations and checks the four affine laws with a third method based on the stability polynomial.

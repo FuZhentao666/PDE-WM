@@ -1007,14 +1007,14 @@ def technical(a):
     devices=record["devices"]
     groups=record["groups"]
     require(record["complete"] and record["new_independent_tests"]==0 and
-            (record["checks"],devices["cpu"]["jobs"],devices["cuda"]["jobs"])==(2064,1017,1047),
+            (record["checks"],devices["cpu"]["jobs"],devices["cuda"]["jobs"])==(2065,1018,1047),
             "Technical assignment error")
     names={"inspection":"输入、权重、动作及成本核对","mask":"先导逐步差异定位",
            "host_pilot":"固定命令 CPU 先导","actuation":"原设备逐步重放",
            "independent_host":"独立块在 CPU 重新闭环","crossed_fixed":"交叉组 CPU 固定命令",
            "crossed_online":"交叉组 CPU 重新闭环","cg_epochs":"外部训练轮次修正",
            "dev_streams":"Turb 开发流修正","crossing":"首次超支与固定时刻干预","separation":"场距离与自由演化",
-           "panel_width":"Jets 评测批量和策略位置复核"}
+           "panel_width":"Jets 评测批量和策略位置复核","rehearsal":"匿名代码重建 Jets 首块"}
     require(set(names)==set(groups),"Missing technical costs")
     data=[]
     for name,label in names.items():
@@ -1022,7 +1022,7 @@ def technical(a):
         data.append([label,("CPU" if r["device"]=="cpu" else "加速卡"),r["jobs"],fmt(r["seconds"]/3600,3)])
     return f"""### 单列复核成本
 
-下列 2,064 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,352 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
+下列 2,065 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,352 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
 
 {table(["用途","设备","项数","进程小时"],data)}
 

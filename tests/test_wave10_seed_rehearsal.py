@@ -101,3 +101,62 @@ def test_external_reference_frozen_and_no_change_of_block(tmp_path,case):
     (tmp_path/"identity.json").write_bytes(b"{}")
     with pytest.raises(ValueError,match="Changed CPU files"):
         case.compare(args)
+
+
+def test_recorded_costs_match_both_programs(case):
+    from scripts import check_wave10_rehearsal as chk
+    rng=np.random.default_rng(151)
+    z=[dict(costs=rng.normal(size=(5,5,256,4)).astype("f4"),
+            first=rng.choice([18,20,100,350,499,-1],size=(5,256,4)))for _ in range(2)]
+    z[1]["costs"][1,1,1,3]=np.nan
+    z[0]["costs"][2,4,20,0]=np.nan
+    z[1]["costs"][2,4,20,0]=np.nan
+    assert chk.summarize(*z)==case.differences(*z)
+    assert chk.schedule()["configuration"]["block"]==0
+    assert chk.PRIMARY["ds"]==17150033 and chk.PRIMARY["seed"]==130019
+    assert all(sha256(pkg.sources()[k]).hexdigest()==v for k,v in chk.FILES.items())
+
+
+def test_reject_wrong_program_and_retain_failure(tmp_path):
+    from scripts import check_wave10_rehearsal as chk
+    demo=tmp_path/"example.zip"
+    pkg.build(demo)
+    inputs=tmp_path/"inputs.zip"
+    with ZipFile(inputs,"w") as f:
+        f.writestr("refits.json","[]")
+    base=tmp_path/"test"
+    with pytest.raises(SystemExit) as done:
+        chk.launch(base,demo,inputs)
+    assert done.value.code!=0
+    record=json.loads((base/"attempt_001/attempt.json").read_bytes())
+    assert record["status"]=="failed" and "incomplete inputs" in record["failure_reason"]
+    assert json.loads((base/"attempt_001/started.json").read_bytes())["status"]=="running"
+    with ZipFile(demo,"w") as f:
+        f.writestr("example.py","raise RuntimeError")
+    with pytest.raises(ValueError,match="Wrong simulation"):
+        chk.launch(base,demo,inputs)
+
+
+def test_endpoint_receipt(tmp_path,case):
+    from scripts import check_wave10_rehearsal as chk
+    from scripts.wave10_stream_jobs import put,digest
+    expected=dict(dataset=17150033)
+    put(tmp_path/"identity.json",dict(expected=expected,observed=expected))
+    orig=chk.ref.blank(False)
+    orig["costs"].fill(0.)
+    orig["costs"][...,:2]=np.arange(1,6,dtype="f4")[None,:,None,None]
+    np.savez(tmp_path/"endpoints.npz",**{k:v for k,v in orig.items() if k!="aborted"})
+    doc=dict(threads=1,device="cpu",source=chk.FILES,teacher_id="d"*64,basis_id="a"*64,
+             models={key:f"{i:064x}" for i,key in enumerate(case.POLICIES[1:])},shards=8,horizon=500,updates=800,
+             test_starts=256,continuation=192,checks=dict(total_local=512000),seconds=100.,
+             files={k:sha256((tmp_path/k).read_bytes()).hexdigest() for k in ("identity.json","endpoints.npz")},
+             matched=expected,valid_frames=300000)
+    put(tmp_path/"receipt.json",doc)
+    put(tmp_path/"assignment.json",dict(**chk.schedule(),checkpoint=doc["models"],metrics=digest(doc),
+        pid=22,status="complete",failure_reason=None,node="test",exit_code=0,runtime=100.,earlier_attempts=[],
+        artifact_path="wave10_archive/rehearsal/endpoints.npz"))
+    record,receipt,data=chk.verify_run(tmp_path)
+    np.testing.assert_array_equal(data["costs"],orig["costs"])
+    (tmp_path/"identity.json").write_bytes(b"{}")
+    with pytest.raises(ValueError,match="File digest mismatch"):
+        chk.verify_run(tmp_path)
