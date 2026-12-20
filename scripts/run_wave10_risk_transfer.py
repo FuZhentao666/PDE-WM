@@ -15,6 +15,9 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
+    if version=="g30":
+        from pde_wm import wave10_exchange_supply
+        return wave10_exchange_supply,wave10_exchange_supply.LABEL
     if version=="star31":
         from pde_wm import wave10_risk_star
         return wave10_risk_star,wave10_risk_star.LABEL
@@ -136,7 +139,7 @@ def launch(name,version,limit,retry,parent):
     module,_=study(version)
     from pde_wm.wave10_risk_io import entries
     revision=os.environ["RISK_COMMIT"]
-    assert 1<=limit<=36
+    assert 1<=limit<=(56 if version=="g30" else 36)
     assert re.fullmatch("[0-9a-f]{40}",revision)
     assert Path(__file__).resolve().parents[1]==(BASE/"src"/revision).resolve()
     folder=BASE/version/name

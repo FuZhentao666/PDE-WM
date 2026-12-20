@@ -1,0 +1,753 @@
+{
+  "archive": "240562cfe1f05729c496dca95703d58300fece66b473dc986d3a5575d3ad6442",
+  "history": "8bd3c19acb44836b3fdc6594d053fa200ddbdde3e7e2080fc9dc06aa3a6eb050",
+  "links": [],
+  "prior": {
+    "jets": {
+      "distinct": {
+        "drive_bank": 621,
+        "drive_rows": 136851,
+        "forcing_bank": 621,
+        "input_id": 594,
+        "noise_bank": 621,
+        "noise_rows": 136851,
+        "projected": 440251,
+        "projected_bank": 2057,
+        "raw": 440251,
+        "raw_bank": 2214,
+        "split": 1950,
+        "teacher_input": 3136,
+        "teacher_stack": 392,
+        "teacher_stream": 3136
+      },
+      "occurrences": {
+        "drive_bank": 621,
+        "drive_rows": 136851,
+        "forcing_bank": 621,
+        "input_id": 594,
+        "noise_bank": 621,
+        "noise_rows": 136851,
+        "projected": 440251,
+        "projected_bank": 2057,
+        "raw": 440251,
+        "raw_bank": 2214,
+        "split": 1950,
+        "teacher_input": 3136,
+        "teacher_stack": 392,
+        "teacher_stream": 3136
+      },
+      "rows": 656,
+      "sources": {
+        "charge": 32,
+        "confirmation": 32,
+        "confirmation_train": 32,
+        "development": 14,
+        "early": 1,
+        "legacy": 1,
+        "persistence": 32,
+        "phase": 32,
+        "precision": 320,
+        "primary": 37,
+        "return": 32,
+        "risk_recipe": 27,
+        "signed_replay": 32,
+        "veto": 32
+      }
+    },
+    "turb": {
+      "distinct": {
+        "drive_bank": 269,
+        "drive_rows": 46739,
+        "forcing_bank": 269,
+        "input_id": 242,
+        "noise_bank": 269,
+        "noise_rows": 46739,
+        "projected": 105683,
+        "projected_bank": 425,
+        "raw": 105683,
+        "raw_bank": 582,
+        "split": 350,
+        "teacher_input": 576,
+        "teacher_stack": 72,
+        "teacher_stream": 576
+      },
+      "occurrences": {
+        "drive_bank": 269,
+        "drive_rows": 46739,
+        "forcing_bank": 269,
+        "input_id": 242,
+        "noise_bank": 269,
+        "noise_rows": 46739,
+        "projected": 105683,
+        "projected_bank": 425,
+        "raw": 105683,
+        "raw_bank": 582,
+        "split": 350,
+        "teacher_input": 576,
+        "teacher_stack": 72,
+        "teacher_stream": 576
+      },
+      "rows": 303,
+      "sources": {
+        "charge": 32,
+        "confirmation": 32,
+        "confirmation_train": 32,
+        "development": 14,
+        "early": 1,
+        "phase": 32,
+        "primary": 37,
+        "return": 32,
+        "risk_recipe": 27,
+        "signed_replay": 32,
+        "veto": 32
+      }
+    }
+  },
+  "procedure": "69de2530ad1b33119c7ed32f991204efcc449d1ef365daae04f73624fb49d888",
+  "protocol": "898624afd40e3376c2aff97b51f645a5482ccb9e15a4d049f35bb4b00f9be674",
+  "revision": "d2fdfe8e8619f386f350c9a2b7fac3ad2c8d9b88",
+  "rows": [
+    {
+      "block": 0,
+      "ds": 94728011,
+      "env": "turb",
+      "id": "exchange_turb_00",
+      "initial": 731485017,
+      "noise": 751485137,
+      "role": "exchange_holdout",
+      "seed": 481879
+    },
+    {
+      "block": 0,
+      "ds": 95847850,
+      "env": "jets",
+      "id": "exchange_jets_00",
+      "initial": 732611914,
+      "noise": 752612034,
+      "role": "exchange_holdout",
+      "seed": 492866
+    },
+    {
+      "block": 1,
+      "ds": 94729330,
+      "env": "turb",
+      "id": "exchange_turb_01",
+      "initial": 731485760,
+      "noise": 751485880,
+      "role": "exchange_holdout",
+      "seed": 481916
+    },
+    {
+      "block": 1,
+      "ds": 95849169,
+      "env": "jets",
+      "id": "exchange_jets_01",
+      "initial": 732612657,
+      "noise": 752612777,
+      "role": "exchange_holdout",
+      "seed": 492903
+    },
+    {
+      "block": 2,
+      "ds": 94730649,
+      "env": "turb",
+      "id": "exchange_turb_02",
+      "initial": 731486503,
+      "noise": 751486623,
+      "role": "exchange_holdout",
+      "seed": 481953
+    },
+    {
+      "block": 2,
+      "ds": 95850488,
+      "env": "jets",
+      "id": "exchange_jets_02",
+      "initial": 732613400,
+      "noise": 752613520,
+      "role": "exchange_holdout",
+      "seed": 492940
+    },
+    {
+      "block": 3,
+      "ds": 94731968,
+      "env": "turb",
+      "id": "exchange_turb_03",
+      "initial": 731487246,
+      "noise": 751487366,
+      "role": "exchange_holdout",
+      "seed": 481990
+    },
+    {
+      "block": 3,
+      "ds": 95851807,
+      "env": "jets",
+      "id": "exchange_jets_03",
+      "initial": 732614143,
+      "noise": 752614263,
+      "role": "exchange_holdout",
+      "seed": 492977
+    },
+    {
+      "block": 4,
+      "ds": 94733287,
+      "env": "turb",
+      "id": "exchange_turb_04",
+      "initial": 731487989,
+      "noise": 751488109,
+      "role": "exchange_holdout",
+      "seed": 482027
+    },
+    {
+      "block": 4,
+      "ds": 95853126,
+      "env": "jets",
+      "id": "exchange_jets_04",
+      "initial": 732614886,
+      "noise": 752615006,
+      "role": "exchange_holdout",
+      "seed": 493014
+    },
+    {
+      "block": 5,
+      "ds": 94734606,
+      "env": "turb",
+      "id": "exchange_turb_05",
+      "initial": 731488732,
+      "noise": 751488852,
+      "role": "exchange_holdout",
+      "seed": 482064
+    },
+    {
+      "block": 5,
+      "ds": 95854445,
+      "env": "jets",
+      "id": "exchange_jets_05",
+      "initial": 732615629,
+      "noise": 752615749,
+      "role": "exchange_holdout",
+      "seed": 493051
+    },
+    {
+      "block": 6,
+      "ds": 94735925,
+      "env": "turb",
+      "id": "exchange_turb_06",
+      "initial": 731489475,
+      "noise": 751489595,
+      "role": "exchange_holdout",
+      "seed": 482101
+    },
+    {
+      "block": 6,
+      "ds": 95855764,
+      "env": "jets",
+      "id": "exchange_jets_06",
+      "initial": 732616372,
+      "noise": 752616492,
+      "role": "exchange_holdout",
+      "seed": 493088
+    },
+    {
+      "block": 7,
+      "ds": 94737244,
+      "env": "turb",
+      "id": "exchange_turb_07",
+      "initial": 731490218,
+      "noise": 751490338,
+      "role": "exchange_holdout",
+      "seed": 482138
+    },
+    {
+      "block": 7,
+      "ds": 95857083,
+      "env": "jets",
+      "id": "exchange_jets_07",
+      "initial": 732617115,
+      "noise": 752617235,
+      "role": "exchange_holdout",
+      "seed": 493125
+    },
+    {
+      "block": 8,
+      "ds": 94738563,
+      "env": "turb",
+      "id": "exchange_turb_08",
+      "initial": 731490961,
+      "noise": 751491081,
+      "role": "exchange_holdout",
+      "seed": 482175
+    },
+    {
+      "block": 8,
+      "ds": 95858402,
+      "env": "jets",
+      "id": "exchange_jets_08",
+      "initial": 732617858,
+      "noise": 752617978,
+      "role": "exchange_holdout",
+      "seed": 493162
+    },
+    {
+      "block": 9,
+      "ds": 94739882,
+      "env": "turb",
+      "id": "exchange_turb_09",
+      "initial": 731491704,
+      "noise": 751491824,
+      "role": "exchange_holdout",
+      "seed": 482212
+    },
+    {
+      "block": 9,
+      "ds": 95859721,
+      "env": "jets",
+      "id": "exchange_jets_09",
+      "initial": 732618601,
+      "noise": 752618721,
+      "role": "exchange_holdout",
+      "seed": 493199
+    },
+    {
+      "block": 10,
+      "ds": 94741201,
+      "env": "turb",
+      "id": "exchange_turb_10",
+      "initial": 731492447,
+      "noise": 751492567,
+      "role": "exchange_holdout",
+      "seed": 482249
+    },
+    {
+      "block": 10,
+      "ds": 95861040,
+      "env": "jets",
+      "id": "exchange_jets_10",
+      "initial": 732619344,
+      "noise": 752619464,
+      "role": "exchange_holdout",
+      "seed": 493236
+    },
+    {
+      "block": 11,
+      "ds": 94742520,
+      "env": "turb",
+      "id": "exchange_turb_11",
+      "initial": 731493190,
+      "noise": 751493310,
+      "role": "exchange_holdout",
+      "seed": 482286
+    },
+    {
+      "block": 11,
+      "ds": 95862359,
+      "env": "jets",
+      "id": "exchange_jets_11",
+      "initial": 732620087,
+      "noise": 752620207,
+      "role": "exchange_holdout",
+      "seed": 493273
+    },
+    {
+      "block": 12,
+      "ds": 94743839,
+      "env": "turb",
+      "id": "exchange_turb_12",
+      "initial": 731493933,
+      "noise": 751494053,
+      "role": "exchange_holdout",
+      "seed": 482323
+    },
+    {
+      "block": 12,
+      "ds": 95863678,
+      "env": "jets",
+      "id": "exchange_jets_12",
+      "initial": 732620830,
+      "noise": 752620950,
+      "role": "exchange_holdout",
+      "seed": 493310
+    },
+    {
+      "block": 13,
+      "ds": 94745158,
+      "env": "turb",
+      "id": "exchange_turb_13",
+      "initial": 731494676,
+      "noise": 751494796,
+      "role": "exchange_holdout",
+      "seed": 482360
+    },
+    {
+      "block": 13,
+      "ds": 95864997,
+      "env": "jets",
+      "id": "exchange_jets_13",
+      "initial": 732621573,
+      "noise": 752621693,
+      "role": "exchange_holdout",
+      "seed": 493347
+    },
+    {
+      "block": 14,
+      "ds": 94746477,
+      "env": "turb",
+      "id": "exchange_turb_14",
+      "initial": 731495419,
+      "noise": 751495539,
+      "role": "exchange_holdout",
+      "seed": 482397
+    },
+    {
+      "block": 14,
+      "ds": 95866316,
+      "env": "jets",
+      "id": "exchange_jets_14",
+      "initial": 732622316,
+      "noise": 752622436,
+      "role": "exchange_holdout",
+      "seed": 493384
+    },
+    {
+      "block": 15,
+      "ds": 94747796,
+      "env": "turb",
+      "id": "exchange_turb_15",
+      "initial": 731496162,
+      "noise": 751496282,
+      "role": "exchange_holdout",
+      "seed": 482434
+    },
+    {
+      "block": 15,
+      "ds": 95867635,
+      "env": "jets",
+      "id": "exchange_jets_15",
+      "initial": 732623059,
+      "noise": 752623179,
+      "role": "exchange_holdout",
+      "seed": 493421
+    },
+    {
+      "block": 16,
+      "ds": 94749115,
+      "env": "turb",
+      "id": "exchange_turb_16",
+      "initial": 731496905,
+      "noise": 751497025,
+      "role": "exchange_holdout",
+      "seed": 482471
+    },
+    {
+      "block": 16,
+      "ds": 95868954,
+      "env": "jets",
+      "id": "exchange_jets_16",
+      "initial": 732623802,
+      "noise": 752623922,
+      "role": "exchange_holdout",
+      "seed": 493458
+    },
+    {
+      "block": 17,
+      "ds": 94750434,
+      "env": "turb",
+      "id": "exchange_turb_17",
+      "initial": 731497648,
+      "noise": 751497768,
+      "role": "exchange_holdout",
+      "seed": 482508
+    },
+    {
+      "block": 17,
+      "ds": 95870273,
+      "env": "jets",
+      "id": "exchange_jets_17",
+      "initial": 732624545,
+      "noise": 752624665,
+      "role": "exchange_holdout",
+      "seed": 493495
+    },
+    {
+      "block": 18,
+      "ds": 94751753,
+      "env": "turb",
+      "id": "exchange_turb_18",
+      "initial": 731498391,
+      "noise": 751498511,
+      "role": "exchange_holdout",
+      "seed": 482545
+    },
+    {
+      "block": 18,
+      "ds": 95871592,
+      "env": "jets",
+      "id": "exchange_jets_18",
+      "initial": 732625288,
+      "noise": 752625408,
+      "role": "exchange_holdout",
+      "seed": 493532
+    },
+    {
+      "block": 19,
+      "ds": 94753072,
+      "env": "turb",
+      "id": "exchange_turb_19",
+      "initial": 731499134,
+      "noise": 751499254,
+      "role": "exchange_holdout",
+      "seed": 482582
+    },
+    {
+      "block": 19,
+      "ds": 95872911,
+      "env": "jets",
+      "id": "exchange_jets_19",
+      "initial": 732626031,
+      "noise": 752626151,
+      "role": "exchange_holdout",
+      "seed": 493569
+    },
+    {
+      "block": 20,
+      "ds": 94754391,
+      "env": "turb",
+      "id": "exchange_turb_20",
+      "initial": 731499877,
+      "noise": 751499997,
+      "role": "exchange_holdout",
+      "seed": 482619
+    },
+    {
+      "block": 20,
+      "ds": 95874230,
+      "env": "jets",
+      "id": "exchange_jets_20",
+      "initial": 732626774,
+      "noise": 752626894,
+      "role": "exchange_holdout",
+      "seed": 493606
+    },
+    {
+      "block": 21,
+      "ds": 94755710,
+      "env": "turb",
+      "id": "exchange_turb_21",
+      "initial": 731500620,
+      "noise": 751500740,
+      "role": "exchange_holdout",
+      "seed": 482656
+    },
+    {
+      "block": 21,
+      "ds": 95875549,
+      "env": "jets",
+      "id": "exchange_jets_21",
+      "initial": 732627517,
+      "noise": 752627637,
+      "role": "exchange_holdout",
+      "seed": 493643
+    },
+    {
+      "block": 22,
+      "ds": 94757029,
+      "env": "turb",
+      "id": "exchange_turb_22",
+      "initial": 731501363,
+      "noise": 751501483,
+      "role": "exchange_holdout",
+      "seed": 482693
+    },
+    {
+      "block": 22,
+      "ds": 95876868,
+      "env": "jets",
+      "id": "exchange_jets_22",
+      "initial": 732628260,
+      "noise": 752628380,
+      "role": "exchange_holdout",
+      "seed": 493680
+    },
+    {
+      "block": 23,
+      "ds": 94758348,
+      "env": "turb",
+      "id": "exchange_turb_23",
+      "initial": 731502106,
+      "noise": 751502226,
+      "role": "exchange_holdout",
+      "seed": 482730
+    },
+    {
+      "block": 23,
+      "ds": 95878187,
+      "env": "jets",
+      "id": "exchange_jets_23",
+      "initial": 732629003,
+      "noise": 752629123,
+      "role": "exchange_holdout",
+      "seed": 493717
+    },
+    {
+      "block": 24,
+      "ds": 94759667,
+      "env": "turb",
+      "id": "exchange_turb_24",
+      "initial": 731502849,
+      "noise": 751502969,
+      "role": "exchange_holdout",
+      "seed": 482767
+    },
+    {
+      "block": 24,
+      "ds": 95879506,
+      "env": "jets",
+      "id": "exchange_jets_24",
+      "initial": 732629746,
+      "noise": 752629866,
+      "role": "exchange_holdout",
+      "seed": 493754
+    },
+    {
+      "block": 25,
+      "ds": 94760986,
+      "env": "turb",
+      "id": "exchange_turb_25",
+      "initial": 731503592,
+      "noise": 751503712,
+      "role": "exchange_holdout",
+      "seed": 482804
+    },
+    {
+      "block": 25,
+      "ds": 95880825,
+      "env": "jets",
+      "id": "exchange_jets_25",
+      "initial": 732630489,
+      "noise": 752630609,
+      "role": "exchange_holdout",
+      "seed": 493791
+    },
+    {
+      "block": 26,
+      "ds": 94762305,
+      "env": "turb",
+      "id": "exchange_turb_26",
+      "initial": 731504335,
+      "noise": 751504455,
+      "role": "exchange_holdout",
+      "seed": 482841
+    },
+    {
+      "block": 26,
+      "ds": 95882144,
+      "env": "jets",
+      "id": "exchange_jets_26",
+      "initial": 732631232,
+      "noise": 752631352,
+      "role": "exchange_holdout",
+      "seed": 493828
+    },
+    {
+      "block": 27,
+      "ds": 94763624,
+      "env": "turb",
+      "id": "exchange_turb_27",
+      "initial": 731505078,
+      "noise": 751505198,
+      "role": "exchange_holdout",
+      "seed": 482878
+    },
+    {
+      "block": 27,
+      "ds": 95883463,
+      "env": "jets",
+      "id": "exchange_jets_27",
+      "initial": 732631975,
+      "noise": 752632095,
+      "role": "exchange_holdout",
+      "seed": 493865
+    },
+    {
+      "block": 28,
+      "ds": 94764943,
+      "env": "turb",
+      "id": "exchange_turb_28",
+      "initial": 731505821,
+      "noise": 751505941,
+      "role": "exchange_holdout",
+      "seed": 482915
+    },
+    {
+      "block": 28,
+      "ds": 95884782,
+      "env": "jets",
+      "id": "exchange_jets_28",
+      "initial": 732632718,
+      "noise": 752632838,
+      "role": "exchange_holdout",
+      "seed": 493902
+    },
+    {
+      "block": 29,
+      "ds": 94766262,
+      "env": "turb",
+      "id": "exchange_turb_29",
+      "initial": 731506564,
+      "noise": 751506684,
+      "role": "exchange_holdout",
+      "seed": 482952
+    },
+    {
+      "block": 29,
+      "ds": 95886101,
+      "env": "jets",
+      "id": "exchange_jets_29",
+      "initial": 732633461,
+      "noise": 752633581,
+      "role": "exchange_holdout",
+      "seed": 493939
+    },
+    {
+      "block": 30,
+      "ds": 94767581,
+      "env": "turb",
+      "id": "exchange_turb_30",
+      "initial": 731507307,
+      "noise": 751507427,
+      "role": "exchange_holdout",
+      "seed": 482989
+    },
+    {
+      "block": 30,
+      "ds": 95887420,
+      "env": "jets",
+      "id": "exchange_jets_30",
+      "initial": 732634204,
+      "noise": 752634324,
+      "role": "exchange_holdout",
+      "seed": 493976
+    },
+    {
+      "block": 31,
+      "ds": 94768900,
+      "env": "turb",
+      "id": "exchange_turb_31",
+      "initial": 731508050,
+      "noise": 751508170,
+      "role": "exchange_holdout",
+      "seed": 483026
+    },
+    {
+      "block": 31,
+      "ds": 95888739,
+      "env": "jets",
+      "id": "exchange_jets_31",
+      "initial": 732634947,
+      "noise": 752635067,
+      "role": "exchange_holdout",
+      "seed": 494013
+    }
+  ],
+  "saved": "2026-12-20T16:22:09.984213+00:00",
+  "v10": "ea4dab1bc6a1b64ef91d156cf9f075962b91eb4115d3f0b20fb5c04fccfdde18"
+}
