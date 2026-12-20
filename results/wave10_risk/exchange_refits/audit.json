@@ -1,0 +1,765 @@
+{
+  "attempts": 192,
+  "checked": "2026-12-20T20:03:59.560786+00:00",
+  "coverage": {
+    "common": {
+      "n": 1536,
+      "unique": 1536
+    },
+    "contrast": {
+      "n": 256,
+      "unique": 256
+    },
+    "fir": {
+      "n": 256,
+      "unique": 256
+    },
+    "stream_id": {
+      "n": 1536,
+      "unique": 1536
+    },
+    "teacher_input": {
+      "historical": 3712,
+      "intersection": [],
+      "unique": 512
+    },
+    "teacher_stream": {
+      "historical": 3712,
+      "intersection": [],
+      "unique": 1536
+    }
+  },
+  "files": {
+    "attempts.json.gz": "af4f29ec08ada5b75b95fc55b8f9dc64aae8a05eeee4cacd9d1661c060551d52",
+    "models.csv": "f4d2e401652a027015e28fbd00980fdd2d23371d38480f03e0a55106e99fa28f",
+    "teachers.csv": "a0812c8c9382f77a0b4ce5624006555138f8143b74c6c81005bc0d1bc1c6aec2"
+  },
+  "jobs": 192,
+  "missing_timers": 0,
+  "physical": "f31346abfef3c0108f8889b301ce2c0863ddb442a79dba0817b67037be34e99a",
+  "report": {
+    "archived_assignments": 394,
+    "assignment_digest": "535003a865330c839a41c25891fc7f85861bd95f08e3c10f1d8bab6bf4672885",
+    "assignment_gaps": {},
+    "assignments": 128,
+    "counts": {
+      "drive_bank": {
+        "distinct": 64,
+        "occurrences": 64,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "drive_rows": {
+        "distinct": 16384,
+        "occurrences": 16384,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "forcing_bank": {
+        "distinct": 64,
+        "occurrences": 64,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "input_id": {
+        "distinct": 64,
+        "occurrences": 64,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "noise_bank": {
+        "distinct": 64,
+        "occurrences": 64,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "noise_rows": {
+        "distinct": 16384,
+        "occurrences": 16384,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "projected": {
+        "distinct": 52736,
+        "occurrences": 52736,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "projected_bank": {
+        "distinct": 64,
+        "occurrences": 64,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "raw": {
+        "distinct": 52736,
+        "occurrences": 52736,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "raw_bank": {
+        "distinct": 384,
+        "occurrences": 384,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "split": {
+        "distinct": 320,
+        "occurrences": 320,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "teacher_input": {
+        "distinct": 512,
+        "occurrences": 512,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "teacher_stack": {
+        "distinct": 64,
+        "occurrences": 64,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      },
+      "teacher_stream": {
+        "distinct": 512,
+        "occurrences": 512,
+        "repeated_in_new": 0,
+        "shared_with_history": 0
+      }
+    },
+    "history_coverage": {
+      "jets": {
+        "distinct": {
+          "drive_bank": 621,
+          "drive_rows": 136851,
+          "forcing_bank": 621,
+          "input_id": 594,
+          "noise_bank": 621,
+          "noise_rows": 136851,
+          "projected": 440251,
+          "projected_bank": 2057,
+          "raw": 440251,
+          "raw_bank": 2214,
+          "split": 1950,
+          "teacher_input": 3136,
+          "teacher_stack": 392,
+          "teacher_stream": 3136
+        },
+        "occurrences": {
+          "drive_bank": 621,
+          "drive_rows": 136851,
+          "forcing_bank": 621,
+          "input_id": 594,
+          "noise_bank": 621,
+          "noise_rows": 136851,
+          "projected": 440251,
+          "projected_bank": 2057,
+          "raw": 440251,
+          "raw_bank": 2214,
+          "split": 1950,
+          "teacher_input": 3136,
+          "teacher_stack": 392,
+          "teacher_stream": 3136
+        },
+        "rows": 656,
+        "sources": {
+          "charge": 32,
+          "confirmation": 32,
+          "confirmation_train": 32,
+          "development": 14,
+          "early": 1,
+          "legacy": 1,
+          "persistence": 32,
+          "phase": 32,
+          "precision": 320,
+          "primary": 37,
+          "return": 32,
+          "risk_recipe": 27,
+          "signed_replay": 32,
+          "veto": 32
+        }
+      },
+      "turb": {
+        "distinct": {
+          "drive_bank": 269,
+          "drive_rows": 46739,
+          "forcing_bank": 269,
+          "input_id": 242,
+          "noise_bank": 269,
+          "noise_rows": 46739,
+          "projected": 105683,
+          "projected_bank": 425,
+          "raw": 105683,
+          "raw_bank": 582,
+          "split": 350,
+          "teacher_input": 576,
+          "teacher_stack": 72,
+          "teacher_stream": 576
+        },
+        "occurrences": {
+          "drive_bank": 269,
+          "drive_rows": 46739,
+          "forcing_bank": 269,
+          "input_id": 242,
+          "noise_bank": 269,
+          "noise_rows": 46739,
+          "projected": 105683,
+          "projected_bank": 425,
+          "raw": 105683,
+          "raw_bank": 582,
+          "split": 350,
+          "teacher_input": 576,
+          "teacher_stack": 72,
+          "teacher_stream": 576
+        },
+        "rows": 303,
+        "sources": {
+          "charge": 32,
+          "confirmation": 32,
+          "confirmation_train": 32,
+          "development": 14,
+          "early": 1,
+          "phase": 32,
+          "primary": 37,
+          "return": 32,
+          "risk_recipe": 27,
+          "signed_replay": 32,
+          "veto": 32
+        }
+      }
+    },
+    "history_digest": "8bd3c19acb44836b3fdc6594d053fa200ddbdde3e7e2080fc9dc06aa3a6eb050",
+    "history_gaps": [
+      "risk_recipes_generated_locally_not_verified_against_job_receipts",
+      "no_claim_beyond_named_wave10_assignments",
+      "no_prefix_or_near_duplicate_test",
+      "later_development_recipes_and_two_fits_included"
+    ],
+    "ids": {
+      "exchange_jets_00": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_01": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_02": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_03": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_04": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_05": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_06": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_07": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_08": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_09": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_10": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_11": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_12": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_13": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_14": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_15": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_16": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_17": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_18": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_19": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_20": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_21": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_22": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_23": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_24": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_25": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_26": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_27": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_28": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_29": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_30": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_jets_31": [
+        "jets",
+        "exchange_holdout"
+      ],
+      "exchange_turb_00": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_01": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_02": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_03": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_04": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_05": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_06": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_07": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_08": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_09": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_10": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_11": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_12": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_13": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_14": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_15": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_16": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_17": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_18": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_19": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_20": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_21": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_22": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_23": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_24": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_25": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_26": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_27": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_28": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_29": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_30": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "exchange_turb_31": [
+        "turb",
+        "exchange_holdout"
+      ],
+      "fit_exchange_jets_00": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_01": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_02": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_03": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_04": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_05": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_06": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_07": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_08": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_09": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_10": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_11": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_12": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_13": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_14": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_15": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_16": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_17": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_18": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_19": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_20": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_21": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_22": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_23": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_24": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_25": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_26": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_27": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_28": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_29": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_30": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_jets_31": [
+        "jets",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_00": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_01": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_02": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_03": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_04": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_05": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_06": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_07": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_08": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_09": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_10": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_11": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_12": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_13": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_14": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_15": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_16": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_17": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_18": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_19": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_20": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_21": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_22": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_23": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_24": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_25": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_26": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_27": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_28": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_29": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_30": [
+        "turb",
+        "exchange_training"
+      ],
+      "fit_exchange_turb_31": [
+        "turb",
+        "exchange_training"
+      ]
+    },
+    "matches": [],
+    "replay_mismatches": 0,
+    "review_matches": 394,
+    "schema": "wave10-input-overlap-v1",
+    "scope": "exact supplied fingerprints and listed Torch streams only",
+    "seed_matches": [],
+    "status": "no_match_in_checked_inputs"
+  },
+  "review": "ddbe202375b74558a6dc3e037567a8acb842dc5f",
+  "scope": "closed training only",
+  "timed_seconds": 530387.3211239029,
+  "training": "64292bea59971afac4f21387f1f6c25f0ecd283c"
+}

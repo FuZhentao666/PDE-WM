@@ -90,3 +90,12 @@ python -B -m pytest -q tests/test_wave10_confirmation_packet.py
 ```
 
 在独立目录解压 paired-tests.zip，以 `python -B -I read.py --out checked` 从这些数字计算八项主检验。程序只依赖 Python 和 NumPy。另一个实现逐块验证数值、精确概率、区间和通过状态，包内不提供预期结果。原发布链在导出阶段核验，脱机匿名复算只能从所附数据开始。成本与标签的一致性不能证明拟合独立、模拟器正确或特征生成无泄漏。
+
+## 一条命令检查发布表
+
+```sh
+python -B -m scripts.verify_wave10_confirmation --out output/recheck
+python -B -m scripts.verify_wave10_confirmation --out output/recheck-all --starts output/review/risk-starts.zip --workers 4
+```
+
+第一条从登记、解封和块级记录重算主检验、差额、资源三张表。第二条还用逐起点记录重算控制、决策、物理、预测、网格与跳变等表，总计 20 张。也可将 `--starts` 指向完整的解封 NPZ 目录。两条命令都要求全新的输出目录。先查登记收据，随后才读取已解封数据。行、列、表头、计数和空白须一致，浮点比较使用相对容差 2×10⁻⁹ 或绝对容差 2×10⁻¹¹，并列出非逐字相同的项数。`--rebuild` 仅供首次制表时跳过和已发布 CSV 的最终比较。此入口不运行训练、积分或另行的高精度数值审计。
