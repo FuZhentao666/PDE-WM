@@ -1,0 +1,3781 @@
+{
+  "data_sha256": "65b51041b803dc4185b437bfde20dd390db437babe44f8a940fa06e0ebc0cdc5",
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "adverse": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "alarm": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "cap_steps": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "cost": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "effort": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "fee": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_invalid_cost": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_latent": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_physical": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "first_reference": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "gain": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "negative": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "nonzero": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "peak_action": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        1,
+        64
+      ]
+    },
+    "physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "prefix_calibration": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        7,
+        10,
+        3
+      ]
+    },
+    "prefix_coefficients": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        2,
+        8
+      ]
+    },
+    "prefix_conditional": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        7,
+        12
+      ]
+    },
+    "prefix_conditional_calibration": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        7,
+        10,
+        3
+      ]
+    },
+    "prefix_constant_prob": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4
+      ]
+    },
+    "prefix_denominator": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        64
+      ]
+    },
+    "prefix_event": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        64
+      ]
+    },
+    "prefix_features": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        2,
+        64,
+        7
+      ]
+    },
+    "prefix_fit_blocks": {
+      "dtype": "int64",
+      "shape": [
+        10
+      ]
+    },
+    "prefix_fit_failed": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        4,
+        7
+      ]
+    },
+    "prefix_fit_invalid": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        4,
+        7
+      ]
+    },
+    "prefix_fit_size": {
+      "dtype": "int64",
+      "shape": [
+        10
+      ]
+    },
+    "prefix_fit_starts": {
+      "dtype": "int64",
+      "shape": [
+        10
+      ]
+    },
+    "prefix_loss": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        64
+      ]
+    },
+    "prefix_metrics": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        7,
+        12
+      ]
+    },
+    "prefix_numerator": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        64
+      ]
+    },
+    "prefix_pred": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        7,
+        64
+      ]
+    },
+    "prefix_prob": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        7,
+        64
+      ]
+    },
+    "prefix_subset": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        4,
+        64
+      ]
+    },
+    "prefix_subset_unknown": {
+      "dtype": "int64",
+      "shape": [
+        10,
+        4
+      ]
+    },
+    "prefix_valid": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        64
+      ]
+    },
+    "reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "valid": {
+      "dtype": "bool",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    },
+    "zero": {
+      "dtype": "float64",
+      "shape": [
+        10,
+        5,
+        1,
+        64
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "e7ee2aac7d9f843d1ef3bd70a556995c82acfdf1f26a7ca91f7050813724c3f1",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:35:23.765886+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0000_e7ee2aac7d",
+          "parent_pid": 255767,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 255822,
+          "precision": "double solver",
+          "records": "3048e7c0fbc10cb97754a54ad340bde3194e6c44c09d650a67bd1afc8fce8ca6",
+          "seconds": 36.93791522318497,
+          "start": "2026-12-20T09:34:46.828002+00:00",
+          "state": "complete",
+          "summary": "56ed8bc5347de0e6e5e7bae58831f1d63cfecdf014214b6e2c36e5ee7cc0be36",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 446290813,
+        "n": 64,
+        "noise": 466291601,
+        "proposal": "contrast",
+        "refit": [
+          61117201,
+          271123
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "base"
+      },
+      "fit": [
+        61117201,
+        271123
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "f2552a0adc8504fcd4f7aaa5bc6860bbb6a0dd0af6922bf870780354f2224da3",
+        "noise": "761e11b5b7d61b7d48709d5e0b5302cd50fd7df05f468baab8b76b3e59f1af2b",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "68b2d3b05bc5a0ba3c13fc6bc0d7aefbc4067ab797ceafab8499cf74b6ef4716",
+      "job": "sensx_0000_e7ee2aac7d",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "0e5be202e54c669817926f2f7e139dd841b2279ed03e75d2a082e4350a018bf8",
+        "direct": "b0df910ae1f770423866eb2d9923b6e1b55603230248037f577d8f649a7f2e8e",
+        "fir": "87d7190881bb422e4677feab856ccb2ec1ee6b5e9058d9a444a127ea6131e38d",
+        "state": "f01968b557378d89aeab7f4ab3ade891af8d04ae9edb8501ca94de82e37e1091"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "33c9fdfc6063b5946371cf83dc643bbc1431494e711dce1c8a8fc0851e2757a7",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:36:03.638655+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0001_33c9fdfc60",
+          "parent_pid": 255767,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 260243,
+          "precision": "double solver",
+          "records": "0d56594fde98b6765c5d1b085a2da125a18b5995dc6a022cd46c29bb2325ab3a",
+          "seconds": 36.79561742814258,
+          "start": "2026-12-20T09:35:26.843062+00:00",
+          "state": "complete",
+          "summary": "c96ba7ab523020549338a4fcf674fd3e769b4d3c93c29e04d26e4bf723eb7e25",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 446290813,
+        "n": 64,
+        "noise": 466291601,
+        "proposal": "contrast",
+        "refit": [
+          61117201,
+          271123
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        61117201,
+        271123
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "5d7aa994c8a5d9751b80fc4a38010e87083d33cd43237a56a3197c3eb6f37d08",
+        "noise": "761e11b5b7d61b7d48709d5e0b5302cd50fd7df05f468baab8b76b3e59f1af2b",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "68b2d3b05bc5a0ba3c13fc6bc0d7aefbc4067ab797ceafab8499cf74b6ef4716",
+      "job": "sensx_0001_33c9fdfc60",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "0e5be202e54c669817926f2f7e139dd841b2279ed03e75d2a082e4350a018bf8",
+        "direct": "b0df910ae1f770423866eb2d9923b6e1b55603230248037f577d8f649a7f2e8e",
+        "fir": "87d7190881bb422e4677feab856ccb2ec1ee6b5e9058d9a444a127ea6131e38d",
+        "state": "f01968b557378d89aeab7f4ab3ade891af8d04ae9edb8501ca94de82e37e1091"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "a31671b4f9759a3f6583f3d5c4b3140fea4ca4ad082b363b2d7758ade54b806a",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:36:43.944287+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0002_a31671b4f9",
+          "parent_pid": 255767,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 265876,
+          "precision": "double solver",
+          "records": "67bf728edbadce191fc7b082760d2e2f29f52d93e6b2c5ed7522722d2a867273",
+          "seconds": 37.08342744014226,
+          "start": "2026-12-20T09:36:06.860890+00:00",
+          "state": "complete",
+          "summary": "6d80bff2724cb287bdcb2c4517e0145294d5c13119f7224a846d6349b265b9ab",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 446290813,
+        "n": 64,
+        "noise": 466291601,
+        "proposal": "contrast",
+        "refit": [
+          61117201,
+          271123
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "weaker"
+      },
+      "fit": [
+        61117201,
+        271123
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c25dcc6c3eae9bfffb64beeb41633adbe22a89b9416196076c25dc90d534a2e4",
+        "noise": "761e11b5b7d61b7d48709d5e0b5302cd50fd7df05f468baab8b76b3e59f1af2b",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "68b2d3b05bc5a0ba3c13fc6bc0d7aefbc4067ab797ceafab8499cf74b6ef4716",
+      "job": "sensx_0002_a31671b4f9",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "0e5be202e54c669817926f2f7e139dd841b2279ed03e75d2a082e4350a018bf8",
+        "direct": "b0df910ae1f770423866eb2d9923b6e1b55603230248037f577d8f649a7f2e8e",
+        "fir": "87d7190881bb422e4677feab856ccb2ec1ee6b5e9058d9a444a127ea6131e38d",
+        "state": "f01968b557378d89aeab7f4ab3ade891af8d04ae9edb8501ca94de82e37e1091"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "43ad0c82aaaa930262ad99518e5a3d81a21cdc32e0038284e1ab692bc581998b",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:37:23.867419+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0003_43ad0c82aa",
+          "parent_pid": 255767,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 271318,
+          "precision": "double solver",
+          "records": "9d6dd64d8dfde8bd81de8ee0f58f4eecc90fafc88dddde1d50c0775a93ef0ed6",
+          "seconds": 36.98804725706577,
+          "start": "2026-12-20T09:36:46.879392+00:00",
+          "state": "complete",
+          "summary": "ca56e2e7397bba76d32646b5b8cb873a4595ed823a8c3b3312dafdec31c2aea0",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 446290813,
+        "n": 64,
+        "noise": 466291601,
+        "proposal": "contrast",
+        "refit": [
+          61117201,
+          271123
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "layout"
+      },
+      "fit": [
+        61117201,
+        271123
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "f2552a0adc8504fcd4f7aaa5bc6860bbb6a0dd0af6922bf870780354f2224da3",
+        "noise": "761e11b5b7d61b7d48709d5e0b5302cd50fd7df05f468baab8b76b3e59f1af2b",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "25232a7651d70656ddc59268a405c0be34010342a60a6cada28c813ebcf35522"
+      },
+      "inputs": "68b2d3b05bc5a0ba3c13fc6bc0d7aefbc4067ab797ceafab8499cf74b6ef4716",
+      "job": "sensx_0003_43ad0c82aa",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "0e5be202e54c669817926f2f7e139dd841b2279ed03e75d2a082e4350a018bf8",
+        "direct": "b0df910ae1f770423866eb2d9923b6e1b55603230248037f577d8f649a7f2e8e",
+        "fir": "87d7190881bb422e4677feab856ccb2ec1ee6b5e9058d9a444a127ea6131e38d",
+        "state": "f01968b557378d89aeab7f4ab3ade891af8d04ae9edb8501ca94de82e37e1091"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "03841664b7a8fbdae0065fb7c47fa21792b0eff33c519dcc1f03b535254c24fc",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:03.920706+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0004_03841664b7",
+          "parent_pid": 255767,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 274079,
+          "precision": "double solver",
+          "records": "4e69f01026a37c2b32aa6f4c72702cd2acf155f5233758e509ac2f2d6dc9778a",
+          "seconds": 37.02342595392838,
+          "start": "2026-12-20T09:37:26.897310+00:00",
+          "state": "complete",
+          "summary": "8dda1b085bb0c58e0f6a4e5da42a14ff7e5bd43cbc8577513c3c68ce9ede1e30",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 446290813,
+        "n": 64,
+        "noise": 466291601,
+        "proposal": "contrast",
+        "refit": [
+          61117201,
+          271123
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "phase_slow"
+      },
+      "fit": [
+        61117201,
+        271123
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "2d68cef60d2697fc271c2b2997a21227824af3cd4aabf1e7c1a92dffd7abe6ec",
+        "noise": "761e11b5b7d61b7d48709d5e0b5302cd50fd7df05f468baab8b76b3e59f1af2b",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "68b2d3b05bc5a0ba3c13fc6bc0d7aefbc4067ab797ceafab8499cf74b6ef4716",
+      "job": "sensx_0004_03841664b7",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "0e5be202e54c669817926f2f7e139dd841b2279ed03e75d2a082e4350a018bf8",
+        "direct": "b0df910ae1f770423866eb2d9923b6e1b55603230248037f577d8f649a7f2e8e",
+        "fir": "87d7190881bb422e4677feab856ccb2ec1ee6b5e9058d9a444a127ea6131e38d",
+        "state": "f01968b557378d89aeab7f4ab3ade891af8d04ae9edb8501ca94de82e37e1091"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "b72fd88e0082e55bab393f268380eeb80e0fb50753ce7ba7e090fc7b57c6c6b8",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:20.607851+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0005_b72fd88e00",
+          "parent_pid": 255767,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 277618,
+          "precision": "double solver",
+          "records": "4bd908fbac5b8c648bddfde56cccec1e5cf42436a828d09efa1c815bc72911a0",
+          "seconds": 13.689785637892783,
+          "start": "2026-12-20T09:38:06.918094+00:00",
+          "state": "complete",
+          "summary": "336b78c37823c2e1a238c92ceb65a8af6137876e37e57400149156d6a4f4b723",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 447290816,
+        "n": 64,
+        "noise": 467291604,
+        "proposal": "contrast",
+        "refit": [
+          61217220,
+          271140
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "base"
+      },
+      "fit": [
+        61217220,
+        271140
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "897851fb30e08ea19701736a1556323d0483ac8b174de32d28bdad111ba3701a",
+        "noise": "711af6d0fb254eb31af61e55700c615804f7d3e6fffb74c7f180997882902865",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8f14d178f83caa49bf087a44b0fcc4dfa4feaaef5e982ab1c08d60244a5ee048",
+      "job": "sensx_0005_b72fd88e00",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "2cfaa1652670df8df3f66659005ff9ca758a93ab042b53ce29ce5fc75bdafb5a",
+        "direct": "c644c2e2849c3ff30fc89cb4b397412f01e3cc9bf55d7465a157f04bf6d21caf",
+        "fir": "ccbf3cd2ecf190f229c404b3412f24fed71595b689f65756fee219f3535d37ed",
+        "state": "c5e84a4b93f385993c5e706a5268fe64a13d033bf0f1775eaf69668e195c5194"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "bd286322bf9f69cda6275cf0ac474ff2297ae00e8d788bf50bd5b90d2cae54f0",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:38.645446+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0006_bd286322bf",
+          "parent_pid": 255767,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 278957,
+          "precision": "double solver",
+          "records": "78d4aec78fa2b26fa5846b817aa740c67f4c98ad43b7c213f8d608420963b1e8",
+          "seconds": 13.715304595883936,
+          "start": "2026-12-20T09:38:24.930167+00:00",
+          "state": "complete",
+          "summary": "676e27cd15c4e02df656b5aa6f6af5d0f5067bae81eb0144885ab0c9b01a344e",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 447290816,
+        "n": 64,
+        "noise": 467291604,
+        "proposal": "contrast",
+        "refit": [
+          61217220,
+          271140
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        61217220,
+        271140
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c2eb817668ce1b8c930e62d0c7361a08eff415f1888a90b04b41af2f1742390d",
+        "noise": "711af6d0fb254eb31af61e55700c615804f7d3e6fffb74c7f180997882902865",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8f14d178f83caa49bf087a44b0fcc4dfa4feaaef5e982ab1c08d60244a5ee048",
+      "job": "sensx_0006_bd286322bf",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "2cfaa1652670df8df3f66659005ff9ca758a93ab042b53ce29ce5fc75bdafb5a",
+        "direct": "c644c2e2849c3ff30fc89cb4b397412f01e3cc9bf55d7465a157f04bf6d21caf",
+        "fir": "ccbf3cd2ecf190f229c404b3412f24fed71595b689f65756fee219f3535d37ed",
+        "state": "c5e84a4b93f385993c5e706a5268fe64a13d033bf0f1775eaf69668e195c5194"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "8186571d481f41125f3312c53e251b845c5eedf84576c3f23e0e43987f1d3d68",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:56.717396+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0007_8186571d48",
+          "parent_pid": 255767,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 282824,
+          "precision": "double solver",
+          "records": "4aeaeee217087feadd28821bb1a669163ebbd3526bf382707ba44d978cd1ca6f",
+          "seconds": 13.772439528023824,
+          "start": "2026-12-20T09:38:42.944982+00:00",
+          "state": "complete",
+          "summary": "af71b3f205ba34d4161c090b8a92d218edce9647a6b4c9b86f6cfcebb1bea406",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 447290816,
+        "n": 64,
+        "noise": 467291604,
+        "proposal": "contrast",
+        "refit": [
+          61217220,
+          271140
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "weaker"
+      },
+      "fit": [
+        61217220,
+        271140
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "769efc4f3a764c993a4d3ce73aa03e5322e01e6632bc091b6eb335eface810f9",
+        "noise": "711af6d0fb254eb31af61e55700c615804f7d3e6fffb74c7f180997882902865",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8f14d178f83caa49bf087a44b0fcc4dfa4feaaef5e982ab1c08d60244a5ee048",
+      "job": "sensx_0007_8186571d48",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "2cfaa1652670df8df3f66659005ff9ca758a93ab042b53ce29ce5fc75bdafb5a",
+        "direct": "c644c2e2849c3ff30fc89cb4b397412f01e3cc9bf55d7465a157f04bf6d21caf",
+        "fir": "ccbf3cd2ecf190f229c404b3412f24fed71595b689f65756fee219f3535d37ed",
+        "state": "c5e84a4b93f385993c5e706a5268fe64a13d033bf0f1775eaf69668e195c5194"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "81bf7772e2a2525b6be6eb2a2df202829b7e358be095294ffb3e3300c8f5b2b2",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:39:14.761261+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0008_81bf7772e2",
+          "parent_pid": 255767,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 286515,
+          "precision": "double solver",
+          "records": "72f8f5324191ecada091df0e506709781b4f0405a099024d056ef18c82852b6f",
+          "seconds": 13.798342608846724,
+          "start": "2026-12-20T09:39:00.962944+00:00",
+          "state": "complete",
+          "summary": "c46c3700a19a7508b44539440a65a21fda77cb64500a12e104103421a8ef1a59",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 447290816,
+        "n": 64,
+        "noise": 467291604,
+        "proposal": "contrast",
+        "refit": [
+          61217220,
+          271140
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "layout"
+      },
+      "fit": [
+        61217220,
+        271140
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "897851fb30e08ea19701736a1556323d0483ac8b174de32d28bdad111ba3701a",
+        "noise": "711af6d0fb254eb31af61e55700c615804f7d3e6fffb74c7f180997882902865",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "92a412542b0d28b7f017d879a2abc57258d48563288681e482513c711086bdbe"
+      },
+      "inputs": "8f14d178f83caa49bf087a44b0fcc4dfa4feaaef5e982ab1c08d60244a5ee048",
+      "job": "sensx_0008_81bf7772e2",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "2cfaa1652670df8df3f66659005ff9ca758a93ab042b53ce29ce5fc75bdafb5a",
+        "direct": "c644c2e2849c3ff30fc89cb4b397412f01e3cc9bf55d7465a157f04bf6d21caf",
+        "fir": "ccbf3cd2ecf190f229c404b3412f24fed71595b689f65756fee219f3535d37ed",
+        "state": "c5e84a4b93f385993c5e706a5268fe64a13d033bf0f1775eaf69668e195c5194"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "6",
+          "configuration": "6581a912432acd90e97d7411147b918f937adbd9ee18f838457527228ffc736e",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:39:32.689610+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "sensx_0009_6581a91243",
+          "parent_pid": 255767,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 289492,
+          "precision": "double solver",
+          "records": "11f4735fc0fd7ea6e8ccde6d15471c1adca68b4c26960c91de2b6dc86663670f",
+          "seconds": 13.713676108978689,
+          "start": "2026-12-20T09:39:18.975962+00:00",
+          "state": "complete",
+          "summary": "a63ba674cf3f95b9c3ebf43eb4c111442c45c98122bb6362e48c057dc49e3146",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 447290816,
+        "n": 64,
+        "noise": 467291604,
+        "proposal": "contrast",
+        "refit": [
+          61217220,
+          271140
+        ],
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "training": "outputs/wave10_risk/data128",
+        "variant": "phase_slow"
+      },
+      "fit": [
+        61217220,
+        271140
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "bd444a7b83cb0c04843c3a797c97c10d44caebb5068957c09318527681977b22",
+        "noise": "711af6d0fb254eb31af61e55700c615804f7d3e6fffb74c7f180997882902865",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "8f14d178f83caa49bf087a44b0fcc4dfa4feaaef5e982ab1c08d60244a5ee048",
+      "job": "sensx_0009_6581a91243",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "2cfaa1652670df8df3f66659005ff9ca758a93ab042b53ce29ce5fc75bdafb5a",
+        "direct": "c644c2e2849c3ff30fc89cb4b397412f01e3cc9bf55d7465a157f04bf6d21caf",
+        "fir": "ccbf3cd2ecf190f229c404b3412f24fed71595b689f65756fee219f3535d37ed",
+        "state": "c5e84a4b93f385993c5e706a5268fe64a13d033bf0f1775eaf69668e195c5194"
+      }
+    }
+  ],
+  "label": "sensx",
+  "methods": [
+    "constant",
+    "sensor_norm",
+    "action_norm",
+    "ridge",
+    "increments",
+    "projected",
+    "true_gap"
+  ],
+  "metrics": [
+    "n",
+    "invalid",
+    "invalid_loss",
+    "invalid_event",
+    "mae",
+    "sign_error",
+    "base_rate",
+    "positives",
+    "auroc",
+    "auprc",
+    "brier",
+    "ece"
+  ],
+  "tasks": [
+    "loss20",
+    "loss50",
+    "flip20",
+    "flip50"
+  ],
+  "training": [
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "ba6050c71499b5631a890f91dfbe353c419b610275ff403b7ff43b8682e0cd89",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:35:30.687915+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0000_ba6050c714",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 257129,
+          "precision": "double solver",
+          "records": "5e17c3d0c031e641f9939102f063571c1ffb90ba944f03e71ab1cf1cbd96413a",
+          "seconds": 36.71418426511809,
+          "start": "2026-12-20T09:34:53.973760+00:00",
+          "state": "complete",
+          "summary": "d46f3eeb04318507cae68f0e299d6d44dfa7d9badf2cd3cda817c138140ed574",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "978a1f8b0f91e8e5f4becac255bbcd3ff6323fa6a1423aa0ab4fd43812903d70",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "senstrain_0000_ba6050c714",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "650705503b5e3329f740d8ee486dd1d780c8c31cff656c22082d1552052d4223",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:35:47.753853+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0001_650705503b",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 261350,
+          "precision": "double solver",
+          "records": "e8176446486009d782e62de35ff5cc56278772f25fa1fb0823e5a3e88c1e1976",
+          "seconds": 13.764137728139758,
+          "start": "2026-12-20T09:35:33.989741+00:00",
+          "state": "complete",
+          "summary": "abc580e9908f50ff6ef2994f1c66449d90304258b53a7b30bb063efa07b3ca19",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "bec5f97c8079b25fa0df9eda9de8fa5dfd82d7e38c1140201548c36c03ff337a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "senstrain_0001_650705503b",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "5287e48dc0266b16e83f18b3df0aa0ae7cb91def0a4e605e5cb7c0d8d09e9fba",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:36:29.143491+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0002_5287e48dc0",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 263704,
+          "precision": "double solver",
+          "records": "7bdbd8495cea9ad9802b57de864decdc21836566e3a764d92e2f09baaa7d5950",
+          "seconds": 37.14295585290529,
+          "start": "2026-12-20T09:35:52.000562+00:00",
+          "state": "complete",
+          "summary": "3c93842677daa561db3f747b46054c33c7d34392ae38a72e0698b76ee997165f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "damping"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "978a1f8b0f91e8e5f4becac255bbcd3ff6323fa6a1423aa0ab4fd43812903d70",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "senstrain_0002_5287e48dc0",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "959ef6b76b87afd05b748bb5725987cf0b8f192aa9bd6d9cb5db4d003268e86b",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:36:45.721031+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0003_959ef6b76b",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 268360,
+          "precision": "double solver",
+          "records": "e9ac6f34b08bfbba0e1811e67e99f16d7e824f11472b3fcd852bcae66357c938",
+          "seconds": 13.706342240097001,
+          "start": "2026-12-20T09:36:32.014709+00:00",
+          "state": "complete",
+          "summary": "18318bd7f85da38b6a8889cfe76dde25736e6a1fe2806b8f843fbd1ab6a2d48d",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "damping"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "bec5f97c8079b25fa0df9eda9de8fa5dfd82d7e38c1140201548c36c03ff337a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "senstrain_0003_959ef6b76b",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "60b538ae146c71d7a7e802a87bea5f2e8822346a902b117a81a998c31358e1fe",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:37:26.972371+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0004_60b538ae14",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 271609,
+          "precision": "double solver",
+          "records": "30635fa8f15b1305080c1ad6f577181d46ade5e3b1f8cc025f50fd74453b6381",
+          "seconds": 36.947286509908736,
+          "start": "2026-12-20T09:36:50.025106+00:00",
+          "state": "complete",
+          "summary": "c9f75ebb96330e34725db498bcd867baeeffacc6fbc086f3d16387ec79c8bf53",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c27e29dbe660847432c1f1cc12ddd8cbfe0ba850810287fadf8deb565714c8b5",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "senstrain_0004_60b538ae14",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "4a979be491091c3342b603887207096f013cd4daee9bcffb6ad0ac4d166c4eaf",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:37:43.790610+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0005_4a979be491",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 274314,
+          "precision": "double solver",
+          "records": "29ecba5890e8cdea96c86f188c195ea38429071863ba1067fed18ff8caacaded",
+          "seconds": 13.751047476194799,
+          "start": "2026-12-20T09:37:30.039588+00:00",
+          "state": "complete",
+          "summary": "f0efc01dd76f16b4713e6d211ec5df55d7993546f52650ba1b1c7c73408f86e5",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "dd8305ddb005518c27d03c21ec0fbd7d0dfebefbbada32b9c070d96c6cdacd9a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "senstrain_0005_4a979be491",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "64c00076d4d9ee61dd2376a9c05e43e17c100d39d3b65a6ff8fab70208d95dda",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:25.067387+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0006_64c00076d4",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 276271,
+          "precision": "double solver",
+          "records": "bb3dc752d8a65cf0b379ac19bdd53ffc73082caac4c9b806ac927c5334bb2a41",
+          "seconds": 37.017857088008896,
+          "start": "2026-12-20T09:37:48.049560+00:00",
+          "state": "complete",
+          "summary": "175505dc717fb9d7e843842d26c7bfcf62a1a6119ae746ac8050d1d16fcc5503",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c6c56c095fd9d62124174196919c29ce6cce7704af257981d9660207a7d8caeb",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "senstrain_0006_64c00076d4",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "71be2c25c983f93089ea730440db8878e2ecf65348cdd9bb8d31c39b5bc93870",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:38:41.880492+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0007_71be2c25c9",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 279627,
+          "precision": "double solver",
+          "records": "d625ed4631e6c871e87e5884bb091703c7292651b9898bad687c8872b40fbd30",
+          "seconds": 13.816824651090428,
+          "start": "2026-12-20T09:38:28.063694+00:00",
+          "state": "complete",
+          "summary": "e3936c58265bb1261d73b29cfea4c9aeae9c03244fe0af5dc212a7c49b0429bd",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "652d1f72fac81ca2dffb81c75008a7d9ea1f53f35993e92e8af4dcb3ae219687",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "senstrain_0007_71be2c25c9",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "876cd5e672224a7c0b0bdf6d973d78311d0b2fb6f838715ffdc5ca80dc9259cf",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:39:23.087575+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0008_876cd5e672",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 283076,
+          "precision": "double solver",
+          "records": "d138f0a41e1fa3c8e7c73328b80e7e8f055b9b59e3bc080e9153c3ac38480f2b",
+          "seconds": 37.01440222887322,
+          "start": "2026-12-20T09:38:46.073199+00:00",
+          "state": "complete",
+          "summary": "1ab16558e2ecc83e8037ece141fc576d55489997e4bdba6b0399a1fec5997283",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weak_transport"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "978a1f8b0f91e8e5f4becac255bbcd3ff6323fa6a1423aa0ab4fd43812903d70",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "senstrain_0008_876cd5e672",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "ba9c7112d8bbf940e69999d19728a3ca796560e7e383de39e70e19ae94ff8b75",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:39:39.924287+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0009_ba9c7112d8",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 291294,
+          "precision": "double solver",
+          "records": "78f1c7713001c6c9d581afe6f18618d4284e51d25a1487cd41ebbe3318b4578a",
+          "seconds": 13.836697884835303,
+          "start": "2026-12-20T09:39:26.087620+00:00",
+          "state": "complete",
+          "summary": "c9ed062afb1cfddbca0ba0aa8960c99bf2f4bd72a2614d8d20493e2b6dcc56f2",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weak_transport"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "bec5f97c8079b25fa0df9eda9de8fa5dfd82d7e38c1140201548c36c03ff337a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "senstrain_0009_ba9c7112d8",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "4a14dc8cef48c556761ef7d361a61ae679c9bfc5359fa669187619b67a839d28",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:40:21.358087+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0010_4a14dc8cef",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 295186,
+          "precision": "double solver",
+          "records": "838667adf43555b43ed3bb2c6b1ad4d8d4748d4e01f4b5b950de2cdd22a3910a",
+          "seconds": 37.259239073842764,
+          "start": "2026-12-20T09:39:44.098874+00:00",
+          "state": "complete",
+          "summary": "3f2ddfa2f828b95126689167e73b3bacbd983b0c09a0f7edab4c71d56acbd8ee",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "layout"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "978a1f8b0f91e8e5f4becac255bbcd3ff6323fa6a1423aa0ab4fd43812903d70",
+        "noise": "6725164fab8778903115c202e6b8ca1c97481598c97edacda5a8353022b1f4c2",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "25232a7651d70656ddc59268a405c0be34010342a60a6cada28c813ebcf35522"
+      },
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "senstrain_0010_4a14dc8cef",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "0c10cc939596e6d410ebf15fd39e1a06381d993519902886885bbe6013197bf7",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:40:37.992358+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0011_0c10cc9395",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 304947,
+          "precision": "double solver",
+          "records": "8caf890a79ac8b9734ee5c9ba08fe4a2f2db80a463a69d9aef3d0f1dc4da7c42",
+          "seconds": 13.881948879919946,
+          "start": "2026-12-20T09:40:24.110440+00:00",
+          "state": "complete",
+          "summary": "aa26d7618e684972d8009da64ecff9128d053062a4043b1067d0f0c656e8272e",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "layout"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "bec5f97c8079b25fa0df9eda9de8fa5dfd82d7e38c1140201548c36c03ff337a",
+        "noise": "dad825acff9b910729352107e823527d023cf4beb691640c220036e8670de443",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "92a412542b0d28b7f017d879a2abc57258d48563288681e482513c711086bdbe"
+      },
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "senstrain_0011_0c10cc9395",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "4eaca4f0c8d2e35d74923d44d968267280e74a6d2b075981f80ac72e0afa30b9",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:41:19.285863+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0012_4eaca4f0c8",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 307090,
+          "precision": "double solver",
+          "records": "05a509953d20a55a2ace48b22f1acc489052dd8f952ce2fb9c9b171ec3b01d06",
+          "seconds": 37.16343195200898,
+          "start": "2026-12-20T09:40:42.122456+00:00",
+          "state": "complete",
+          "summary": "4a0bcb66b0d57da57c9f9d6ede15c72e53036991cb2a869c99b55b4f911f15f6",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "5fa65d4733ac5b94b9b12db0f62e0c2052a85135bb97918338f193ae16926940",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "senstrain_0012_4eaca4f0c8",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "3e0d52bbe71ce2b5206887f810470412643f3369d06565b307d001c9f97acf4e",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:41:35.995772+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0013_3e0d52bbe7",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 312289,
+          "precision": "double solver",
+          "records": "c125eb364ded701c69437c351aa84f51961b191cb617fe4441d02dbee42464ea",
+          "seconds": 13.85891294106841,
+          "start": "2026-12-20T09:41:22.136885+00:00",
+          "state": "complete",
+          "summary": "fc5cf49970aa8f8e9a19f48e8a49bfbe9890b927e9b48c84f37f3a1b5faba2a5",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c3fecd8cc9c55fa8f3ff096d9e7fe2c57b7d4d8d3fd712b2e0e0fbdfad700fc6",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "senstrain_0013_3e0d52bbe7",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "c15b28264d0e599ce693893febe07796ed12d33e8bfb9d0cc2a2b0abda9fc002",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:42:17.186727+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0014_c15b28264d",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 313491,
+          "precision": "double solver",
+          "records": "17ab18d6dc27782e244dab83884758dfac1250d2f111b55f5788fcd8c26e14d0",
+          "seconds": 37.040209620958194,
+          "start": "2026-12-20T09:41:40.146539+00:00",
+          "state": "complete",
+          "summary": "b7b240230fe7172403f7032d1bd57fca788b14277b8e1c4b0514a694e5bf16f1",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "damping"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "5fa65d4733ac5b94b9b12db0f62e0c2052a85135bb97918338f193ae16926940",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "senstrain_0014_c15b28264d",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "480a9db4f16122f2ef84a34216d180b8f06b6c7b94f3483af4326433be3c8dae",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:42:33.856017+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0015_480a9db4f1",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 315086,
+          "precision": "double solver",
+          "records": "d33358b4462b715cafdfe81527b5331a41ddea6217c257d027cd9038d1a38ef7",
+          "seconds": 13.694095270009711,
+          "start": "2026-12-20T09:42:20.161947+00:00",
+          "state": "complete",
+          "summary": "2bc98ef5fdb5b8f42aac225837420cfff6a324b8771d22b7d822b41f54ad5c74",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "damping"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c3fecd8cc9c55fa8f3ff096d9e7fe2c57b7d4d8d3fd712b2e0e0fbdfad700fc6",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "senstrain_0015_480a9db4f1",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "e02677e0f7fed201138b1861deda00123724d324f241541f59af71ccdcb398bc",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:43:15.630904+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0016_e02677e0f7",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 316292,
+          "precision": "double solver",
+          "records": "3c14f95940bb948c7625f57b6990644e99bb7bef129c7d496792681682fbf0b8",
+          "seconds": 37.45716895884834,
+          "start": "2026-12-20T09:42:38.173759+00:00",
+          "state": "complete",
+          "summary": "60ad306ccd847632fedd1fc856429e73de54c164a21ed8c1b11b6895ce457d6d",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "hold"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "113fa0680ae1aec6f1c6ccee9778312b42d538c97b3af9e1d2b9e7fd1d0f897b",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "senstrain_0016_e02677e0f7",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "957f3ed50bf6a140e02120dbcddf58ed4efb3080efa5daf8b42ebfe66b43afd9",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:43:31.915578+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0017_957f3ed50b",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 319269,
+          "precision": "double solver",
+          "records": "89b58c7b4014fd9db13785597cedcc8ea835d6ae87dd8532a5f9c65f288d05a2",
+          "seconds": 13.730514534981921,
+          "start": "2026-12-20T09:43:18.185093+00:00",
+          "state": "complete",
+          "summary": "a6d7473a8efccfa81b6090d85dfad17bbd796e3a4087732c3229c994987e1c33",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "hold"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "87b7f3ea239837bdade55a609e35c5277fef1911b0f3a4c2e6903aa808141b31",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "senstrain_0017_957f3ed50b",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "2794d02d6224a62194bfb8e030882ddfd5050c67af0ed3e937f1987fb1e23c53",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:44:12.974069+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0018_2794d02d62",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 321447,
+          "precision": "double solver",
+          "records": "6b31cf9112307978c00c45ea7bb16a4d672d25b9f5972d560364c44fa2e06f5e",
+          "seconds": 36.777156678028405,
+          "start": "2026-12-20T09:43:36.196941+00:00",
+          "state": "complete",
+          "summary": "553ad89a38e11c1d87a9ab87c1a1aecc955c74f40e3759e2a4647e40f8136666",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weaker"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "be8ee27c403b2c5a3f734d7b8bc4c1fb0afe76e02c6981d51b3fe5b44d2f5cbc",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "senstrain_0018_2794d02d62",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "e4f24587c26cad7752d83185a27c15e97f49b38eeabe60f40c610cac121fa88c",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:44:29.768949+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0019_e4f24587c2",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 326849,
+          "precision": "double solver",
+          "records": "47593dfaba0fc1fde678313f8c7d431d07e8273396d759d81b08617005960e7e",
+          "seconds": 13.559551700018346,
+          "start": "2026-12-20T09:44:16.209418+00:00",
+          "state": "complete",
+          "summary": "e7360922c8ca41c5cf0f5a8706384f6c1c952d37a06bc1af09bc73fda0e95f8f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weaker"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "30db2bf6101e110473ffbe9d91054138a75fb74f0dcabfbc858cb5255237f488",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "senstrain_0019_e4f24587c2",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "b4eed41678dab3356ee0a5860aeb31370e81c584c6bcb322c618dcfb61e71e13",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:45:09.131726+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0020_b4eed41678",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 329703,
+          "precision": "double solver",
+          "records": "ae44579514b896fa4d9b3942189ed3a21f0667c53f234920f0753cd22c45fbf9",
+          "seconds": 36.90858101588674,
+          "start": "2026-12-20T09:44:32.223166+00:00",
+          "state": "complete",
+          "summary": "d1b8787e7a10aea6a44d6f874f8b02cebf394296f232b8a8659b00e92e59973c",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weak_transport"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "5fa65d4733ac5b94b9b12db0f62e0c2052a85135bb97918338f193ae16926940",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "senstrain_0020_b4eed41678",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "fddfbd521747c5cb8efaa4e82037ff77648fdf6893b733997aa6a1417d9da2d7",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:45:25.800341+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0021_fddfbd5217",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 332563,
+          "precision": "double solver",
+          "records": "74e276e729d15354cc4e23f9bba206faf05689a46f3626561b56ec0e5eb322f7",
+          "seconds": 13.559777606045827,
+          "start": "2026-12-20T09:45:12.240592+00:00",
+          "state": "complete",
+          "summary": "c14a80092f3f291fc19a1ad74a935f6c505229f6177d21c43d8a260670871d81",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weak_transport"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c3fecd8cc9c55fa8f3ff096d9e7fe2c57b7d4d8d3fd712b2e0e0fbdfad700fc6",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "senstrain_0021_fddfbd5217",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "fa6dfd0c86f0d4dae913ecd26246079ac1142aa69305cfcf6873ff216193b6e8",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:46:05.197124+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0022_fa6dfd0c86",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 334051,
+          "precision": "double solver",
+          "records": "8c4b212992adc5001c85d14897baa139d2bdb03dfddd525b8b2abe9905474be8",
+          "seconds": 36.94619276979938,
+          "start": "2026-12-20T09:45:28.250958+00:00",
+          "state": "complete",
+          "summary": "5ca245ab6d5d3b39977e89a17d1b9f955458e9f6a94c3f4933b2bb291de61ef4",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 330196249,
+        "n": 64,
+        "noise": 350196272,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "layout"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "5fa65d4733ac5b94b9b12db0f62e0c2052a85135bb97918338f193ae16926940",
+        "noise": "96d7a49cb5240f1058771ac828d0797e59f3c3f722b9afcec32a45404f97c13a",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "25232a7651d70656ddc59268a405c0be34010342a60a6cada28c813ebcf35522"
+      },
+      "inputs": "38a8dba5ff5490d4c331007ca2751a7c8311d0ffd6a419d6b08693b4e52bdf60",
+      "job": "senstrain_0022_fa6dfd0c86",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "106d20b99ae4322a1ad84f70a1fd885329be784eb50c25e96dd9b4fff1003b2a",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:46:21.936852+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0023_106d20b99a",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 336317,
+          "precision": "double solver",
+          "records": "1f11678c617355c4dc8b36aecd672de6d03cbe6b0f67b912ac16d5036a4808bb",
+          "seconds": 13.67077001486905,
+          "start": "2026-12-20T09:46:08.266111+00:00",
+          "state": "complete",
+          "summary": "5096ddd65a2661e2d986b48f0dc26443cd95e6533dd4871ec5d0a1d4e518753c",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 1,
+        "horizon": 500,
+        "initial": 331196252,
+        "n": 64,
+        "noise": 351196275,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "layout"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "c3fecd8cc9c55fa8f3ff096d9e7fe2c57b7d4d8d3fd712b2e0e0fbdfad700fc6",
+        "noise": "1236a85f562ce129acaa73062b6ad5a40f58a74aed52493ab96c0ff6ff65f4fc",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "92a412542b0d28b7f017d879a2abc57258d48563288681e482513c711086bdbe"
+      },
+      "inputs": "1a939261f02007d2f4722c91026f31caf00cce5a766cfb99adfe7f60dfa21e65",
+      "job": "senstrain_0023_106d20b99a",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "64f109bbd070f18ec6c0d5ca80645d08bd1329fa8422deac8b76d9c4f0e32d4b",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:47:03.171360+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0024_64f109bbd0",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 337697,
+          "precision": "double solver",
+          "records": "aa4cda41e7fe26c0cccabeaada5248b9174b3db0c8d3f20eec3866fec5e25b62",
+          "seconds": 36.89010460698046,
+          "start": "2026-12-20T09:46:26.281283+00:00",
+          "state": "complete",
+          "summary": "22e70330b1beded72cb0506d5cd34eb33e9be0ff969fe160d76f40dfe698b32f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "699d834d28033391f40970ffcc5a25d02eeb950163c3ec756ee75d593579e7fc",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "senstrain_0024_64f109bbd0",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "9cbdeda8725ed2627d7765e7dc19b782bdcb1701e821e15b71d1e9c9e368365d",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:47:19.948023+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0025_9cbdeda872",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 341439,
+          "precision": "double solver",
+          "records": "4fc26cdad5e96ac75dea494bd4bc22b52b209bbe339062efb861ab3e149ff60f",
+          "seconds": 13.652792031876743,
+          "start": "2026-12-20T09:47:06.295258+00:00",
+          "state": "complete",
+          "summary": "908daa3a605053511b34b0ce5bf1ff5b65cf70161660d41fc63a5d28c5a71c6e",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "20231d9069e3b5916a6f9ca4dce5f23ec7087685b8e1db982dd650839b845ebc",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "senstrain_0025_9cbdeda872",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "c61b8339fc9ebc94b8c80b5042a666df64d89a798cc73d932d4b7e75c3713f09",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:48:01.368496+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0026_c61b8339fc",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 342778,
+          "precision": "double solver",
+          "records": "e312a09b4935363ed8372bfb6513e78f88a50c082c22966573317652e7d2f52f",
+          "seconds": 37.057383694918826,
+          "start": "2026-12-20T09:47:24.311165+00:00",
+          "state": "complete",
+          "summary": "5438aa2a4332f761282ebe31b28d2f6a9c078a1ba37c67fb06cf69916f540f09",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "damping"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "699d834d28033391f40970ffcc5a25d02eeb950163c3ec756ee75d593579e7fc",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "senstrain_0026_c61b8339fc",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "d0e1326bc0ef8b259f372d5936388c86787a830335045e0246ada76bce8bd23a",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:48:17.953015+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0027_d0e1326bc0",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 345563,
+          "precision": "double solver",
+          "records": "c2a978b575a8e18a68d29fea652644d9f492870fe8ea3201a48bc4ddcbb5f1a0",
+          "seconds": 13.627407123101875,
+          "start": "2026-12-20T09:48:04.325638+00:00",
+          "state": "complete",
+          "summary": "7111f527a9105ecb3c9cca82ea4703abd33a351b35a8f10476f757b31022dfa2",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "damping"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "20231d9069e3b5916a6f9ca4dce5f23ec7087685b8e1db982dd650839b845ebc",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "senstrain_0027_d0e1326bc0",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "25d287dd4ce9f8b4c1cc37961d68d538292e59f574602f22dc6318b8e4613d82",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:48:59.188589+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0028_25d287dd4c",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 346915,
+          "precision": "double solver",
+          "records": "ce59a2c2c0ef5d98228d5841a6157179bcb80d250d69dda296b82c1d1251a43c",
+          "seconds": 36.84957281593233,
+          "start": "2026-12-20T09:48:22.339046+00:00",
+          "state": "complete",
+          "summary": "a9cbdf050f9929354a104e7e44eec125caf38ef90c0327cb3f878891b40f4ad0",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "hold"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "37ca24d2c86d71e7dd095dc74563980b08ab5100dbc2b5a3ec150ab935fb8920",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "senstrain_0028_25d287dd4c",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "d3239e5f85347bb565c9f2e554356a23b3d65aa46ee351d57d821b30acde6afb",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:49:16.014276+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0029_d3239e5f85",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1272971264,
+          "pid": 349234,
+          "precision": "double solver",
+          "records": "e770a044ad4d489edbd95256d35e895b30f81442b04086f6b5f043bac38a5aa4",
+          "seconds": 13.659924677107483,
+          "start": "2026-12-20T09:49:02.354377+00:00",
+          "state": "complete",
+          "summary": "a9f404cf56483c29bb2fafceef4234c32f5d4e2a4f9487b42ec63ea7e52b2529",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "hold"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "7bba5cee0ce8b16acb1085b268c49d77c0600ae39d3ff9c851ae93f2d962d37b",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "senstrain_0029_d3239e5f85",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "a15ad9280cf76c8002a127f27da5600ee43f5ce3fbeb001f8e47408324656ec6",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:49:57.290802+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0030_a15ad9280c",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 350483,
+          "precision": "double solver",
+          "records": "507df2bd62010c8212465f7f68de0f12bc98dd4980b5250c498f1376c4226f98",
+          "seconds": 36.88993320101872,
+          "start": "2026-12-20T09:49:20.400897+00:00",
+          "state": "complete",
+          "summary": "3a3cdf1b5b3c496f54eff6f358231cf4fb4b2f8c6ad7074674a3b37b15945ddc",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weaker"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "096355043b446f9643dcb0553a4cb9874da0853ad52acc317be4215f0024d3a8",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "senstrain_0030_a15ad9280c",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "ce4d9595355d316b33c8798be475b26a07796b7e0eba6cc83ebd3f62aee6583f",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:50:14.237643+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0031_ce4d959535",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 353114,
+          "precision": "double solver",
+          "records": "88081e250859944ef382fbb3575709cc50c0d0dc29e61921a02a9905691b8b20",
+          "seconds": 13.785643096081913,
+          "start": "2026-12-20T09:50:00.452023+00:00",
+          "state": "complete",
+          "summary": "1a30238dd910dd007123cf758b84052334b1b946b7aaa3cf200f2862ee31875a",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weaker"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "16137bb6d3ebd088d7300f5f1a103e1a921dc4dc6a753fc4957ae40a581af419",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "senstrain_0031_ce4d959535",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "385e82d40ab37292fc58bd29e2d55e86b56b1ead8a60a45c5cd831426c2a7b66",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:50:55.389789+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0032_385e82d40a",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 356082,
+          "precision": "double solver",
+          "records": "a4a26720c67a80e0df8dfe0516af8cb9e8c8f1adc93b00563bb3fc40d05f7e57",
+          "seconds": 36.930197588168085,
+          "start": "2026-12-20T09:50:18.459621+00:00",
+          "state": "complete",
+          "summary": "8b96cb1767dc267947eb29b5d5e697b3180581b25d42de2ea059aa3fb934ecdf",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weak_transport"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "699d834d28033391f40970ffcc5a25d02eeb950163c3ec756ee75d593579e7fc",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "senstrain_0032_385e82d40a",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "9be50b26b12e7716d4580dd5e4b52a8e1bc8a37352c4dee49c3f22557aacdb46",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:51:12.144641+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0033_9be50b26b1",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 358577,
+          "precision": "double solver",
+          "records": "92b0bb9b40a23e32469fa42bed357a57b2cd43c1197d8dfa5ccbc083610056e3",
+          "seconds": 13.669675427023321,
+          "start": "2026-12-20T09:50:58.474991+00:00",
+          "state": "complete",
+          "summary": "a85962a71a34cdd353c0e6a8e13c9eba038ceb331380ded1b2938bbc52426ea1",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "weak_transport"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "20231d9069e3b5916a6f9ca4dce5f23ec7087685b8e1db982dd650839b845ebc",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "senstrain_0033_9be50b26b1",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "f27fad160691e057a4b076b960353b9fc8cb0a99319aa4f862c550b163edad71",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:51:51.580107+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0034_f27fad1606",
+          "parent_pid": 257038,
+          "peak_bytes": 1237694464,
+          "peak_reserved": 1270874112,
+          "pid": 360630,
+          "precision": "double solver",
+          "records": "e26e59defaa5774ccf23ba43715f9fd426c878e2058de505fb6deb24a139556d",
+          "seconds": 37.062561891041696,
+          "start": "2026-12-20T09:51:14.517573+00:00",
+          "state": "complete",
+          "summary": "990fd09211c7088a150bf8b88452750056b1b56b7d7102208d36c2ad15653d32",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "turb",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 330196488,
+        "n": 64,
+        "noise": 350196511,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "layout"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "699d834d28033391f40970ffcc5a25d02eeb950163c3ec756ee75d593579e7fc",
+        "noise": "1c1f24586463b2de00e7e9a6bd42dbcf1e0327c71b7af9dd541280a11167544f",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "25232a7651d70656ddc59268a405c0be34010342a60a6cada28c813ebcf35522"
+      },
+      "inputs": "28e81b12538b9e427c754c3c307c87c447d32a011b011799d160d3c085d89d49",
+      "job": "senstrain_0034_f27fad1606",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "7",
+          "configuration": "1c876b17988f722b93a2810fe16d446f8cc972d539918f9e866d38df15c54c5c",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:52:08.323950+00:00",
+          "executor": "925cd67e16870c7a38402664264b846db322eef28799106ab8ea9510fe566212",
+          "git": "04713542c0eccdc0057c03e743e131ffa18e19f7",
+          "job": "senstrain_0035_1c876b1798",
+          "parent_pid": 257038,
+          "peak_bytes": 1243128320,
+          "peak_reserved": 1254096896,
+          "pid": 363688,
+          "precision": "double solver",
+          "records": "164c7f21f17a59fe0a9be2f983e4410d428562c82a4c0094042b5b6a35d47090",
+          "seconds": 13.78326756414026,
+          "start": "2026-12-20T09:51:54.540712+00:00",
+          "state": "complete",
+          "summary": "1d23783f700a6908678943135167f7d50bee7ded9983e3c5ee12f33ad64062a8",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "arms": [
+          "raw"
+        ],
+        "env": "jets",
+        "fit": 2,
+        "horizon": 500,
+        "initial": 331196491,
+        "n": 64,
+        "noise": 351196514,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "control",
+        "steps": 8,
+        "variant": "layout"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "20231d9069e3b5916a6f9ca4dce5f23ec7087685b8e1db982dd650839b845ebc",
+        "noise": "103c20c3003c6ae8c0636d83933bbee66b592b3e5ccb05df5ec0fcfad0d086c2",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "92a412542b0d28b7f017d879a2abc57258d48563288681e482513c711086bdbe"
+      },
+      "inputs": "cb703e21c241472cbd23acf4e8c5a35f81323847026d6a7df9d0c4317ed99a4b",
+      "job": "senstrain_0035_1c876b1798",
+      "period_steps": 64000,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    }
+  ]
+}

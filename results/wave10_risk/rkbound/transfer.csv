@@ -1,0 +1,17 @@
+env,scheme,scale,rule,n,decided,common,mistakes_1,mistakes_2,mistakes_4,mistakes_8
+turb,low,1.0,slope,192,111,53,0,4,10,22
+turb,low,1.0,one_period,192,55,53,0,0,0,6
+turb,low,0.5,slope,192,111,84,0,4,10,21
+turb,low,0.5,one_period,192,89,84,0,0,4,13
+turb,fine,1.0,slope,192,111,34,0,4,10,21
+turb,fine,1.0,one_period,192,34,34,0,0,0,1
+turb,fine,0.5,slope,192,111,62,0,4,10,21
+turb,fine,0.5,one_period,192,65,62,0,0,2,8
+jets,low,1.0,slope,192,114,108,0,0,1,7
+jets,low,1.0,one_period,192,120,108,0,0,0,3
+jets,low,0.5,slope,192,114,108,0,0,1,7
+jets,low,0.5,one_period,192,120,108,0,0,0,3
+jets,fine,1.0,slope,192,114,108,0,0,1,7
+jets,fine,1.0,one_period,192,120,108,0,0,0,3
+jets,fine,0.5,slope,192,114,108,0,0,1,7
+jets,fine,0.5,one_period,192,120,108,0,0,0,3

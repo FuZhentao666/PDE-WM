@@ -200,6 +200,8 @@ def actual():
                 v=refit.training_row(design.TRAINING,c["env"],c["ds"],"confirmation_train")
                 rows.append(index.project_training(v,[design.TRAINING/"data"]))
                 tr[c["ds"]]=m
+    from pde_wm import wave10_veto as veto
+    from pde_wm.wave10_risk_expected import expected
     claims={}
     for spec in schedule():
         r=refit.assigned_bank(spec["env"],spec["initial"],spec["noise"],design.N,design.H,
@@ -208,7 +210,13 @@ def actual():
         rows.append(r)
         m=tr[spec["ds"]]
         need(m["config"]==design.training(spec,"fit"),"Fit changed")
-        claims[spec["id"]]=dict(proof=r["proof"],replay=replay,anchor=m["anchor"],stream=m["stream"],
+        bank,identity=veto.inputs(spec["env"],spec["initial"],spec["noise"],design.N,design.H)
+        need(identity==r["proof"],"Inconsistent parent")
+        # Independent arithmetic for every intervened and sliced input. Do not touch the simulator.
+        expected_jobs={digest(c):digest(expected(c,bank,identity)) for c in design.inventory(spec)}
+        need(len(expected_jobs)==24,"Incomplete condition audit")
+        claims[spec["id"]]=dict(proof=r["proof"],expected=expected_jobs,replay=replay,
+            anchor=m["anchor"],stream=m["stream"],
             weights={k:v["state_id"] for k,v in m["models"].items()},model_files=m["models"])
         print("checked training and physical input",spec["id"],flush=True)
     report=index.audit(rows,h)
@@ -237,7 +245,15 @@ def job_check(c,meta):
     if c.get("role")!="confirmation" or c["stage"]=="refit":
         return
     label="refit_{}_{:02d}".format(c["env"],c["fit"])
-    validate_claim(c,meta,read(INPUT)["claims"][label])
+    claim=read(INPUT)["claims"][label]
+    validate_claim(c,meta,claim)
+    validate_expected(c,meta,claim["expected"])
+
+
+def validate_expected(c,meta,expected_jobs):
+    code=digest(c)
+    received=dict(configuration=code,**{k:meta[k] for k in ("source","fit","solver","hashes")})
+    need(expected_jobs.get(code)==digest(received),"Changed subset, solver, antenna, readout, forcing, layout or noise")
 
 
 def open_family():

@@ -1,0 +1,13 @@
+env,endpoint,scale,n,observed_crossings,observed_ties,both_decided,disagreed,low_only,fine_only
+turb,low_step,1.0,192,0,0,112,0,0,0
+turb,half,1.0,192,0,0,110,0,1,0
+turb,end,1.0,192,0,0,34,0,21,0
+turb,low_step,0.5,192,0,0,112,0,0,0
+turb,half,0.5,192,0,0,111,0,0,0
+turb,end,0.5,192,0,0,65,0,24,0
+jets,low_step,1.0,192,0,0,118,0,0,0
+jets,half,1.0,192,0,0,119,0,0,0
+jets,end,1.0,192,0,0,120,0,0,0
+jets,low_step,0.5,192,0,0,118,0,0,0
+jets,half,0.5,192,0,0,119,0,0,0
+jets,end,0.5,192,0,0,120,0,0,0

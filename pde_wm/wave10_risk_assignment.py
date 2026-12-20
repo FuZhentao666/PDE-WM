@@ -83,7 +83,7 @@ def pilots():
         yield dict(sensor.controls(c),horizon=50)
         yield jump(c)
         yield jump(c,"fine")
-        yield dict(plan(c),horizon=50)
+        yield dict(plan(c),horizon=50,arms=[s for s in PLANNERS if s!="fieldpulse_zero_4"])
         yield dict(plan(c,"state"),horizon=50)
         yield dict(refinement(c,"fine"),horizon=50)
 

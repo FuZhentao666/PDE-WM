@@ -1,0 +1,576 @@
+{
+  "amplitudes": [
+    1.0,
+    0.5
+  ],
+  "cert_sha256": "c131bf58de2a2ff512ac4be30ff654759d7585bf5b70b0f9b4a67abc22e3668f",
+  "chunks_sha256": "936f754056fcd79e756531e28dba94563e668bcfb98bf168c22a7113975eb77c",
+  "comparisons": 57600,
+  "counts_sha256": "03584438600fa89431c38a5f57b6659f6a2b4df27eb9ca43821fcfe618986608",
+  "cpu_seconds": {
+    "first": 115.72846618201584,
+    "flux": 2011.042019346496,
+    "multi": 4197.509040794801,
+    "replay": 607.3388264409732
+  },
+  "cpu_sha256": "d65709b354f1e8d97c46131b60c70e593c88eabf786d9d3cde30dd7f0b9ae5ee",
+  "diagnostic_versions": [
+    "33ecf9efa2070544dbb2d79457e33c987a320938914709e835c6eb70244a7b84",
+    "a5eba5e75ad7a601fbb73a5924de009233e6c92471b2d28a3bf353a97e1dcb1e"
+  ],
+  "entries": 192,
+  "guard_sha256": "35b16011c8076a05fe45ccb3270dad15dc69b0719a43cc0760a736a68a00ae6d",
+  "interval_misses": 0,
+  "jobs": [
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 458623103,
+        "n": 64,
+        "noise": 478623126,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "b47e13a012b8ae16f3fb0400f1bdce7d002007c7f13a02f100caff768788ad7a",
+      "name": "jump_0000_0282fbbfb5",
+      "original": "74457eec935205b192dbc7e50e223b139a0c73faff5e68cb11c0969ea9b2ac99",
+      "original_summary": "3f4e2aa20f58f374fba5493d43684033797bafc769b616f47122d33183585fde",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 459623106,
+        "n": 64,
+        "noise": 479623129,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "87b8e8cf779df4a54baf18a000e88c83ad28a478c46f12feb3bd21df243a957a",
+      "name": "jump_0001_00e2c7f7be",
+      "original": "7489db6056d54c9272e27f5a321faa87d502677acadd4f42c8913a72fbfbab1d",
+      "original_summary": "1e90f352096a7185cf0f6041ea985eac7759960a353193f961975eff972745e7",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 458623342,
+        "n": 64,
+        "noise": 478623365,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "0bd701ccb9836e10986b627dd71fde7e36b511c187033ce4a42893ed191f65fb",
+      "name": "jump_0002_54e7e6957b",
+      "original": "36837f2f77f8381daf329b94bb2980f9525db8b2366049a13cded3d69e4a9f05",
+      "original_summary": "b137f3c6f02732dc53e3f1bb3701ac85ac73a70b5c11f384e20cee0022df20a9",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 459623345,
+        "n": 64,
+        "noise": 479623368,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "66507dc6200a7ba72b5ca23e09837131a4f840de70610e0388c59d82caf74d63",
+      "name": "jump_0003_8137baaa2f",
+      "original": "8b2585611a5bc8b9e27c5bc7c584d402a57ea7b2d6eed0ba7dea29e79e16abf8",
+      "original_summary": "d0427f0b29197ff3e802381aed1c7e9b32650e69ed8f39f4750f2a24c1b4a431",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 458623581,
+        "n": 64,
+        "noise": 478623604,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "2292b17e76828867190ec13c1d9b9328dcdb4fbab1ac6816486e944be0a2b20b",
+      "name": "jump_0004_5f04fc1d64",
+      "original": "ba0cecd52de1b6e17fa0ef5dd4f4fe52fad7973524e8355a151df072231e47d8",
+      "original_summary": "47eed7f6fe6de41763f77d6354eb84b1522d7d6e916800a34c9253f24053c7e1",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 459623584,
+        "n": 64,
+        "noise": 479623607,
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "9eaaf29ce830c1485ef32312a118f067104efceb4d81adeee80f38fb00d1a949",
+      "name": "jump_0005_5b421f94ac",
+      "original": "d6814ffbe3208b449fdd854e32da6238de113c1b9b0d9697d11ecb12bbf79af6",
+      "original_summary": "cc50ceec01bb6f3adfff702ef189f4e8cd360cbfb22d9003d6d59189f0ea6033",
+      "spec": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 458623103,
+        "n": 64,
+        "noise": 478623126,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "b47e13a012b8ae16f3fb0400f1bdce7d002007c7f13a02f100caff768788ad7a",
+      "name": "jumpfine_0000_8109e58be7",
+      "original": "212b62dc4b084ccd5144643523e9a6e34e0bf45fc163f7025dd59e3f7b7244a6",
+      "original_summary": "886803e8f7dcd7860a2af0941e11e66c640c5a90dbdb59e13950a9dbc6fb97d0",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 20,
+        "initial": 459623106,
+        "n": 64,
+        "noise": 479623129,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "inputs": "87b8e8cf779df4a54baf18a000e88c83ad28a478c46f12feb3bd21df243a957a",
+      "name": "jumpfine_0001_f77db382bd",
+      "original": "f1f1293ee50aef0bbdaf544eb03e64ea18d61388416f440b7199da852ac10a00",
+      "original_summary": "31bc73bdf8f6657735bab7026b622dbaed835e5ccb49332b241771699a28395d",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 458623342,
+        "n": 64,
+        "noise": 478623365,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "0bd701ccb9836e10986b627dd71fde7e36b511c187033ce4a42893ed191f65fb",
+      "name": "jumpfine_0002_683b578bfd",
+      "original": "c7809d6f056c03d97d038a2f2a896d0c3b965ac4554641a93b51014524eae66c",
+      "original_summary": "10c2b992d19e136538a89fbe2a8dff040d70c7a7205a1c3c7e01ccbdf3e04c44",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+        "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+        "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+        "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 1,
+        "horizon": 20,
+        "initial": 459623345,
+        "n": 64,
+        "noise": 479623368,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511150,
+        603
+      ],
+      "inputs": "66507dc6200a7ba72b5ca23e09837131a4f840de70610e0388c59d82caf74d63",
+      "name": "jumpfine_0003_f54e0d8ef2",
+      "original": "2a10c330e50898b4b31da718ef976be13e95e6af04a362b4c472fbb0ca821ead",
+      "original_summary": "bb37dc25ca65441df866e73227a2cbef128930a6603dc774e75d78f620c08d39",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+        "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+        "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+        "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "turb",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 458623581,
+        "n": 64,
+        "noise": 478623604,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "2292b17e76828867190ec13c1d9b9328dcdb4fbab1ac6816486e944be0a2b20b",
+      "name": "jumpfine_0004_2612b470bd",
+      "original": "00b502d40d6cc7fc5943cc0ecf789a1cf12ca94e0805d7e8d0282b5269a42de2",
+      "original_summary": "81184b5e7ad95becb0996f9c8ac56002f49baadc7aae8b0e8b3944242bb37d8f",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+        "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+        "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+        "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+      }
+    },
+    {
+      "attempts": 1,
+      "config": {
+        "env": "jets",
+        "fit": 2,
+        "horizon": 20,
+        "initial": 459623584,
+        "n": 64,
+        "noise": 479623607,
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "jump",
+        "variant": "base"
+      },
+      "fit": [
+        511287,
+        605
+      ],
+      "inputs": "9eaaf29ce830c1485ef32312a118f067104efceb4d81adeee80f38fb00d1a949",
+      "name": "jumpfine_0005_97d9e61eb1",
+      "original": "2a8641438ddaa9ef4949401b11e7690934463c72c96b0fc824553745a607ecf0",
+      "original_summary": "ac48fa8992d6d7df1029e561c4f71a4a041fdabaacc0908f63fd58ccb1f52c64",
+      "spec": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+        "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+        "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+        "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+      }
+    }
+  ],
+  "labels": [
+    "first",
+    "second",
+    "fourth",
+    "eighth",
+    "half",
+    "end"
+  ],
+  "max_canonical_change": 6.050493168943548e-16,
+  "max_forward_error": 7.993605777301127e-15,
+  "max_replay_error": 2.842170943040401e-14,
+  "paired_sha256": "d6cccd14965d1025b221afbad18401f169fb0a342b922318b56ba3b6437a1c4a",
+  "recovered_chunks": [
+    "jumpfine_0004_2612b470bd_0000_0004"
+  ],
+  "replay_sha256": "e20c5780b73d223ee3ae2d7b3803cdb497d6d229839c5cd7bd49639f8c66f70e",
+  "report_sha256": "623a197fcf0ed67adebdfa404d9043e5b57af8f24814d3c013b3cc6ccfc54c92",
+  "revision": "f1727f33ff54df8ffa02b8fcd25ad2ad4dc76b20",
+  "sha256": "e17f5884b684c8d356bb7b557ea8f21c55af34977d22c431483bcad368fd71b1",
+  "software": {
+    "numpy": "1.26.4",
+    "python": "3.11.9 (main, Apr  5 2026, 19:32:29) [GCC 11.4.0]",
+    "scipy": "1.15.3",
+    "torch": "2.7.1"
+  },
+  "starts": 768,
+  "undecidable_overflow": [
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 74
+    },
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 75
+    },
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 76
+    },
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 77
+    },
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 78
+    },
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 79
+    },
+    {
+      "index": 2,
+      "job": "jumpfine_0004_2612b470bd",
+      "scale": 1.0,
+      "step": 80
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "comparisons": 28800,
+  "counts_sha256": "ddc17cecdf2f72d0584a5d3e914536df32a509dc63ac57fb9911d06c52164a7c",
+  "decisions": 14334,
+  "parent": "e17f5884b684c8d356bb7b557ea8f21c55af34977d22c431483bcad368fd71b1",
+  "realized": 28800,
+  "sha256": "2edff24be1e8904cfa900e3d9153fcc80aaf8a5f11be2aa80c51aa77545bd7ec",
+  "source": "e00fb207585a98c406ad390f6214791ef1b8cf015a66f4e69a3d8974cdb5aa40"
+}
