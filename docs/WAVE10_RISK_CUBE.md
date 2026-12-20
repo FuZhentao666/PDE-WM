@@ -20,3 +20,17 @@
 有限表的严格正下界也是同样权限下对完整连续支持取最坏情况的下界。上界只适用于该表。若隐藏恰好一项仍得正下界，则存在两种其他坐标完全一致、该项变化、严格最优动作不同的合法未来。连续参数处于支持内部，离散日期有正质量，因此还存在正概率邻域，允许通过连续性证明理想乘积生成器下缺少该项造成严格正的最优期望遗憾。这里没有给它的数值下界。没有异号证据不能说明信息无价值，所有都知道时，有限表内的最优遗憾必为零。不会把表内均值当作生成器均值，也不会用真实未来指导控制。
 
 主表列出未给未来、仅给日期、分别只缺一项、全部给出的情况。并列报告所有 143 次可能出现多期未知驱动的决策、其中即时检验采纳的 98 次，以及拟合内计数。单事件报告最优确定与随机遗憾的区间和异号组计数，汇总用全分母下界平均值、最大值。不同信息集合或顶点不构成独立统计单位，零上界、下界不确定和严格正分别列出。此处正下界是对单次二选一最坏情形的理论证据，不是新方法的改善量或对在其他到达场重新做反馈的判断。
+
+## 观察结果
+
+143 次计算完成，全部按一次作业闭合，4,775.85 进程秒，1,620 项均严格定向。表内出现两种严格符号的 54 次和更早提名的 54 次逐项相同。给出其他三项时，只缺日期、y 相位、x 相位、共同幅度，仍有 49、52、32、24 次可证明至少存在一对合法输入需要相反选择。在 98 次通过即时检验的提案中相应为 27、29、17、12 次。20 次决策的四个坐标各自都可能单独翻转选择，其中 9 次被原即时规则采纳。已知全部日期而其他量未知仍有 52 次异号。给定日期与 y 相位后剩下 33 次异号。各事件的可用信息取值及最坏遗憾是针对该事件的实际外力菜单，不在不同事件间共享。
+
+[16 个子集](../results/wave10_risk/development/cube_summary.csv) · [逐事件](../results/wave10_risk/development/cube_events.csv) · [价格](../results/wave10_risk/development/cube_vertices.csv) · [单项干预](../results/wave10_risk/development/cube_coordinates.csv) · [运行成本](../results/wave10_risk/development/cube_work.csv) · [取值与证明](../results/wave10_risk/cube/) · [自适应问题](WAVE10_RISK_QUERY.md)
+
+生成版本 00e09d5，运行器使用 cube26、corners、父版本 93419bd90db68bcb74378221d289367e4074556e，逐项继承原 CPU 的退出收据。完整压缩脚本版本 248636a。首次逐项读取均通过，Windows 和 Linux 各 26 个相关测试和 11 个主要结果表一致。
+
+```bash
+python -P -B -m scripts.reduce_wave10_risk_cube results/wave10_risk/cube
+python -B -m paper.wave10.review.risk_cube_review results/wave10_risk output/verify
+python -B -m paper.wave10.review.risk_cube_grid results/wave10_risk output/verify --workers 16
+```

@@ -1,0 +1,18 @@
+{
+  "data_sha256": "36f868e3efa94d8080823f1b27660bcb3b2eda2a06d92a9d49acc362c9459d70",
+  "exits": {
+    "cube26_corners.exit": "0 2026-12-20T23:02:37+08:00"
+  },
+  "fields": {
+    "signs": {
+      "dtype": "int64",
+      "shape": [
+        143,
+        16
+      ]
+    }
+  },
+  "label": "cube",
+  "ledger": "c44b6ff004da7ce4394cb7b619ddd4c110e8b0f77e95bcdfc5fc7efda41a2760",
+  "revision": "00e09d5fdef8f6e6de9db408a927a3a46a80d6c5"
+}
