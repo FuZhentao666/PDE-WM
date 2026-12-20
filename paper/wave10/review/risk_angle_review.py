@@ -42,7 +42,8 @@ def study(root):
     source={}
     for name in ("risk_integer.py","risk_angle.py","risk_velocity.py","risk_rkguard.py"):
         raw=Path(__file__).with_name(name).read_bytes().replace(b"\r\n",b"\n")
-        source[name]=hashlib.sha256(raw).hexdigest()
+        # The immutable Windows git archive was expanded on Linux with CRLF.
+        source[name]=hashlib.sha256(raw.replace(b"\n",b"\r\n")).hexdigest()
     items=[]
     for g,indices in GROUPS.items():
         group=panel[g]

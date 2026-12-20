@@ -40,3 +40,5 @@ python -B -m paper.wave10.review.risk_one_phase_review results/wave10_risk outpu
 python -B -m paper.wave10.review.risk_phase_figures results/wave10_risk/development output/figures --names one_phase sectors
 python -B -m pytest -q tests/test_wave10_risk_one_phase.py tests/test_wave10_risk_one_phase_review.py
 ```
+
+后续[计算机辅助区间复核](WAVE10_RISK_ANGLE.md)检查了 Jets 83–91 期 y 通道在原离散 RK4 下的完整连续条件弧。其余例子仍是五点干预，保持原结论范围。
