@@ -1,0 +1,64 @@
+{
+  "assignments": [
+    {
+      "compressed": "fc31aade56852573f8de575c4b1847d65f41a3124d7d0982838188ec390f382f",
+      "file": "draw_00.json.gz",
+      "n": 256,
+      "payload": "aa6f70f8b353641d00494ba4d9a6be8a0a09aa2c2c3bd9ba31d2b719f5e58a17"
+    },
+    {
+      "compressed": "d4674092c0ac881f5c1c3a9abac6c2376c592f4c61ab13b8a961487108e86afd",
+      "file": "draw_01.json.gz",
+      "n": 256,
+      "payload": "845586d8806597c3f0d87c693c75ae8f8690a03113bb732d9b23e05021e66928"
+    },
+    {
+      "compressed": "87b44fee885745115281b26299f21e3934bc1f78c6ff70c50399cabadfda20e0",
+      "file": "draw_02.json.gz",
+      "n": 256,
+      "payload": "8adc54a20707480dab5a901e800a0ffd1d53ee3402b4c0819f7abb9042284bd4"
+    },
+    {
+      "compressed": "790ac452a64e1bcee29355dcc63f8b095a3f4d30642b81ac2faa4020557fa04a",
+      "file": "draw_03.json.gz",
+      "n": 256,
+      "payload": "1844f12542c8f05ae75df8e820958c25ad63b8b71fb4fd37f73464db2b2fedac"
+    },
+    {
+      "compressed": "b154333ef37062965016529d60ecc1b0ef7a36e2254b7ff760a7d88a2f5ab15d",
+      "file": "draw_04.json.gz",
+      "n": 256,
+      "payload": "23f61b83f3ddfd9a2b87223a4fe0e3ccb4add0c217a0cd7b9167f304f9d19b99"
+    },
+    {
+      "compressed": "fd90397c4104c3452a4d30cce25f2d95c3d981591961953311dc661f316eff9f",
+      "file": "draw_05.json.gz",
+      "n": 256,
+      "payload": "93471da024009ad5359462a12b5f02a367a93ce253c9f950c66eedb669319d0e"
+    },
+    {
+      "compressed": "e93764ac79b3345b471d149dd0ed1119597a23e84347fd93ba6845344a7784bf",
+      "file": "draw_06.json.gz",
+      "n": 256,
+      "payload": "a5fd03d3709e49d146f464656969ede1c2183314e47563d9f28d7d713f9a077a"
+    },
+    {
+      "compressed": "7bac8425884375d36beaaa975666e936fb601e398c26a642e36c469a645fbdc8",
+      "file": "draw_07.json.gz",
+      "n": 256,
+      "payload": "117dd66d2930cd00bc26ac99e151a49171ca7a2611778ff7c1fd552853fe02aa"
+    }
+  ],
+  "field": "a891725af2c92a92d6af13840908090815e7f72a5a54afe50904c0d03a2873ba",
+  "inputs": "e5e151fdf9b1664ab1b30acb0ff86aaa0c8acdc22206684773841373b8cb51b6",
+  "kernel": "9f2c52a9462c5f5453e3c0b6c9bba73eb86c7f4e51a298c18e31f4f26bb51d03",
+  "ledger": {
+    "compressed": "7a417b5eb2d8d21109b63a64572d60b647038d852b37ac7214f7d1fbe59902ee",
+    "file": "jobs.json.gz",
+    "n": 2,
+    "payload": "72ea129e32f5501b919dc3dfda2a7547ebe4790ed4c5c1e408114e73f2c8b67a"
+  },
+  "old": "6012923280b4f08a97a206d55501ceb7b5a0eb939e06badcc3042e7519d18131",
+  "primary": "d423d48b1967e96bbfd3e3699e4d7b44660da0d4",
+  "source": "47c6ab1957ea9154bcab4a6b4b0cbd109c6fe28e"
+}
