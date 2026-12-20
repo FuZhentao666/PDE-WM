@@ -87,3 +87,45 @@
 若只评价是否猜对增费符号，最优错率为 \(\min(q,1/6)\)。概率阈值与经济阈值不同在[成本敏感决策](https://ijcai.org/proceedings/2001/133)和[预报价值研究](https://doi.org/10.1017/S1350482701002092)中已有基础。此处新增的是把两条严格不等式落实到实际离散湍流轨迹的同一个菜单，给出相位和幅度全支持的方向边界。
 
 按独立连续生成器，Local 路径有 \(X\in[.00778313,.00778376]\)、\(Y\in[.00372816,.00428293]\)。没有预警时选零。预警有效的费用临界误码率落在 [.32385,.35496]。若 \(q=.25\)，最优符号猜测始终是增费，错率仍为 1/6。按费用在收到换相预警时执行，期望少付 [.00085018,.00126641]。Guard1 自己的到达场也有这个现象，费用节省为 [.0022640,.0026918]。这两次检查共享起点且均是离线干预。没有假设传感器能提前收到该预警。没有给不明转向期间的连续 PDE、控制器的全程效益或其他拟合的成功率作保证。
+
+## 48 条 Turb 历史的完整核查
+
+![同一起点的两次脉冲与换相信息](../results/wave10_risk/figures/last_bit.png)
+
+A 为各提前截止日累计增费，零以下省费。B 的 H、R 分别为保持和更新，点表示区间相对纵轴过窄，竖线给出全部允许的更新范围外包。C 为第 494 期收到独立误码预警后的收益，以无误预警的改善量分别归一化。绿色为费用节省，紫色为符号最小错率的减少。图中的阴影是积分数值界。
+
+[完整面板](../results/wave10_risk/last/)含四项试跑和另 44 条历史，每条只计一次。两条重点路径各有 44 次适用，来自 14 条不同历史。其中 29 次仍共享同一条执行前缀，故只计算 59 个不同到达场与提案。每个都保留三个阶数，未触及预算上限。费用与执行分账的最大差低于 3.56×10⁻¹⁵。原 Local 的全部 384 次反馈与旧记录相同，Known 也逐条复现旧 Bound。没有无效分子、无效参考、阈值报警或执行重试。
+
+| 规则及分母 | 一阶可判 | 二阶可判 | 三阶可判 | 三阶增费 | 三阶省费 | 证实两种方向均可能 |
+|---|---:|---:|---:|---:|---:|---:|
+| Local，44 | 0 | 36 | 42 | 7 | 35 | 2 |
+| Local，当期节省的 38 | 0 | 31 | 36 | 1 | 35 | 2 |
+| Guard1，44 | 0 | 37 | 43 | 7 | 36 | 1 |
+| Guard1，当期节省的 38 | 0 | 32 | 37 | 1 | 36 | 1 |
+
+全部方向与实际结算相符。Local 每阶的宽度中位数依次为 3.17737、.08309、.02469。取三者交集的定向数和第三阶相同。只用两个单位圆盘时各阶可判数也相同，圆弧方向约束不能单独解释可判数的提升。所有未知换相提案为 187 次，只有 44 次进入这个适用集。故沿原 Local 路径的完整分母上，可判为 42/187，另有 2/187 严格异号，143/187 未覆盖。单看 42/44 会夸大适用性。
+
+| 规则 | 末段增费 | 末段收益 % | 最差一成 % | 亏损 | 零行动 | 行动频率 | 全程收益 % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Local | −.898 | .847 | −.066 | 2 | 1 | .763 | −16.507 |
+| Known | −.363 | .357 | 0 | 0 | 6 | .393 | −16.517 |
+| Hold1 | −.503 | .477 | 0 | 0 | 5 | .490 | −16.514 |
+| Guard1 | −.503 | .477 | 0 | 0 | 5 | .490 | −16.514 |
+| Preview1 | −.503 | .477 | 0 | 0 | 5 | .490 | −16.514 |
+| Stop | 0 | 0 | 0 | 0 | 48 | 0 | −16.524 |
+
+后缀的分母是同一到达场起停控的费用。全程 6 条规则各有 44/48 条亏损。Guard1 相对 Known 提高 .120 个百分点，三块的 20,000 次描述性配对重抽区间为 [.088,.167]，11 条改善、37 条打平。相对 Local 为 −.370 [−.385,−.359]。**在这些已实现的外力下，Hold1、Guard1 和 Preview1 的观测、提案、选择、执行和收费逐项完全一致。** 这也解释了个别历史下额外信息的正期望价值为何不能推出 48 条原始实现的配对优势。把 Guard1 套在旧 Local 上，8 次是否接受与重开反馈不同，代理平均增费 −.454，实际 −.503。Guard1 额外的区间计算平均用 56.57 进程秒每起点，同一预算条件下的保持外力计算平均只用 1.27 秒。完整 48 份任务累计 3,840.64 进程秒。不能用额外计算包装成性能优势。
+
+[逐提案](../results/wave10_risk/development/last_events.csv) · [各阶](../results/wave10_risk/development/last_degrees.csv) · [判定分母](../results/wave10_risk/development/last_coverage.csv) · [前缀](../results/wave10_risk/development/last_history.csv) · [换相分支](../results/wave10_risk/development/last_clock.csv) · [异号见证](../results/wave10_risk/development/last_witness.csv) · [条件积分](../results/wave10_risk/development/last_law.csv) · [预警](../results/wave10_risk/development/last_bit.csv) · [决策](../results/wave10_risk/development/last_actions.csv) · [逐起点](../results/wave10_risk/development/last_starts.csv) · [反馈](../results/wave10_risk/development/last_methods.csv) · [配对](../results/wave10_risk/development/last_pairs.csv) · [收据](../results/wave10_risk/development/last_work.csv)
+
+Windows 和 Linux 各 15 项测试通过，以上 13 张表逐字节相同。Windows 单独以纯整数变换复算第 494 期 Local 完整三阶分支和所有异号尝试，与原有 128 位乘积加速变换逐整数一致。
+
+```sh
+python -B -m paper.wave10.review.risk_last_review results/wave10_risk scratch/last --redo 0.9.2
+python -B -m paper.wave10.review.risk_last_bit results/wave10_risk scratch/last
+python -B -m paper.wave10.review.risk_last_plot scratch/last scratch/figures
+python -B -m paper.wave10.review.risk_last_grid results/wave10_risk scratch/last --workers 16 --integers
+python -B -m pytest -q tests/test_wave10_risk_last*.py
+```
+
+第一行省去 `--redo 0.9.2` 只做紧凑核查。第四行在三个网格上重新积分，去掉 `--integers` 可跳过独立的纯 NumPy 整数复算。

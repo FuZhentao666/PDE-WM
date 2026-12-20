@@ -1,0 +1,236 @@
+{
+  "arms": [
+    "local",
+    "known",
+    "hold1",
+    "guard1",
+    "preview1"
+  ],
+  "data_sha256": "e4554f139d6558a1d3bbb6129318b30c7e93931a963ee78e6858476d6cbfd006",
+  "exits": {
+    "field": {
+      "last23_field.exit": "0 2026-12-20T22:27:15+08:00"
+    },
+    "trial": {
+      "last23_trial.exit": "0 2026-12-20T22:18:23+08:00"
+    }
+  },
+  "fields": {
+    "accepted": {
+      "dtype": "bool",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "action": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5,
+        8
+      ]
+    },
+    "actual": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "age": {
+      "dtype": "int64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "bad": {
+      "dtype": "bool",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "cost": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "energy": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "executed": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5,
+        8
+      ]
+    },
+    "fields": {
+      "dtype": "float64",
+      "shape": [
+        59,
+        2,
+        43,
+        22
+      ]
+    },
+    "free": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "future": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        4
+      ]
+    },
+    "hold": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "hold_ms": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "immediate": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "latent": {
+      "dtype": "bool",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "local": {
+      "dtype": "bool",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "offered": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "physical": {
+      "dtype": "bool",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "proof": {
+      "dtype": "int64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "reader_ms": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "ref": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        2
+      ]
+    },
+    "threshold": {
+      "dtype": "float64",
+      "shape": [
+        48
+      ]
+    },
+    "truth_ms": {
+      "dtype": "float64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "unique": {
+      "dtype": "int64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "unknown": {
+      "dtype": "int64",
+      "shape": [
+        48,
+        8,
+        5
+      ]
+    },
+    "y": {
+      "dtype": "float32",
+      "shape": [
+        48,
+        8,
+        5,
+        16
+      ]
+    }
+  },
+  "label": "last",
+  "ledger": "6122808f9588041d1311cd1d16c808208b1a7011b6bd74a182af96810fd0844a",
+  "revision": {
+    "field": "200ca00ca04ed0c2476235d18dfaaebe62c6dce1",
+    "trial": "fd0796a515c9aa2f23894af30975cf8341a22860"
+  }
+}
