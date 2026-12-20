@@ -55,3 +55,17 @@ def test_forced_date_and_no_star():
     assert s.dependencies([-1,1]*8)==[3]
     with pytest.raises(ValueError):
         s.dependencies([0]+[1]*15)
+
+
+def test_star_mixture_is_tight_at_one_missing_read():
+    from fractions import Fraction as F
+    from paper.wave10.review import risk_star_review as sr
+    losses=[5,14,2,6,1]
+    price=sr.pressure(losses,3)
+    mix=[price/m for m in losses]
+    assert sum(mix)==1 and all(m*q==price for q,m in zip(mix,losses))
+    assert sr.pressure(losses,1)>price and sr.pressure(losses,0)<min(losses[0],max(losses[1:]))
+    assert sr.cube.fmt(sr.pressure([s.Z]*5,3))=="0.200000000000"
+    assert sr.pressure([1,1,1,1,1],1)==F(3,7)
+    with pytest.raises(ValueError):
+        sr.pressure([0,1,2,3],2)
