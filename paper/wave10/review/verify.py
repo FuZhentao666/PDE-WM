@@ -16,6 +16,12 @@ import numpy as np
 
 PACKS = ("supplement.zip", "crossing.zip", "inputs.zip", "example.zip")
 FILES = (*PACKS, "README.md", "verify.py")
+READERS = frozenset("""
+primary paths replay seeds devices rotation distances refits charges field native
+interventions feedback multiplicity completion majority ballots weights check_shear
+horizons ratio transport earlier margins driven rollout windows preview flips joint
+critical ordering contraction expansion two_step
+""".split())
 TASKS = ("jets", "turb")
 GRIDS = ("low", "wide", "fine")
 ARMS = ("contrast_veto", "oracle_veto")
@@ -235,7 +241,7 @@ def verify(src, out, workers=1, quick=False):
         if quick:
             need(set(core["checks"]) == {"primary"}, "Short run coverage")
         else:
-            need(len(core["checks"]) == 33 and "ordering" in core["checks"] and core["linked_votes"] == 6112 and
+            need(set(core["checks"]) == READERS and core["linked_votes"] == 6112 and
                  core["paired_stream_votes"] == 1728 and core["paired_device_votes"] == 480,
                  "Incomplete vote checks")
             subprocess.run([*cmd, dynamics/"crossing.py", "--out", out/"physics.json", "--workers", str(workers)],

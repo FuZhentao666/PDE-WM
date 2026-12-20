@@ -455,6 +455,57 @@ def charge(a):
 [分块代价](wave10_archive/charge/policy_blocks.csv) · [逐块预见](wave10_archive/charge/preview_blocks.csv) · [全部对照](wave10_archive/charge/paired.csv) · [共同起点](wave10_archive/charge/agreement.csv) · [核验计数](wave10_archive/charge/validation.json)。"""
 
 
+def field_case(a):
+    folder=a/"field_case"
+    if not (folder/"validation.json").is_file():
+        return ""
+    info=read(folder/"validation.json")
+    require(info["selected_after_outcomes"] and
+            (info["accelerator"],info["cpu"],info["decisions"],info["candidates"],info["policy"],
+             info["new_starts"],info["added_tests"],info["slot"],info["parent_dataset"])==
+            (8,2,65000,325000,"oracle_each4",0,0,15,211621411),"Different field-case accounting")
+    parent=lookup(rows(a/"charge/matching.csv"),"env dataset proposal start")
+    keep={key[:2]+key[-1:] for key,r in parent.items() if key[2]=="contrast" and
+          all(parent[(*key[:2],p,key[-1])][f"{m}_joint"]=="1" for p in SOURCES
+              for m in ("sum2","each2","sum4","each4"))}
+    require(keep=={("turb","211621411","15")},"Different case selection")
+    data=lookup(rows(folder/"endpoints.csv"),"method grid cutoff steps slot horizon")
+    require(len(data)==info["estimates"]==650,"Incomplete field trace")
+    checks=[]
+    specs=((64,21,40),(128,42,40),(128,42,80),(128,42,160),(192,63,80),(192,63,160),
+           (256,84,80),(256,84,160))
+    for m,label,grids in (("flux","通量",specs),("gradient","梯度",(specs[0],specs[2]))):
+        slots=range(16) if m=="flux" else (15,)
+        for n,k,s in grids:
+            count_rev=invalid=alarms=0
+            for i in slots:
+                for h in (20,50,100,200,500):
+                    r=data[m,str(n),str(k),str(s),str(i),str(h)]
+                    valid=r["valid"]=="1"
+                    require(r["valid"] in ("0","1") and (r["gain"]!="")==valid and
+                            (not valid or (r["individual_bad"]==r["cumulative_bad"]=="0" and
+                             math.isclose(float(r["gain"]),100*(1-float(r["cost"])/float(r["untreated"])),
+                                          abs_tol=1.e-8))),"Wrong pulse charges")
+                    event=valid and float(r["gain"])<0 and min(float(r[t]) for t in
+                                  ("immediate_pp","preview_pp"))>0
+                    require(int(r["reversal"])==int(event) and
+                            int(r["adverse"])==int(not valid or float(r["gain"])<0),"Wrong pulse event")
+                count_rev+=int(event)
+                invalid+=int(not valid)
+                alarms+=int(any(int(r[t]) for t in ("physical","untreated_alarm","readout_alarm")))
+            checks.append([label,n,k,s,fmt(r["gain"],3),fmt(r["preview_pp"],3),r["nonzero"],
+                           r["reversal"],f"{count_rev}/{len(slots)}",invalid,alarms])
+    return f"""### 一个真场反例对离散化有多敏感
+
+这是由结局触发的[数值复核](../docs/WAVE10_FIELD_CASE_PROTOCOL.md)。在 512 个 Turb 起点中，有一个在两种提案、两种条件、两种窗口和三种离散化的所有组合下都出现累计反转。它位于第 12 块第 15 个位置，从 0 开始计数。保留整块 16 个起点，用真场提案和四期逐项比较重新计算。原三种设置下，该起点的收益依次为 −7.16%、−4.73% 和 −2.49%。
+
+下表前四个结果列只描述该起点，依次为 H500 收益、重叠试验的总节省（按未控代价归一化）、500 次中非零动作数和反转标记。末三列覆盖当行全部起点。通量形式在加速卡上运行，梯度形式在 CPU 上只算选中起点。新实现都用双精度计算读出，系数仍由同一单精度矩阵提供。空间分辨率变化时读出网格保持 64×64，更高频率可能混叠。
+
+{table(["形式","网格边长","截断","子步","收益 %","预见 pp","非零数","反转","整行反转数","无效","报警"],checks)}
+
+实际积分涵盖 65,000 次闭环选择，共复查 325,000 个候选动作。[逐起点的五个期限](wave10_archive/field_case/endpoints.csv)和[独立程序](../paper/wave10/review/field_check.py)包含所有设置。此例不能用于推断总体频率，也不能把有限分辨率的持久性外推为连续 PDE 的结论。"""
+
+
 def separation(a):
     folder=a/"separation"
     if not (folder/"validation.json").is_file():
@@ -1100,14 +1151,15 @@ def technical(a):
     devices=record["devices"]
     groups=record["groups"]
     require(record["complete"] and record["new_independent_tests"]==0 and
-            (record["checks"],devices["cpu"]["jobs"],devices["cuda"]["jobs"])==(2065,1018,1047),
+            (record["checks"],devices["cpu"]["jobs"],devices["cuda"]["jobs"])==(2075,1020,1055),
             "Technical assignment error")
     names={"inspection":"输入、权重、动作及成本核对","mask":"先导逐步差异定位",
            "host_pilot":"固定命令 CPU 先导","actuation":"原设备逐步重放",
            "independent_host":"独立块在 CPU 重新闭环","crossed_fixed":"交叉组 CPU 固定命令",
            "crossed_online":"交叉组 CPU 重新闭环","cg_epochs":"外部训练轮次修正",
            "dev_streams":"Turb 开发流修正","crossing":"首次超支与固定时刻干预","separation":"场距离与自由演化",
-           "panel_width":"Jets 评测批量和策略位置复核","rehearsal":"匿名代码重建 Jets 首块"}
+           "panel_width":"Jets 评测批量和策略位置复核","rehearsal":"匿名代码重建 Jets 首块",
+           "field_flux":"真场提案的通量积分","field_gradient":"选中起点的梯度形式积分"}
     require(set(names)==set(groups),"Missing technical costs")
     data=[]
     for name,label in names.items():
@@ -1115,7 +1167,7 @@ def technical(a):
         data.append([label,("CPU" if r["device"]=="cpu" else "加速卡"),r["jobs"],fmt(r["seconds"]/3600,3)])
     return f"""### 单列复核成本
 
-下列 2,065 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,928 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
+下列 2,075 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,928 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 {fmt(devices["cpu"]["process_hours"],1)} 进程小时，加速卡共 {fmt(devices["cuda"]["process_hours"],1)} 进程小时。
 
 {table(["用途","设备","项数","进程小时"],data)}
 

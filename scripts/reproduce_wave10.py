@@ -513,6 +513,10 @@ class Rebuild:
                 if (host/"feedback.json.gz").is_file():
                     self.rebuild(paths(host,"audit.json blocks.csv arm_blocks.csv paired.csv alarms.csv"),
                                  "summarize_wave10_host",*base,"--out",host)
+                field = a/"field_case"
+                if (field/"manifest.json").is_file():
+                    self.rebuild(paths(field,"endpoints.csv validation.json"),"summarize_wave10_field_case",
+                                 "--out",field)
                 pair = a/"feedback_pair"
                 if (pair/"pairs.json.gz").is_file():
                     self.rebuild(paths(pair,"audit.json by_seed.csv endpoints.csv discordance.csv differences.csv actions.csv transitions.csv"),

@@ -29,8 +29,8 @@ def test_record_counts_and_no_new_tests():
     rows=example()
     idx,body=t.summary(rows)
     assert idx["complete"] and idx["new_independent_tests"]==0
-    assert idx["checks"]==len(rows)==2065
-    assert Counter(x["device"] for x in rows)=={"cuda":1047,"cpu":1018}
+    assert idx["checks"]==len(rows)==2075
+    assert Counter(x["device"] for x in rows)=={"cuda":1055,"cpu":1020}
     for k in idx["devices"]:
         record=idx["devices"][k]
         assert record["process_hours"]==pytest.approx(record["jobs"]/3600.)

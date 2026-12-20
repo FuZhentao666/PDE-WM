@@ -19,8 +19,10 @@ The [technical index](../scripts/index_wave10_technical.py) separately accumulat
 | Separation | Accelerator | 192 | Controlled, free and untreated histories on the margin panels |
 | [Jets regrouping](WAVE10_PANEL_WIDTH.md) | Accelerator | 320 | Same fits and starts, with one repeated parent call and two groups of four arms |
 | [Assigned software rehearsal](WAVE10_REFIT_REHEARSAL.md) | CPU | 1 | Reconstruct, refit and score the first published Jets block in isolation |
+| [True-field four-charge sensitivity](WAVE10_FIELD_CASE_PROTOCOL.md) | Accelerator | 8 | One selected block of 16 starts at different grids or steps, vorticity flux form |
+| True-field CPU integration | CPU | 2 | The selected start in velocity-gradient form at two resolutions |
 
-There are 2,065 technical assignments, comprising 1,018 CPU and 1,047 accelerator tasks. A pilot reused in a longer sweep of the *same* roster contributes once. A distinct repeated computation contributes again to elapsed process time. The multiple copies of the inspection files on the worker match byte for byte. They count once.
+There are 2,075 technical assignments, comprising 1,020 CPU and 1,055 accelerator tasks. A pilot reused in a longer sweep of the *same* roster contributes once. A distinct repeated computation contributes again to elapsed process time. The multiple copies of the inspection files on the worker match byte for byte. They count once.
 
 ## How to read the clock
 

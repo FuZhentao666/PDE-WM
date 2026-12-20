@@ -25,6 +25,7 @@ PACKETS={
     "distances":("distances.py","distances.npz","paired.csv"),
     "refits":("refits.py","panels.npz","reference.csv","risk.json","inventory.json","width.npz","width.json"),
     "charges":("charges.py","panel.npz","reference.csv","inventory.json"),
+    "field":("field_check.py","field_trial.py","fields.npz","trials.npz","reference.csv","inventory.json"),
     "native":("native.py","endpoints.npz","links.csv","blocks.csv","policies.csv","checks.csv",
               "failures.csv","inventory.json"),
     "interventions":("interventions.py","starts.npz","estimates.csv","inventory.json"),
@@ -215,6 +216,8 @@ def audit(root,out,only=()):
                     args=["--out",out/k]
                     if k=="primary":
                         tests["block_risk"]=out/"primary/block_risk.csv"
+                    if k=="field":
+                        args.extend(["--charges",root/"charges-audit.zip"])
                     if k=="distances":
                         args.extend(["--interventions",root/"interventions-audit.zip"])
                     if k=="seeds":

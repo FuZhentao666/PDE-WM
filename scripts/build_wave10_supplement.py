@@ -52,7 +52,7 @@ def components(results,folder,partial):
     rot.packet(folder/"rotation-audit.zip",fields)
     if not partial:
         from scripts import build_wave10_precision_packet as refits
-        from scripts import build_wave10_charge_packet as charges
+        from scripts import build_wave10_charge_packet as charges, build_wave10_field_packet as field
         from scripts import build_wave10_intervention_packet as intervention
         from scripts import build_wave10_distance_packet as distances
         from scripts import build_wave10_feedback_packet as feedback
@@ -63,6 +63,7 @@ def components(results,folder,partial):
         from scripts import check_wave10_multiplicity as tests
         refits.build(results,folder/"refits-audit.zip",with_width=True)
         charges.build(results,folder/"charges-audit.zip")
+        field.build(results,folder/"field-audit.zip")
         intervention.build(results,folder/"interventions-audit.zip")
         distances.build(results,folder/"interventions-audit.zip",folder/"distances-audit.zip")
         feedback.build(results,folder/"feedback-audit.zip")

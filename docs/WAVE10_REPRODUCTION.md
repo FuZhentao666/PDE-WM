@@ -71,7 +71,7 @@ The first command builds four deterministic archives in a temporary directory, c
 
 Open `output/review/checks/tables/FINDINGS.md` for the primary estimates and whole-block frequencies, bounds for missing outcomes, local comparisons, the longer selectors and the new refits. This guide is generated from checked tables. The quick run limits the guide to the twelve primary comparisons.
 
-The full command uses Python and NumPy for 34 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
+The full command uses Python and NumPy for 35 readers, 15,552 prespecified and 3,384 post hoc counts with intervals and a separate replay on alternative convolution grids. It matches the schedule of 24,576 solver, policy and start combinations against the parent interventions. At the first higher paid stage it independently compares the incoming energy difference and three charges. This links exports. It cannot recover the original field history from the anonymous inputs.
 
 ### Build the statistical and theory archive alone
 
@@ -330,3 +330,36 @@ python scripts/build_wave10_native_packet.py
 One branch reconstruction in NumPy checks the private trajectories before exporting. An additional [anonymous reader](../paper/wave10/review/NATIVE.md) checks the paired cost identities, individual starts, reversal counts and field digests using the compact public endpoints. These stages have different input requirements. The reader cannot reintegrate the private histories.
 
 The complete simulation command now includes `--with-native` on the underlying planner. ControlGym 1.0.0 must be installed in the selected Python environment. It recreates the parent export from the new run, preserving the same protocol and matching the new cohort to its own fits. Regenerated parameter digests may differ from those published. Input generation must reproduce both documented native collisions. The publication checks bind the original certificates. They do not accept a newly trained result as a substitute for those records.
+
+## Replaying the selected full-field example
+
+The [technical protocol](WAVE10_FIELD_CASE_PROTOCOL.md) fixes the block and the origin selected after looking at the parent study. The CPU code uses NumPy and SciPy. The multi-start flux version uses PyTorch. No fitted neural model is required. This check uses the original 16 initial fields, external drive schedules and fixed analytic readout. It adds no independent starts to the 41,928 study jobs.
+
+To recompute all charges, selectors and intersections from the ten saved runs, use the public archive and a full checkout. The packet builder checks the assignment and trial hashes, then verifies all 65,000 choices with an independent reader. Its parent packet binds the inputs to the selected trajectories.
+
+~~~bash
+python scripts/export_wave10_field_case.py --check
+python scripts/summarize_wave10_field_case.py
+python scripts/build_wave10_charge_packet.py
+python scripts/build_wave10_field_packet.py
+~~~
+
+For a fresh physical integration on a single CPU, extract `field-audit.zip` inside `supplement.zip`. See [the offline instructions](../paper/wave10/review/FIELD.md). The default grid uses 40 steps per period and runs the chosen origin for all 500 periods. Only a small example of the original synthetic input bank is included. The two full-length CPU calculations can differ numerically across platforms.
+
+The following Linux commands run the 10 assigned technical jobs on your own resources. Run them from the repository root with a new scratch directory. Set `CARDS` to the visible IDs allocated to this job. Multiple settings run serially on the same card when fewer than eight are assigned. Repeat the two execution commands with the same directory to resume completed or failed assignments. The CPU jobs require no accelerator. The compact public replay carries its own copies of the inputs and traces, with private logs and machine identifiers omitted.
+
+~~~bash
+set -eu
+DIR=$(mktemp -d)
+REV=acdacbaa5b54e8544bae524221197bc015056d95
+mkdir "$DIR/src"
+git archive "$REV" pde_wm scripts docs/WAVE10_FIELD_CASE_PROTOCOL.md paper/wave10/review/field_trial.py | tar -x -C "$DIR/src"
+export WAVE10_COMMIT="$REV" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CARDS="0 1 2 3 4 5 6 7"
+python "$DIR/src/scripts/run_wave10_field_case.py" --root "$DIR/run" --prepare --smoke --cards $CARDS
+python "$DIR/src/scripts/run_wave10_field_case.py" --root "$DIR/run" --cards $CARDS
+python scripts/export_wave10_field_case.py --root "$DIR/run" --out "$DIR/export"
+python scripts/summarize_wave10_field_case.py --out "$DIR/export"
+~~~
+
+The full technical runner checks the Linux numerical fingerprints before dispatching jobs. The standalone case uses the stored inputs. A newly integrated result must keep its own directory and receipts. Never replace the published figures with an implementation that happened to produce a desired sign.

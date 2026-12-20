@@ -25,11 +25,12 @@ PINS={"inspection":PILOT,"mask":None,"host_pilot":PILOT,
       "cg_epochs":"58073c302a2b4b12e343dbdc664922eb5ed60aa5","dev_streams":"b98f51f57fd735d57c3f6e7b68cef286de9b2b1d",
       "crossing":"9029a637b0ea268dd958bb780e6226d8502b7660","separation":"18a96e5296a28508b2cf9bf7a4f5dc5def1bb093",
       "panel_width":"c943d7433baf6e400a1e0f9a1783b9e0750b64c8",
+      "field_flux":"acdacbaa5b54e8544bae524221197bc015056d95","field_gradient":"acdacbaa5b54e8544bae524221197bc015056d95",
       "rehearsal":"2fe14a218a48d946a949a998bd6c27cf6af71ab7"}
 SIZES={"inspection":327,"mask":6,"host_pilot":6,"actuation":327,"independent_host":192,
        "crossed_fixed":135,"crossed_online":135,"cg_epochs":216,"dev_streams":16,
-       "crossing":192,"separation":192,"panel_width":320,"rehearsal":1}
-GPU={"actuation","dev_streams","crossing","separation","panel_width"}
+       "crossing":192,"separation":192,"panel_width":320,"rehearsal":1,"field_flux":8,"field_gradient":2}
+GPU={"actuation","dev_streams","crossing","separation","panel_width","field_flux"}
 AUDIT="71441a87eb74a4e3b37925409fa922ca824c09340b69b1f8186b8c00119c91f4"
 
 
@@ -164,6 +165,21 @@ def enumerate_checks(a,partial):
         require((a/"jets_precision/manifest.json").is_file(),"Missing Jets parent")
         out.append(row("rehearsal",case["experiment_id"],case["git_commit"],"rehearsal/assignment.json",
                        case["runtime"],case,case["configuration"]["parent"],len(case["earlier_attempts"])))
+    if not partial or (a/"field_case/manifest.json").is_file():
+        from scripts import export_wave10_field_case as case_export
+        case,_,_=case_export.inspect(a/"field_case")
+        parents=[]
+        for scheme in ("low","wide","fine"):
+            with gzip.open(a/"charge"/("turb_"+scheme+".jsonl.gz"),"rt",encoding="ascii") as f:
+                block=[record for line in f if (record:=json.loads(line))["configuration"]["block"]==12]
+            require(len(block)==1 and block[0]["metrics"]["input_id"]==case["plan"]["input_id"],
+                    "Unmatched field replay origin")
+            parents.append(block[0]["experiment_id"])
+        for item in case["records"]:
+            c=item["configuration"]
+            kind="field_flux" if c["device"]=="cuda" else "field_gradient"
+            out.append(row(kind,c["experiment_id"],item["git_commit"],"field_case/manifest.json",
+                           item["runtime"],item,"+".join(parents),len(item["earlier_attempts"])))
     return sorted(out,key=lambda r:r["check_id"])
 
 
@@ -182,7 +198,7 @@ def summary(rows,partial=False):
         subset=[r for r in rows if r["device"]==kind]
         hardware[kind]=dict(jobs=len(subset),process_hours=math.fsum(r["process_seconds"] for r in subset)/3600)
     if not partial:
-        require((len(rows),hardware["cpu"]["jobs"],hardware["cuda"]["jobs"])==(2065,1018,1047),
+        require((len(rows),hardware["cpu"]["jobs"],hardware["cuda"]["jobs"])==(2075,1020,1055),
                 "Total instrumentation differs")
     buf=io.StringIO(newline="")
     writer=csv.DictWriter(buf,fieldnames=list(rows[0]),lineterminator="\n")
