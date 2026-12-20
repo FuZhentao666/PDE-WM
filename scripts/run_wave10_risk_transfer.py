@@ -15,6 +15,9 @@ from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
 def study(version):
+    if version=="angle19":
+        from pde_wm import wave10_risk_angle
+        return wave10_risk_angle,"angle_development"
     if version=="tail18":
         from pde_wm import wave10_risk_tail
         return wave10_risk_tail,"tail_development"
