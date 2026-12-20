@@ -90,3 +90,59 @@ def test_invalid_dependency():
         g.fetch(dict(group="examine"),"models")
     with pytest.raises(AssertionError):
         g.roster("signals","unexpected")
+
+
+def toy_tags(variant):
+    data,meta=g.generate(*case("jets"),"base" if variant=="layout" else variant,3)
+    d,h=data["data"],data["header"]
+    net=g.initialized(d,h,602)
+    linear,_=g.fir.fit(d,meta["noise"])
+    rec={}
+    if variant=="layout":
+        rec,_=g.reconstruct(d["translated"],d["clean"],d["valid"],meta["noise"])
+    return dict(contrast=net.state_dict(),fir=linear.state_dict(),header=h,map=rec)
+
+
+@pytest.mark.parametrize("variant",["layout","mixed","base"])
+def test_geometry_causal_and_order(variant):
+    c=dict(env="jets",initial=330196010,noise=350196033,n=2,start=4,horizon=3,bank_n=64,
+           bank_horizon=500,variant=variant,arms=list(g.arms(variant)))
+    b=toy_tags("base")
+    t=b if variant=="base" else toy_tags(variant)
+    u=g.physical_inputs(c,t["header"])
+    a=g.simulate(c,b,t,u)
+    r=len(c["arms"])
+    q=g.audit(c,a)
+    assert not q["invalid"] and q["periods"]==(3*r+1)*6
+    op,w,force,maps,sites,eps,info=u
+    # An unbatched replay of one raw and one checked path with separate command calls.
+    for j in (0,r):
+        field=w
+        reader=g.controller(b,"frozen")
+        prior=torch.zeros(2,8)
+        for k in range(3):
+            y=op.physical(field).float()[:,sites[:,0],sites[:,1]]+eps[k]
+            _,d=reader.update(k,y,torch.ones_like(y),prior)
+            proposal=-.25*d.clamp(-1.2,1.2).double()
+            full=g.advance(op,field,force[k]+g.S.linear_combination(proposal,maps,64),10)
+            if j==r:
+                free=g.advance(op,field,force[k],10)
+                paid=op.energy(full)[0]+.01*proposal.square().mean(1)
+                ref=op.energy(free)[0]
+                accept=(ref-paid)>1.e-9*torch.maximum(ref,paid).clamp_min(1.)
+                field=torch.where(accept[:,None,None],full,free)
+                proposal=torch.where(accept[:,None],proposal,0.)
+            else:
+                field=full
+            prior=proposal.float()
+            torch.testing.assert_close(a["executed"][k,j],proposal,rtol=1.e-4,atol=2.e-6)
+            torch.testing.assert_close(a["cost"][k,j],op.energy(field)[0]+.01*proposal.square().mean(1),
+                                       rtol=1.e-5,atol=1.e-6)
+    ff=force.clone()
+    ff[1:]*=-1.
+    alt=g.simulate(c,b,t,(op,w,ff,maps,sites,eps,info))
+    assert torch.equal(a["action"][:2],alt["action"][:2])
+    assert torch.equal(a["executed"][0],alt["executed"][0])
+    a["cost"][0,r,0]+=1
+    with pytest.raises(AssertionError):
+        g.audit(c,a)

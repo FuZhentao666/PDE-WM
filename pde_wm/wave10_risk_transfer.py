@@ -32,6 +32,8 @@ def roster(name,parent=None):
                 for i in range(1 if pilot else 3) for v in TYPES]
     if name in ("models","modeltrial"):
         return fit_jobs(name,parent)
+    if name in ("paired","pairtrial"):
+        return evaluation_jobs(name,parent)
     raise ValueError(name)
 
 
@@ -139,6 +141,8 @@ def execute(c,target):
         return signals(c)
     if c["stage"]=="models":
         return models(c,target)
+    if c["stage"]=="paired":
+        return closed_loop(c)
     raise ValueError(c["stage"])
 
 
@@ -323,3 +327,198 @@ def models(c,target):
               times=dict(contrast=t1-t,fir=t2-t1,map=t3-t2),trace=trace,resumed_at=start,
               reconstruction_residual=fit_error,fir=report)
     return results,meta
+
+
+def evaluation_jobs(group,parent):
+    pilot=group=="pairtrial"
+    store={}
+    for c,item in input_rows("modeltrial" if pilot else "models",parent):
+        key=(c["env"],c["fit"],c["variant"])
+        assert c["updates"]==(4 if pilot else 800) and key not in store
+        store[key]=item
+    assert len(store)==(8 if pilot else 24)
+    inputs={(c["env"],c["fit"]):c for c in panel.config("factors") if c["variant"]=="base"}
+    jobs=[]
+    for e in ("turb","jets"):
+        for start in ([16] if pilot else [0,16,32,48]):
+            for i in range(1 if pilot else 3):
+                q=inputs[e,i]
+                assert q["n"]==64 and q["horizon"]==500
+                for v in ("single","mixed","layout","base"):
+                    jobs.append(dict(reference(e,i,v),stage="paired",bank_n=64,bank_horizon=500,
+                               n=16,horizon=20 if pilot else 500,start=start,arms=list(arms(v)),
+                               initial=q["initial"],noise=q["noise"],base=store[e,i,"base"],
+                               matched=store[e,i,v],precision="complex128 solver, float32 observer"))
+    return jobs
+
+
+def arms(variant):
+    assert variant in SETTINGS
+    return ("frozen","fir") if variant=="base" else ("frozen","geometry","trained","fir")
+
+
+def controller(data,rule):
+    count=data["header"]["sites"].shape[0]
+    hidden,controls=data["header"]["weight"].shape
+    direct=rule=="fir"
+    net=fir.FIR(count,controls) if direct else observer.Observer(count,hidden,controls)
+    net.load_state_dict(data["fir" if direct else "contrast"])
+    net.eval().requires_grad_(False)
+    return observer.Causal(net)
+
+
+def proposal(reader,rule,variant,head,sensors,k,prev):
+    if rule=="geometry" and variant=="layout":
+        r=head["map"]
+        y=sensors@r["w"]+r["offset"]
+    else:
+        y=sensors
+    z,q=reader.update(k,y,torch.ones_like(y),prev)
+    if rule=="geometry" and variant in ("single","mixed"):
+        q=z@head["header"]["weight"]
+    monitor=torch.cat([z,q,reader.memory[0]],-1)
+    bad=~torch.isfinite(monitor).all(1)|~torch.isfinite(y).all(1)|~torch.isfinite(sensors).all(1)
+    alarm=(monitor.abs()>100.).any(1)|bad
+    action=torch.where(bad[:,None],0.,-.25*q.clamp(-1.2,1.2))
+    return action.double(),q,alarm,bad
+
+
+def physical_inputs(c,header):
+    env=c["env"]
+    spec=V.settings(env,"low")
+    assert spec["grid"]==64
+    v=c["variant"]
+    d=c["start"]
+    sl=slice(d,d+c["n"])
+    assert d>=0 and d+c["n"]<=c["bank_n"]==64 and c["horizon"]<=c["bank_horizon"]==500
+    bank,proof=V.inputs(env,c["initial"],c["noise"],c["bank_n"],c["bank_horizon"])
+    op=panel.r.Flow(spec,"cpu",v)
+    u=S.embed(bank["initial"][sl],64)
+    ant,q=bank["jets"],bank["original_readout"]
+    if v in ("mixed","single"):
+        ant,q,_=modes.replacement(ant,spec["period"],v)
+    assert torch.equal(header["readout"],q)
+    if v in ("mixed","single"):
+        remade=torch.fft.irfft2(S.embed(ant,64),norm="forward").float()
+        torch.testing.assert_close(remade,header["curls"],rtol=1.e-6,atol=1.e-7)
+    else:
+        assert torch.equal(S.project(header["curls"].double()),ant)
+    sites=bank["sites"]
+    if v=="layout":
+        sites=(sites+sites.new_tensor(SHIFT))%64
+    assert torch.equal(sites,header["translated_sites" if v=="layout" else "sites"])
+    eps=bank["noise"][sl,:c["horizon"]].transpose(0,1).contiguous()
+    drive=bank["drive"][sl,:c["horizon"]].transpose(0,1).contiguous()
+    src=S.spatial_map(S.forcing_basis(),64,"cpu")
+    force=S.linear_combination(drive.reshape(-1,4),src,64).reshape(c["horizon"],c["n"],64,-1)
+    maps=S.spatial_map(ant,64,"cpu")
+    info=dict(solver=spec,input_id=proof["input_id"],source=proof["inputs"],
+              starts=proof["starts"][sl],projected=proof["projected"][sl],
+              observed=common.hashes(dict(noise=eps,force=drive,sites=sites,antenna=maps,readout=q)))
+    return op,u,force,maps,sites,eps,info
+
+
+def advance(op,state,f,count):
+    return panel.margin.advance(op,state,f,count)
+
+
+@torch.no_grad()
+def simulate(c,base,matched,inputs):
+    # The first R slots have sensor-only history. The next R use the same rule with a true one-step check.
+    op,u,force,maps,sites,eps,info=inputs
+    keys=arms(c["variant"])
+    assert tuple(c["arms"])==keys
+    readers=[controller(base if rule in ("frozen","geometry") else matched,rule) for rule in keys]
+    r,n,h=len(keys),c["n"],c["horizon"]
+    zero=u
+    w=u[None].repeat(2*r,1,1,1)
+    threshold=op.energy(u)[0].clamp_min(1.)*100.
+    prev=torch.zeros(2*r,n,8)
+    header=matched["header"]
+    output={}
+    tic=time.perf_counter()
+    for t in range(h):
+        physical=op.physical(w).float()
+        obs=physical[:,:,sites[:,0],sites[:,1]]+eps[t][None]
+        updates=[]
+        timings=[]
+        for j,key in enumerate(keys):
+            y=torch.cat([obs[j],obs[r+j]])
+            p=torch.cat([prev[j],prev[r+j]])
+            start=time.perf_counter()
+            updates.append(proposal(readers[j],key,c["variant"],matched,y,t,p))
+            timings.append((time.perf_counter()-start)*1000.)
+        def pack(i):
+            a=torch.stack([q[i] for q in updates])
+            return torch.cat((a[:,:n],a[:,n:]),0)
+        prop,direction,latent,bad=map(pack,range(4))
+        fee=.01*prop.square().mean(-1)
+        state=torch.cat([zero,w.flatten(0,1),w[r:].flatten(0,1)],0)
+        sources=force[t].repeat(1+3*r,1,1)
+        sources[n:(1+2*r)*n]+=S.linear_combination(prop.reshape(-1,8),maps,64)
+        evolved=advance(op,state,sources,info["solver"]["substeps"])
+        zero=evolved[:n]
+        full,free=evolved[n:].view(3*r,n,64,33).split([2*r,r])
+        paid=op.energy(full)[0]+fee
+        reference=op.energy(zero)[0]
+        null=op.energy(free)[0]
+        bad|=~torch.isfinite(paid)
+        bad[r:]|=~torch.isfinite(null)
+        take=V.accept(paid[r:],null,~bad[r:])
+        active=torch.cat((torch.ones_like(take),take),0)
+        w=torch.cat([full[:r],V.pair(take,full[r:],free)])
+        used=torch.where(active[...,None],prop,0.)
+        prev=used.float()
+        energy=op.energy(w)[0]
+        cost=energy+.01*used.square().mean(-1)
+        # Save truth only after both policies have selected and advanced. No target flows into a reader.
+        truth=physical.flatten(2)@header["readout"]
+        fields=dict(direction=direction,target=truth,action=prop,executed=used,accepted=active,
+                    initial_free=null,proposed=paid,cost=cost,energy=energy,zero=reference,
+                    bad=bad,latent=latent,physical=~torch.isfinite(energy)|(energy>threshold),
+                    reference=~torch.isfinite(reference)|(reference>threshold),
+                    selection_ms=torch.tensor(timings,dtype=torch.float64))
+        for k,v in fields.items():
+            output.setdefault(k,[]).append(v.clone())
+        if (t+1)%50==0 or t+1==h:
+            print("period",t+1,"time",round(time.perf_counter()-tic,3),flush=True)
+    return {k:torch.stack(v) for k,v in output.items()}
+
+
+def audit(c,x):
+    r,n,h=len(c["arms"]),c["n"],c["horizon"]
+    ch=x["accepted"]
+    assert x["executed"].shape==(h,2*r,n,8) and ch.shape==(h,2*r,n)
+    assert ch[:,:r].all() and torch.equal(ch[:,r:],V.accept(x["proposed"][:,r:],x["initial_free"],
+                                                          ~x["bad"][:,r:]))
+    assert not (x["executed"].abs()>.3000001).any()
+    assert torch.equal(x["executed"],torch.where(ch[...,None],x["action"],0.))
+    for k in ("action","direction","target"):
+        torch.testing.assert_close(x[k][0,:r],x[k][0,r:],atol=2.e-6,rtol=2.e-5,equal_nan=True)
+    torch.testing.assert_close(x["cost"],x["energy"]+.01*x["executed"].square().mean(-1),equal_nan=True)
+    torch.testing.assert_close(x["cost"][:,:r],x["proposed"][:,:r],equal_nan=True)
+    torch.testing.assert_close(x["cost"][:,r:],torch.where(ch[:,r:],x["proposed"][:,r:],x["initial_free"]),
+                               equal_nan=True)
+    return dict(invalid=int(x["bad"].any(0).sum()),invalid_reference=int((~x["zero"].isfinite()).any(0).sum()),
+                alarm=int((x["physical"]|x["reference"][:,None]|x["latent"]).any(0).sum()),
+                periods=(3*r+1)*n*h)
+
+
+def closed_loop(c):
+    start=time.monotonic()
+    model={}
+    tags={}
+    for key in ("base","matched"):
+        x,m=fetch(c[key],"models")
+        v="base" if key=="base" else c["variant"]
+        src=m["config"]
+        assert (src["variant"],src["fit"],src["env"],src["ds"])==(v,c["fit"],c["env"],c["ds"])
+        assert m["hashes"]=={n:common.hashes(t) for n,t in x.items()}
+        tags[key]=dict(identity=m["identity"],weights=digest(m["hashes"]),
+                       inputs=[z["source"] for z in m["teacher"]])
+        model[key]=x
+    assert tags["base"]["inputs"]==tags["matched"]["inputs"]
+    inputs=physical_inputs(c,model["matched"]["header"])
+    x=simulate(c,model["base"],model["matched"],inputs)
+    report=audit(c,x)
+    return x,dict(config=c,training=tags,**inputs[-1],check=report,elapsed=time.monotonic()-start)
