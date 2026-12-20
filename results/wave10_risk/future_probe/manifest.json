@@ -1,0 +1,1247 @@
+{
+  "branch_h": [
+    100
+  ],
+  "data_sha256": "e16dae351bf5bfb551d1abe5ca25e915bb06ce2f1821a73f92123ac619ec957f",
+  "fields": {
+    "accepted": {
+      "dtype": "bool",
+      "shape": [
+        2
+      ]
+    },
+    "actions": {
+      "dtype": "int64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "alarm": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "alignment": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "command": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        8
+      ]
+    },
+    "disagree": {
+      "dtype": "int64",
+      "shape": [
+        2
+      ]
+    },
+    "favorable": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "fee": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "gap": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "local_savings": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "maxdiff_accepted": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "maxdiff_action": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "maxdiff_cost": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "maxdiff_y": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "maxdiff_zero": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "path": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "path_event": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "path_scores": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        7
+      ]
+    },
+    "path_valid": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "prior_path": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    "prior_pulse": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    "pulse": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "pulse_event": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "pulse_scores": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        2,
+        9
+      ]
+    },
+    "pulse_valid": {
+      "dtype": "bool",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "saving": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ]
+    },
+    "square": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    },
+    "zero": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        1,
+        5
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-1",
+          "configuration": "768085ad547c3c4cb021ba2bb8e00947b3ccbcec8f551e85d97d290d630b35ea",
+          "device": "cpu",
+          "end": "2026-12-20T11:17:39.407253+00:00",
+          "executor": "6168d1fb429ec3aa402c69d76998e0862414798cf87b77ddd4a32aa5f6cb72a6",
+          "git": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "job": "probe_0000_768085ad54",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:17:40.596543+00:00",
+            "pid": 585706
+          },
+          "parent_pid": 585697,
+          "pid": 585706,
+          "precision": "complex128 solver, float32 observer",
+          "records": "6f3a5a622ffe53059b7cfd3e58e9802cb1215ac667c9b7a3b309c6131bbdd4ab",
+          "seconds": 36.60516023496166,
+          "start": "2026-12-20T11:17:02.802639+00:00",
+          "state": "complete",
+          "summary": "516b52d2a937646e6b14464bf40cef9285a184a532906ccc50c6a7e7655b3374",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "backend": "cpu",
+        "draws": 4,
+        "env": "turb",
+        "fit": 0,
+        "future_seed": 733459494,
+        "horizon": 500,
+        "initial": 330196010,
+        "n": 64,
+        "noise": 350196033,
+        "origin": 63,
+        "periods": [
+          50
+        ],
+        "policy": "veto",
+        "precision": "complex128 solver, float32 observer",
+        "proposal": "contrast",
+        "role": "future_development",
+        "scheme": "low",
+        "stage": "continuation",
+        "stop": 100,
+        "variant": "base"
+      },
+      "cut": [
+        10,
+        23,
+        37,
+        47
+      ],
+      "drive": "4591f7476968334ca7869d0d20dc3fc9307bad536cfe0daddce4984a0d455faf",
+      "entry": {
+        "before": "750fb8b23d05217db01899c86673466616a8948bdee487af49985a7af25e5f1e",
+        "initial": "dc2bf0d99d2215312e3e373aec4b35d0d1a5d81a9e629201ad2f145393ee9825",
+        "noise": "a069419ef7f551a847102d9578f8b0f53ad07cf6f917f7faeef334cb79925852",
+        "original": "edcb4ff49396f2910e59f8ed35727a0c99dc1bd31ac670f732a988c56bfab606",
+        "sampled": "bb1c29ff7c85d76343edf4ba3a7df79c77f5c01694c4366a4b4deca0134d0301"
+      },
+      "fields": 1400,
+      "inputs": "0b9b394212c2d50f38c7da8785ea0c18c49e867ddbd7e06b54fd922bae208d86",
+      "job": "probe_0000_768085ad54",
+      "original": "31740aeb1a062f2a5bfec97dc00f57958f1277d566304eb13b92528ed30cb429",
+      "schedules": [
+        "4591f7476968334ca7869d0d20dc3fc9307bad536cfe0daddce4984a0d455faf",
+        "512565f0b2b7c3b870e3924625f41aa01cd1ce061c179f1b087b0f91963ab674",
+        "858a0360a0724fe996258110ba0c94da95ed5559be832447c7bb8a47d9463ba7",
+        "a0ead3d00306eb9ead4629b2d66ac98c7ca96bba734cb0d659c4ad57da696ea2",
+        "d837eb32aa49d89a917ebc032425c62b0389f03a076fccd2792ef17aaa0f9442"
+      ],
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "-2",
+          "configuration": "9886d76e47656c2753688643b71e370ff42f382a9ad35314d0085b50cc5bde77",
+          "device": "cpu",
+          "end": "2026-12-20T11:17:11.105551+00:00",
+          "executor": "6168d1fb429ec3aa402c69d76998e0862414798cf87b77ddd4a32aa5f6cb72a6",
+          "git": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+          "job": "probe_0001_9886d76e47",
+          "parent_exit": {
+            "code": 0,
+            "end": "2026-12-20T11:17:12.350275+00:00",
+            "pid": 585707
+          },
+          "parent_pid": 585697,
+          "pid": 585707,
+          "precision": "complex128 solver, float32 observer",
+          "records": "5aca8ff4ad66395a58d6cfa9632f9b575de944f444ff17615fc6ec552723d779",
+          "seconds": 8.309895796934143,
+          "start": "2026-12-20T11:17:02.796363+00:00",
+          "state": "complete",
+          "summary": "3b2b6f7842477eefb854d82abfec074b02f68d5fdbfc60894806a36008ac6048",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "backend": "cpu",
+        "draws": 4,
+        "env": "jets",
+        "fit": 0,
+        "future_seed": 733559513,
+        "horizon": 500,
+        "initial": 331196013,
+        "n": 64,
+        "noise": 351196036,
+        "origin": 63,
+        "periods": [
+          50
+        ],
+        "policy": "veto",
+        "precision": "complex128 solver, float32 observer",
+        "proposal": "contrast",
+        "role": "future_development",
+        "scheme": "low",
+        "stage": "continuation",
+        "stop": 100,
+        "variant": "base"
+      },
+      "cut": [
+        7,
+        16,
+        26,
+        37,
+        49
+      ],
+      "drive": "d2e38b8d08f88ab2161a7c24481d50bf21beb8b01fbfa838ccee9b999b264218",
+      "entry": {
+        "before": "ca35685bf9b8e510168300a411527d6242d31f4ce55f6a45aa682666a7fec137",
+        "initial": "331f29a03e9286c28bca240ed271d94db95bd8ec331587c136cdd20b5806f8b0",
+        "noise": "2b1c962db796195ef1f06348d4d5c7fe35cdb1f8ede0a22668565a6129252d51",
+        "original": "717da6234ab221b7a60b119c69d0167f25614d1bf65350406987f7f0d0e07e3a",
+        "sampled": "67b188b0e67c3c45602faf0bdcd0895f2df13a1dc9dd8b4e6f8f14e0a8a2e715"
+      },
+      "fields": 1400,
+      "inputs": "5bbb7f946196a8e13352e6af9e8d846f70c15ad8e3f3b199f566f4e070cc5465",
+      "job": "probe_0001_9886d76e47",
+      "original": "4eb935be7e10c4b1a15ec3dbc1d42d96004852908df809281f60413090208c16",
+      "schedules": [
+        "d2e38b8d08f88ab2161a7c24481d50bf21beb8b01fbfa838ccee9b999b264218",
+        "31679a2e6afdb5adc66f1cc237d166a7a579083729ce3bac22ef024156f72dca",
+        "2dbbcf0fa4022852883cfcce3f64a9fce695e2d30caa2ecf0758709463663e0f",
+        "2d4b4596e5006f44185d0d74065ecf54ffb532d09cf249e90dadf22fe14c3220",
+        "1e56d54b3fc21482d41ef16dde969896ab95d0a6b3a820ea42131944e1901fbb"
+      ],
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    }
+  ],
+  "label": "probe",
+  "path": [
+    "constant",
+    "sensor_norm",
+    "action_norm",
+    "ridge",
+    "increments",
+    "projected",
+    "true_gap"
+  ],
+  "pulse": [
+    "constant",
+    "sensor_norm",
+    "action_norm",
+    "ridge",
+    "temporal",
+    "true_norm",
+    "true_local",
+    "true_gap",
+    "true_error"
+  ],
+  "receipt": "963d3284340bef2005fb7d2311ba11d2c3428ae9dd4bcffc4b0064e17fe2ae63",
+  "repeated_schedules": 0,
+  "repeated_starts": 0,
+  "revision": "52baac2b65a397ef310c77ba69a878edb237cfcd",
+  "training": {
+    "path": [
+      {
+        "env": "turb",
+        "fit": 0,
+        "used": [
+          {
+            "job": "factors_0012_9aa16b1e09",
+            "sha": "b76cca50c988cb2638e06c0b0580973aa8408b10255d2d4d909976c319ee43e1"
+          },
+          {
+            "job": "factors_0014_039b2fedf5",
+            "sha": "8bbdafa0334b6f7c6d91b341da5e724abf6e29a2fbf94f3f56f026631e9f1880"
+          },
+          {
+            "job": "factors_0016_667b6d9590",
+            "sha": "674a40dffdc19fe64cf0e692b8c53352c8b5dcec7dfa3536f49ae52fbd8643ca"
+          },
+          {
+            "job": "factors_0018_0d14d5842a",
+            "sha": "2c17ff2f7ca47043d7de0ea3701e1cf49f2c427771aaa710f7f32add73d66e4a"
+          },
+          {
+            "job": "factors_0020_d17d9114ba",
+            "sha": "6095dde331c0af484d559fa5f026e0762552ee3313675eca69924f8243ba1877"
+          },
+          {
+            "job": "factors_0022_1e9ea7c4fb",
+            "sha": "5fa738661e57cd81097e8786f44a2e51d55bfaaebd024e90089dd2c19bb1f9bc"
+          },
+          {
+            "job": "factors_0024_5707f82658",
+            "sha": "f70a438edb67c0714517ed9af2a9b845d10ad0bdacb2452d593727caa69f537b"
+          },
+          {
+            "job": "factors_0026_13c0b1e97a",
+            "sha": "f82b8e6a125d638d58332f521110694c86a9a40346ed847f5e746696e2fb4d42"
+          },
+          {
+            "job": "factors_0028_cf70ef6210",
+            "sha": "8bd4bbd705d6f140d70dc087a008129c7ef248592901242d45ee06f420642234"
+          },
+          {
+            "job": "factors_0030_500f01d6fc",
+            "sha": "18dc3c138ca60635294c4d3914d9d40c0bae39fd48dc1f8da00dd6e37f109edd"
+          },
+          {
+            "job": "factors_0032_1ad4cce810",
+            "sha": "5d7216cab3685e9c5d331256f1f053775c2eb3da606ac448eb3c1fe96ee8742c"
+          },
+          {
+            "job": "factors_0034_81294e4874",
+            "sha": "2d0bc4818f3cb56aa98fd87be9d25b9ef4340209a526e5969f75c2f25816308b"
+          }
+        ]
+      },
+      {
+        "env": "turb",
+        "fit": 1,
+        "used": [
+          {
+            "job": "factors_0000_cc8a184220",
+            "sha": "d21c551feec2bad2a470b66dded7caefa7be1ee82c828d68a07b34b573eee052"
+          },
+          {
+            "job": "factors_0002_545585a692",
+            "sha": "82a97497d77b5e0434ba39de451ee49e8983eb7badbd3eee3f078e0f05bb063f"
+          },
+          {
+            "job": "factors_0004_7c77f20126",
+            "sha": "7543c92ca731afcb5d91d68d352c08d98f25514d72857568baf170a3183cbcc3"
+          },
+          {
+            "job": "factors_0006_0e2b141bcb",
+            "sha": "bea99e1bdd954608fc1746d46b8448da47d3b0917d9a26e060d230ad5abaf705"
+          },
+          {
+            "job": "factors_0008_2d660ce2da",
+            "sha": "cfb913bb2390d2977f761e0327faea02ff4fa6f8babe9e4dcaa3ca52028bb420"
+          },
+          {
+            "job": "factors_0010_ef000944d3",
+            "sha": "0fddbf6c872298f9ddf2cc800b66ada1ceb41331285574f2690915f6d4e6c6a2"
+          },
+          {
+            "job": "factors_0024_5707f82658",
+            "sha": "f70a438edb67c0714517ed9af2a9b845d10ad0bdacb2452d593727caa69f537b"
+          },
+          {
+            "job": "factors_0026_13c0b1e97a",
+            "sha": "f82b8e6a125d638d58332f521110694c86a9a40346ed847f5e746696e2fb4d42"
+          },
+          {
+            "job": "factors_0028_cf70ef6210",
+            "sha": "8bd4bbd705d6f140d70dc087a008129c7ef248592901242d45ee06f420642234"
+          },
+          {
+            "job": "factors_0030_500f01d6fc",
+            "sha": "18dc3c138ca60635294c4d3914d9d40c0bae39fd48dc1f8da00dd6e37f109edd"
+          },
+          {
+            "job": "factors_0032_1ad4cce810",
+            "sha": "5d7216cab3685e9c5d331256f1f053775c2eb3da606ac448eb3c1fe96ee8742c"
+          },
+          {
+            "job": "factors_0034_81294e4874",
+            "sha": "2d0bc4818f3cb56aa98fd87be9d25b9ef4340209a526e5969f75c2f25816308b"
+          }
+        ]
+      },
+      {
+        "env": "turb",
+        "fit": 2,
+        "used": [
+          {
+            "job": "factors_0000_cc8a184220",
+            "sha": "d21c551feec2bad2a470b66dded7caefa7be1ee82c828d68a07b34b573eee052"
+          },
+          {
+            "job": "factors_0002_545585a692",
+            "sha": "82a97497d77b5e0434ba39de451ee49e8983eb7badbd3eee3f078e0f05bb063f"
+          },
+          {
+            "job": "factors_0004_7c77f20126",
+            "sha": "7543c92ca731afcb5d91d68d352c08d98f25514d72857568baf170a3183cbcc3"
+          },
+          {
+            "job": "factors_0006_0e2b141bcb",
+            "sha": "bea99e1bdd954608fc1746d46b8448da47d3b0917d9a26e060d230ad5abaf705"
+          },
+          {
+            "job": "factors_0008_2d660ce2da",
+            "sha": "cfb913bb2390d2977f761e0327faea02ff4fa6f8babe9e4dcaa3ca52028bb420"
+          },
+          {
+            "job": "factors_0010_ef000944d3",
+            "sha": "0fddbf6c872298f9ddf2cc800b66ada1ceb41331285574f2690915f6d4e6c6a2"
+          },
+          {
+            "job": "factors_0012_9aa16b1e09",
+            "sha": "b76cca50c988cb2638e06c0b0580973aa8408b10255d2d4d909976c319ee43e1"
+          },
+          {
+            "job": "factors_0014_039b2fedf5",
+            "sha": "8bbdafa0334b6f7c6d91b341da5e724abf6e29a2fbf94f3f56f026631e9f1880"
+          },
+          {
+            "job": "factors_0016_667b6d9590",
+            "sha": "674a40dffdc19fe64cf0e692b8c53352c8b5dcec7dfa3536f49ae52fbd8643ca"
+          },
+          {
+            "job": "factors_0018_0d14d5842a",
+            "sha": "2c17ff2f7ca47043d7de0ea3701e1cf49f2c427771aaa710f7f32add73d66e4a"
+          },
+          {
+            "job": "factors_0020_d17d9114ba",
+            "sha": "6095dde331c0af484d559fa5f026e0762552ee3313675eca69924f8243ba1877"
+          },
+          {
+            "job": "factors_0022_1e9ea7c4fb",
+            "sha": "5fa738661e57cd81097e8786f44a2e51d55bfaaebd024e90089dd2c19bb1f9bc"
+          }
+        ]
+      },
+      {
+        "env": "jets",
+        "fit": 0,
+        "used": [
+          {
+            "job": "factors_0013_e49d77129f",
+            "sha": "2950f70ec210f3b0c7f88c0a9ed1b36a0c2637a8e46ff4facbfa522089b32b3c"
+          },
+          {
+            "job": "factors_0015_0c840d35b8",
+            "sha": "eb3322d0208beed35fc67940fab06078cbf3fd8bbe2bca70af1a20a1f74a2de7"
+          },
+          {
+            "job": "factors_0017_1ee90d5042",
+            "sha": "dae198022d41e82e0cfa7ffa02419cf718cd6c997fddefda03f31ad4fd651481"
+          },
+          {
+            "job": "factors_0019_8a8cdf59cb",
+            "sha": "a6d6469cf11045e69986db5f29c2953079de1f1143b27c7b7ec23fbb17638a19"
+          },
+          {
+            "job": "factors_0021_20cdd67581",
+            "sha": "a20724d4832eceb3b5f54ee5a83b86c07954f99242f13eda04779aebce571ba3"
+          },
+          {
+            "job": "factors_0023_bc5ee4bad9",
+            "sha": "85697c06c2de8ca59dfcb17809b4da4a79facc7ba411c6228c1ffb41866623df"
+          },
+          {
+            "job": "factors_0025_d12779569f",
+            "sha": "912cdc3bfed03309a98c736c2c043a8ae76830135959167a9d5fd6ce82d63db6"
+          },
+          {
+            "job": "factors_0027_4cd66c228a",
+            "sha": "10911cadb1c3467d4cac345f6320af88b06ce6fd3e694f0abb71d4cdcc4fa892"
+          },
+          {
+            "job": "factors_0029_234d37f751",
+            "sha": "dbc5e00abc3100c2dbf4483e5f6d96e140abdb92d5d72b1cae91554deddc2466"
+          },
+          {
+            "job": "factors_0031_9971797812",
+            "sha": "643a8bdcbf239069b48f97ee9243d9c134f8dd1a5a7b302825b822469fef3fa9"
+          },
+          {
+            "job": "factors_0033_1569ed1065",
+            "sha": "4096003184b00101be53eab674fae249d804ded8981ed65266797f7749add29b"
+          },
+          {
+            "job": "factors_0035_e862b3ed52",
+            "sha": "2dadc912fdce95cdf401b2847c142793bd15af857c663c0937f4b514d364d0bc"
+          }
+        ]
+      },
+      {
+        "env": "jets",
+        "fit": 1,
+        "used": [
+          {
+            "job": "factors_0001_b4baf5cb1a",
+            "sha": "c8814aa02aba4e63637ee23269e0d7489d3de3cee12ed3fa729eb76b0d9e43c4"
+          },
+          {
+            "job": "factors_0003_a22d8fe9c2",
+            "sha": "54aa0244f4c20fd4150a04d8179d72a386b29c8a4763f1c39ee549f33f67be93"
+          },
+          {
+            "job": "factors_0005_9d8ed0ba31",
+            "sha": "0d2b4b6716ebfe2e4297f4f9b80ded001bf3c67ee1cd9668f5eadff74e559e68"
+          },
+          {
+            "job": "factors_0007_8cffe3971a",
+            "sha": "2a13aa2a2096cd14ee6f654e79814ffab6d06fdf4b76a056c361827e9db3ca03"
+          },
+          {
+            "job": "factors_0009_5ab34ecc51",
+            "sha": "3f5031ce8529e4fc9d099ffcce6cd64d1fecee8b7a2723b92c24dc1d0a0066a2"
+          },
+          {
+            "job": "factors_0011_03e62bb047",
+            "sha": "911b1b04ef26a62e8cb8771c46137f67094f1e261f411eb2e668967a6f2a8fef"
+          },
+          {
+            "job": "factors_0025_d12779569f",
+            "sha": "912cdc3bfed03309a98c736c2c043a8ae76830135959167a9d5fd6ce82d63db6"
+          },
+          {
+            "job": "factors_0027_4cd66c228a",
+            "sha": "10911cadb1c3467d4cac345f6320af88b06ce6fd3e694f0abb71d4cdcc4fa892"
+          },
+          {
+            "job": "factors_0029_234d37f751",
+            "sha": "dbc5e00abc3100c2dbf4483e5f6d96e140abdb92d5d72b1cae91554deddc2466"
+          },
+          {
+            "job": "factors_0031_9971797812",
+            "sha": "643a8bdcbf239069b48f97ee9243d9c134f8dd1a5a7b302825b822469fef3fa9"
+          },
+          {
+            "job": "factors_0033_1569ed1065",
+            "sha": "4096003184b00101be53eab674fae249d804ded8981ed65266797f7749add29b"
+          },
+          {
+            "job": "factors_0035_e862b3ed52",
+            "sha": "2dadc912fdce95cdf401b2847c142793bd15af857c663c0937f4b514d364d0bc"
+          }
+        ]
+      },
+      {
+        "env": "jets",
+        "fit": 2,
+        "used": [
+          {
+            "job": "factors_0001_b4baf5cb1a",
+            "sha": "c8814aa02aba4e63637ee23269e0d7489d3de3cee12ed3fa729eb76b0d9e43c4"
+          },
+          {
+            "job": "factors_0003_a22d8fe9c2",
+            "sha": "54aa0244f4c20fd4150a04d8179d72a386b29c8a4763f1c39ee549f33f67be93"
+          },
+          {
+            "job": "factors_0005_9d8ed0ba31",
+            "sha": "0d2b4b6716ebfe2e4297f4f9b80ded001bf3c67ee1cd9668f5eadff74e559e68"
+          },
+          {
+            "job": "factors_0007_8cffe3971a",
+            "sha": "2a13aa2a2096cd14ee6f654e79814ffab6d06fdf4b76a056c361827e9db3ca03"
+          },
+          {
+            "job": "factors_0009_5ab34ecc51",
+            "sha": "3f5031ce8529e4fc9d099ffcce6cd64d1fecee8b7a2723b92c24dc1d0a0066a2"
+          },
+          {
+            "job": "factors_0011_03e62bb047",
+            "sha": "911b1b04ef26a62e8cb8771c46137f67094f1e261f411eb2e668967a6f2a8fef"
+          },
+          {
+            "job": "factors_0013_e49d77129f",
+            "sha": "2950f70ec210f3b0c7f88c0a9ed1b36a0c2637a8e46ff4facbfa522089b32b3c"
+          },
+          {
+            "job": "factors_0015_0c840d35b8",
+            "sha": "eb3322d0208beed35fc67940fab06078cbf3fd8bbe2bca70af1a20a1f74a2de7"
+          },
+          {
+            "job": "factors_0017_1ee90d5042",
+            "sha": "dae198022d41e82e0cfa7ffa02419cf718cd6c997fddefda03f31ad4fd651481"
+          },
+          {
+            "job": "factors_0019_8a8cdf59cb",
+            "sha": "a6d6469cf11045e69986db5f29c2953079de1f1143b27c7b7ec23fbb17638a19"
+          },
+          {
+            "job": "factors_0021_20cdd67581",
+            "sha": "a20724d4832eceb3b5f54ee5a83b86c07954f99242f13eda04779aebce571ba3"
+          },
+          {
+            "job": "factors_0023_bc5ee4bad9",
+            "sha": "85697c06c2de8ca59dfcb17809b4da4a79facc7ba411c6228c1ffb41866623df"
+          }
+        ]
+      }
+    ],
+    "pulse": {
+      "jets": {
+        "id": "3c6ebaf474544d3d50f457793a2f34ea515a7c3856689226f3c25879ab36efd1",
+        "training": [
+          {
+            "attempts": [
+              {
+                "attempt": "attempt_000",
+                "card": "6",
+                "configuration": "b3c11740dfc9a600f49033875e6eb599df59c2e0ddb3c531fa4aec8bb6bbb325",
+                "device": "BW1000_H",
+                "end": "2026-12-20T08:47:15.977344+00:00",
+                "executor": "8640b0a673aec3f7c0b44f8f65c43c0d9c44ecfd6216da585fd52fd8166b7821",
+                "git": "2bf8163edc329208bf7db53267ca4672cd24a972",
+                "job": "valuelabels_0001_b3c11740df",
+                "parent_pid": 13772,
+                "peak_bytes": 4666461696,
+                "peak_reserved": 31591497728,
+                "pid": 13805,
+                "precision": "double solver",
+                "records": "e460d83d4ba7045a15a8a1a17c726e4ffda673fccedd966b9fb1f4c5ccd8f521",
+                "seconds": 121.52548465295695,
+                "start": "2026-12-20T08:45:14.451888+00:00",
+                "state": "complete",
+                "summary": "b77695263b37c58c9db729aac556f33fe9639f60d000dd89a007a09cb7efcd02",
+                "version": "2.7.1"
+              }
+            ],
+            "config": {
+              "env": "jets",
+              "fit": 0,
+              "horizon": 500,
+              "initial": 331206019,
+              "n": 64,
+              "noise": 351206042,
+              "periods": [
+                1,
+                20,
+                50,
+                100,
+                150,
+                200,
+                250,
+                300,
+                350,
+                400,
+                450,
+                490,
+                500
+              ],
+              "policy": "veto",
+              "proposal": "contrast",
+              "scheme": "low",
+              "stage": "labels",
+              "variant": "base"
+            },
+            "fit": [
+              511013,
+              601
+            ],
+            "hashes": {
+              "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+              "force": "1a130a752e2c030e76abdb33af8482003cef78c753ab0937b40cd644f1fc8d4b",
+              "noise": "973ed33cc7cc96d415ee2366b788aa77c3c1b133f2ccb723a3b23c3b67ba3fc8",
+              "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+              "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+            },
+            "inputs": "a5de227918b5ec1966dd753368be6f1cc9f03c24718479879b844ebcf68ddb66",
+            "job": "valuelabels_0001_b3c11740df",
+            "period_steps": 1134976,
+            "solver": {
+              "cutoff": 21,
+              "dt": 0.005,
+              "dtype": "complex128",
+              "grid": 64,
+              "noise_std": 0.02,
+              "period": 0.05,
+              "reynolds": 100.0,
+              "sensors": 36,
+              "substeps": 10
+            },
+            "weights": {
+              "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+              "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+              "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+              "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+            }
+          },
+          {
+            "attempts": [
+              {
+                "attempt": "attempt_000",
+                "card": "3",
+                "configuration": "456df8eedf60ae54db63f2332bb51bad360693a729567dd112ed75f0247948e4",
+                "device": "BW1000_H",
+                "end": "2026-12-20T08:55:04.179481+00:00",
+                "executor": "8640b0a673aec3f7c0b44f8f65c43c0d9c44ecfd6216da585fd52fd8166b7821",
+                "git": "2bf8163edc329208bf7db53267ca4672cd24a972",
+                "job": "valuelabels_0003_456df8eedf",
+                "parent_pid": 13772,
+                "peak_bytes": 4666461696,
+                "peak_reserved": 31591497728,
+                "pid": 37952,
+                "precision": "double solver",
+                "records": "c3a8475907f60e88947c5f210e53b3d8dbf5bd4d3f5bc1876ddc0c6c2e2af1c6",
+                "seconds": 121.6431763889268,
+                "start": "2026-12-20T08:53:02.536333+00:00",
+                "state": "complete",
+                "summary": "73de4654391798d5276abb81d49a8dd4d6356210492cc7ad1fc647c4c32ccd50",
+                "version": "2.7.1"
+              }
+            ],
+            "config": {
+              "env": "jets",
+              "fit": 1,
+              "horizon": 500,
+              "initial": 331206258,
+              "n": 64,
+              "noise": 351206281,
+              "periods": [
+                1,
+                20,
+                50,
+                100,
+                150,
+                200,
+                250,
+                300,
+                350,
+                400,
+                450,
+                490,
+                500
+              ],
+              "policy": "veto",
+              "proposal": "contrast",
+              "scheme": "low",
+              "stage": "labels",
+              "variant": "base"
+            },
+            "fit": [
+              511150,
+              603
+            ],
+            "hashes": {
+              "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+              "force": "1b461ff28e9d213017a05624cd37c0e5fafca75bfa703f172d849f18f7b0f65e",
+              "noise": "87a937785b8799773850897f32d563707c39c4c72617fa1107339bb6baae2096",
+              "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+              "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+            },
+            "inputs": "201ad7077e40de2a0596f4fdf398e7f3dc3b068ffa632a23c7ce8a3117183c31",
+            "job": "valuelabels_0003_456df8eedf",
+            "period_steps": 1134976,
+            "solver": {
+              "cutoff": 21,
+              "dt": 0.005,
+              "dtype": "complex128",
+              "grid": 64,
+              "noise_std": 0.02,
+              "period": 0.05,
+              "reynolds": 100.0,
+              "sensors": 36,
+              "substeps": 10
+            },
+            "weights": {
+              "contrast": "95c0397c8b3c072a13f6c66d7eab3217f5578dee62bbf63f4891965cc5cd114b",
+              "direct": "21254f9a0c2ffdf1965803abb74c986d6db5399f9bb944c4353edafd50654f9d",
+              "fir": "efc2d255abc8af55945e5f74fa9fe2b50f86c1a799e68af325c329b25e4f7dd9",
+              "state": "1caa81e08347ffe48a964c0fe7f2e3551c43ad85c2c7cd2d372064d26ed0af89"
+            }
+          },
+          {
+            "attempts": [
+              {
+                "attempt": "attempt_000",
+                "card": "3",
+                "configuration": "90799c5707ae025d4fa403f06439bdc2191b4d831d48353626be6ccbb26a876c",
+                "device": "BW1000_H",
+                "end": "2026-12-20T08:57:10.209528+00:00",
+                "executor": "8640b0a673aec3f7c0b44f8f65c43c0d9c44ecfd6216da585fd52fd8166b7821",
+                "git": "2bf8163edc329208bf7db53267ca4672cd24a972",
+                "job": "valuelabels_0005_90799c5707",
+                "parent_pid": 13772,
+                "peak_bytes": 4666461696,
+                "peak_reserved": 31591497728,
+                "pid": 43581,
+                "precision": "double solver",
+                "records": "4c40f5bd7f8ec88618053058a768784a548894642dbbfb353a706811659e6670",
+                "seconds": 121.63711500004865,
+                "start": "2026-12-20T08:55:08.572439+00:00",
+                "state": "complete",
+                "summary": "75997218f0d56f6e9993226809108378e0bc3c64b8e0dc4ede8426b3942c5219",
+                "version": "2.7.1"
+              }
+            ],
+            "config": {
+              "env": "jets",
+              "fit": 2,
+              "horizon": 500,
+              "initial": 331206497,
+              "n": 64,
+              "noise": 351206520,
+              "periods": [
+                1,
+                20,
+                50,
+                100,
+                150,
+                200,
+                250,
+                300,
+                350,
+                400,
+                450,
+                490,
+                500
+              ],
+              "policy": "veto",
+              "proposal": "contrast",
+              "scheme": "low",
+              "stage": "labels",
+              "variant": "base"
+            },
+            "fit": [
+              511287,
+              605
+            ],
+            "hashes": {
+              "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+              "force": "57dc0195b23a3423db86d532b4dcb942f7ceb9d10c2aed75f75525b3889c6494",
+              "noise": "c05087254ba5ac2734b54cdf90c51cd7d470f1b671201eac4aa3455b37f1b319",
+              "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+              "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+            },
+            "inputs": "c164f887e3a880770929feca2ce818edeefdb43b4dcebbea0a632e8ec5b0f932",
+            "job": "valuelabels_0005_90799c5707",
+            "period_steps": 1134976,
+            "solver": {
+              "cutoff": 21,
+              "dt": 0.005,
+              "dtype": "complex128",
+              "grid": 64,
+              "noise_std": 0.02,
+              "period": 0.05,
+              "reynolds": 100.0,
+              "sensors": 36,
+              "substeps": 10
+            },
+            "weights": {
+              "contrast": "1991e7fd0085ec57a2649a416c2e0c0bb4195f2f7d0caeed08def0283a64483f",
+              "direct": "5ea0e3037b810ac6a4467cbd8c782e3706f74a59eed455e55d4fb9c110315723",
+              "fir": "e8e47b352e4bb39e84f3e0f633beea742021bd9c29ce684ac95a80c80e0cbc90",
+              "state": "1fef0eb5da0d2b7c1b2729b3a129897d73547e4412bf1a795828d7cec4d12141"
+            }
+          }
+        ]
+      },
+      "turb": {
+        "id": "9d9e23a90978ca05fe7c939c4dd7cf355ba9f649880fb62320c25d5a5497959b",
+        "training": [
+          {
+            "attempts": [
+              {
+                "attempt": "attempt_000",
+                "card": "3",
+                "configuration": "1cc825ed46dbc980008c9503abf35b43d61760097e09b77c330dd4b116faa4e9",
+                "device": "BW1000_H",
+                "end": "2026-12-20T08:52:58.413760+00:00",
+                "executor": "8640b0a673aec3f7c0b44f8f65c43c0d9c44ecfd6216da585fd52fd8166b7821",
+                "git": "2bf8163edc329208bf7db53267ca4672cd24a972",
+                "job": "valuelabels_0000_1cc825ed46",
+                "parent_pid": 13772,
+                "peak_bytes": 4640506880,
+                "peak_reserved": 31568429056,
+                "pid": 13804,
+                "precision": "double solver",
+                "records": "e712fd33d85971aae37a5ed899892e14fe428631b95917d6ad8b0965c807bf14",
+                "seconds": 463.97198465210386,
+                "start": "2026-12-20T08:45:14.441804+00:00",
+                "state": "complete",
+                "summary": "bf272179ef05a2826deb3d75270e71ae61a32d0af076fddf6ca0ee04155df7e9",
+                "version": "2.7.1"
+              }
+            ],
+            "config": {
+              "env": "turb",
+              "fit": 0,
+              "horizon": 500,
+              "initial": 330206016,
+              "n": 64,
+              "noise": 350206039,
+              "periods": [
+                1,
+                20,
+                50,
+                100,
+                150,
+                200,
+                250,
+                300,
+                350,
+                400,
+                450,
+                490,
+                500
+              ],
+              "policy": "veto",
+              "proposal": "contrast",
+              "scheme": "low",
+              "stage": "labels",
+              "variant": "base"
+            },
+            "fit": [
+              511013,
+              601
+            ],
+            "hashes": {
+              "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+              "force": "0416517fb5ea2f9e55ab82aea4d1378142bc6172e725b3a4b9dea661639d143b",
+              "noise": "a7d0875efda299828dddb56b0579db1e132e24e4f668c193ce976cb54428e7a0",
+              "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+              "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+            },
+            "inputs": "f3896db8a60a7c6285bc9bf4346627c1a4632563e316732398d785c9927e9796",
+            "job": "valuelabels_0000_1cc825ed46",
+            "period_steps": 1134976,
+            "solver": {
+              "cutoff": 21,
+              "dt": 0.0025,
+              "dtype": "complex128",
+              "grid": 64,
+              "noise_std": 0.03,
+              "period": 0.1,
+              "reynolds": 1000.0,
+              "sensors": 16,
+              "substeps": 40
+            },
+            "weights": {
+              "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+              "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+              "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+              "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+            }
+          },
+          {
+            "attempts": [
+              {
+                "attempt": "attempt_000",
+                "card": "6",
+                "configuration": "537ac5b1c59013164be7966bdaba6b546afa43dae66c1f9c4e7e99226524884d",
+                "device": "BW1000_H",
+                "end": "2026-12-20T08:55:02.511707+00:00",
+                "executor": "8640b0a673aec3f7c0b44f8f65c43c0d9c44ecfd6216da585fd52fd8166b7821",
+                "git": "2bf8163edc329208bf7db53267ca4672cd24a972",
+                "job": "valuelabels_0002_537ac5b1c5",
+                "parent_pid": 13772,
+                "peak_bytes": 4640506880,
+                "peak_reserved": 31568429056,
+                "pid": 22647,
+                "precision": "double solver",
+                "records": "1afb8d495ec9891e56e0420b013fdc81448d742f05258fb9e08801a6f6769fb6",
+                "seconds": 464.0218798380811,
+                "start": "2026-12-20T08:47:18.489856+00:00",
+                "state": "complete",
+                "summary": "0b0170859417a32e5f85ff7bb148b6f5ce8a2c1a8344b7776962289dc9a07e19",
+                "version": "2.7.1"
+              }
+            ],
+            "config": {
+              "env": "turb",
+              "fit": 1,
+              "horizon": 500,
+              "initial": 330206255,
+              "n": 64,
+              "noise": 350206278,
+              "periods": [
+                1,
+                20,
+                50,
+                100,
+                150,
+                200,
+                250,
+                300,
+                350,
+                400,
+                450,
+                490,
+                500
+              ],
+              "policy": "veto",
+              "proposal": "contrast",
+              "scheme": "low",
+              "stage": "labels",
+              "variant": "base"
+            },
+            "fit": [
+              511150,
+              603
+            ],
+            "hashes": {
+              "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+              "force": "c3320a2e1c2d0a67e5894b39c717f10ee633ab7e93ef6e4e710ef0f6afdbcdf8",
+              "noise": "fefa485bcf601cc7bd46f6f134a49168cd386566e5634d5b84fbc82ce1e4fef7",
+              "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+              "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+            },
+            "inputs": "315468bb108dda88b705b275728ceaf904b73e675e6cd065fcce247a73687fe9",
+            "job": "valuelabels_0002_537ac5b1c5",
+            "period_steps": 1134976,
+            "solver": {
+              "cutoff": 21,
+              "dt": 0.0025,
+              "dtype": "complex128",
+              "grid": 64,
+              "noise_std": 0.03,
+              "period": 0.1,
+              "reynolds": 1000.0,
+              "sensors": 16,
+              "substeps": 40
+            },
+            "weights": {
+              "contrast": "5842407504449bbd04130aedf858e7ede10406377c5eb948b032c8e36d344ecc",
+              "direct": "67655bdb95a5890a636cc0f4ccf951f3551e7dd963544428ef8046448a54eae8",
+              "fir": "2471ad6f220d5ba21dacd920fb7e0b0e98e3b9700afa150aee28135b5cf83efc",
+              "state": "e611ea4f235b39b7d5202c2c33e6ee210ca1ce50c72f4329f1315c2e2f8a8cf4"
+            }
+          },
+          {
+            "attempts": [
+              {
+                "attempt": "attempt_000",
+                "card": "6",
+                "configuration": "835d9e993a1ca3917a1b289efd150e3d041f73010cfc8b35b600b3c1b086f7f1",
+                "device": "BW1000_H",
+                "end": "2026-12-20T09:02:50.753438+00:00",
+                "executor": "8640b0a673aec3f7c0b44f8f65c43c0d9c44ecfd6216da585fd52fd8166b7821",
+                "git": "2bf8163edc329208bf7db53267ca4672cd24a972",
+                "job": "valuelabels_0004_835d9e993a",
+                "parent_pid": 13772,
+                "peak_bytes": 4640506880,
+                "peak_reserved": 31568429056,
+                "pid": 43523,
+                "precision": "double solver",
+                "records": "2ae799f71fc29b4936f1ead7e01e65c66dca473f0de4497ed547b3a580dafbec",
+                "seconds": 464.19310165708885,
+                "start": "2026-12-20T08:55:06.560369+00:00",
+                "state": "complete",
+                "summary": "96861ce93f4f47c831a0930333d9c8709a10cbd2ca598bd4122f822040b3b64b",
+                "version": "2.7.1"
+              }
+            ],
+            "config": {
+              "env": "turb",
+              "fit": 2,
+              "horizon": 500,
+              "initial": 330206494,
+              "n": 64,
+              "noise": 350206517,
+              "periods": [
+                1,
+                20,
+                50,
+                100,
+                150,
+                200,
+                250,
+                300,
+                350,
+                400,
+                450,
+                490,
+                500
+              ],
+              "policy": "veto",
+              "proposal": "contrast",
+              "scheme": "low",
+              "stage": "labels",
+              "variant": "base"
+            },
+            "fit": [
+              511287,
+              605
+            ],
+            "hashes": {
+              "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+              "force": "a8d83564e41528e50bb2bc79e86b0f6fadad763bd1c8d88b04d2eba8c6c9dc84",
+              "noise": "0e170f3b99bc3cc7fc6ee74195975e6ae989902edd43c243d00bd48bd7c2b652",
+              "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+              "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+            },
+            "inputs": "c7d09c4c427d8ecaaf38df8599a305efe300c7ac0982d19ce9651e29773db882",
+            "job": "valuelabels_0004_835d9e993a",
+            "period_steps": 1134976,
+            "solver": {
+              "cutoff": 21,
+              "dt": 0.0025,
+              "dtype": "complex128",
+              "grid": 64,
+              "noise_std": 0.03,
+              "period": 0.1,
+              "reynolds": 1000.0,
+              "sensors": 16,
+              "substeps": 40
+            },
+            "weights": {
+              "contrast": "17d509b088e74ffff577075f055525c1a8b2d39c9df8095c5e318e8676158426",
+              "direct": "b08839f79f187770a9dd967f687f9580d9f9fbfe045daa85fc9ed53cb6483224",
+              "fir": "447ab18f594e6a7689fc7f8ecabc7f7c39e422720b933457eef552e04ed7d454",
+              "state": "2e03cba215cd0810a34cc89a07f7b5d75be787a768dacefe95e2c9b5a2085234"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

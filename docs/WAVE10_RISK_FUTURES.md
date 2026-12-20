@@ -31,3 +31,29 @@
 完整历史用所有无序对的平均作为期望估计。另对事件用无重复相邻配对给出单侧 Hoeffding 下界，每对取值为 0 或 1/2，固定历史之间允许不同风险。H500 的两任务、两个目标合计四项，单项错误概率 0.05/4。仅计未来重抽误差，起点和拟合固定。用非负样本下界保留无效对，将无效对均记零以计算保守事件下界，并单列无效数。发生非有限则不提供缺项的 MAE 或方差分量。另报两种符号均出现的历史比例、分拟合结果和截至各时点的增费。配对中两个未来不能作独立拟合，也不对所有对按独立样本计算区间。条件分布的重尾可能使样本均值极不稳定。
 
 对单脉冲使用原 v2b/valuelabels 的预测器。对闭环前缀按拟合留一，训练只取其余两组原始六条件，保持原固定特征和拟合器。第 50 期的单脉冲预测只见执行前的信息，反转预测可见第 50 期已执行的命令。两种预测均在新延拓之外固定。按相同单位列实测误差、不可约部分估计和差额。不通过这个诊断选择新架构或改变任何确认结论。
+
+## 试跑与复现
+
+使用的[作业源](../pde_wm/wave10_risk_futures.py)和[调度程序](../scripts/run_wave10_risk_transfer.py)来自 52baac2。使用旧工程的已准备权重、训练标签和输入记录，保持用户工作目录。将该提交的源码归档至 outputs/wave10_risk/src/$RISK_COMMIT，并指向此目录。每个进程在独立 CPU 插槽，BLAS 和 FFT 单线程。旧版几何干预各自保留原归档和旧调度入口。试跑和主运行分别执行以下命令。
+
+```bash
+export RISK_COMMIT=52baac2b65a397ef310c77ba69a878edb237cfcd
+export SRC="$PWD/outputs/wave10_risk/src/$RISK_COMMIT" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH="$SRC" HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
+python -P -B -u "$SRC/scripts/run_wave10_risk_transfer.py" --version future14 --group probe --workers 2
+python -P -B -u "$SRC/scripts/run_wave10_risk_transfer.py" --version future14 --group suffix --workers 24
+```
+
+[试跑文件](../results/wave10_risk/future_probe/)为 H100，完整实验用不同起点。每项试跑只计算一次前 50 期，随后分别形成一条原续段和四条新续段。两任务合计 2,800 个场周期。完整实验 192 × (3 × 50 + 5 × 33 × 450) = 14,284,800 个场周期。反馈在分叉点复制记忆、历史读数、掩码、上次已执行命令以及同一控制与停控状态。以后只共享预先固定的扰动，不同步两条路径的控制器更新。
+
+原续段开始前两任务 100 次预检的通过决定和旧 GPU 一致，最大动作差 4.03 × 10⁻⁷。CPU 的 Jets 试跑在第 50 期节省 0.03099。原驱动重算至 H100 的单脉冲累计增费 −0.19736，四个新驱动依次为 +0.28675、+0.71488、+1.21451、+0.70146。同一起点的五条真实反馈路径截至 H100 均获益。Turb 的五个脉冲截至 H100 均省费。仅用来展示一条有符号变化的具体反例和一条未出现变化的记录，不能由这两个起点推断发生率。完整组按原分配执行，原驱动永远不并入独立重抽的计分。单脉冲与前缀预测头的目标期限为 H500，在工程试跑中只检查输出存在与来源，不给 H100 贴上 H500 预测准确率。
+
+用包含[汇总程序](../scripts/reduce_wave10_risk_futures.py)的后续源版本，在同一工作目录执行以下命令。开发输入来自 v2b 的固定记录。只读关闭的完整分组。汇总结果从独立输出路径复制到 results/wave10_risk/futures 并核验后，离线执行[复核程序](../paper/wave10/review/risk_futures.py)。
+
+```bash
+python -B -m scripts.reduce_wave10_risk_futures outputs/wave10_risk/reduced/futures
+python -B -m paper.wave10.review.risk_futures results/wave10_risk results/wave10_risk/development
+python -B -m pytest -q tests/test_wave10_risk_futures.py tests/test_wave10_risk_futures_review.py
+```
+
+对于每个给定历史，独立重抽的 R 个未来互相配对。无偏条件方差等于包含 R−1 分母的样本方差。用于分解实际样本分数时，方差项乘 (R−1)/R 后再加预测与样本平均值的差平方。真实预测器的有限样本 MSE 或 Brier 减去无偏估计有可能为负，不据此声称突破下界。另列同一批结果上最优的中位数与多数类的样本误差，这两个事后选择都向乐观方向偏。两项都不等于总体最优误差。事件区间按 96 × 16 个不重复对计算，同时下界为 max(0,异号对比例/2 − 0.5 √(log(80)/(2 × 1536)))。无效对不贡献异号数且留在总数内。数值失效时的二元解释只适用于把失效结果作任意二元补全后的保守下界。
