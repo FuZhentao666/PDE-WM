@@ -59,3 +59,9 @@ python -B -m paper.wave10.review.risk_renew_grid results/wave10_risk output/veri
 python -P -B -m scripts.reduce_wave10_risk_two results/wave10_risk/two
 python -B -m paper.wave10.review.risk_two_review results/wave10_risk output/verify
 ```
+
+## 两期范围结果和下一次细分
+
+34 份作业均正常闭合，共 20,738.54 进程秒。四次阶数在最早日期定向 16/34 次，区间宽度中位数 .3693。18 个未定者使用五次响应，其中再定向 12 个，宽度中位数 .1589。33 次还有更晚的可行日期，三次响应全部定向，另一次当期段龄 14，下一期必换相。各日期合并后共 21 次可证省费、7 次增费、6 次未定，全部已判事件都和实际结算方向相符。加上先前已证明的 4 次异号，完整分母 38。无预算停止。所有 187 次可能换相的压力测试中，56 次已证统一省费、14 次统一增费、56 次存在严格异号、61 次尚未定向。把 197 次无需未知驱动的确定延拓单列。[全量分类](../results/wave10_risk/development/two_events.csv)、[按可行时长分组](../results/wave10_risk/development/two_counts.csv)、[阶数](../results/wave10_risk/development/two_order.csv)、[计算预算](../results/wave10_risk/development/two_work.csv)、[原始证书](../results/wave10_risk/two/)。Windows、Linux 四表逐字节相同，Linux 相关 17 项测试通过。
+
+在看过结果之后，另作一次开发加密。六个未定事件最早日期范围都跨零，其他日期若有则全部可判。对最早日期用与[连续分布](WAVE10_RISK_PATCH.md)相同的每方向 8 段、圆盘半径 5/16、四次响应，不重新计算其他日期。每个角单元的局部界与前两个阶数的原界求交，对每方向分别 128 格、幅度 64 格及其二倍的细分求全体价格范围，和旧版更晚日期取并的凸包。一个段龄 14 的事件只有该最早日期，不能假想保持。全部 6×64 项一次性执行，不因方向追加或删减。未定继续报告，不能去掉分母。

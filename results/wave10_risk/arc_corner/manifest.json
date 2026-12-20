@@ -1,0 +1,18 @@
+{
+  "data_sha256": "e166580e032d281cc36f8bacc1913100627fb3b479c7f1381e2db0ba9a1139f1",
+  "exits": {
+    "patch27_corner.exit": "0 2026-12-20T23:20:15+08:00"
+  },
+  "fields": {
+    "signs": {
+      "dtype": "int64",
+      "shape": [
+        4,
+        2
+      ]
+    }
+  },
+  "label": "arc_corner",
+  "ledger": "28e642f94ffc763d858ab6ea0f782e4b471b9397d906f75b3797673c84620dfb",
+  "revision": "f118ec0723ff05b7b925b46509b12083c46529c1"
+}

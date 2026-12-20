@@ -1,0 +1,18 @@
+{
+  "data_sha256": "29b809730a0669676ce0d677f8722ec3d4bfd27d105c5dbeb122102573a9a536",
+  "exits": {
+    "two25_both.exit": "0 2026-12-20T23:20:42+08:00"
+  },
+  "fields": {
+    "signs": {
+      "dtype": "int64",
+      "shape": [
+        34,
+        4
+      ]
+    }
+  },
+  "label": "two",
+  "ledger": "0ec6ae69219789fb506c0477b54896f19d956f7a6847cca9a482de554e46ad2e",
+  "revision": "13167c5bbe232b94982b090ff6ee9419f9c40562"
+}

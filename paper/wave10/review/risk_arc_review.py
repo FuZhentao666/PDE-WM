@@ -10,7 +10,7 @@ if __package__:
 else:
     import risk_arc_game as game, risk_cube_review as cube
 
-a,patch,need,rt,Z=cube.audit,game.patch,game.need,game.rt,game.Z
+a,patch,need,rt,Z=cube.audit,game.patch,game.need,cube.rt,game.Z
 N,P=game.N,game.P
 REV="f118ec0723ff05b7b925b46509b12083c46529c1"
 RUNNER="db950da46cc09e72ad100c2f6717a1d7c0775ee30a82476e7721802e4be0a94c"
