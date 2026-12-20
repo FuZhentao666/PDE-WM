@@ -1,0 +1,29 @@
+{
+  "assignments": {
+    "deposit": {
+      "digest": "ef06668444535d0464aa23bc94f63c6d26ba92cb448a969331d5b4e97dc8603c",
+      "sha": "088a3ac3ec9dcf0324a2e3dcb16cdcd8c3f99e52fbe1a32973ef75f8eb4d6d25",
+      "size": 64
+    },
+    "examine": {
+      "digest": "445444020f2bbb129e7212dbbc742ee979dfc9e72163d11bdf53b26398a5b3f6",
+      "sha": "7907b36225535c9ee2f4b6a609a66fe43b8d96b428fad454b1025fc8ea82bbec",
+      "size": 1536
+    },
+    "retrain": {
+      "digest": "a03460c89b6930aa1728bdf1c44d4271eeba6b587b95d29f1d84f7a35f4ecce6",
+      "sha": "f6400c79e7bd0dedab7e1981f96a4bbc069a95e3b965c6dd5d840bc01e5cc007",
+      "size": 64
+    }
+  },
+  "history": "2777c0d13d10f9b9e3248bfa023b654b2518784a47f9d1e6bd2c737a83b94575",
+  "protocol": "21f946dedf98a0062c60b9dba009bbf2538d0c99e0eb314d5f5cac928960e8b5",
+  "pytorch": "2.7.1",
+  "registered": "2026-12-20T09:57:55.295187+00:00",
+  "reservations": "e7f564d694e866b123521877ae3e4e1c840c4c99151525e866c242da6ef70b36",
+  "revision": "bcb37baffedb8db71c4e7aefaf38d1229231ac53",
+  "rng": "torch_cpu",
+  "seed_plan": "44dcaf9431d8577f63f9ea895a345c06d37ce1da3c2809ac17383f0c33327b70",
+  "sources": "9bc4e84e9d7896cf7ee03355777273f7acf015369f050367d4d098167443d409",
+  "version": "v10"
+}

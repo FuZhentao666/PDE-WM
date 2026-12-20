@@ -8,3 +8,10 @@ results/wave10_archive/**/*.png binary
 
 # Linux launchers must stay executable by Bash in archives made on Windows.
 scripts/*.sh text eol=lf
+
+# The registration and compact risk evidence have bytewise Linux receipts.
+results/wave10_risk/**/*.json text eol=lf
+results/wave10_risk/**/*.csv text eol=lf
+results/wave10_risk/**/*.gz binary
+results/wave10_risk/**/*.npz binary
+docs/WAVE10_RISK_PREREGISTRATION.md text eol=lf
