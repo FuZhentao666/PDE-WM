@@ -15,6 +15,7 @@
 - [多跳变 Jets 的 320 块重训](docs/WAVE10_JETS_PRECISION_RESULTS.md)在 81,920 个 H500 起点上未见五策略联合失败。允许块内任意依赖、假设块间独立，单侧 95% 风险上界为 **0.9318%**。这只涵盖指定策略和标称时步。[依赖性分析](docs/WAVE10_RISK_SENSITIVITY.md)给出上界可超过 1% 的情形。
 - [用 CPU 重跑反馈](docs/WAVE10_HOST_RESULTS.md)时，15 项比较各自的总票数相同，Turb 的 10 个逐块判定改变。[单块重训](docs/WAVE10_JETS_PRECISION_RESULTS.md#what-an-anonymous-cpu-reconstruction-reproduced)还改变了 Jets 上 S 与 D 的收益排序，固定权重只换同机策略分组则没有发现记录值差异。
 - [ControlGym 训练轮次更正](docs/WAVE10_CG_EPOCHS.md)保留了 17 项通过结论，但 KS 个别拟合对训练顺序敏感。[后续诊断的初态审计](docs/WAVE10_CG_VETO_INPUT_AUDIT.md)披露了两处跨块单精度重复。
+- [外部计费对照](docs/WAVE10_CG_VETO_RESULTS.md)发现 ControlGym KS 的 FIR 有 4,109/8,192 个起点在两种局部检查后都亏损。共同反转率区间为 47.51%–52.76%。其中 3,426 个起点两种计价下都多付超过 1%。Burgers 与 Allen–Cahn 的六类提案上均为零次反转。
 - [独立复核包](paper/wave10/review/AUDIT.md)可以从公开端点重算统计。完整实验按[执行计划](docs/WAVE10_EXECUTION_PLAN.md)区分开发、预先锁定和事后诊断。
 - 论文当前优先评估系统性负结果与机制解释。下文是 Wave-6 时的历史计划，保留当时的投稿判断、设备假设与实验数字，当前裁决见上方报告。
 

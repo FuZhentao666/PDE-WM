@@ -312,6 +312,41 @@ def failures(x,t,j):
     return q
 
 
+def rescore(x,t,m,p,n):
+    """Post hoc sign changes. Retain the original local checks only on their own scored paths."""
+    h = ENDS.index(100)
+    def col(k,j):
+        return x[k][t,:,j,h]
+    def gap(rule,objective):
+        j = ARMS.index((m,rule))
+        factor = 256 if objective=="native" else 1
+        return (col(objective,j)-col(objective,0))/factor
+    def price(rule):
+        return (1/256-.01/8)*col("norm2",ARMS.index((m,rule)))
+    # In common field units, the native clock drops the terminal field and
+    # raises the price of effort. Build hybrids without subtracting final fields.
+    pp,pn = (gap("project",r) for r in CLOCKS)
+    np_,nn = (gap("native",r) for r in CLOCKS)
+    p_fee,p_clock = pp+price("project"),pn-price("project")
+    n_fee,n_clock = nn-price("native"),np_+price("native")
+    gaps = np.stack((pp,p_fee,p_clock,pn,np_,n_clock,n_fee,nn))
+    zp,zn = col("project",0),col("native",0)/256
+    ok = usable(pp,zp)&usable(nn,zn)&np.isfinite(gaps).all(0)
+    out = dict(score_incomplete=int((~ok).sum()))
+    for label,base,target in (
+        ("p_fee",pp,p_fee),("p_clock",pp,p_clock),("p_rescore",pp,pn),("p_path",pp,np_),
+        ("n_fee",nn,n_fee),("n_clock",nn,n_clock),("n_rescore",nn,np_),("n_path",nn,pn)):
+        out[label+"_new"] = int((ok&(base<=0)&(target>0)).sum())
+        out[label+"_removed"] = int((ok&(base>0)&(target<=0)).sum())
+    out["both_all_scores"] = int((ok&p&n&(gaps>0).all(0)).sum())
+    for bp in (10,100,500,1000):
+        hit_p = p&(percentage(pp,zp)>bp/100)
+        hit_n = n&(percentage(nn,zn)>bp/100)
+        for label,event in (("project",hit_p),("native",hit_n),("both",hit_p&hit_n)):
+            out[f"{label}_over_{bp}bp"] = int(event.sum())
+    return out
+
+
 def matched(x,t,m,checked,overlaps,draws):
     """Post hoc H100 intersection by the assigned block and start, without selecting successful pairs."""
     task = TASKS[t]
@@ -341,7 +376,7 @@ def matched(x,t,m,checked,overlaps,draws):
                 both_majority=int((both.sum(1)>128).sum()),
                 separate_majorities=int(((p.sum(1)>128)&(n.sum(1)>128)).sum()),
                 linked=int(linked.sum()),linked_both=int((linked&both).sum()),
-                **estimates({"both_rate":mean(both)},draws))
+                **estimates({"both_rate":mean(both)},draws),**rescore(x,t,m,p,n))
 
 
 def evaluate(x):

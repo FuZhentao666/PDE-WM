@@ -1507,7 +1507,13 @@ def native_checks(a):
                     0<=int(pair["both_majority"])<=int(pair["separate_majorities"])<=32 and
                     0<=int(pair["linked_both"])<=int(pair["linked"])==(2 if env=="cg_ks" else 0) and
                     math.isclose(both/8192,float(pair["both_rate"]),abs_tol=1.e-10),"Inconsistent cross-tab")
+            cuts = [int(pair[f"both_over_{b}bp"]) for b in (10,100,500,1000)]
+            require(both>=cuts[0]>=cuts[1]>=cuts[2]>=cuts[3]>=0 and
+                    0<=int(pair["both_all_scores"])<=both and 0<=int(pair["score_incomplete"])<=8192,
+                    "Inconsistent paired severity")
     common = joint["cg_ks","fir"]
+    changed = {key:sum(int(common["p_"+key+"_"+k]) for k in ("new","removed"))
+               for key in ("rescore","path")}
     return f"""### 在三个外部系统中逐步核对同一状态的动作
 
 [方案](../docs/WAVE10_CG_VETO_PROTOCOL.md)在前两轮外部研究之后确定，使用原 32 组拟合，每个任务再分配 8,192 个初态。初次核对在闭环前遇到 KS 初态重复。[逐项回查](../docs/WAVE10_CG_VETO_INPUT_AUDIT.md)找到两组单精度完全相等的场，分别对应其他块的训练集、测试集。双精度均有区别。保留全部起点，撤回 KS 初态与所有历史场不重合的说法。该项不增加原外部方向检验的次数。
@@ -1523,6 +1529,8 @@ def native_checks(a):
 {table(["任务","提案","项目总数 / 无报警","反转率 %","多数块","原生总数 / 无报警","反转率 %","多数块"],events)}
 
 事后按相同起点做[交叉统计](wave10_archive/cg_veto/matching.csv)。ControlGym KS 上，FIR 在两种规则下都反转的有 {int(common['both']):,} 个，占 {interval(common,"both_rate",2,100)}%，在 {common["both_majority"]}/32 个拟合块中达到多数。另有 {common["project_only"]} 个只在项目规则下反转，{common["native_only"]} 个只在原生规则下反转。两处历史重复中有 {common["linked_both"]} 个共同反转。两条受控轨迹可以不同。该交集不构成跨规则的多数保证，也没有新增验证性检验。详见[外部结果](../docs/WAVE10_CG_VETO_RESULTS.md)。
+
+**损失有多大。** FIR 在两种口径下同时超支 1% 和 5% 的反转各有 {int(common["both_over_100bp"]):,} 和 {int(common["both_over_500bp"]):,} 个。固定项目规则的受控轨迹改用原生评分，{changed["rescore"]} 个起点的超支判定改变。固定项目评分，改用原生规则实际生成的轨迹，改变 {changed["path"]} 个。把动作价格和状态计费时点交叉形成四种评分，仍有 {int(common["both_all_scores"]):,} 个共同反转在两条轨迹的所有计分下都超支。换算只针对总成本，没有为混合计价重新跑控制器。
 
 ![两种时点下的局部节省、实际收益及反转](wave10_figures/cg_veto.png)
 

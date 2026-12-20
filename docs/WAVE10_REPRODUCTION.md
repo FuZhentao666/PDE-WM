@@ -24,6 +24,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | How do seven fixed rules respond to a change in orientation? | [Orientation reader](../paper/wave10/review/ROTATION.md) | NumPy, all 24 shear assignments |
 | Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
 | What does a clean batch tell us after refitting? | [Fresh Jets study](../paper/wave10/review/REFITS.md) | Paired union across five policies, exact decision threshold, 320 blocks |
+| Do the external reversals survive a change in objective? | [Two clocks](../paper/wave10/review/NATIVE.md) · [Results](WAVE10_CG_VETO_RESULTS.md) | Same 96 fitting blocks. Reconstruct 18 cross-tabs with price, timing, magnitude and feedback changes on the same starts |
 | What changes if each future charge must improve? | [Fresh tests](../paper/wave10/review/CHARGES.md) | Paired selectors, new starts, solver intersections, all five horizons |
 | Do the additional Jets outcomes match the input assignments? | [Refits](../paper/wave10/review/REFITS.md) · [Offline checks](../paper/wave10/review/GUIDE.md) | The outer verifier links all 431 bank identities and checks the ordered split fingerprints for every new refit |
 | What risk can zero failures exclude after retraining? | [Block risk](WAVE10_BLOCK_RISK.md) | The five primary rules in each task with one-sided limits from the 32 independent blocks |

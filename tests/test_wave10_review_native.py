@@ -127,3 +127,34 @@ def test_intersection_is_stricter_than_two_majorities():
     x["native"][0,2,j,1,127] = np.nan
     with pytest.raises(ValueError,match="margin"):
         r.matched(x,0,"contrast",check,[],r.weights())
+
+
+def test_price_clock_and_path_are_distinct():
+    # Direct evaluation in field units around known ties. No estimate of a hybrid local check.
+    x = setup()
+    jp,jn = (r.ARMS.index(("direct",c)) for c in r.CLOCKS)
+    for j in (jp,jn):
+        for name in ("project","native"):
+            x[name][0,:,j,1] = x[name][0,:,0,1]
+        x["norm2"][0,:,j,1] = 0
+    for j,primary,terminal,effort in (
+        (jp,[-.001,1.,-1.,2.,5.,10.,11.],[0.,2.,-2.,0.,0.,0.,0.],[1.,0.,0.,0.,0.,0.,0.]),
+        (jn,[1.,0.,2.,2.,5.,10.,11.],[0.,0.,0.,0.,0.,0.,0.],[0.]*7)):
+        x["norm2"][0,0,j,1,:7] = effort
+        x["project"][0,0,j,1,:7] += primary
+        x["native"][0,0,j,1,:7] += 256*(np.array(primary)-terminal+(1/256-.01/8)*np.array(effort))
+    p = x["project"][0,:,jp,1]>x["project"][0,:,0,1]
+    n = x["native"][0,:,jn,1]>x["native"][0,:,0,1]
+    out = r.rescore(x,0,"direct",p,n)
+    assert out["p_fee_new"]==1 and out["p_fee_removed"]==0
+    assert out["p_clock_new"]==out["p_clock_removed"]==1
+    assert out["p_rescore_new"]==2 and out["p_rescore_removed"]==1
+    assert out["p_path_new"]==2 and out["p_path_removed"]==1
+    assert out["n_path_new"]==out["n_path_removed"]==0
+    assert out["both_all_scores"]==4 and out["score_incomplete"]==0
+    assert [out[f"both_over_{i}bp"] for i in (10,100,500,1000)]==[4,4,2,1]
+    x["project"][0,0,jn,1,6] = np.nan
+    out = r.rescore(x,0,"direct",p,n)
+    assert out["score_incomplete"]==1 and out["both_all_scores"]==3
+    # Only an off-objective record was removed. The primary two-clock margin stays put.
+    assert out["both_over_1000bp"]==1
