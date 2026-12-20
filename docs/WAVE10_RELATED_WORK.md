@@ -252,3 +252,7 @@
 | Li 与 Pozzi，[Information avoidance and overvaluation](https://doi.org/10.1016/j.ress.2026.113070)，Reliability Engineering & System Safety 第 277 卷，期次为 2027 年 1 月，[原文](https://arxiv.org/pdf/2106.04984) | 设施管理的序贯决策问题，基于信念的约束使信息价值可能为负 | 负信息价值本身没有优先权主张。本项目无信念安全约束，但每一时刻的策略必须最小化当前代价 |
 
 这些是理论推导与示例的比较，未执行上述作者的程序。另见前文 Tzoumas 等在全程 LQG 中对估计误差的矩阵加权，以及 LQGNet 在失配下的实证结果。[本项目的精确式](WAVE10_EARLIER.md)在动力学、先验和后验均正确时仍给出有正有负的方向权重。紧界比较早一期与晚一期的期望成本。分母、允许的策略、不同信息之间的顺序缺一不可。
+
+### 读哪些未来变量
+
+[Yao 的分布下界](https://doi.org/10.1109/SFCS.1977.24)与 [Buhrman、de Wolf 的决策树综述](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf)是随机询问模型的直接背景。[Krause 与 Guestrin](https://jair.org/index.php/jair/article/download/10616/25390)已经分别处理固定集合与根据读数决定下一次观察的问题。该文研究图模型上的信息价值计算，本文的有限实例以到达场对应的离散流体价差为误判权重。数值部分分别处理对手先选输入的最坏遗憾和条件生成器下的期望遗憾。[单顶点公式](WAVE10_RISK_QUERY.md)可由一个分布及若干棵只错一次的树直接推出。给定当前场仍缺未来真值的现象本身、查询模型、平均对手下界、信息价值的动态规划均有先例。不能据此申报通用决策树新算法。
