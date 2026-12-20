@@ -22,10 +22,59 @@ REGISTRY={
     "v7":"coverage covtrial",
     "v8":"fieldtrial riccheck history rictrial histtrial fieldpulse",
     "v9":"banktrial bankload senstrain sensx",
+    "v11":"modeltrial crossmodel",
+    "v12":"dirtrial direction",
 }
 DEVELOPMENT={v+"/"+name for v,val in REGISTRY.items() for name in val.split()}
 TRAINING={"v2b/labels","v2b/valuelabels","v2b/calib","v3/tune","v2b/factors","v9/senstrain"}
 MODELS=ROOT/"estimators/h126"
+
+
+def evidence(record):
+    if not record or "inputs" not in record:
+        return None
+    q=record["inputs"]
+    need={"raw_initial","initial","forcing","drive","noise"}
+    require(need.issubset(q) and digest(q)==record["input_id"],"physical parent receipt")
+    return dict(initial=q["raw_initial"],projected=q["initial"],forcing=q["forcing"],
+                drive=q["drive"],noise=q["noise"],seed=record["seed"],
+                starts=digest(record["starts"]),projections=digest(record["projected"]),
+                used=len(record["starts"]))
+
+
+def matching(groups):
+    """Cross-reference the saved simulator input identities with the pre-outcome reservation."""
+    from scripts.register_wave10_risk import audit_history,LOCK
+    h=audit_history()
+    require(digest(h)==read(LOCK)["history"],"reservation change")
+    bank=defaultdict(list)
+    for r in h["rows"]:
+        section=r["parts"]
+        if not all(k in section for k in ("raw_bank","projected_bank","forcing_bank","noise_bank","drive_bank")):
+            continue
+        key=tuple(section[k][0] for k in ("raw_bank","projected_bank","forcing_bank","drive_bank","noise_bank"))
+        bank[(r["env"],)+key].append(r)
+    rows=[]
+    for group,g in groups.items():
+        for job in g["jobs"]:
+            c=job["config"]
+            if c["env"] not in ("turb","jets") or c["stage"]=="refit":
+                continue
+            ev=job["bank"]
+            key=(c["env"],)+tuple(ev[k] for k in ("initial","projected","forcing","drive","noise"))
+            n=ev["used"]
+            possible=[]
+            for r in bank[key]:
+                inputs=r["parts"]
+                seeds={tuple(v) for v in r["seeds"]}
+                if ({("initial",c["initial"],c["initial"]),("sensor_noise",c["noise"],c["noise"])}<=seeds and
+                     ev["seed"]==c["noise"] and digest(inputs["raw"][:n])==ev["starts"] and
+                     digest(inputs["projected"][:n])==ev["projections"]):
+                    possible.append(r["id"])
+            rows.append(dict(group=group,job=job["job"],env=c["env"],n=n,initial=c["initial"],
+                             noise=c["noise"],id=job["input_id"],matches=len(possible),
+                             matched_assignments="|".join(possible)))
+    return rows
 
 
 def checked(name):
@@ -51,6 +100,7 @@ def checked(name):
         proof=m.get("source",{})
         receipt=dict(job=p.parent.name,config=c,attempts=chain,
                      input_id=proof.get("input_id",m.get("input_hash")),
+                     bank=evidence(proof),
                      inputs=digest(proof or m.get("inputs",m.get("fingerprint"))),
                      weights=digest(m.get("weights",m.get("models",m.get("anchor")))),
                      periods=m.get("period_steps"),rk4=m.get("rk4_steps"),
@@ -120,6 +170,10 @@ def collect(out,training_only=False):
     out.mkdir(parents=True,exist_ok=False)
     write_table(out/"work.csv",summarize(groups))
     write_table(out/"calibration.csv",training(groups))
+    pairs=matching(groups)
+    write_table(out/"development_inputs.csv",pairs)
+    missing=[q["job"] for q in pairs if not q["matches"]]
+    print("physical assignments",len(pairs),"unmatched",len(missing),missing[:6],flush=True)
     obj=dict(groups=groups,assets={p.name:sha(p) for p in sorted(MODELS.iterdir()) if p.is_file()})
     payload=json.dumps(obj,allow_nan=False,sort_keys=True,separators=(",",":")).encode()
     with (out/"receipts.json.gz").open("xb") as f:

@@ -69,7 +69,7 @@ def compare(root):
         np.testing.assert_array_equal(same[ok],actual[ok])
         w=rt.weights(len(idx),7913211+eidx)
         for i,arm in enumerate(ARMS):
-            times=x["time"][idx,:,i]
+            times=x["time"][idx,i,:]
             rt.require(times.shape==(3,500) and np.isfinite(times).all() and (times>=0).all(),"latency")
             for t,h in enumerate(rt.ENDS):
                 summary=rt.evaluate(lambda k:x[k][idx,t,i],h)

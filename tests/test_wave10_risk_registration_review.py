@@ -59,3 +59,34 @@ def test_mutations_fail_even_before_hash_lock(change):
         jobs["deposit"].reverse()
     with pytest.raises(ValueError):
         reg.check_claims(jobs,doc)
+
+
+def test_direction_menus_have_independent_fractions():
+    from paper.wave10.review.risk_direction import probe
+    a=np.array([[3.,1.,3.,3.,4.],[4.,3.,2.,2.,3.]])
+    b=np.array([[3.,2.,3.,3.,3.],[4.,3.,1.,3.,4.]])
+    r=probe(a,b)
+    assert r["lower"]==r["higher"]==1 and r["mean_difference"]==0
+    b[0,0]=5.
+    with pytest.raises(AssertionError):
+        probe(a,b)
+
+
+def test_crossmodel_packet_if_present():
+    root=Path(__file__).resolve().parents[1]/"results"/"wave10_risk"
+    if not (root/"crossmodel"/"manifest.json").exists():
+        pytest.skip("Cross-model results absent")
+    r=cross.compare(root)
+    assert [len(a) for a in r.values()]==[90,20,120,6]
+    assert all(not row["code_changes"] for row in r["model_width"])
+    assert all(row["p95_ms"]>0 for row in r["model_outcomes"])
+
+
+def test_direction_packet_if_present():
+    from paper.wave10.review.risk_direction import calculate
+    root=Path(__file__).resolve().parents[1]/"results"/"wave10_risk"
+    if not (root/"direction"/"manifest.json").exists():
+        pytest.skip("Paired direction results absent")
+    r=calculate(root)
+    assert [len(a) for a in r.values()]==[50,12,72]
+    assert all(row["n"]==48 for row in r["direction_outcomes"])

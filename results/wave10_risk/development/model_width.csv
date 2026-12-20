@@ -1,0 +1,7 @@
+env,fit,first_error,max_error,zero_diff,missing,code_changes,sign_changes,largest_gain_diff
+turb,0,0,0,0,0,0,0,1.5631940187e-13
+turb,1,0,0,0,0,0,0,2.4691360068e-13
+turb,2,0,0,0,0,0,0,2.0961010705e-13
+jets,0,0,0,0,0,0,0,8.5265128291e-14
+jets,1,0,0,0,0,0,0,1.2079226508e-13
+jets,2,0,0,0,0,0,0,7.8159700934e-14
