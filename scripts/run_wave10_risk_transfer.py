@@ -14,13 +14,22 @@ import traceback
 from scripts.run_wave10_risk import save,utc,read,digest,BASE
 
 
+def study(version):
+    if version=="future14":
+        from pde_wm import wave10_risk_futures
+        return wave10_risk_futures,"future_development"
+    assert re.fullmatch(r"geo[0-9]+[a-z]?",version)
+    from pde_wm import wave10_risk_transfer
+    return wave10_risk_transfer,"geometry_development"
+
+
 def worker(target):
     from pde_wm.wave10.common import sha
-    from pde_wm import wave10_risk_transfer as geometry
+    module,role=study(target.parent.parent.parent.name)
     import torch
     torch.set_num_threads(1)
     c=read(target.parent/"config.json")
-    assert target.parent.parent.parent.name.startswith("geo") and c["role"]=="geometry_development"
+    assert c["role"]==role
     assert int(os.environ["RISK_SLOT"])<0 and os.environ["HIP_VISIBLE_DEVICES"]=="-1"
     start=time.perf_counter()
     info=dict(pid=os.getpid(),parent_pid=os.getppid(),card=os.environ["RISK_SLOT"],device="cpu",
@@ -30,7 +39,7 @@ def worker(target):
     save(target/"status.json",info)
     try:
         print(info,flush=True)
-        data,report=geometry.execute(c,target)
+        data,report=module.execute(c,target)
         torch.save(data,target/"records.pt")
         save(target/"summary.json",report)
         info.update(state="complete",records=sha(target/"records.pt"),summary=sha(target/"summary.json"))
@@ -46,7 +55,8 @@ def worker(target):
 
 def prepare(folder,group,jobs,revision,retry):
     from pde_wm.wave10_risk_io import success
-    assert folder.parent.name.startswith("geo") and folder.name==group and group.isalpha()
+    _,role=study(folder.parent.name)
+    assert all(c["role"]==role for c in jobs) and folder.name==group and group.isalpha()
     assert len({digest(c) for c in jobs})==len(jobs)>0
     folder.mkdir(parents=True,exist_ok=True)
     p=folder/"plan.json"
@@ -78,14 +88,14 @@ def prepare(folder,group,jobs,revision,retry):
 
 
 def launch(name,version,limit,retry,parent):
-    from pde_wm import wave10_risk_transfer as geometry
+    module,_=study(version)
     from pde_wm.wave10_risk_io import entries
     revision=os.environ["RISK_COMMIT"]
-    assert re.fullmatch(r"geo[0-9]+[a-z]?",version) and 1<=limit<=36
+    assert 1<=limit<=36
     assert re.fullmatch("[0-9a-f]{40}",revision)
     assert Path(__file__).resolve().parents[1]==(BASE/"src"/revision).resolve()
     folder=BASE/version/name
-    jobs=geometry.roster(name,parent)
+    jobs=module.roster(name,parent)
     queue=Queue()
     for path in prepare(folder,name,jobs,revision,retry):
         queue.put(path)
