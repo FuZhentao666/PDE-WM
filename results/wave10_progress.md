@@ -957,3 +957,9 @@ This adds one CPU reconstruction to the technical plan for a total of 2,065 chec
 ## 2026-12-20 09:24 CST · Dependence and changed labels
 
 The [sensitivity calculation](../docs/WAVE10_RISK_SENSITIVITY.md) was fixed at 88f188e before opening the new Jets outcomes. Two independent calculations verify why an all-clean sample of 320 fits could support a sub-percent upper limit under independent blocks while the same counts could fail to do so with one exceptionally risky dependent pair. An explicit construction has mean risk 1.008125% and an all-clean probability above 5%. With independence restored, 51 changed labels concentrated in one block or 57 spread over different blocks are enough to reverse a hypothetical all-clean decision. The [integer brackets](wave10_archive/evidence/risk_design.json) use no observations. These examples change neither the registered procedure nor any empirical labels.
+
+## 2026-12-20 09:32 CST · Connecting the anonymous input and outcome packets
+
+Linux at 86e2661 rebuilt 445 statistical products plus the associated checks in 2,766 seconds using an isolated copy. This partial rehearsal excludes the later studies. It does not certify the final release.
+
+The anonymous outer verifier now checks ordered identities across all 111 original input banks and 320 prospective assignments. It independently rehashes each split's ordered starting-field digests for the latter. Windows matched the 111 public input records to their actual evaluation identities, and 101 related tests passed. Synthetic substitutions of blocks, masks, teachers, training labels, bank identities and within-split positions were rejected. The check runs in both short and full modes. The original 320-block outcome file is still unopened. The linkage reads supplied fingerprints and cannot prove the provenance of a simulation.

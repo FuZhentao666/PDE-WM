@@ -6,7 +6,7 @@ Unzip this folder. Run the following command with Python 3.11 or 3.12 and NumPy 
 python recompute.py --out recomputed
 ```
 
-The program calculates every comparison from the endpoint arrays before checking the reference table. It stops on a mismatch. The two output files are `primary.csv` and `risk.csv`. The former contains paired effects, bootstrap intervals and independent block tests. The latter contains arm costs, gains, tails, adverse rates and alarm rates. Blank entries mean the corresponding unconditional quantity is undefined. A failure may leave a finite cost.
+The program calculates every comparison from the endpoint arrays before checking the reference table. It stops on a mismatch. The three output files are `primary.csv`, `risk.csv` and `block_risk.csv`. The first contains paired effects, bootstrap intervals and independent block tests. The second contains arm costs, gains, tails, adverse rates and alarm rates. The third gives limits across refits as detailed below. Blank entries mean the corresponding unconditional quantity is undefined. A failure may leave a finite cost.
 
 ## Data
 
@@ -14,6 +14,8 @@ The program calculates every comparison from the endpoint arrays before checking
 * Axes are data set, training label, ordered test start, and four fields. The fields are total cost at step 500, first physical alarm, first numerical alarm, and first monitored latent alarm. Dates of alarms run from decision 1 through 500. The value -1 marks no detected event. Zero action has no estimator. A nonfinite cost is represented by NaN. Nonpositive or missing zero cost invalidates the corresponding relative gain.
 * `cross` has five independent data sets, eight training labels and 256 starts per data set. `zero` and `fir` have a singleton training axis. Each uses a single untreated path or one deterministic fit per data set. `block` has 32 independent data-and-training pairs, each with its own 256 starts. Their training axis has length one. Seed ordering and file digests are in `inventory.json`.
 * C (`contrast`) and S (`state`) have the same architecture, fixed task readout and inference rule, with different training losses. D (`direct`) uses a direct task readout. FIR is a linear finite-history predictor. The zero policy supplies both a comparator and the per-path denominator.
+
+The inventory links each of the 111 dataset and task combinations to an evaluation bank and a digest of the complete corresponding record in the separate input archive. The outer verifier compares these entries with `inputs.json`. The standalone reader checks roster membership, uniqueness and format.
 
 ## Interpretation
 

@@ -27,6 +27,8 @@ def identities(iterable):
 
 
 def pack(folder, history):
+    from scripts.check_wave10_refit_inputs import reference as input_record
+    from scripts.build_wave10_input_packet import digest
     earlier = extract.job.previous(history)
     data = {k: np.empty(shape, dtype=t) for k, (shape, t) in audit.DESIGN.items()}
     data["earlier"][:] = identities(sorted(earlier))
@@ -34,6 +36,8 @@ def pack(folder, history):
     for i, (jobs, arrays) in enumerate(extract.records(folder, history=history)):
         key = jobs[0]["configuration"]
         need(key["block"] == i and [key["ds"], key["seed"]] == audit.ASSIGNED[i], "Wrong matched pair")
+        full = input_record(key["ds"], *jobs)
+        data["receipts"][i] = np.frombuffer(bytes.fromhex(digest(full)), dtype=np.uint8)
         starts = jobs[0]["metrics"]["starts"]
         data["initial"][i] = identities(x for k in audit.SPLITS for x in starts[k])
         for k, v in arrays.items():

@@ -14,6 +14,7 @@ from scripts import export_wave10_precision as extract
 def simulated():
     data = {k: np.zeros(shape, dtype=dtype) for k, (shape, dtype) in audit.DESIGN.items()}
     ids = np.arange(414408, dtype="<i8").view("u1").reshape(-1, 8)
+    data["receipts"][:, :8] = ids[:320]
     data["earlier"][:, :8] = ids[:76488]
     data["initial"][:, :, :8] = ids[76488:].reshape(320, 1056, 8)
     data["first"].fill(-1)
@@ -53,6 +54,10 @@ def test_masks():
             row = next(v for v in (pol if kind == "policy" else pair) if v["horizon"] == int(h) and
                        v.get("arm", v.get("left")) == a and v.get("right", "") == c)
             assert array[b] == pytest.approx(row[field], abs=1.e-10)
+    data["receipts"][77] = data["receipts"][100]
+    with pytest.raises(ValueError, match="Repeated receipt"):
+        audit.verify(data)
+    data["receipts"][77, 31] = 1
     data["initial"][1, 5] = data["earlier"][301]
     with pytest.raises(ValueError, match="Reused inputs"):
         audit.verify(data)

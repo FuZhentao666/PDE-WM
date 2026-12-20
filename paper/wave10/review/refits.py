@@ -18,7 +18,7 @@ ASSIGNED = [[17150033+1103*i, 130019+37*i] for i in range(320)]
 SPLITS = {"train_100": 256, "val_id": 32, "test_id": 256, "test_ood": 256, "test_drift": 256}
 DESIGN = {"costs": ((320, 5, 5, 256, 4), "<f4"), "first": ((320, 5, 256, 4), "<i2"),
           "code": ((320, 5, 256), "|u1"), "aborted": ((320,), "|u1"),
-          "earlier": ((76488, 32), "|u1"), "initial": ((320, 1056, 32), "|u1")}
+          "receipts": ((320, 32), "|u1"), "earlier": ((76488, 32), "|u1"), "initial": ((320, 1056, 32), "|u1")}
 HEADER = ("table", "horizon", "left", "right", "metric", "mean", "ci_low", "ci_high")
 
 
@@ -32,6 +32,7 @@ def verify(data):
     for k, (shape, dtype) in DESIGN.items():
         arr = data[k]
         need(arr.shape == shape and arr.dtype.str == dtype, "Wrong size or type for "+k)
+    need(len(np.unique(data["receipts"],axis=0))==320, "Repeated receipt")
     merged = np.concatenate([data["earlier"], data["initial"].reshape(-1, 32)])
     need(len(np.unique(merged.view("V32"))) == 414408, "Reused inputs")
     return verify_charges(data)

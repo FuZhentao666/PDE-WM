@@ -6,7 +6,7 @@ Extract this archive into a new folder. Open a terminal there with Python 3.11 a
 python -I verify.py --out checked --workers 4
 ~~~
 
-No network, accelerator, fitted model or deep learning library is needed for this command. Use one worker on a small machine. To begin with just the primary comparison and the connection between the two main data archives, run `python -I verify.py --quick --out first`. A short run records `complete=false`.
+No network, accelerator, fitted model or deep learning library is needed for this command. Use one worker on a small machine. To begin with just the primary comparison and links between input and outcome records and the intervention schedules, run `python -I verify.py --quick --out first`. A short run records `complete=false`.
 
 ## What to look at first
 
@@ -15,6 +15,7 @@ No network, accelerator, fitted model or deep learning library is needed for thi
 * `checked/tables/refits/risk.json` reports failures through each horizon, their first times and the upper confidence limit across 320 new Jets blocks. The original test family stays fixed.
 * `checked/tables/charges/recomputed.csv` contains all estimates for the two selectors on fresh starts. In the agreement table each row intersects the ordered solver masks before counting events.
 * `checked/physics.json` reports 15,552 prespecified and 3,384 additional descriptive checks and lists errors for the independently integrated examples. These examples check a single physical interval at the supplied state.
+* The `inputs` entry in `checked/result.json` covers 431 evaluation banks, 3,448 teacher streams and 2,118 split records. Both runs check the 111 primary receipts against their bank identities and the 320 additional receipts against their assigned blocks. For each of the latter, they recompute the ordered digest of the initial fields in each split. These are consistency checks on supplied fingerprints. They do not run PyTorch.
 * `checked/result.json` appears only after the selected checks pass. It records agreement on 24,576 policy and start combinations across three solvers. On each combination the verifier matches eligibility, timing and strict loss membership from the history file to the intervention schedule. At the first higher stage it compares the incoming energy difference, both free charges and the chosen charge, including effort. The fixed-time comparison checks scheduling only.
 
 Each of the four inner archives contains its own instructions. Extract them into separate folders to inspect the inputs, restrict the audit to selected tables or use the optional CPU exercises.
@@ -23,7 +24,7 @@ Each of the four inner archives contains its own instructions. Extract them into
 | --- | --- |
 | supplement.zip | Ordered outcomes, uncertainty, failure accounting, validation of reused inputs and finite mathematical examples |
 | crossing.zip | Paired physical interventions at the first higher paid stage and at a fixed time |
-| inputs.zip | Optional regeneration of synthetic data and primary evaluation inputs with PyTorch |
+| inputs.zip | Identities for all 431 assignments and optional regeneration with PyTorch |
 | example.zip | Optional fitting, command replay and closed-loop interventions with PyTorch |
 
 ## Limits

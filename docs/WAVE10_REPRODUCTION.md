@@ -25,6 +25,7 @@ The package list excludes the optional TeX and figure tools for typesetting. CPU
 | Does an enforced immediate improvement prevent an adverse outcome? | [Same-state comparisons](../paper/wave10/review/INTERVENTIONS.md) | Both privileged panels after their ledgers close |
 | What does a clean batch tell us after refitting? | [Fresh Jets study](../paper/wave10/review/REFITS.md) | Paired union across five policies, exact decision threshold, 320 blocks |
 | What changes if each future charge must improve? | [Fresh tests](../paper/wave10/review/CHARGES.md) | Paired selectors, new starts, solver intersections, all five horizons |
+| Do the additional Jets outcomes match the input assignments? | [Refits](../paper/wave10/review/REFITS.md) · [Offline checks](../paper/wave10/review/GUIDE.md) | The outer verifier links all 431 bank identities and checks the ordered split fingerprints for every new refit |
 | What risk can zero failures exclude after retraining? | [Block risk](WAVE10_BLOCK_RISK.md) | The five primary rules in each task with one-sided limits from the 32 independent blocks |
 | Do outcomes change under alternate training draws? | [ControlGym analysis](WAVE10_CG_EPOCHS.md) and [development schedule](WAVE10_STREAM_REPAIR.md) | Original and revised training share the designated inputs |
 | Can the history cost be checked from paired free advances? | [Distance reader](../paper/wave10/review/DISTANCES.md) | All full-path aggregates, plus the 48 prespecified example histories |
@@ -86,6 +87,8 @@ python -I output/review/offline/audit.py --out output/review/recomputed
 ~~~
 
 The paired-charge packet can also be built separately with `python scripts/build_wave10_charge_packet.py` once its export is complete. It contains 17,800 expected estimates. It checks summary arithmetic without access to candidate trajectories. The public records store start and fit identities for all 192 assignments. The check of the 12,288,000 selected commands requires the original candidate arrays and runs on export.
+
+The outer verifier checks the 111 primary evaluation-bank identities against the primary outcome packet and all 320 additional Jets input receipts against their panel records. For Jets it rehashes each list of ordered starting-field digests in each additional block. Both full and quick runs check 431 banks, 3,448 distinct teacher streams and 2,118 splits. The 457,504 starting-field records across all splits include training and evaluation. They do not count independent statistical units. These checks cannot reconstruct the actual inputs or their provenance from the digests alone.
 
 The [offline guide](../paper/wave10/review/AUDIT.md) describes the evidence for each question. The inputs include explicit supplementary observations for two H200 costs. The driver checks the identity of 49,152 shared costs and first alarms between the primary and withdrawal packets. There is no new independent replication in these overlapping records.
 

@@ -186,6 +186,15 @@ def compute(data):
 
 def audit(folder):
     ids=json.loads((folder/"inventory.json").read_bytes())
+    require(ids["datasets"]==[310017,310019,310031,310043,310049] and
+            ids["training"]==[211,223,227,229,233,239,241,251] and
+            ids["blocks"]==[[511013+137*i,601+2*i] for i in range(32)] and
+            ids["starts_per_block"]==256, "Changed assignment")
+    labels={f"{e}_{d}" for e in ENVS for d in [*ids["datasets"],*(u[0] for u in ids["blocks"])]}
+    for kind in ("banks","receipts"):
+        values=list(ids[kind].values())
+        require(set(ids[kind])==labels and len(set(values))==111 and
+                all(len(v)==64 and set(v)<=set("0123456789abcdef") for v in values),"Input identity")
     for name in ("outcomes.npz","reference.csv"):
         require(hashlib.sha256((folder/name).read_bytes()).hexdigest()==ids["sha256"][name],"Changed "+name)
     with np.load(folder/"outcomes.npz",allow_pickle=False) as data:

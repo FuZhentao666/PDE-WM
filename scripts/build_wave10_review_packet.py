@@ -36,7 +36,7 @@ def numbers(row,zero,latent):
     return a
 
 
-def collect(records):
+def collect(records,*,input_ids=None):
     arrays={}
     pairs={}
     observed=set()
@@ -76,6 +76,8 @@ def collect(records):
                 arrays[j]=values
     require(len(observed)==3*(5*9+32*2) and len(pairs)==3*(5+32),"Incomplete treatment matrix")
     require(len({item[0] for item in pairs.values()})==len(pairs),"Repeated input identity")
+    if input_ids is not None:
+        input_ids.update({f"{env}_{d}":proof[0] for (_,env,d),proof in pairs.items()})
     result={}
     for which in ("cross","block"):
         data=book.DATASETS if which=="cross" else tuple(d for d,_ in book.BLOCKS)
@@ -91,7 +93,7 @@ def collect(records):
     return result
 
 
-def extract(results,*,observe=None):
+def extract(results,*,observe=None,input_ids=None):
     manifest=json.loads((results/"wave10_manifest.json").read_bytes())
     require(manifest["status"]=="final" and manifest["jobs"]==32642 and not manifest["failed"] and
             manifest["running_count"]==0,"Incomplete campaign")
@@ -103,12 +105,24 @@ def extract(results,*,observe=None):
             if observe is not None:
                 observe(row)
             yield row
-    return collect(records())
+    return collect(records(),input_ids=input_ids)
 
 
 def pack(results,out):
     expected=list(book.overview(book.Study.load(results)))
-    arrays=extract(results)
+    banks={}
+    arrays=extract(results,input_ids=banks)
+    path=results/"wave10_archive/evidence"
+    replay=json.loads((path/"input_replay.json").read_bytes())["checks"]
+    with (path/"input_digests.csv").open(encoding="utf-8-sig",newline="") as f:
+        links=list(csv.DictReader(f))
+    require(len(banks)==len(links)==len(replay)==111 and
+            set(banks)==set(replay)=={r["env"]+"_"+r["dataset"] for r in links},
+            "Missing input identities")
+    for row in links:
+        key=row["env"]+"_"+row["dataset"]
+        require(row["input_id"]==banks[key] and
+                replay[key]==dict(changed=[],receipt=row["reference"]),"Stale panel identity")
     with TemporaryDirectory() as d:
         dst=Path(d)
         for name in ("recompute.py","README.md"):
@@ -119,6 +133,8 @@ def pack(results,out):
         write_arrays(dst/"outcomes.npz",arrays)
         check.write(dst/"reference.csv",expected)
         meta={"columns":["cost","first_physical","first_nonfinite","first_latent"],
+              "banks":dict(sorted(banks.items())),
+              "receipts":{k:replay[k]["receipt"] for k in sorted(banks)},
               "datasets":book.DATASETS,"training":book.TRAIN,"blocks":book.BLOCKS,"starts_per_block":256,
               "hash":"sha256","sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
               (dst/"outcomes.npz",dst/"reference.csv")}}

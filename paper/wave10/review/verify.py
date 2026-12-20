@@ -135,6 +135,81 @@ def link(history, dynamics):
     return dict(policy_starts=len(jobs)*2*64, first_charges=first, strict=strict, period_50=intact)
 
 
+def canonical(value):
+    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def input_row(row, env, ds, receipt):
+    need((row["env"], row["dataset"]) == (env, ds), "Wrong task or dataset order")
+    sizes = {"train_100": 256 if env == "jets" else 400, "val_id": 64 if env == "turb" else 32,
+             "test_id": 256, "test_ood": 256}
+    if env != "ks":
+        sizes["test_drift"] = 256
+    need(row["sizes"] == sizes and set(sizes) == set(row["starts"]) == set(row["fields"]),
+         "Incorrect split sizes")
+    bank = row["bank"]
+    need(set(bank) == {"initial", "mask", "forcing", "noise"} and
+         bank["initial"] == row["starts"]["test_id"]["tensor"] and
+         row["input_id"] == canonical(bank), "Test bank not linked to starting fields")
+    need(len(row["teachers"]) == len(set(row["teachers"])) == 8 and canonical(row) == receipt,
+         "Teacher streams or input receipt changed")
+    return sizes
+
+
+def match_inputs(base, extra, core, info, initial, receipts):
+    """Link ordered split digests to evaluation records without drawing any random numbers."""
+    datasets = [310017, 310019, 310031, 310043, 310049] + [511013+137*i for i in range(32)]
+    roster = [(env, ds) for env in ("ks", "jets", "turb") for ds in datasets]
+    keys = {f"{e}_{d}" for e, d in roster}
+    need(len(base) == 111 and keys == set(core["banks"]) == set(core["receipts"]) and
+         core["datasets"] == datasets[:5] and core["blocks"] == [[d, 601+2*i] for i,d in enumerate(datasets[5:])],
+         "Incomplete primary input roster")
+    starts = splits = 0
+    for row, (env, ds) in zip(base, roster, strict=True):
+        key = f"{env}_{ds}"
+        sizes = input_row(row, env, ds, core["receipts"][key])
+        need(row["input_id"] == core["banks"][key], "Wrong primary panel bank")
+        starts += sum(sizes.values())
+        splits += len(sizes)
+    assigned = [[17150033+1103*i, 130019+37*i] for i in range(320)]
+    ordered = ["train_100","val_id","test_id","test_ood","test_drift"]
+    need(len(extra) == 320 and info["assignment"] == assigned and info["splits"] == ordered and
+         initial.shape == (320, 1056, 32) and receipts.shape == (320, 32) and
+         initial.dtype == receipts.dtype == np.uint8, "Incorrect additional input order")
+    for i, row in enumerate(extra):
+        sizes = input_row(row, "jets", assigned[i][0], receipts[i].tobytes().hex())
+        need(sizes == info["sizes"], "Different refit splits")
+        offset = 0
+        for name in ordered:
+            values = initial[i, offset:offset+sizes[name]]
+            need(canonical([v.tobytes().hex() for v in values]) == row["starts"][name]["ordered"],
+                 f"Starting fields changed at block {i}, split {name}")
+            offset += sizes[name]
+        starts += offset
+        splits += len(sizes)
+    all_inputs = [*base, *extra]
+    banks = {r["input_id"] for r in all_inputs}
+    teachers = {t for r in all_inputs for t in r["teachers"]}
+    need((starts, splits, len(banks), len(teachers)) == (457504, 2118, 431, 3448),
+         "Missing or repeated input identities")
+    return dict(evaluation_banks=len(banks), teacher_streams=len(teachers), input_splits=splits,
+                start_records=starts, ordered_refit_starts=int(initial.shape[0]*initial.shape[1]))
+
+
+def link_inputs(main, inputs):
+    with ZipFile(inputs) as z:
+        base = json.loads(z.read("inputs.json"))
+        extra = json.loads(z.read("refits.json"))
+    with ZipFile(main/"primary-audit.zip") as z:
+        core = json.loads(z.read("inventory.json"))
+    with ZipFile(main/"refits-audit.zip") as z:
+        info = json.loads(z.read("inventory.json"))
+        data = z.read("panels.npz")
+        need(sha256(data).hexdigest() == info["sha256"]["panels.npz"], "Changed refit package")
+    with np.load(BytesIO(data), allow_pickle=False) as raw:
+        return match_inputs(base, extra, core, info, raw["initial"], raw["receipts"])
+
+
 def verify(src, out, workers=1, quick=False):
     need(workers >= 1, "Use at least one worker")
     sums = checksums(src)
@@ -150,6 +225,8 @@ def verify(src, out, workers=1, quick=False):
         unpack(src/"crossing.zip", dynamics)
         report = link(main, dynamics)
         print("Matched intervention schedules", report, flush=True)
+        report["inputs"] = link_inputs(main, src/"inputs.zip")
+        print("Matched evaluation inputs", report["inputs"], flush=True)
         args = ["--only", "primary"] if quick else []
         subprocess.run([*cmd, main/"audit.py", "--out", out/"tables", *args], cwd=tmp, env=env, check=True)
         core = json.loads((out/"tables/verified.json").read_bytes())
@@ -177,6 +254,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--workers", type=int, default=1, help="Processes for physical integrations")
     cli.add_argument("--out", type=Path, required=True, help="New output directory")
-    cli.add_argument("--quick", action="store_true", help="Only checksums, schedule links and primary results")
+    cli.add_argument("--quick", action="store_true", help="Only checksums, input and schedule links and primary results")
     args = cli.parse_args()
     verify(Path(__file__).resolve().parent, args.out, args.workers, args.quick)
