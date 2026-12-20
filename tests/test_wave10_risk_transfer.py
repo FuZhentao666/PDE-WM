@@ -53,3 +53,40 @@ def test_plan_protection(tmp_path):
         prepare(work,"signals",jobs[:2],"other-revision",True)
     with pytest.raises(AssertionError):
         prepare(work,"signals",list(reversed(jobs[:2])),"revision",True)
+
+
+def test_calibrated_geometry():
+    x=torch.eye(4).repeat(3,1).reshape(2,6,4)
+    y=2*x.flip(-1)+1
+    ok=torch.ones(2,6,dtype=torch.bool)
+    buf,r=g.reconstruct(x,y,ok,.01)
+    assert r<1.e-10
+    torch.testing.assert_close(x@buf["w"]+buf["offset"],y,atol=.001,rtol=1.e-5)
+    ok[0,3:]=False
+    x[0,3:]=torch.nan
+    new,_=g.reconstruct(x,y,ok,.01)
+    assert torch.isfinite(new["w"]).all()
+
+
+def test_original_cpu_weights_are_equal(monkeypatch,tmp_path):
+    packet,header=g.generate(*case("jets"),"base",3)
+    data,h=packet["data"],packet["header"]
+    noise=header["noise"]
+    net,trace,first=g.fit_control(data,h,noise,601,3)
+    # Redirect all training output to the test directory. No old data or model is opened.
+    dst=tmp_path/"cpu_model.pt"
+    monkeypatch.setattr(g.observer,"observer_path",lambda *args:dst)
+    monkeypatch.setattr(g.observer,"labels",lambda *args:(
+        {k:v.clone() for k,v in data.items() if k in ("clean","z","work","action","valid")},
+        h["weight"],h["hessian"],"training","anchor",noise))
+    original=g.observer.train(None,env="jets",ds=511013,seed=601,objective="contrast",
+                              coverage="extended",device="cpu",updates=3)
+    assert first==0 and trace[-1]["update"]==3
+    assert original["state_id"]==g.common.ident(g.common.hashes(net.state_dict()))
+
+
+def test_invalid_dependency():
+    with pytest.raises(AssertionError):
+        g.fetch(dict(group="examine"),"models")
+    with pytest.raises(AssertionError):
+        g.roster("signals","unexpected")
