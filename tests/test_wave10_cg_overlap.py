@@ -4,7 +4,8 @@ import pytest
 from scripts import run_wave10_cg_overlap as audit
 
 
-def test_original_roster_and_source_unchanged():
+def test_original_roster_and_source_unchanged(monkeypatch):
+    monkeypatch.setenv("WAVE10_COMMIT","0"*40)
     new = audit.pins()
     original = new["strict_lock"]
     for key in ("protocol_sha256","jobs","config_sha256","plan_id"):

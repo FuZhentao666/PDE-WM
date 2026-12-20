@@ -6,7 +6,8 @@ from pde_wm import wave10_cg_veto as cv
 from scripts import run_wave10_cg_veto as run
 
 
-def test_native_veto_roster():
+def test_native_veto_roster(monkeypatch):
+    monkeypatch.setenv("WAVE10_COMMIT","0"*40)
     tasks = list(cv.recipes())
     assert len(tasks)==len({x["experiment_id"] for x in tasks})==run.pins()["jobs"]==576
     assert [x["env"] for x in tasks[:3]]==list(cv.TASKS)
