@@ -2,6 +2,16 @@
 
 从[研究报告](../results/wave10_analysis_report.md)进入。下表将方向、估计对象和可能推翻结论的证据放在一起。所有“独立块”均把训练、数据及块内共享初态视为一个整体。沿用旧拟合的补充诊断不增加原检验的样本量。
 
+## 这一轮的独立分配
+
+| 可核对的论断 | 原始入口 | 限定 |
+|---|---|---|
+| 两个流场的长期反转 | [原协议](WAVE10_RISK_PREREGISTRATION.md)、[八项](../results/wave10_risk/confirmation/decisions.csv)、[逐块](../results/wave10_risk/confirmation/physics_blocks.csv) | 不同条件分别用自己的零轨迹 |
+| 真场与规划 | [方法](../results/wave10_risk/confirmation/methods.csv)、[成对](../results/wave10_risk/confirmation/pairs.csv)、[时延](../results/wave10_risk/confirmation/costs.csv) | 每块前 64 个起点，方向与控制努力同时变化 |
+| 预报失败 | [单项](../results/wave10_risk/confirmation/forecasts.csv)、[预测差](../results/wave10_risk/confirmation/forecast_pairs.csv)、[脉冲](../results/wave10_risk/confirmation/grid_pulses.csv) | 组内平均与逐起点排序分开 |
+| 首跳方向 | [独立计算](WAVE10_RISK_CONFIRMATION_RK.md)、[延长](../results/wave10_risk/confirmation/rk/transfer.csv) | 只从指定来场开始，整周期以后有错号 |
+| 复核范围 | [封存与复算](WAVE10_RISK_CONFIRMATION.md)、[模拟审查](WAVE10_FINAL_REVIEW.md) | 另有补充训练，未计分 |
+
 ## 确认实验
 
 | 问题与范围 | 可重算的证据 | 判读限制 |

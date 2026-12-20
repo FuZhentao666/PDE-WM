@@ -15,6 +15,7 @@ from scripts.build_wave10_evidence import TASKS, ENVS, HEADS, read, rows, single
 
 from scripts.wave10_report_format import NAMES, NA, fmt, ci, table, point, lookup
 from scripts import wave10_report_followups as followups
+from scripts import wave10_report_risk as risk
 
 
 def historical(a):
@@ -1275,7 +1276,7 @@ def completion(a):
 def opening(partial,a):
     state="阶段报告" if partial else "研究报告"
     note=(
-        "> 本版只读已发布且可复核的结果。各项补充研究均在全组完成后纳入，已发布数量见第二节。最终反方评分将在论文和附录齐备后提供。"
+        "> 本版只读已发布且可复核的结果。各项补充研究均在全组完成后纳入，已发布数量见第二节。本轮反方审读范围见第十节。"
         if partial else
         "> 本版包含完整研究清单与单列的技术复核。所有确认性结论以各自锁定的比较及失败规则为准。第十节单列反方评审。")
     return f"""# Wave-10 {state}｜部分观测 PDE 控制中，单步节省何时伴随长期损失
@@ -1285,6 +1286,8 @@ def opening(partial,a):
 ## 结论速读
 
 **研究裁决。** 保留系统评测与机制研究路线。把“降低单步真实代价能否保证长时获益”作为论文问题。冻结新的架构搜索。现有实验没有证明耗散残差、任务加权观察器或某个规划器能在两个独立任务上稳定超越强对照。
+
+**本轮新增。** [1,536 项独立确认](../docs/WAVE10_RISK_CONFIRMATION.md)中，两项物理反转与真场规划对照各有 32/32 个拟合块达标。Turb 在真实单步筛选下的收益从 −16.07% 变为外力减半后的 +10.49%，Jets 从 +54.31% 变为相位固定后的 −10.56%。五项事前预测都未通过。此前的主档案、另行确认和本轮开发检验分别记账。第六节含八项检验、控制成本、预测与加密结果。第十节为独立反方模拟审读。
 
 | 任务 | 锁定结果 | 对研究目标的判定 |
 | --- | --- | --- |
@@ -1376,6 +1379,8 @@ def route():
 
 **推荐系统评测和机制论文，贡献类型优先考虑 Negative Results。** 拟题 *When One-Step Savings Increase Long-Run Cost in Partially Observed PDE Control*。论文应首先让读者分辨三个命题，即累计局部节省为正、每一步都非劣、每一步都真正最优。数学条件和实验干预分别指明它们能推出什么。若正文改为以审计方法及跨实现复核协议为主，可按 [ICML 贡献类型说明](https://icml.cc/Conferences/2027/ContributionTypes)重新衡量 Datasets, Evaluations and Benchmarks。两者中只选择与主贡献相符的一项。
 
+**理论作为备选。** 固定线性系统的最坏界与单次动作的窗口反例需单列证明和优先权审核。中长期实证干预只限本轮任务与既定离散化。
+
 **方法路线暂缓。** 不按某一项胜率、半步时钟、局部阵列、已知物理控制器或合成例改选主方法。若要恢复方法主张，应先冻结部署信息、监督和交互预算，在两个新的独立任务上让同一策略同时通过长期成本、尾部风险、异常与强对照。现有独立组已被查看，不能回用作下一轮盲测。
 
 **交稿前的人工责任。** 核对理论优先权和反例的适用空间，逐项核对引用、作者贡献、利益冲突、实验权限、第三方代码分发和 AI 使用披露。公开仓库带有身份信息。匿名评审材料要单独去标识并复查元数据。按[作者说明](https://icml.cc/Conferences/2027/AuthorInstructions)、[征稿页面](https://icml.cc/Conferences/2027/CallForPapers)和[作者 AI 政策](https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors)核对最新版本。项目内部冻结日为 2027 年 1 月 8 日，征稿页面列出的摘要与全文日期分别为 1 月 14 日和 1 月 22 日，均按 AoE。未向会议提交任何材料。"""
@@ -1403,7 +1408,16 @@ def reproduction(partial):
 
 使用包含历史提交的完整克隆，在仓库根目录执行。先安装与设备兼容的 PyTorch，再按[依赖列表](../requirements-wave10.txt)准备隔离环境。使用[复现说明](../docs/WAVE10_REPRODUCTION.md)区分离线证据核对和重新训练。{"当前命令仅验证已发布部分。" if partial else "完整核对会重算清单关联和独立检验。"}
 
-**一键复算统计。** 在临时目录重建受支持的统计表和图，按键、种子、计数、判决和浮点容差检查。它不启动训练。
+**本轮八项确认。** 前三条只需紧凑档案。要从逐起点重算 20 张表，给第二条加上 `--starts output/review/risk-starts.zip --workers 4`。第四条另查 2,048 对独立积分，增加同一 `--starts` 路径可追到原始数组。复算始终要求新输出目录。
+
+~~~bash
+python -B -m scripts.verify_wave10_registration_source
+python -B -m scripts.verify_wave10_confirmation --out output/verify-blocks
+python -B -m scripts.verify_wave10_confirmation_training
+python -B -m scripts.verify_wave10_confirmation_rk
+~~~
+
+**原清单的一键复算。** 在临时目录重建受支持的统计表和图，按键、种子、计数、判决和浮点容差检查。它不启动训练。
 
 ~~~bash
 python scripts/reproduce_wave10.py --statistics --workers 8{flag}
@@ -1477,14 +1491,18 @@ def validate(text,root):
 def report(root,partial):
     a=root/"wave10_archive"
     scope=setup(root,partial)
-    pending="""## 10　反方评审状态
+    review="""## 10　独立反方模拟审稿
 
-本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
+**评分 7/10，弱接收，信心 4/5。** 独立审查者从块级资料和匿名逐起点数据分别复算八项检验，另检查预测时序、支付时钟、704 组零控制参照、理论和复现材料。没有发现要求重跑八项的阻断性错误。该分数是内部模拟。审查未重训、未重跑求解器或核实全部优先权，开始审读时附录还不含 2,048 对独立 CPU 区间测试。详见[审查记录和修订](../docs/WAVE10_FINAL_REVIEW.md)。
+
+**主要反对意见。** 局部筛选接受时才严格省费，拒绝打平。真场对照同时改变信息、首动作可行域和实际努力。第 50 期的脉冲在网格加密时经常换号。高总体 AUROC 可能主要反映工况间的事件率差。未见条件的联合判断依赖组平均的计算顺序。即便数值核验无误，也不能把固定系统上的最坏界搬到任意受迫流场。
+
+**采取的修订。** 正文限定固定算子与信息权限，补充单脉冲和联合的差额、未通过的预测及网格敏感性。附录列出 35 个逐条件预测、训练报警、计算耗时和独立子步核验。匿名复核材料增加了规划和数值计算对照。所有注册结果保持原始分母。"""
     parts=[opening(partial,a),historical(a),scope,followups.technical(a),inputs(a),followups.stream_inventory(a),training(a),followups.dev_replay(a),followups.actuation(a),followups.platform(a),
            primary(a),followups.block_risk(a),followups.precision(a),followups.width(a),followups.rehearsal(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
-           ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.drive_signs(a),followups.margin(a),followups.charge(a),followups.field_case(a),followups.separation(a),
+           ablations(a),risk.tables(root),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.drive_signs(a),followups.margin(a),followups.charge(a),followups.field_case(a),followups.separation(a),
            ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),followups.native_checks(a),followups.epoch_replay(a),followups.multiplicity(a),
-           theory(a),ratio(a),transport(a),earlier(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]
+           theory(a),ratio(a),transport(a),earlier(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),review,route(),reproduction(partial)]
     return validate("\n\n".join(s.strip() for s in parts if s.strip())+"\n",root)
 
 

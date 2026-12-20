@@ -2,6 +2,35 @@
 
 Use a full Git clone at the release revision. The default working directory for every command here is the repository root. No simulator weights, machine paths or network sign-in are needed to check the offline tables.
 
+## Additional eight-test family
+
+This release is separate from the earlier 41,928-entry manifest and the 2,075 technical checks. The [locked design](WAVE10_RISK_PREREGISTRATION.md), [results and provenance](WAVE10_RISK_CONFIRMATION.md), [numerical checks](WAVE10_RISK_CONFIRMATION_RK.md) and [independent reading guide](WAVE10_RISK_START_AUDIT.md) give the units and evidence limits. From a full clone run
+
+~~~bash
+python -B -m scripts.verify_wave10_registration_source
+python -B -m scripts.verify_wave10_confirmation_training
+python -B -m scripts.verify_wave10_confirmation --out output/verify-blocks
+python -B -m scripts.verify_wave10_confirmation_rk
+python -B -m pytest -q -p no:cacheprovider tests/test_wave10_public_release.py tests/test_wave10_registration_source.py tests/test_wave10_confirmation_rk.py
+~~~
+
+The first command reconstructs the 435 registered source files and protocol from commit `bcb37baffedb8db71c4e7aefaf38d1229231ac53`. The original registration used a Windows Git archive with CRLF line endings. The command specifies that setting only for a local archive, leaves the working tree untouched and checks every registered file digest. The next three commands check the fitting receipts, reproduce the eight decisions, then match 2,048 numerical comparisons with the original scoring jobs. They need no model weights, GPU or network access. Use a new output directory each time.
+
+For the local release with the 499,857,645-byte archive available, run
+
+~~~bash
+python -B -m scripts.verify_wave10_confirmation --starts output/review/risk-starts.zip --workers 4 --out output/verify-starts
+python -B -m scripts.verify_wave10_confirmation_rk --starts output/review/risk-starts.zip
+python -B -m scripts.build_wave10_confirmation_packet --out output/audit/paired-tests.zip
+python -B -m scripts.build_wave10_paired_diagnostics --out output/audit/paired-diagnostics.zip
+~~~
+
+The first command regenerates 20 tables and compares 43,808 rows with the release. The second links the retained one-period contrasts and the later payments on the same starts. The last two commands export anonymous arrays, run the isolated readers and compare their numbers with the published tables. They refuse to replace an existing archive. Extract the two ZIPs in separate empty directories. In each, use `python -B -I read.py --out checked`. One reader reproduces the eight decisions, the other the matched planning and grid comparisons. Neither reader regenerates training inputs or certifies the original integrator. The 476 MiB numeric archive, source draft, large arrays and weights are held separately from this Git release.
+
+The independent CPU work check used the original generation code and the numerical reader at `10c8fba`. On the original host the [reader](../paper/wave10/review/risk_rkverify.py) verifies the entire closed roster and hashes, prepares the first 16 assigned inputs for each of 128 jobs and splits each into four immutable chunks. The [report](../paper/wave10/review/risk_rkreport.py) requires 512 chunks and verifies the collected records before summarization. The [scale test](../paper/wave10/review/risk_rkscale.py) uses those same records. The compact public check verifies the recorded signs at every substep and the selected endpoint intervals. It does not propagate fresh fields.
+
+The separately archived [transfer refits](WAVE10_RISK_EXCHANGE_TRAINING.md) have no test scores. Their compact receipts can be verified with `python -B -m pytest -q tests/test_wave10_exchange_receipts.py`.
+
 ## Environment
 
 The [Linux package list](../requirements-wave10.txt) pins the top-level dependencies we used with Python 3.11.9. The accelerator host had PyTorch 2.7.1 with its vendor ROCm build. Install a compatible build first. A CPU build works for the numerical review. The GPU simulation stage requires the device stack. In an isolated environment run

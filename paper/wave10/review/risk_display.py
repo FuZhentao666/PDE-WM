@@ -165,6 +165,42 @@ def render(folder, en=False):
     return {k:"\n".join(v)+"\n" for k,v in rows.items()}
 
 
+def individual(folder, en=False):
+    """Show all five tasks under each drive condition, keeping group tests separate."""
+    scores = index(folder, "forecasts", "env history task scope population method")
+    pairs = index(folder, "forecast_pairs", "env history task scope head reference")
+    lines = []
+    for j, (env, kind, task) in enumerate(TARGETS, 4):
+        pulse = j == 8
+        head = "temporal" if pulse else "projected"
+        field = "mae" if pulse else "brier"
+        for tag, cn, label in CONDITIONS:
+            s = scores[env, kind, task, tag, "all", head]
+            b = pairs[env, kind, task, tag, head, "best_four"]
+            require(int(s["n"]) == 8192 and int(s["invalid"]) == int(b[field+"_invalid"]) == 0
+                    and int(b["blocks"]) == 32, "check missing values before printing "+tag)
+            agree(val(s, field), val(b, field+"_model"))
+            agree(val(s, "base_rate"), int(s["positives"])/8192)
+            require(int(s["positives"]) or not (s["auroc"] or s["auprc"]), "ranking with no events")
+            require(int(s["positives"]) < 8192 or not s["auroc"], "ranking with no negatives")
+            inc = "--"
+            if not pulse:
+                q = pairs[env, kind, task, tag, head, "increments"]
+                agree(val(q, "brier_model"), val(s, "brier"))
+                inc = fmt(val(q,"brier_improvement"),4)
+            fields = [str(j),label if en else cn,b[field+"_margin_wins"],s["positives"],
+                      fmt(val(b,field+"_improvement"),2 if pulse else 4),inc,
+                      fmt(val(s,"mae"),1),fmt(val(s,"sign_error"),3),fmt(val(s,"brier"),4),
+                      fmt(val(s,"auroc"),3),fmt(val(s,"auprc"),3),fmt(val(s,"ece"),3)]
+            if en:
+                lines.append(" & ".join(r"\textemdash" if v=="--" else "$"+v+"$" if v.startswith("-") else v
+                                        for v in fields)+r" \\")
+            else:
+                lines.append("| "+" | ".join(("不适用" if k==5 and pulse else "无定义") if v=="--" else v
+                                               for k,v in enumerate(fields))+" |")
+    return "\n".join(lines)+"\n"
+
+
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path)
@@ -172,5 +208,7 @@ if __name__=="__main__":
     args = p.parse_args()
     args.out.mkdir(exist_ok=False,parents=True)
     for tex in (False,True):
-        for name, table in render(args.folder,tex).items():
+        tables = render(args.folder,tex)
+        tables["conditions"] = individual(args.folder, tex)
+        for name, table in tables.items():
             (args.out/("paired-"+name+(".tex" if tex else ".md"))).write_text(table,encoding="utf8",newline="\n")

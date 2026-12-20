@@ -54,8 +54,10 @@ def read_audit(root):
     need(scale["parent"] == log["sha256"] and scale["counts_sha256"] == rr.sha(target/"scale.csv")
          and log["counts_sha256"] == rr.sha(target/"counts.csv")
          and log["paired_sha256"] == rr.sha(target/"paired.csv"), "numerical receipt")
+    expected = {(e, b, g, 16) for e in ("turb","jets") for b in range(32) for g in ("low","fine")}
+    observed = {tuple(j["config"][k] for k in ("env","fit","scheme","n")) for j in log["jobs"]}
     need(len(sources) == len(log["jobs"]) == 128 and log["starts"] == 2048
-         and log["prefix"] == 16 and log["blocks"] == 32, "incomplete roster")
+         and log["entries"] == 512 and observed == expected, "incomplete roster")
     roster = []
     comparisons = 0
     for i, job in enumerate(log["jobs"]):
