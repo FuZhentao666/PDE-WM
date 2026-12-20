@@ -1,0 +1,1825 @@
+{
+  "data_sha256": "e9fdb217b05e8e7746397c41c06d15ef322688e5ce4ec1156612c2e09763a47f",
+  "dates": [
+    20,
+    50
+  ],
+  "ends": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "fields": {
+    "S1": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "S16": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "S2": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "S4": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "S8": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "T1": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "T16": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "T2": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "T4": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "T8": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "accepted": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        2,
+        4
+      ]
+    },
+    "adverse": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "alarm": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "alignment": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "amplification": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "cost": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "direction": {
+      "dtype": "float32",
+      "shape": [
+        18,
+        2,
+        4,
+        8
+      ]
+    },
+    "effort": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "fee": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "first_alarm": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        4
+      ]
+    },
+    "first_invalid": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        4
+      ]
+    },
+    "first_invalid_reference": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        4
+      ]
+    },
+    "first_latent": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        4
+      ]
+    },
+    "first_physical": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        4
+      ]
+    },
+    "first_reference": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        4
+      ]
+    },
+    "gain": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "invalid_numerator": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "invalid_reference": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "latent_alarm": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "local_base": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        4
+      ]
+    },
+    "local_square": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "negative": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "net": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "nonzero": {
+      "dtype": "int64",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "physical_alarm": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "proposed": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        4,
+        8
+      ]
+    },
+    "reference_alarm": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "square": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "target": {
+      "dtype": "float32",
+      "shape": [
+        18,
+        2,
+        4,
+        8
+      ]
+    },
+    "valid": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    },
+    "valid_branch": {
+      "dtype": "bool",
+      "shape": [
+        18,
+        2,
+        5,
+        4
+      ]
+    },
+    "zero": {
+      "dtype": "float64",
+      "shape": [
+        18,
+        5,
+        4
+      ]
+    }
+  },
+  "forecast": null,
+  "jobs": [
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "0200092605c67f798bf2adf4728e6f14d847cea7b6f6a2d63e07c03ff868bd75",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:16:59.332581+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0000_0200092605",
+          "parent_pid": 150529,
+          "peak_bytes": 197125120,
+          "peak_reserved": 278921216,
+          "pid": 150768,
+          "precision": "double solver",
+          "records": "827bc736764e88a94341c4c825ecb0b3bdfa2650a060c2ed7ae23493babf6e7d",
+          "seconds": 20.42599506606348,
+          "start": "2026-12-20T09:16:38.906608+00:00",
+          "state": "complete",
+          "summary": "7a9f2e9e0f1658fbff3f22b96ec3d69c004de990d416fac86607f7c02c0e7e7f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "402cf544518084cc711962aac1aea61afd6949dd11ed3a8e044c1204677a0c53",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0000_0200092605",
+      "metrics": {
+        "alarms": 0,
+        "gain": -20.903880526050337,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "1cbd221e90c4f3343ed8b0529ff82cd8338180ff3d2c57328b72b95f1debcce6",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:17:23.428715+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0001_1cbd221e90",
+          "parent_pid": 150529,
+          "peak_bytes": 197125120,
+          "peak_reserved": 278921216,
+          "pid": 155675,
+          "precision": "double solver",
+          "records": "7e06cee43760fa971bc87714443f6fb5aa3033a1ca7e8cf9096b8e67eb4ac9b9",
+          "seconds": 20.50567893497646,
+          "start": "2026-12-20T09:17:02.923055+00:00",
+          "state": "complete",
+          "summary": "33f0191c9d138ee1b79cb6be12bee75b869f35039b03e10889b00a4bd03f2fab",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "22ad8f806872743e6a13f4eb2aa49787c06d5546d1c5148b07a592d9d7e9dd77",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0001_1cbd221e90",
+      "metrics": {
+        "alarms": 0,
+        "gain": -42.83312505646799,
+        "invalid_targets": 0,
+        "losses": 4,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "b56748b930951a4297e9fc5afbf00b0b7b7082e3e2bdb5003624814647da62c2",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:17:47.434302+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0002_b56748b930",
+          "parent_pid": 150529,
+          "peak_bytes": 197125120,
+          "peak_reserved": 278921216,
+          "pid": 158831,
+          "precision": "double solver",
+          "records": "88d35bf636071b8d1afee550f78da7c1617a15943d89e30ccb3ff7f771be6380",
+          "seconds": 20.49669642886147,
+          "start": "2026-12-20T09:17:26.937626+00:00",
+          "state": "complete",
+          "summary": "176f5829bdc71fb6cc7c7cd6565a43c850458af81c3fc529c2679d8d7516aae0",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "2ad6206dcc748a562bf742ccb539b75759f682512688e82b66a5ea5ba637189d",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0002_b56748b930",
+      "metrics": {
+        "alarms": 0,
+        "gain": 0.7056538136889818,
+        "invalid_targets": 0,
+        "losses": 1,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "435abd47e39169365adc58c5c5ec95da541542dc4128a6f8fbf6c2d15bd5543d",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:18:42.226623+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0003_435abd47e3",
+          "parent_pid": 150529,
+          "peak_bytes": 478706688,
+          "peak_reserved": 553648128,
+          "pid": 160624,
+          "precision": "double solver",
+          "records": "3f5fb403b4d6972df5269ff5b947c266b7ce06f05f25a56ccb033ee9ca479992",
+          "seconds": 51.27022255095653,
+          "start": "2026-12-20T09:17:50.956422+00:00",
+          "state": "complete",
+          "summary": "f4ef241db4fa0c316730a52d7e3b751b1a34e82aa1aa473555c29fc0c495ef60",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "wide",
+        "stage": "labels",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "402cf544518084cc711962aac1aea61afd6949dd11ed3a8e044c1204677a0c53",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0003_435abd47e3",
+      "metrics": {
+        "alarms": 0,
+        "gain": -50.06263496491056,
+        "invalid_targets": 0,
+        "losses": 4,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "fb5fa5cfd064d3b73493d448b39829ed5917479d5e515081d5b8e5274fd3e920",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:19:36.369836+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0004_fb5fa5cfd0",
+          "parent_pid": 150529,
+          "peak_bytes": 478706688,
+          "peak_reserved": 553648128,
+          "pid": 162621,
+          "precision": "double solver",
+          "records": "97907b19468da45f9a22fefe1f2ea92a50745e9fbcb7b6f1a4409175e5fc6b23",
+          "seconds": 51.39460858516395,
+          "start": "2026-12-20T09:18:44.975248+00:00",
+          "state": "complete",
+          "summary": "249970f01e9bbf9acd727736478bad307bcf9dcde24f3064cad916ffb8437cf7",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "wide",
+        "stage": "labels",
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "22ad8f806872743e6a13f4eb2aa49787c06d5546d1c5148b07a592d9d7e9dd77",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0004_fb5fa5cfd0",
+      "metrics": {
+        "alarms": 0,
+        "gain": -14.354920423306897,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "bb515b8299ddf8cd258ec2c1d904394b37eb3e34b4add53225d69b26bc2478c8",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:20:30.413549+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0005_bb515b8299",
+          "parent_pid": 150529,
+          "peak_bytes": 478706688,
+          "peak_reserved": 553648128,
+          "pid": 165699,
+          "precision": "double solver",
+          "records": "a8848f4ff09b7ae6a446261a68dda36501bc83eb2c9328d9e4dccbf65177e19b",
+          "seconds": 51.42069157585502,
+          "start": "2026-12-20T09:19:38.992879+00:00",
+          "state": "complete",
+          "summary": "7d050a4c4e3881077ca94c16073718161e9294598a1116b71ce24e661897b977",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "wide",
+        "stage": "labels",
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "2ad6206dcc748a562bf742ccb539b75759f682512688e82b66a5ea5ba637189d",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0005_bb515b8299",
+      "metrics": {
+        "alarms": 0,
+        "gain": 10.236709020767501,
+        "invalid_targets": 0,
+        "losses": 0,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 40
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "35393eba5244417d2591256132e411cc21553d4d6965817038578ceaeee06701",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:22:11.553861+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0006_35393eba52",
+          "parent_pid": 150529,
+          "peak_bytes": 478706688,
+          "peak_reserved": 566231040,
+          "pid": 171914,
+          "precision": "double solver",
+          "records": "175caf5a5efb72470dd959eb4996691518d095deaf8b6c29a4c0a9b359a7c928",
+          "seconds": 96.5418357651215,
+          "start": "2026-12-20T09:20:35.012049+00:00",
+          "state": "complete",
+          "summary": "bb435cb25306761a497fad58ea5664b994b91442ba95d503a33896d119a48643",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "labels",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "402cf544518084cc711962aac1aea61afd6949dd11ed3a8e044c1204677a0c53",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0006_35393eba52",
+      "metrics": {
+        "alarms": 0,
+        "gain": -34.96062921126468,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "28fee550f1e20a7297e03005b5347b71bb5bfbc216c38dbc2fa1950120d2bd2b",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:23:51.654356+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0007_28fee550f1",
+          "parent_pid": 150529,
+          "peak_bytes": 478706688,
+          "peak_reserved": 566231040,
+          "pid": 180536,
+          "precision": "double solver",
+          "records": "de190c86d752e0a032ab6ba98c697900db525d2a46097540acaf058ed11514fc",
+          "seconds": 96.61794737610035,
+          "start": "2026-12-20T09:22:15.036433+00:00",
+          "state": "complete",
+          "summary": "85e2361f6b794988afafec8460d96dfd1dc9fd1435a137cc7c5bcdd3b963796e",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "labels",
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "22ad8f806872743e6a13f4eb2aa49787c06d5546d1c5148b07a592d9d7e9dd77",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0007_28fee550f1",
+      "metrics": {
+        "alarms": 0,
+        "gain": -16.948912425734044,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "df11b3f7f491d62bf1a66670e72fa23815a6740844585481cb6a65e58eb6bbaa",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:25:31.858872+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0008_df11b3f7f4",
+          "parent_pid": 150529,
+          "peak_bytes": 478706688,
+          "peak_reserved": 566231040,
+          "pid": 187330,
+          "precision": "double solver",
+          "records": "d18ce8b208404e1c9ffa8969402cbaa8bc7df45f0e8f4fa8ef3c7e3947d00151",
+          "seconds": 96.79786104010418,
+          "start": "2026-12-20T09:23:55.061034+00:00",
+          "state": "complete",
+          "summary": "2972b9926037fc1a4ef23cd58e445ce449767479567b8b508216114a1ee26a89",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "turb",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 330201013,
+        "n": 4,
+        "noise": 350201036,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "labels",
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "2ad6206dcc748a562bf742ccb539b75759f682512688e82b66a5ea5ba637189d",
+        "noise": "265eb14fe1bbdddcee1ea3a6ec4c0f2e5ecee1788c931266efc45ed2eea936de",
+        "readout": "8b68950703760468f996ae8cfba266e878e263a56fd15889cd84e3211f862c80",
+        "sites": "b6c989ba64e98ed1504811d17e7fe49acf8e5cdfa3d79f6d86ce35d65106f7d2"
+      },
+      "inputs": "2f43ac52cb58fcdc95f1282333797433db538555c962c75ff6f9c9d48d5e8dbb",
+      "job": "phasefine_0008_df11b3f7f4",
+      "metrics": {
+        "alarms": 0,
+        "gain": 10.935724264264081,
+        "invalid_targets": 0,
+        "losses": 0,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.00125,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.03,
+        "period": 0.1,
+        "reynolds": 1000.0,
+        "sensors": 16,
+        "substeps": 80
+      },
+      "weights": {
+        "contrast": "4563878bcba5217018eadb05c508cd479d817296fdb0f137fe679ba4690f51ec",
+        "direct": "817634ed4328b58137437062c5104ccf37c090b64c9cf96d4c2a50d6e3a5daa7",
+        "fir": "88d1da7cce2f6d65fa3d543da38f3b3e3fc62d618975b77dcf579cb4cb85ba63",
+        "state": "9cc0caeed34719c9f4bceeb8b2b6883c6d6bb452fd6af65396aabf938d8b2f8c"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "fdb6ef4c9452621857134aaf68ccccef5cc4edabb2c81601bcc67912956c0ce8",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:25:44.704179+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0009_fdb6ef4c94",
+          "parent_pid": 150529,
+          "peak_bytes": 199127040,
+          "peak_reserved": 278921216,
+          "pid": 192930,
+          "precision": "double solver",
+          "records": "e9023c5c66713ba8d35d4f184e9320963f997bdb540e190aa091cbea4b5dc479",
+          "seconds": 9.618581054965034,
+          "start": "2026-12-20T09:25:35.085623+00:00",
+          "state": "complete",
+          "summary": "0ea1a18298a3e5c05a5b24a1b132d9170da4b417e9cf79727e029c24c6db988d",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "ecda0aa1ead64ebb59ab935b7d80ec2d5b8b0857845026320f25d14b007decc3",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0009_fdb6ef4c94",
+      "metrics": {
+        "alarms": 0,
+        "gain": -22.4017376921434,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "d91a502413f3f3518b551eb9abdf6f0032fda11804e2edc5b80044970d18457f",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:25:58.643269+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0010_d91a502413",
+          "parent_pid": 150529,
+          "peak_bytes": 199127040,
+          "peak_reserved": 278921216,
+          "pid": 194188,
+          "precision": "double solver",
+          "records": "d9bf8c3b577297d5b6738f98fb70dbffcceefdd5b0674a20115c3ff1428cc038",
+          "seconds": 9.54195588408038,
+          "start": "2026-12-20T09:25:49.101336+00:00",
+          "state": "complete",
+          "summary": "c2d067b54dec568109ecd0527c8000f7aafb55030a55ed11cdb55c6cd315cb4f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "615284c484deb6d8e6b0add09c0fa70e505cb8b01f675cc54fa21104706ec872",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0010_d91a502413",
+      "metrics": {
+        "alarms": 0,
+        "gain": -21.2114056804949,
+        "invalid_targets": 0,
+        "losses": 4,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "98954d1f2fe9e3836a2129d02d763036d48db1c57baa375d5394b1df8d863db7",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:26:10.580108+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0011_98954d1f2f",
+          "parent_pid": 150529,
+          "peak_bytes": 199127040,
+          "peak_reserved": 278921216,
+          "pid": 196154,
+          "precision": "double solver",
+          "records": "8fcd5bbf265ea50ebc041c38a4f97b9d120100723e7cea7ec04216241d9e9236",
+          "seconds": 9.466287184040993,
+          "start": "2026-12-20T09:26:01.113842+00:00",
+          "state": "complete",
+          "summary": "f7238d86b7d7dc18e67e791ca9fe0ac9762a73542844900dfd1b5f6967ee7d5b",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "low",
+        "stage": "labels",
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "c0f4f56e7da7a300f97e5b6f93b2d0f30b27cb8c055c4f92e249fd067378803a",
+        "force": "127ae98418b10cd9f7261d1f376f4f624c477b2e735f927b626c0c0abb69bcbe",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0011_98954d1f2f",
+      "metrics": {
+        "alarms": 0,
+        "gain": 36.58472509520514,
+        "invalid_targets": 0,
+        "losses": 0,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 21,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 64,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "eb5e741cc8903d212c8e1351ec743bef4610f2cd9e1e0dcd52f11a3d2637ebef",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:26:30.434567+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0012_eb5e741cc8",
+          "parent_pid": 150529,
+          "peak_bytes": 480709120,
+          "peak_reserved": 555745280,
+          "pid": 198209,
+          "precision": "double solver",
+          "records": "62dfcbe73236f24647fcbd8fcc603aaaadac0fd6ab39f47e3e72e23ab5dc04b8",
+          "seconds": 17.304628879064694,
+          "start": "2026-12-20T09:26:13.129968+00:00",
+          "state": "complete",
+          "summary": "343e3c1ea5fe6d71ce8ecc76c63f45835e1f13dfcad48d94a8d7f2f9c4e64a6c",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "wide",
+        "stage": "labels",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "ecda0aa1ead64ebb59ab935b7d80ec2d5b8b0857845026320f25d14b007decc3",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0012_eb5e741cc8",
+      "metrics": {
+        "alarms": 0,
+        "gain": -14.862332831820044,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "f9326a69db95719c9f8d0e92f3cc9c4f03ab00ea1dcb3279a6b1c734565703e0",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:26:50.397959+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0013_f9326a69db",
+          "parent_pid": 150529,
+          "peak_bytes": 480709120,
+          "peak_reserved": 555745280,
+          "pid": 200530,
+          "precision": "double solver",
+          "records": "3f57619805e866615a583099744c354c2010852fdf3cabd42824e8a011f5531d",
+          "seconds": 17.252731297863647,
+          "start": "2026-12-20T09:26:33.145248+00:00",
+          "state": "complete",
+          "summary": "9c420e5953c0bb56d1c6ad031914867bf5858726e417d564b83936d8e9160607",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "wide",
+        "stage": "labels",
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "615284c484deb6d8e6b0add09c0fa70e505cb8b01f675cc54fa21104706ec872",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0013_f9326a69db",
+      "metrics": {
+        "alarms": 0,
+        "gain": -16.88439497871429,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "25b407832e6bdc4a6d2b1d1b5bcbaac48857339faf2dda996e04d1f703ccdb5d",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:27:10.482037+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0014_25b407832e",
+          "parent_pid": 150529,
+          "peak_bytes": 480709120,
+          "peak_reserved": 555745280,
+          "pid": 201918,
+          "precision": "double solver",
+          "records": "d8e4528a689a1439983b6f61ef6fc4af1d28c258418f8ccd715d427f370a546a",
+          "seconds": 17.31801308784634,
+          "start": "2026-12-20T09:26:53.164048+00:00",
+          "state": "complete",
+          "summary": "3d449af2efee0f8efb6fdc6ac432d010a7d335574233da5f7b4220fa79d5b1e8",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "wide",
+        "stage": "labels",
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "127ae98418b10cd9f7261d1f376f4f624c477b2e735f927b626c0c0abb69bcbe",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0014_25b407832e",
+      "metrics": {
+        "alarms": 0,
+        "gain": 36.58167400174939,
+        "invalid_targets": 0,
+        "losses": 0,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.005,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 10
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "2bfc14b5c821a4e4390343a9ca7dc40b31b1ad1d8ff7fd4670c159d09326f413",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:27:41.867009+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0015_2bfc14b5c8",
+          "parent_pid": 150529,
+          "peak_bytes": 480709120,
+          "peak_reserved": 568328192,
+          "pid": 204239,
+          "precision": "double solver",
+          "records": "d7ffdbf51146eb7bbd27e0229a7e60dc198490efede789a7d86accc5138437eb",
+          "seconds": 28.68685784796253,
+          "start": "2026-12-20T09:27:13.180171+00:00",
+          "state": "complete",
+          "summary": "749630cbac5bb6818656b8be704cf72313ad8d68659ad760ba6fa54f15736526",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "labels",
+        "variant": "phase_hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "ecda0aa1ead64ebb59ab935b7d80ec2d5b8b0857845026320f25d14b007decc3",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0015_2bfc14b5c8",
+      "metrics": {
+        "alarms": 0,
+        "gain": -14.273335862977834,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "85b09e1af6e33c84b587548b44b0447cc435bebbe8e2ead20cd42586c3071363",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:28:13.861773+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0016_85b09e1af6",
+          "parent_pid": 150529,
+          "peak_bytes": 480709120,
+          "peak_reserved": 568328192,
+          "pid": 205977,
+          "precision": "double solver",
+          "records": "7ddda43276e94511251fb483bf85c6a9c14a5e032fc993b4a1c37b4d388daab0",
+          "seconds": 28.658276785863563,
+          "start": "2026-12-20T09:27:45.203516+00:00",
+          "state": "complete",
+          "summary": "06fed983df2a673f791b2089c271081103494590a915e9dfebee4d481652facc",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "labels",
+        "variant": "hold"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "615284c484deb6d8e6b0add09c0fa70e505cb8b01f675cc54fa21104706ec872",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0016_85b09e1af6",
+      "metrics": {
+        "alarms": 0,
+        "gain": -16.744926803606084,
+        "invalid_targets": 0,
+        "losses": 3,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    },
+    {
+      "attempts": [
+        {
+          "attempt": "attempt_000",
+          "card": "5",
+          "configuration": "1755c74ecb228a0ba9caad36f73672f77f1a3da334f54aa76750451985140db9",
+          "device": "BW1000_H",
+          "end": "2026-12-20T09:28:46.145899+00:00",
+          "executor": "e052c2abf27965c5b7691841895ebf91cd2db056fcc9bdb5346a89d0d8f5e2c3",
+          "git": "284780ee99c903f0328e482cc15353dbd5797956",
+          "job": "phasefine_0017_1755c74ecb",
+          "parent_pid": 150529,
+          "peak_bytes": 480709120,
+          "peak_reserved": 568328192,
+          "pid": 209395,
+          "precision": "double solver",
+          "records": "a0230e769c1e00a6222abaa262027cb5975a1e13bdcf2205e889d50d97b4dd00",
+          "seconds": 28.92906676302664,
+          "start": "2026-12-20T09:28:17.216857+00:00",
+          "state": "complete",
+          "summary": "62e5f50b0a590dc1ef0cf53c402d933853ddb1bfb975ff77a0f64784f6bc3d0f",
+          "version": "2.7.1"
+        }
+      ],
+      "config": {
+        "env": "jets",
+        "fit": 0,
+        "horizon": 500,
+        "initial": 331201016,
+        "n": 4,
+        "noise": 351201039,
+        "periods": [
+          20,
+          50
+        ],
+        "policy": "veto",
+        "proposal": "contrast",
+        "scheme": "fine",
+        "stage": "labels",
+        "variant": "weaker"
+      },
+      "fit": [
+        511013,
+        601
+      ],
+      "hashes": {
+        "antenna": "ef74c2fb7bdd64d271cee841eb8c10fb6019c19a23c4e3f32a767cb5fc9793af",
+        "force": "127ae98418b10cd9f7261d1f376f4f624c477b2e735f927b626c0c0abb69bcbe",
+        "noise": "879600c5259d5686993c05e44c78ba98dd85a8dc50b8009fa579b72d1aed937c",
+        "readout": "ba7e6477e1dbe6ca0f0479c807a8d9b3813021f6e1d7081205656323cebf76ae",
+        "sites": "1d117b8e6d243680964733eb3da5a6891133722e5863d64f775503e86fbd9a96"
+      },
+      "inputs": "389e6c22a2a314ec0a4d0d7c40950a7e604d35a6ce73db4f127194402fa17f2f",
+      "job": "phasefine_0017_1755c74ecb",
+      "metrics": {
+        "alarms": 0,
+        "gain": 36.58166995589744,
+        "invalid_targets": 0,
+        "losses": 0,
+        "valid": 4
+      },
+      "period_steps": 24624,
+      "solver": {
+        "cutoff": 42,
+        "dt": 0.0025,
+        "dtype": "complex128",
+        "grid": 128,
+        "noise_std": 0.02,
+        "period": 0.05,
+        "reynolds": 100.0,
+        "sensors": 36,
+        "substeps": 20
+      },
+      "weights": {
+        "contrast": "b8eff15e75d8497474296b4833601e7bb505c08fc64a890061bc5596863d80ef",
+        "direct": "dca59760f151801810a5ec01f0de43ad0f6aa39b7aaa70f05f6952dedbaac3bf",
+        "fir": "928cd06396a480f0ba883cf2fd413974fa6575a502acafdbdb4d26251f74ac5d",
+        "state": "4c5a9fc4a15ff9901e5f73e12070e703afec3739792f395ed1acf37b93fbc2d1"
+      }
+    }
+  ],
+  "label": "phasefine",
+  "scales": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "training": {},
+  "windows": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ]
+}

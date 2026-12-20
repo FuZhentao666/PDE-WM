@@ -39,6 +39,27 @@ def config(group):
     return [spec(5,b,e,periods=DATES) for b in range(3) for e in ("turb","jets")]
 
 
+def input_bank(c):
+    """A subset is an exact prefix of a full outcome-independent input assignment.
+
+    Generate before truncation. Changing n or h in the random sampler changes
+    other draws, even with the same seed. Keep the parent proof in every job.
+    """
+    n,h=c["n"],c["horizon"]
+    size=c.get("bank_n",n)
+    horizon=c.get("bank_horizon",h)
+    assert 0<n<=size and 0<h<=horizon
+    bank,proof=v.inputs(c["env"],c["initial"],c["noise"],size,horizon)
+    if size==n and h==horizon:
+        return bank,proof
+    used=dict(bank,initial=bank["initial"][:n].contiguous(),
+              drive=bank["drive"][:n,:h].contiguous(),noise=bank["noise"][:n,:h].contiguous())
+    before=proof["input_id"]
+    return used,dict(proof,parent_input_id=before,used_hashes=hashes(used),
+                     starts=proof["starts"][:n],projected=proof["projected"][:n],
+                     subset=[0,n,h],parent_shape=[size,horizon])
+
+
 class Panel:
     def __init__(self,c,device):
         self.c=c
@@ -49,7 +70,7 @@ class Panel:
         self.spec=spec=v.settings(env,c["scheme"])
         self.op=op=r.Flow(spec,device,"damping" if variant=="shift_damp" else variant)
         self.g=g=op.n
-        bank,self.proof=v.inputs(env,c["initial"],c["noise"],n,h)
+        bank,self.proof=input_bank(c)
         self.fit=tuple(c["refit"]) if "refit" in c else v.SOURCES[c["fit"]]
         self.readers,self.ids=v.controllers(env,*self.fit,device)
         self.anchor=load(base(env,self.fit[0])/"anchor.pt")["anchor"]

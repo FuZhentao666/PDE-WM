@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import time
 import torch
-from pde_wm.wave10_risk_panels import Panel,v,s
+from pde_wm.wave10_risk_panels import Panel,v,s,input_bank
 from pde_wm.wave10.common import hashes
 
 KAPPA=-math.sin(.4*math.pi)/(.4*math.pi)
@@ -68,7 +68,7 @@ def execute(c,device="cuda"):
     n=p.n
     op=p.op
     assert c["horizon"]>=20 and c["variant"]=="base"
-    bank,identity=v.inputs(p.env,c["initial"],c["noise"],n,p.h)
+    bank,identity=input_bank(c)
     assert identity==p.proof
     theta=bank["drive"].to(device)
     changed=(theta[:,1:]-theta[:,:1]).abs().amax(-1)>.0001

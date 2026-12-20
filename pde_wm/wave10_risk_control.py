@@ -147,7 +147,7 @@ def execute(c,device="cuda"):
     fitted = any(k not in (*GATES,*MATCH,*SCALES) for k in names)
     info = dict(**p.info, arms=names, estimates={}, extra_true=[], optimizer={})
     timings = Timings(device)
-    if gate or fitted:
+    if gate or any("_value_" in a for a in names):
         models, rule, evidence = heads.restore(Path(c["models"]),tag,device,gate)
         info["estimates"] = evidence
     else:
