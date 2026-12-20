@@ -106,10 +106,13 @@ def price_reports(meta,lo,hi):
     def interval(x,y,den):
         return game.fmt(x,den),game.fmt(y,den,True)
     data={}
-    for name,g,h,scale in (("cost",lo,hi,P),("prob",lo>0,hi>0,1),
-                           ("positive",np.maximum(0,lo),np.maximum(0,hi),P),
-                           ("negative",np.maximum(0,-hi),np.maximum(0,-lo),P)):
-        data[name+"_lo"],data[name+"_hi"]=interval(weighted(g),weighted(h),scale*mass)
+    def power(t,sign):
+        return sum(w*int(np.maximum(t[j]*sign,0).sum())
+                   for j,w in enumerate((1,1,meta["den"]-2)))
+    for name,g,h,scale in (("cost",weighted(lo),weighted(hi),P),("prob",weighted(lo>0),weighted(hi>0),1),
+                           ("positive",power(lo,1),power(hi,1),P),
+                           ("negative",power(hi,-1),power(lo,-1),P)):
+        data[name+"_lo"],data[name+"_hi"]=interval(g,h,scale*mass)
     return dict(meta,**data,mass=mass,cross=weighted((lo<=0)&(hi>=0)))
 
 

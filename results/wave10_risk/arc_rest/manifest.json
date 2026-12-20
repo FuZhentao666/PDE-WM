@@ -1,0 +1,18 @@
+{
+  "data_sha256": "a75b154e7fe8f0e6a1cb283fd6aab3dadbf3a03c719a8b91daf04f1115283f5e",
+  "exits": {
+    "patch27_rest.exit": "0 2026-12-21T00:03:10+08:00"
+  },
+  "fields": {
+    "signs": {
+      "dtype": "int64",
+      "shape": [
+        252,
+        2
+      ]
+    }
+  },
+  "label": "arc_rest",
+  "ledger": "29dfad8593c40cbe2c9cd00a0b72087b804645e5a40b779b6f62fcb140d0c2a6",
+  "revision": "f118ec0723ff05b7b925b46509b12083c46529c1"
+}

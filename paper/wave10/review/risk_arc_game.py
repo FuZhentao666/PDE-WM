@@ -131,19 +131,24 @@ def results(take,skip,Ndate,full_zero=True):
         x=a.copy()
         x[2]*=Ndate-2
         return x
-    def marginal(x,u):
-        i=max((j for j in FULL if j not in u),key=lambda j:take.shape[j])
-        return x[tuple(sorted((*u,i)))].sum(axis=i,keepdims=True)
     data={FULL:penalty(take)}
     alt={FULL:penalty(skip)}
     if full_zero:
         stop={FULL:np.zeros_like(take)}
     else:
         stop={FULL:np.minimum(data[FULL],alt[FULL])}
+    return optimize(data,alt,take.shape,stop,full_zero)
+
+
+def optimize(data,alt,shape,stop,full_zero):
+    def marginal(x,u):
+        i=max((j for j in FULL if j not in u),key=lambda j:shape[j])
+        return x[tuple(sorted((*u,i)))].sum(axis=i,keepdims=True)
     best={(FULL,0):stop[FULL]}
     for axes in reversed(ALL[:-1]):
-        data[axes]=marginal(data,axes)
-        alt[axes]=marginal(alt,axes)
+        if axes not in data:
+            data[axes]=marginal(data,axes)
+            alt[axes]=marginal(alt,axes)
         stop[axes]=np.minimum(data[axes],alt[axes])
         best[axes,0]=stop[axes]
         for depth in range(1,5-len(axes)):
@@ -177,6 +182,40 @@ def endpoint(lo,hi,Ndate,cost,upper):
     return results(take,skip,Ndate)
 
 
+def reduced_endpoint(lo,hi,Ndate,cost,upper,slab=8):
+    """Accumulate three-coordinate margins exactly. A full read costs zero.
+
+    Never materialize a separate four-dimensional loss, a frequency-weighted
+    copy or a table of decisions with all information. Each raw coordinate
+    that remains after marginalization is still retained at full resolution.
+    """
+    shape=lo.shape
+    need(3<=Ndate<=6 and 0<slab and len(shape)==4 and shape[0]==3 and
+         lo.dtype==hi.dtype==np.int64 and hi.shape==shape,"input shapes")
+    mass=Ndate*int(np.prod(shape[1:]))
+    need(mass*max(1,int(hi.max()),-int(lo.min()))<1<<62,"integer margin")
+    data,alt={},{}
+    triples=[t for t in ALL if len(t)==3]
+    for u in triples:
+        sizes=tuple(shape[j] if j in u else 1 for j in FULL)
+        data[u]=np.zeros(sizes,dtype=np.int64)
+        alt[u]=np.zeros(sizes,dtype=np.int64)
+    for r,count in enumerate((1,1,Ndate-2)):
+        for i in range(0,shape[1],slab):
+            sy=slice(i,i+slab)
+            index=(slice(r,r+1),sy,slice(None),slice(None))
+            l,h=lo[index],hi[index]
+            need((l<=h).all(),"order of prices")
+            a,b=(h,l) if upper else (l,h)
+            for values,table in ((np.maximum(a,0) if cost else a>0,data),
+                                 (np.maximum(-b,0) if cost else b<=0,alt)):
+                for u in triples:
+                    j=next(ax for ax in FULL if ax not in u)
+                    pos=tuple(index[d] if d!=j else slice(None) for d in FULL)
+                    table[u][pos]+=count*values.sum(axis=j,dtype=np.int64,keepdims=True)
+    return optimize(data,alt,shape,{FULL:np.int64(0)},True)
+
+
 def fmt(k,den,upper=False):
     m=10**12
     v=-((-k*m)//den) if upper else k*m//den
@@ -188,8 +227,8 @@ def bounds(lo,hi,Ndate):
     fixed=[]
     curves=[]
     for kind,scale in (("regret",P),("error",1)):
-        a,x=endpoint(lo,hi,Ndate,kind=="regret",False)
-        b,y=endpoint(lo,hi,Ndate,kind=="regret",True)
+        a,x=reduced_endpoint(lo,hi,Ndate,kind=="regret",False)
+        b,y=reduced_endpoint(lo,hi,Ndate,kind=="regret",True)
         den=count*scale
         for subset in ALL:
             j=name(subset)

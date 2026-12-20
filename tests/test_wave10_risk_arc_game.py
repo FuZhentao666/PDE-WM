@@ -55,3 +55,16 @@ def test_directional_prices(n,B):
             truth=sum(c*np.prod(eta[list(index)]) for c,index in zip(p,a.z.LABELS))/a.Z
             i,j,k=min(int(u*n/8),n//8-1),min(int(v*n/8),n//8-1),min(int(b*B),B-1)
             assert l[i,j,k]/a.P<=truth<=h[i,j,k]/a.P
+
+
+@pytest.mark.parametrize("dates,slab",[(3,3),(4,1),(5,17),(6,2)])
+def test_exact_marginals_match_dense_integers(dates,slab):
+    rng=np.random.default_rng(220821)
+    z=rng.integers(-1500000000,1500000000,(3,11,7,4),dtype=np.int64)
+    lo=z-rng.integers(0,3000000,z.shape,dtype=np.int64)
+    hi=z+rng.integers(0,3000000,z.shape,dtype=np.int64)
+    lo[:,2,0,0]=hi[:,2,0,0]=0
+    for regret,upper in product((False,True),repeat=2):
+        assert a.reduced_endpoint(lo,hi,dates,regret,upper,slab)==a.endpoint(lo,hi,dates,regret,upper)
+    with pytest.raises(ValueError):
+        a.reduced_endpoint(hi,lo,dates,True,True,slab)
