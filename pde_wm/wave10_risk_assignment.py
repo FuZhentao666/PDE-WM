@@ -12,7 +12,7 @@ DATES=(20,50,250)
 TASKS=("turb","jets")
 TRAINING=ROOT/"data10"
 VERSION="v10"
-VARIANTS=("base","weaker","phase_hold","phase_slow","mix_shift","mix_hidden")
+VARIANTS=("base","weaker","phase_hold","amp_hold","phase_slow","mix_shift","mix_hidden")
 UNSEEN=("mix_shift","mix_hidden")
 PLANNERS=("menu_zero_4","menu_riccati_4","menu_value_4","pulse_zero_4","joint_zero_4",
           "field_zero_4","fieldjoint_zero_4")
@@ -89,6 +89,11 @@ def pilots():
 
 
 def config(group):
+    if group=="bankload":
+        # Reuse the development holdout observer, earlier bank trial and known regimes.
+        return [dict(c,variant=v,horizon=H,periods=list(DATES)) for c in pilots()
+                if c["stage"]=="labels" and c["scheme"]=="low"
+                for v in ("base","weaker" if c["env"]=="turb" else "phase_hold")]
     if group=="banktrial":
         return list(pilots())
     assert group in JOBS

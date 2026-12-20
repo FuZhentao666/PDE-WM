@@ -142,7 +142,8 @@ def execute(c,device="cuda"):
     sure=prior["sign"].ne(0)&good
     wrong=sure&(prior["sign"]*jump<=0)
     assert not wrong.any()
-    print("jump",int(sure.sum()),int(wrong.sum()),flush=True)
+    if c.get("role")!="confirmation":
+        print("jump",int(sure.sum()),int(wrong.sum()),flush=True)
     meta=dict(**p.info, invalid=int(invalid.sum()), alerts=int(data["alarm"].sum()),
               certified=int(sure.sum()), wrong=int(wrong.sum()),
               hashes_result=hashes(result),period_steps=n*(12*2+4*2*8),

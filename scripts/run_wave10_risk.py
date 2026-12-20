@@ -84,6 +84,9 @@ def worker(folder):
         result,meta=execute(c,device="cpu" if cpu else "cuda")
         if not cpu:
             torch.cuda.synchronize()
+        if c.get("role")=="confirmation":
+            from scripts.register_wave10_risk import job_check
+            job_check(c,meta)
         torch.save(result,folder/"records.pt")
         save(folder/"summary.json",meta)
         status.update(state="complete",records=sha(folder/"records.pt"),summary=sha(folder/"summary.json"),
@@ -105,7 +108,7 @@ def roster(group):
     if group in ("rictrial","riccheck"):
         from pde_wm.wave10_risk_riccheck import config
         return config(group)
-    if group=="banktrial":
+    if group in ("banktrial","bankload","deposit","retrain","examine"):
         from pde_wm.wave10_risk_assignment import config
         return config(group)
     if group in ("senstrain","sensx"):
@@ -145,6 +148,9 @@ def launch(group,cards,root,retry=False):
     root.mkdir(exist_ok=True,parents=True)
     jobs=json.loads(json.dumps(roster(group),allow_nan=False))
     assert len(jobs)==len({digest(c) for c in jobs})
+    if any(c.get("role")=="confirmation" for c in jobs):
+        from scripts.register_wave10_risk import guard
+        guard(root,group,jobs)
     kinds={c.get("backend","cuda") for c in jobs}
     assert len(kinds)==1 and kinds.issubset({"cpu","cuda"})
     cpu="cpu" in kinds

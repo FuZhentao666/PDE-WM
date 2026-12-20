@@ -17,15 +17,15 @@ def test_shape():
         note=read(Path("results/wave10_risk/reservations/planned.json"))
         assert note==dict(rows=schedule(),sha=digest(schedule()),links=[])
     all_jobs=config("examine")
-    assert len(set(map(digest,all_jobs)))==len(all_jobs)==22*64
+    assert len(set(map(digest,all_jobs)))==len(all_jobs)==24*64
     assert len(set(c["initial"] for c in all_jobs))==64
     for p in t:
         rows=[c for c in all_jobs if c["refit"]==[p["ds"],p["seed"]]]
-        assert len(rows)==22
+        assert len(rows)==24
         assert len({(c["initial"],c["noise"]) for c in rows})==1
         assert all(c["role"]=="confirmation" and c["bank_horizon"]==H and c["bank_n"]==N
                    and c["training"]==p["training"] and c["env"]==p["env"] for c in rows)
-        assert Counter(c["stage"] for c in rows)==dict(jump=2,labels=10,control=10)
+        assert Counter(c["stage"] for c in rows)==dict(jump=2,labels=11,control=11)
         for mode in ("control","labels"):
             assert {c["variant"] for c in rows if c["stage"]==mode and c["n"]==N}==set(VARIANTS)
         assert all((c.get("shift")==[11,13])==(c["variant"] in UNSEEN) for c in rows)
@@ -33,6 +33,9 @@ def test_shape():
     assert len(trial)==14 and all(c["role"]=="development" for c in trial)
     assert not {c["initial"] for c in trial}.intersection(c["initial"] for c in all_jobs)
     assert not set(UNSEEN).intersection(c["variant"] for c in trial)
+    load=config("bankload")
+    assert len(load)==4 and all(c["role"]=="development" and c["horizon"]==H for c in load)
+    assert not set(UNSEEN).intersection(c["variant"] for c in load)
 
 
 def test_slice():
