@@ -1,0 +1,6 @@
+horizon,blocks,starts,P,R,NF,added_P_R,lost_P_R,added_P_NF,lost_P_NF,added_R_NF,lost_R_NF,zero_disagree,P_blocks,R_blocks,NF_blocks,added_P_R_blocks,lost_P_R_blocks,added_P_NF_blocks,lost_P_NF_blocks,added_R_NF_blocks,lost_R_NF_blocks,zero_disagree_blocks
+20,320,81920,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+50,320,81920,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+100,320,81920,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+200,320,81920,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+500,320,81920,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

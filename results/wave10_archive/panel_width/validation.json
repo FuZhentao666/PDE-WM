@@ -1,0 +1,25 @@
+{
+  "blocks": 320,
+  "starts": 81920,
+  "periods": 532480000,
+  "numerical_aborts": 0,
+  "previous_attempts": 0,
+  "orders": [
+    "RNF",
+    "RFN",
+    "NRF",
+    "NFR",
+    "FRN",
+    "FNR"
+  ],
+  "pairs": 16,
+  "signals": [
+    "action",
+    "field",
+    "effort",
+    "cumulative",
+    "alarm"
+  ],
+  "new_independent_tests": 0,
+  "commit": "c943d7433baf6e400a1e0f9a1783b9e0750b64c8"
+}

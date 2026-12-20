@@ -1,0 +1,53 @@
+{
+  "lock": {
+    "git_commit": "c943d7433baf6e400a1e0f9a1783b9e0750b64c8",
+    "source_sha256": "acb1a8f41dfcaa4349ee34bb7f69ad0a3e963ba7cfb5d9fd77f14cc4c2b1b7ba",
+    "protocol": "4cc7244f3eb48f869f3c4c21ebb1324631ee32b903c001cefd8366c1b27cf3ff",
+    "parent": "cbba370d84acaf695c39acb65d2447602be83286eacf2fd1c3afe9b48cf8d090",
+    "config_sha256": "d0e9931c35586a90d95dcdd38458e17f4dfd4e5dd1a5e07a9b64c9e7249a73c6",
+    "jobs": 320,
+    "periods_per_complete": 1664000
+  },
+  "files": {
+    "blocks_000": {
+      "ledger": "a78388993e7e5876cbdb7dfdfef64d25e6608d70e0dc7cb63b0aa8e02d05d5e7",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_032": {
+      "ledger": "96c5fa46ad699a31e1c6f82625af66bd85367a6432e0b54b349285672d2af774",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_064": {
+      "ledger": "03d59651ab4c8b99e0987b7dd8b8d4505cd7d9a1f977acf9f86102b196351bd4",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_096": {
+      "ledger": "e5faaa7189bc2eafffc62ca94a5ac09f88998298517500330075db90c568e041",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_128": {
+      "ledger": "b135c2aad30417db9c87b8180a47b9c000e54acf275c64f484e7f8e88dc1cfad",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_160": {
+      "ledger": "bc61e2e3b782ede8c93b0c1f5e7279a8620cb7ea86b0977873233f00fa26ec1d",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_192": {
+      "ledger": "cd798fb57a9a859d9e05d0f7659a01a3db88264a89e1df599622ebac9ca513ce",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_224": {
+      "ledger": "37a62eb227d16081b9dc482893e5c29351a8f80c054fa1be3b0548981c456c45",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_256": {
+      "ledger": "142b8f7207a53550119ebf84677f59c0f12a8507987c9e7164d28f5c921dd634",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    },
+    "blocks_288": {
+      "ledger": "7680b59aede39a1d9d49c1b90e2532550a9682b9609caac5b0354bf10cc57a83",
+      "observations": "0c5e927648d5ba0420e198441607dd7f4de1bf39b8a51315fb9f5ed3c14db099"
+    }
+  }
+}
