@@ -98,7 +98,9 @@ def feedback(net,x,j,op,spec,transform):
         prior,zero=pair
         refs.append(.5*op.inner(pair,pair))
         print("period",493+i,"seconds",round(time.perf_counter()-tic,2),flush=True)
-    witness=np.stack(states) if states else np.empty((0,2,43,22),np.float64)
+    # The shared tensor hash requires a nonempty view. An all-zero placeholder for no events
+    # is checked before export and never enters the list of evaluated fields.
+    witness=np.stack(states) if states else np.zeros((1,2,43,22),np.float64)
     return dict(**f.stacked(timeline),ref=np.stack(refs),future=future,threshold=threshold),proofs,witness
 
 
