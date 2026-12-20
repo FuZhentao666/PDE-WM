@@ -55,3 +55,16 @@ python -B -m pytest -q tests/test_wave10_risk_confirm_control.py
 python -B -m paper.wave10.review.risk_confirm_prediction results/wave10_risk output/review/risk-starts.zip output/checks
 python -B -m pytest -q tests/test_wave10_risk_confirm_prediction.py
 ```
+
+## 网格、反馈、脉冲与首跳
+
+[数值敏感性](../paper/wave10/review/risk_confirm_resolution.py)把每个任务每块的前四个起点在 low、wide、fine 上一一对齐。前两者换空间分辨率，后两者换子步数。low 的控制和分支原运行批宽为 256，另两组为 4。该敏感性包括数值舍入与闭环反馈变化。每层保留本地零控制。区间仅按完整块重抽。
+
+- grid_starts 为 H500 的已分配起点。grid_outcomes 汇报五个时点上基准及主干预的相对收益和实际费用差，两个方向的对比固定为干预减基准。raw_relative_disagree 比较费用差变化与收益变化的相反数。分母不同足以改变结论。block_pass 仅用于将原门槛放在小样本分布上说明敏感性，不能用于追加检验。
+- grid_signs 对各条件收益、收益改变量和费用差改变量分别比较。loss_flip 指严格负值与其他有效值之间的改变，sign_flip 指含零的三分类符号改变，opposite 要求两者严格异号。grid_pulses 取第 20、50 期全量提案，负的净增费用于上述符号统计，pulse_shift 则是第二种设置的净增费减第一种。两条路径都通过时比较后续增费与否，报告提案本身的距离。t 期的分支只要求 t 期及以前的原历史有效和该分支延拓成功。
+- jump_instant 按 256 个低网格起点、其中前 16 个、同 16 个高网格起点区分。jump_retention 以全部事前可判者作为分母，后续不可验证者既不算保持，也不记为反向。wrong 包括恰好为零的计数 tie。jump_matched 中 prior_opposite 为两个网格均已判但给出相反符号的数量。effect_flip 保留所有能比较的反应符号改变，cert_effect_flip 限于两个网格给出一致事前方向且反应可比者。整周期独立保证另查[数值界](WAVE10_RISK_RKBOUND.md)。
+
+```bash
+python -B -m paper.wave10.review.risk_confirm_resolution results/wave10_risk output/review/risk-starts.zip output/checks
+python -B -m pytest -q tests/test_wave10_risk_confirm_resolution.py
+```
