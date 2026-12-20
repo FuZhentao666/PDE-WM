@@ -65,6 +65,8 @@ def worker(folder):
             from pde_wm.wave10_risk_tree import execute
         elif c["stage"]=="labels":
             from pde_wm.wave10_risk_panels import execute
+        elif c["stage"]=="direction":
+            from pde_wm.wave10_risk_direction import execute
         elif c["stage"]=="crossmodel":
             from pde_wm.wave10_risk_crossmodel import execute
         elif c["stage"]=="riccheck":
@@ -111,6 +113,9 @@ def worker(folder):
 def roster(group):
     if group in ("smoke","exact"):
         return tree_jobs(group)
+    if group in ("dirtrial","direction"):
+        from pde_wm.wave10_risk_direction import config
+        return config(group)
     if group in ("modeltrial","crossmodel"):
         from pde_wm.wave10_risk_crossmodel import config
         return config(group)
