@@ -12,8 +12,7 @@ There is no restriction on the common drive $c_t$. We treat both the rule checki
 
 **Theorem.** In this affine class the sharp cost ratio divided by $H$ converges to $C_{\rm sum}^{\rm aff}$ or $C_{\rm pt}^{\rm aff}$, respectively. Writing $C_{\rm sum}$ and $C_{\rm pt}$ for the corresponding limits with arbitrary nonexpansive free maps,
 $$
- 0<C_{\rm pt}^{\rm aff}< C_{\rm sum}^{\rm aff}< C_{\rm sum},\qquad
- C_{\rm pt}^{\rm aff}<C_{\rm pt}<C_{\rm sum}.
+ 0<C_{\rm pt}^{\rm aff}<C_{\rm pt}<C_{\rm sum}^{\rm aff}<C_{\rm sum}.
 $$
 The strict inequalities hold at **every** positive finite $l$. Orthogonal $L_t$, a fixed unit input direction, scalar actions of magnitude at most one and price $\rho$ suffice to approach each affine limit. For $\gamma=1$ the actions can be actual unique one-step minimizers. The dimension is finite at each $H$ but may grow. These are claims about worst ratios under a restriction on the free dynamics. They give no ordering of individual simulators.
 
@@ -173,4 +172,4 @@ $$
 $$
 Their sum is below $3.10$. The coefficients were found by a numerical semidefinite relaxation and retaining two squared norms. Only the rational expansion is used in the proof. This proves $C_{\rm pt}^{\rm aff}<C_{\rm pt}$. The numbers $3.10$ and $3.12$ compare local objective values, not the limiting ratios in (1).
 
-The [tests](../tests/test_wave10_affine_limit.py) independently compare the polynomial expansion with direct vector expressions, realize sampled orthogonal shifts and replay pulse costs over all shorter lengths. No claim here orders $C_{\rm sum}^{\rm aff}$ relative to $C_{\rm pt}$.
+The [tests](../tests/test_wave10_affine_limit.py) independently compare the polynomial expansion with direct vector expressions, realize sampled orthogonal shifts and replay pulse costs over all shorter lengths. The [comparison of the two middle constants](WAVE10_CRITICAL_ORDER.md) completes the strict ordering. That step requires an extra bound using the first and last chords, and explicit affine constructions. It does not follow by inclusion.

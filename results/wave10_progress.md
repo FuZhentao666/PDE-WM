@@ -977,3 +977,7 @@ Both integrity runs and all 318 remaining Jets runs finished before unsealing co
 C gained 52.734% at 500. It improved on S by 1.288 percentage points and D by 0.251. C gained more than D on 42,639 starts. The lower-tenth difference between policies was 0.116 points with a descriptive interval crossing zero. In the lower tenth of paired changes, switching to C lost 7.518 points. No direction or superiority claim was added to the earlier 191 tests.
 
 The Linux and Windows exports agreed on all nine CSV and JSON files. The anonymous NumPy reader recomputed 1,000 estimates. Ordered input generation agreed on all new splits and teacher and evaluation inputs. The cross-archive check matched 431 input banks. Rebuilding the standalone example on Windows and Linux gave the same digest. The updated report and 152 related tests passed on Windows after the new results page resolved its link. Separate regrouping and CPU training checks are under way, retaining the parent outcomes unchanged.
+
+### 过渡尺度的四个系数
+
+在相同的局部裕量与价格下，[完整排序](../docs/WAVE10_CRITICAL_ORDER.md)补上了原来无法直接比较的一对。即使允许一般非扩张演化，逐期核验的最坏首项系数仍严格小于仿射演化只核对各前缀总和的系数。归一化的窗口长度可取任意正有限常数。五条平移曲线、17 个参数区间共 88 个旋转及末段单频构造通过[精确检查](../paper/wave10/review/ordering.py)，另以原始函数分段积分及更细的旋转网格复核。原有 48 组区间和轨迹表重建一致。这个定理没有增加实验样本，也没有判定任意给定流动上两种控制的实际代价次序。

@@ -15,7 +15,7 @@ from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from paper.wave10.review import critical as intervals
+from paper.wave10.review import critical as intervals, ordering
 from scripts.plot_wave10_step import style, save, INK, TEAL, GRAY, OCHRE, BLUE
 import matplotlib.pyplot as plt
 
@@ -327,6 +327,7 @@ def direct_checks():
 
 
 def main(results):
+    ordering.verify()
     bounds = compare_enclosures()
     demo = direct_checks()
     growth = [compressed(growing(2**j)) for j in range(7, 18)]

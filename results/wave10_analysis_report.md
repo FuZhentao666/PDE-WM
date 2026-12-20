@@ -1385,6 +1385,8 @@ H500 的上界为 125.5005 倍，带均匀横向流速的黏性剪切算例第�
 
 在 9 个有限期限构造上逐步核算 10,105,200 个累计窗口。m=32 时有 183 个不合格，保留该组并标记。其他八组的 10,097,008 个窗口都通过，但其中 4,071,012 个单期收费仍然增加。更大规模的 11 个例子用各阶段的几何和计算，最后一例的比值除以期限为 0.55223，相应极限为 0.57009。这些是数学构造，不能解释为独立训练实验或 Turb 的风险估计。
 
+**四种最坏损失的严格排序。** 同一过渡尺度下，非扩张仿射系统只检查每个前缀的累计代价时，所允许的最坏首项系数仍严格高于一般非扩张系统逐期核验的系数。前者可用正交演化加驱动逼近，后者的上界同时使用等长的首尾两段。两类系统中的逐期检查都比各自的累计检查更严格。结论针对随期限变化的系统族，不能决定具体流场上哪种规则的实际平均代价更小。[完整推导](../docs/WAVE10_CRITICAL_ORDER.md) · [精确证书](../paper/wave10/review/ordering.py) · [独立积分](../tests/test_wave10_ordering.py)。
+
 [证明与条件](../docs/WAVE10_CRITICAL_WINDOW.md) · [系数区间](wave10_archive/theory/critical.csv) · [逐步核验](wave10_archive/theory/critical_direct.csv) · [分段计算](wave10_archive/theory/critical_grouped.csv)。
 
 ![窗口长度与最坏代价比系数](wave10_figures/critical_window.png)
@@ -1594,6 +1596,7 @@ python -I -S paper/wave10/review/rollout.py
 python -I -S paper/wave10/review/windows.py
 python -I -S paper/wave10/review/joint.py
 python -I -S paper/wave10/review/critical.py
+python -I -S paper/wave10/review/ordering.py
 python -I -S paper/wave10/review/contraction.py
 python -I -S paper/wave10/review/expansion.py
 python -I -S paper/wave10/review/flips.py
