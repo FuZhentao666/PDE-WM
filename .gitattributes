@@ -15,3 +15,4 @@ results/wave10_risk/**/*.csv text eol=lf
 results/wave10_risk/**/*.gz binary
 results/wave10_risk/**/*.npz binary
 docs/WAVE10_RISK_PREREGISTRATION.md text eol=lf
+docs/WAVE10_RISK_EXCHANGE.md text eol=lf
