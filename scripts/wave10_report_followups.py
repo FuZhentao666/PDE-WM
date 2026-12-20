@@ -1105,7 +1105,7 @@ def precision_short(a):
     p = read(where)["precision"]
     status = "低于" if p["below_one_percent"] else "未低于"
     return (f"新抽 320 块后，五策略联合失败 {p['failures']:,}/81,920，"
-            f"单侧 95% 上界 {p['upper95']*100:.4f}%，{status} 1%。")
+            f"假设块间独立，单侧 95% 上界 {p['upper95']*100:.4f}%，{status} 1%。")
 
 
 def precision(a):
@@ -1134,7 +1134,7 @@ def precision(a):
                      *(last[k] for k in ("failure_blocks","physical","latent","nonfinite","unavailable"))])
         if name != "union":
             line = [point(policy["500",name,k]) for k in ("cost","gain","cvar10")]
-            adverse = point(policy["500",name,"adverse"],2,100)
+            adverse = point(policy["500",name,"adverse"],4,100)
             delta = "—" if name == "contrast" else point(paired["500","contrast",name,"gain_pp"])
             effects.append([label,*line,adverse,delta])
     group = [r for r in rows(folder/"risk_blocks.csv") if r["arm"]=="union" and r["horizon"]=="500"]
@@ -1144,6 +1144,22 @@ def precision(a):
             sum(x)==p["failures"]==int(last["failure"]) and sum(y>0 for y in x)==p["affected"] and
             str(prod)==p["ordered_survivor_product"] and
             p["below_one_percent"]==(prod*100**320>20*(256*99)**320), "Wrong decision on the union")
+    commentary = ""
+    if (a/"evidence/refit_inputs.json").is_file():
+        from scripts.check_wave10_refit_inputs import checked
+        require(len(checked(a))==320,"Unlinked input regeneration")
+        h = lambda comparator,metric,t="500":paired[t,"contrast",comparator,metric]
+        tail = h("direct","cvar10_change")
+        diff = h("direct","cvar10_delta")
+        adverse_counts = [round(float(policy["500",k,"adverse"]["mean"])*81920)
+                          for k in ("contrast","state","direct","fir")]
+        commentary=f"""
+
+**收益取决于评价期限和对照。** C 比 S 的平均收益差在 20 期为 {point(h("state","gain_pp","20"),3)} 个百分点，200 期为 {point(h("state","gain_pp","200"),3)}，500 期为 {point(h("state","gain_pp"),3)}。对直接反馈 D，500 期 C 的收益差为 {point(h("direct","gain_pp"),3)} 个百分点，原始代价节省为 {point(h("direct","savings"),3)}。在全部起点中 C 严格胜过 D 的占比为 {point(h("direct","strict_win_all"),2,100)}%。C、S、D、FIR 各有 {adverse_counts[0]}、{adverse_counts[1]}、{adverse_counts[2]}、{adverse_counts[3]} 个起点收益为负或不可用。
+
+两个尾部量的含义不同。分别取 C 和 D 各自最差的十分之一，再相减，得到 {point(tail,3)} 个百分点。先在相同起点算 C 减 D，再取这个差值最差的十分之一，得到 {point(diff,3)} 个百分点。前者可对应两组不同起点，后者描述换成 C 时相对 D 损失最大的那些起点。两项都按块内排序、块间等权计算。不能凭平均差值宣称 C 在所有情形下或在其他任务上更好。
+
+[独立输入重建](wave10_archive/evidence/refit_inputs.json)匹配了 1,600 个划分、320 组评测输入和 2,560 组教师输入。[详细结果](../docs/WAVE10_JETS_PRECISION_RESULTS.md)列出全部期限与检查范围。"""
     return f"""### 新数据上的 Jets 联合失败率
 
 **{precision_short(a)}** [追加方案](../docs/WAVE10_JETS_PRECISION.md)看过原组结果后另行锁定，没有复用那 32 个拟合块。在同一多跳变模拟器、相同观测和标称时钟下，每块重新生成训练数据，重训 C、S、D，重新拟合 FIR。把四个策略和零控制放进同一批次。清查了全部 337,920 条新初态指纹及早先的 76,488 个指纹。相同起点有多项报警也只计一次。因数值问题无法执行的整块有 {report['numerical_aborts']} 个，每个整块按 256 次失败计。
@@ -1156,7 +1172,7 @@ def precision(a):
 
 第 500 期的收益和尾部按每块 256 条路径计算后等权平均。最差十分之一使用小数权重。方括号是 20,000 次整块重采样的描述性区间，最后一列是 C 减该行策略。没有给原来的 191 项方向比较增加检验。
 
-{table(["策略","代价","收益 %","最差十分之一 %","负收益或无效 %","C 差值（百分点）"],effects)}
+{table(["策略","代价","收益 %","最差十分之一 %","负收益或无效 %","C 差值（百分点）"],effects)}{commentary}
 
 ![新拟合的失败风险、长期收益与配对差](wave10_figures/jets_precision.png)
 

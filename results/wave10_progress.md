@@ -967,3 +967,13 @@ The anonymous outer verifier now checks ordered identities across all 111 origin
 ## 2026-12-20 09:36 CST · Preparing to report the one-block CPU check
 
 The Windows and Linux tests of the input links passed 101 cases on each system. The anonymous primary package matched byte for byte (SHA-256 `8d07436ee4ab98c0fdfbbb6ec7f73008fc02902aa5c86df09df494897fa55967`). Reporting for the separate CPU reconstruction now checks all 30 rows against recomputed endpoints, including failure changes in either direction and unavailable means. A synthetic change at an earlier horizon prevented publication. 91 relevant Windows tests passed. The assigned reconstruction will start after the parent and input checks finish.
+
+## 2026-12-20 09:48 CST · Prospective Jets risk study completed
+
+The full historical replay command reconstructed 32,642 primary and 7,470 supplementary assignments plus five follow-ups, for 41,352 planned scientific jobs. The current release contains 41,160. The separate charge study accounts for the remaining 192. No simulations were launched by the plan check.
+
+Both integrity runs and all 318 remaining Jets runs finished before unsealing control outcomes. The 320 preparations and 320 joint fits and evaluations had no failed attempts. Across 204,800,000 evaluated policy periods there were **zero joint failures in 81,920 starts**. Under block independence the prespecified one-sided 95% upper limit is **0.931798%**. The guarantee concerns a start under the specified five policies and multi-jump Jets simulator. Three starts had negative gain under C. The [results](../docs/WAVE10_JETS_PRECISION_RESULTS.md) retain all horizons and every pair.
+
+C gained 52.734% at 500. It improved on S by 1.288 percentage points and D by 0.251. C gained more than D on 42,639 starts. The lower-tenth difference between policies was 0.116 points with a descriptive interval crossing zero. In the lower tenth of paired changes, switching to C lost 7.518 points. No direction or superiority claim was added to the earlier 191 tests.
+
+The Linux and Windows exports agreed on all nine CSV and JSON files. The anonymous NumPy reader recomputed 1,000 estimates. Ordered input generation agreed on all new splits and teacher and evaluation inputs. The cross-archive check matched 431 input banks. Rebuilding the standalone example on Windows and Linux gave the same digest. The updated report and 152 related tests passed on Windows after the new results page resolved its link. Separate regrouping and CPU training checks are under way, retaining the parent outcomes unchanged.

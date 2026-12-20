@@ -56,9 +56,9 @@ def render(risk, data):
     style()
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(12.7, 4.6), gridspec_kw={"width_ratios": [1.05, 1., 1.13]})
     fig.subplots_adjust(left=.04, right=.979, top=.71, bottom=.24, wspace=.33)
-    fig.text(.04, .921, "How often does a new Jets fit fail?", size=16, weight="bold")
-    fig.text(.04, .845, "320 independent refits    /    256 common starts per fit    /    Five policies including zero    /    Nominal clock", color=GRAY, size=10)
-    a.set_title("A   Any alarm through 500", loc="left", pad=13)
+    fig.text(.04, .921, "Failure risk on a fresh Jets start after refitting", size=16, weight="bold")
+    fig.text(.04, .845, "320 refits    /    256 common starts per fit    /    Five policies including zero    /    Nominal time step", color=GRAY, size=10)
+    a.set_title("A   Joint failure through 500", loc="left", pad=13)
     a.set_axis_off()
     a.set_xlim(0, 1)
     a.set_ylim(0, 1)
@@ -82,9 +82,12 @@ def render(risk, data):
             y = i+step
             if x is not None:
                 b.plot([x[1], x[2]], [y, y], color=col, lw=2.5)
+                b.annotate(f"{x[0]:.2f}", (x[0], y), xytext=(-6, 0), textcoords="offset points",
+                           ha="right", va="center", color=col, size=8, weight="bold")
             else:
                 b.text(.05, y, "unavailable", color=col, va="center", transform=b.get_yaxis_transform(), size=7)
             b.scatter([x[0] if x else np.nan], [y], color=col, marker=mark, s=29, zorder=4, label=lab if i == 0 else None)
+    b.margins(x=.19)
     b.legend(loc="upper center", bbox_to_anchor=(.5, -.23), ncol=2, frameon=False, handletextpad=.3, fontsize=8.3)
     c.set_title("C   Paired gain difference (pp)", loc="left", pad=13)
     c.set_xticks(range(5), ENDS)
@@ -99,7 +102,7 @@ def render(risk, data):
         if np.isnan(series[:, 0]).any():
             c.text(.02, .96-.075*j, "C − "+label+" has missing values", color=col, transform=c.transAxes, size=7)
     c.legend(loc="upper center", bbox_to_anchor=(.5, -.23), ncol=3, columnspacing=1.1, frameon=False, handlelength=1.2, fontsize=8.3)
-    fig.text(.04, .065, "A uses the matched union.\nB and C show whole-block 95% intervals.", color=GRAY, size=8)
+    fig.text(.04, .048, "A counts alarms or missing gains.\nB and C use the block bootstrap (95%).\nSome intervals lie inside the symbols.", color=GRAY, size=8)
     return fig
 
 
