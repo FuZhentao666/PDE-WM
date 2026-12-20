@@ -94,6 +94,9 @@ def worker(folder):
 def roster(group):
     if group in ("smoke","exact"):
         return tree_jobs(group)
+    if group in ("phasetrial","phase","phasefine","transportfit"):
+        from pde_wm.wave10_risk_phase import config
+        return config(group)
     if group in ("modepilot","modes","fieldmodes"):
         from pde_wm.wave10_risk_modes import config
         return config(group)

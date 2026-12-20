@@ -63,13 +63,11 @@ class Panel:
             from pde_wm.wave10_risk_modes import replacement
             antenna,readout,_=replacement(antenna,spec["period"],variant)
         self.readout=readout.to(device)
-        if variant in ("layout","shift_damp"):
+        if variant in ("layout","shift_damp","mix_shift","mix_hidden"):
             self.sites=(self.sites+self.sites.new_tensor(c.get("shift",[5,7])))%64
         drive=bank["drive"].transpose(0,1).contiguous()
-        if variant=="weaker":
-            drive=drive*.5
-        if variant=="hold":
-            drive=drive[:1].expand_as(drive)
+        from pde_wm.wave10_risk_phase import drive_transfer
+        drive=drive_transfer(drive,variant)
         self.maps=s.spatial_map(antenna,g,device)
         source=s.spatial_map(s.forcing_basis(),g,device)
         self.force=s.linear_combination(drive.reshape(-1,4).to(device),source,g).reshape(h,n,g,-1)
