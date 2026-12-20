@@ -74,3 +74,19 @@ python scripts/check_wave10_refit_inputs.py --receipt /scratch/jet-inputs/genera
 ~~~
 
 The comparison without `--receipt` checks the published reconstruction receipt. For use outside the repository, `--with-refits` on the input packet builder includes these additional references. The archive instructions cover one plant, all primary experiments or the separate Jets series.
+
+### Where the Jets input differences enter
+
+The [paired diagnostic](../results/wave10_archive/evidence/refit_precision.json) reruns the first two of the 320 additional assignments. Each split's start order agrees with its separate generation on the same system. Three additional draws per assignment of 256 fields each construct decorrelated goals. They advance the generator but are excluded from the 1,056 actual starts. Both CPU installations use one numerical thread. The systems have the same PyTorch and NumPy versions as in the KS check.
+
+| Quantity across two blocks | Entries | Unequal on Windows vs Linux | Largest absolute difference |
+| --- | ---: | ---: | ---: |
+| Generator bytes before draws | 333,696 | 0 | 0 |
+| Gaussian inputs to smoothing | 8,650,752 | 84,791 | 4.77e−7 |
+| Filter coefficients | 4,224 | 0 | 0 |
+| Starting vorticity | 8,650,752 | 5,922,329 | 1.91e−6 |
+| Starting vorticity with the Linux Gaussian arrays supplied to Windows | 8,650,752 | 0 | 0 |
+| External drive entries | 768,000 | 0 | 0 |
+| Sensor noise | 9,234,432 | 81,416 | 7.46e−9 |
+
+Restoring just the Gaussian arrays in the local calculation eliminated every numerical difference at the initial fields. Replacing the filter as well gave the same result. The relative norm of the original initial-field differences was below 1.34e−7 in each assignment. On the same Linux host forcing PyTorch to select AVX2 in place of AVX512 left all nine checks and both complete input digests unchanged. This rules out that one change as sufficient here. We have no experiment separating every library, compiler or hardware difference. Small initial discrepancies need not remain small in feedback.

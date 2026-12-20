@@ -192,3 +192,16 @@ def test_jets_projection_differences():
     assert check["fixed_gaussian_and_filter"]["changed"]==0
     assert check["fixed_gaussian"]["changed"]==0
     assert 0<check["change_gaussian_locally"]["changed"]<=4096
+
+
+def test_platform_uses_two_distinct_recipes():
+    from scripts import check_wave10_refit_inputs as verify
+    record=json.loads((builder.ROOT/"results/wave10_archive/evidence/refit_precision.json").read_bytes())
+    summary=verify.platform_check(record)
+    assert summary["gaussian"]["changed"]==84791 and summary["initial"]["changed"]==5922329
+    assert summary["fixed_gaussian"]["changed"]==0
+    with pytest.raises(ValueError,match="mismatch"):
+        verify.platform_check(record,{"17150033":"unrelated"})
+    record["blocks"].reverse()
+    with pytest.raises(ValueError,match="Different"):
+        verify.platform_check(record)

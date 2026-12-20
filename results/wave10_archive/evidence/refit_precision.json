@@ -1,0 +1,313 @@
+{
+  "blocks": [
+    {
+      "linux_avx2": {
+        "comparison": {
+          "change_gaussian_locally": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "evaluation_noise": {
+            "changed": 0,
+            "entries": 4617216,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "filter_spec": {
+            "changed": 0,
+            "entries": 2112,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian_and_filter": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "forcing": {
+            "changed": 0,
+            "entries": 384000,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "gaussian": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "initial": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "states": {
+            "changed": 0,
+            "entries": 166848,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "local": {
+          "bank": "d7d8c48162b25898cf6293a913f7925e37d55b1a9cba090285b24c7503004225",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX2",
+          "inputs": "60d87daadbcb6f5a5e73571fc95113b25ea9b1ee19c1dff660d8301f4b4e126e",
+          "numpy": "1.26.4",
+          "seed": 17150033,
+          "torch": "2.7.1"
+        },
+        "reference": {
+          "bank": "d7d8c48162b25898cf6293a913f7925e37d55b1a9cba090285b24c7503004225",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX512",
+          "inputs": "60d87daadbcb6f5a5e73571fc95113b25ea9b1ee19c1dff660d8301f4b4e126e",
+          "numpy": "1.26.4",
+          "seed": 17150033,
+          "torch": "2.7.1"
+        }
+      },
+      "windows": {
+        "comparison": {
+          "change_gaussian_locally": {
+            "changed": 2959995,
+            "entries": 4325376,
+            "max_absolute": 1.9073486328125e-06,
+            "relative_l2": 1.3363025167970574e-07
+          },
+          "evaluation_noise": {
+            "changed": 40679,
+            "entries": 4617216,
+            "max_absolute": 7.450580596923828e-09,
+            "relative_l2": 8.787584348452148e-09
+          },
+          "filter_spec": {
+            "changed": 0,
+            "entries": 2112,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian_and_filter": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "forcing": {
+            "changed": 0,
+            "entries": 384000,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "gaussian": {
+            "changed": 41933,
+            "entries": 4325376,
+            "max_absolute": 3.5762786865234375e-07,
+            "relative_l2": 8.070073070292537e-09
+          },
+          "initial": {
+            "changed": 2959995,
+            "entries": 4325376,
+            "max_absolute": 1.9073486328125e-06,
+            "relative_l2": 1.3363025167970574e-07
+          },
+          "states": {
+            "changed": 0,
+            "entries": 166848,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "local": {
+          "bank": "361849ae7fa33a21fe46a93cc9a5af50975652c173f4cda212a932072c89767a",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX2",
+          "inputs": "ae2d1f78ce8a98042c589472fd26792616f1da658dc9c05efda04f82462616da",
+          "numpy": "1.26.4",
+          "seed": 17150033,
+          "torch": "2.7.1+cpu"
+        },
+        "reference": {
+          "bank": "d7d8c48162b25898cf6293a913f7925e37d55b1a9cba090285b24c7503004225",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX512",
+          "inputs": "60d87daadbcb6f5a5e73571fc95113b25ea9b1ee19c1dff660d8301f4b4e126e",
+          "numpy": "1.26.4",
+          "seed": 17150033,
+          "torch": "2.7.1"
+        }
+      }
+    },
+    {
+      "linux_avx2": {
+        "comparison": {
+          "change_gaussian_locally": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "evaluation_noise": {
+            "changed": 0,
+            "entries": 4617216,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "filter_spec": {
+            "changed": 0,
+            "entries": 2112,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian_and_filter": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "forcing": {
+            "changed": 0,
+            "entries": 384000,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "gaussian": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "initial": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "states": {
+            "changed": 0,
+            "entries": 166848,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "local": {
+          "bank": "7fc90f1632a3807ec563af754fd6e623133ba30ec15029f48ae1a87848a5a737",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX2",
+          "inputs": "d0bc7dfd864050c7712506211e9566b5d5645afc349b922a5501981f75a0aa50",
+          "numpy": "1.26.4",
+          "seed": 17151136,
+          "torch": "2.7.1"
+        },
+        "reference": {
+          "bank": "7fc90f1632a3807ec563af754fd6e623133ba30ec15029f48ae1a87848a5a737",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX512",
+          "inputs": "d0bc7dfd864050c7712506211e9566b5d5645afc349b922a5501981f75a0aa50",
+          "numpy": "1.26.4",
+          "seed": 17151136,
+          "torch": "2.7.1"
+        }
+      },
+      "windows": {
+        "comparison": {
+          "change_gaussian_locally": {
+            "changed": 2962334,
+            "entries": 4325376,
+            "max_absolute": 1.9073486328125e-06,
+            "relative_l2": 1.339531477109457e-07
+          },
+          "evaluation_noise": {
+            "changed": 40737,
+            "entries": 4617216,
+            "max_absolute": 7.450580596923828e-09,
+            "relative_l2": 8.752079513910835e-09
+          },
+          "filter_spec": {
+            "changed": 0,
+            "entries": 2112,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "fixed_gaussian_and_filter": {
+            "changed": 0,
+            "entries": 4325376,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "forcing": {
+            "changed": 0,
+            "entries": 384000,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          },
+          "gaussian": {
+            "changed": 42858,
+            "entries": 4325376,
+            "max_absolute": 4.76837158203125e-07,
+            "relative_l2": 8.149553215588955e-09
+          },
+          "initial": {
+            "changed": 2962334,
+            "entries": 4325376,
+            "max_absolute": 1.9073486328125e-06,
+            "relative_l2": 1.339531477109457e-07
+          },
+          "states": {
+            "changed": 0,
+            "entries": 166848,
+            "max_absolute": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "local": {
+          "bank": "24deff251b0ea37a07686b9eea8abd90fc9daa5e1d3f0fb2a06e414ea5f91c40",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX2",
+          "inputs": "9de73c0ede4e4c4d849192af820d1de485187e5763d760bc013186dd40efe3d7",
+          "numpy": "1.26.4",
+          "seed": 17151136,
+          "torch": "2.7.1+cpu"
+        },
+        "reference": {
+          "bank": "7fc90f1632a3807ec563af754fd6e623133ba30ec15029f48ae1a87848a5a737",
+          "code": "b5211bd910f2838d7fb087c0e6bb60cd479734edc1f22305b37ca08097fc4b46",
+          "cpu": "AVX512",
+          "inputs": "d0bc7dfd864050c7712506211e9566b5d5645afc349b922a5501981f75a0aa50",
+          "numpy": "1.26.4",
+          "seed": 17151136,
+          "torch": "2.7.1"
+        }
+      }
+    }
+  ],
+  "diagnostic": "fe0ffe03364986798ccbf7bd5148be62be09d37de3e213389c89a4833e6cc359"
+}

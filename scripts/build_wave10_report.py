@@ -252,11 +252,16 @@ def inputs(a):
     n,f=q["evaluation_noise"],q["train_field"]
     require(len(q)==34 and q["uniform_draw"]["changed"]==q["train_initial"]["changed"]==0 and
             (n["changed"],n["entries"])==(9122,1026048) and f["changed"]>0,"Precision comparison changed")
+    from scripts.check_wave10_refit_inputs import platform_check
+    jet=platform_check(read(d/"refit_precision.json"))
+    white,start=jet["gaussian"],jet["initial"]
     return f"""### 从锁定的种子复原主实验输入
 
 对每个环境的 5 份交叉数据和 32 个新块，从头生成全部短期数据、评测输入与 8 批教师的外生输入。Linux 上 [111 项逐组核对](wave10_archive/evidence/input_replay.json)均与[原始指纹](wave10_archive/evidence/input_digests.csv)逐位一致。{count('splits')} 个划分共 {count('starts'):,} 个初态，同一环境内未发现完全重复的初态。主实验实际使用 {len(ref)*256:,} 个不同起点，关联 {count('panels')} 次控制器评测。同一批初态上的多次训练保持配对。
 
-KS 数据 310017 在 Linux 改用 [AVX2](wave10_archive/evidence/input_avx2.json) 后依然通过。[Windows 原样重放](wave10_archive/evidence/input_windows.json)未通过，944 个初态一致，评测噪声却有 {n['changed']:,}/{n['entries']:,} 项不同，最大绝对偏差 {n['max_absolute']:.3g}，训练场相对 L2 偏差 {f['relative_l2']:.3g}。[逐数组对照](wave10_archive/evidence/input_precision.json)发现均匀随机数相同，正态随机数已不同。[复原程序](../docs/WAVE10_INPUT_REPLAY.md)保留严格判据。此项不重训模型，也未重新模拟教师的全部未来轨迹。共用实现可能掩盖共同错误，指纹本身无法证明随机流独立或测试信息从未影响研究决策。"""
+KS 数据 310017 在 Linux 改用 [AVX2](wave10_archive/evidence/input_avx2.json) 后依然通过。[Windows 原样重放](wave10_archive/evidence/input_windows.json)未通过，944 个初态一致，评测噪声却有 {n['changed']:,}/{n['entries']:,} 项不同，最大绝对偏差 {n['max_absolute']:.3g}，训练场相对 L2 偏差 {f['relative_l2']:.3g}。[逐数组对照](wave10_archive/evidence/input_precision.json)发现均匀随机数相同，正态随机数已不同。[复原程序](../docs/WAVE10_INPUT_REPLAY.md)保留严格判据。此项不重训模型，也未重新模拟教师的全部未来轨迹。共用实现可能掩盖共同错误，指纹本身无法证明随机流独立或测试信息从未影响研究决策。
+
+新增 Jets 的[前两组跨平台对照](wave10_archive/evidence/refit_precision.json)覆盖 2,112 个初态。在抽样前的随机数生成器状态相同、外力和滤波系数相同的情况下，{white['entries']:,} 个正态分量有 {white['changed']:,} 个不同。平滑和归一化后，初态有 {start['changed']:,} 个分量不同，最大绝对偏差 {start['maximum']:.3g}。把 Linux 生成的正态数组交给 Windows 重新平滑，两组初态均逐位相同。在 Linux 主机上从 AVX512 切到 AVX2，九项对照全部一致。此结果定位的是这两组初态，不能外推到训练后或长时闭环。"""
 
 
 def training(a):

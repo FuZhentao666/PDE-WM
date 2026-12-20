@@ -70,9 +70,49 @@ def validate(rows, generated):
     return rows
 
 
+def platform_check(doc, draws=None):
+    expected={"initial":4325376, "gaussian":4325376, "states":166848,
+              "evaluation_noise":4617216, "forcing":384000, "filter_spec":2112,
+              "fixed_gaussian":4325376, "fixed_gaussian_and_filter":4325376,
+              "change_gaussian_locally":4325376}
+    source=sha256(primary.code()).hexdigest()
+    diagnostic=sha256((primary.SOURCE/"precision.py").read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+    need(doc["diagnostic"]==diagnostic and len(doc["blocks"])==2, "Missing platform records")
+    totals={k:dict(entries=0,changed=0,maximum=0.) for k in expected}
+    for ds,block in zip(draw.SEEDS[:2],doc["blocks"],strict=True):
+        w,v=block["windows"],block["linux_avx2"]
+        need(w["reference"]==v["reference"] and w["reference"]["cpu"]=="AVX512" and
+             v["local"]["cpu"]==w["local"]["cpu"]=="AVX2" and
+             v["local"]["inputs"]==v["reference"]["inputs"] and
+             v["local"]["bank"]==v["reference"]["bank"],"Changed Linux comparison")
+        if draws is not None:
+            need(w["reference"]["inputs"]==draws[str(ds)],"Platform mismatch with independent draw")
+        for item in (w,v):
+            need(all(r["code"]==source and r["seed"]==ds for r in (item["reference"],item["local"])),
+                 "Different platform inputs")
+            need(set(item["comparison"])==set(expected),"Missing comparison")
+            for k,m in item["comparison"].items():
+                need(m["entries"]==expected[k] and 0<=m["changed"]<=expected[k] and
+                     0<=m["max_absolute"]<math.inf and (m["changed"]==0)==(m["max_absolute"]==0),
+                     "Invalid discrepancy")
+                if item is w:
+                    t=totals[k]
+                    t["changed"]+=m["changed"]
+                    t["entries"]+=m["entries"]
+                    t["maximum"]=max(t["maximum"],m["max_absolute"])
+                if item is v or k in ("states","forcing","filter_spec","fixed_gaussian","fixed_gaussian_and_filter"):
+                    need(m["changed"]==0,"Unexpected differences in "+k)
+        q=w["comparison"]
+        need(q["change_gaussian_locally"]==q["initial"] and
+             q["initial"]["changed"]>q["gaussian"]["changed"]>0, "Failed field intervention")
+    return totals
+
+
 def checked(archive, *, history=None, receipt=None):
     path = receipt or archive/"evidence/refit_inputs.json"
-    return validate(references(archive,history), json.loads(path.read_bytes()))
+    generated=json.loads(path.read_bytes())
+    platform_check(json.loads((archive/"evidence/refit_precision.json").read_bytes()),generated["receipts"])
+    return validate(references(archive,history), generated)
 
 
 if __name__=="__main__":
