@@ -148,20 +148,24 @@ def verify(rows,replay):
             "Input replay digest mismatch")
 
 
-def sources(rows):
+def sources(rows,refits=None):
     raw = (json.dumps(rows,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
-    return {"regenerate.py":code(), "inputs.json":clean_text("inputs.json",raw),
+    files = {"regenerate.py":code(), "inputs.json":clean_text("inputs.json",raw),
             "precision.py":clean_text("precision.py",(SOURCE/"precision.py").read_bytes()),
             "README.md":clean_text("README.md",(SOURCE/"INPUTS.md").read_bytes())}
+    if refits is not None:
+        extra = (json.dumps(refits,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+        files["refits.json"]=clean_text("refits.json",extra)
+    return files
 
 
-def packet(rows,out):
+def packet(rows,out,refits=None):
     out.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as t:
         root=Path(t)
         d=root/"inputs"
         d.mkdir()
-        for name, data in sources(rows).items():
+        for name, data in sources(rows,refits).items():
             (d/name).write_bytes(data)
         file=root/"output.zip"
         write_packet(d,file)
@@ -174,6 +178,7 @@ if __name__=="__main__":
     p.add_argument("--results",type=Path,default=ROOT/"results")
     p.add_argument("--out",type=Path)
     p.add_argument("--packet",type=Path)
+    p.add_argument("--with-refits",action="store_true",help="Include the 320 verified fresh Jets assignments")
     p.add_argument("--verify",type=Path,help="Compare a full regeneration summary to all reference entries")
     a=p.parse_args()
     ref=references(a.results)
@@ -183,4 +188,8 @@ if __name__=="__main__":
     if a.out or not (a.packet or a.verify):
         csv_summary(a.out or a.results/"wave10_archive/evidence",ref)
     if a.packet:
-        packet(ref,a.packet)
+        extra=None
+        if a.with_refits:
+            from scripts.check_wave10_refit_inputs import checked
+            extra=checked(a.results/"wave10_archive")
+        packet(ref,a.packet,extra)

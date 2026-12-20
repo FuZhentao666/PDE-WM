@@ -577,6 +577,7 @@ def audit(root, tmp, partial):
         run("export_wave10_charge","--out",a/"charge","--verify")
     if not partial or (a/"jets_precision/manifest.json").is_file():
         run("export_wave10_precision","--out",a/"jets_precision","--verify")
+        run("check_wave10_refit_inputs","--archive",a)
     pilot = partial and read(a/"return/manifest.json")["jobs"] == 8
     run("check_wave10_return_signs", "--out", a/"return", *(["--pilot"] if pilot else []))
 

@@ -61,3 +61,16 @@ python scripts/build_wave10_input_packet.py --verify replay-all/summary.json
 ~~~
 
 The replay destination must be new. Use fewer workers when appropriate. See the [driver instructions](../paper/wave10/review/INPUTS.md) for a cross-platform difference check. The temporary arrays used for that comparison stay outside the public record.
+
+## Additional Jets refits
+
+These runs check the input generation underlying [one prospective risk target](WAVE10_JETS_PRECISION.md). A [separate driver](../scripts/replay_wave10_refit_inputs.py) extracts the synthetic generator and runs it on CPU in a fresh working directory. It receives neither the datasets and fits from the study nor a set of reference digests. The outputs contain checksums and timing only. The check covers the 320 assignments, five splits and eight teacher input batches per assignment. It does not run a training loop. An input check is a separate data reconstruction outside the [technical trajectory index](WAVE10_TECHNICAL_INDEX.md).
+
+After export the [comparison](../scripts/check_wave10_refit_inputs.py) binds all of the digests to the two original jobs for each block. A numerical training abort remains a failure under the statistical protocol. If any assigned teacher inputs are missing, this check cannot certify full input reproduction.
+
+~~~bash
+python scripts/replay_wave10_refit_inputs.py --out /scratch/jet-inputs --workers 14
+python scripts/check_wave10_refit_inputs.py --receipt /scratch/jet-inputs/generated.json
+~~~
+
+The comparison without `--receipt` checks the published reconstruction receipt. For use outside the repository, `--with-refits` on the input packet builder includes these additional references. The archive instructions cover one plant, all primary experiments or the separate Jets series.

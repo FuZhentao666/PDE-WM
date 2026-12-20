@@ -1336,6 +1336,7 @@ def reproduction(partial):
                               "python scripts/build_wave10_intervention_packet.py\n"
                               "python scripts/build_wave10_distance_packet.py\n"
                               "python scripts/build_wave10_charge_packet.py\n"
+                              "python scripts/check_wave10_refit_inputs.py\n"
                               "python scripts/build_wave10_precision_packet.py\n"
                               "python scripts/build_wave10_crossing_packet.py --workers 4\n"
                               "python scripts/build_wave10_device_packet.py\n"
@@ -1344,6 +1345,7 @@ def reproduction(partial):
                               "python scripts/check_wave10_multiplicity.py --packet output/review/multiplicity-audit.zip\n"
                               "python scripts/build_wave10_review_bundle.py --existing output/review --workers 4\n")
     flag=" --partial" if partial else ""
+    inputs="" if partial else " --with-refits"
     return f"""## 12　复现实验与统计
 
 使用包含历史提交的完整克隆，在仓库根目录执行。先安装与设备兼容的 PyTorch，再按[依赖列表](../requirements-wave10.txt)准备隔离环境。使用[复现说明](../docs/WAVE10_REPRODUCTION.md)区分离线证据核对和重新训练。{"当前命令仅验证已发布部分。" if partial else "完整核对会重算清单关联和独立检验。"}
@@ -1365,7 +1367,7 @@ python scripts/build_wave10_example.py --check
 
 ~~~bash
 python scripts/build_wave10_report.py{flag} --check
-python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip
+python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip{inputs}
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
 python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip

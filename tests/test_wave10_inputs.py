@@ -130,3 +130,65 @@ def test_isolated_refit_draw_resume(tmp_path,monkeypatch):
     path.write_text(json.dumps(body),encoding="utf8")
     with pytest.raises(ValueError,match="order"):
         run.regenerate((seed,tmp_path))
+
+
+def test_reference_assignment_and_trial_contamination():
+    from scripts import check_wave10_refit_inputs as verify
+    ds=verify.draw.SEEDS[0]
+    sha=builder.digest
+    starts={k:[sha([k,i]) for i in range(n)] for k,n in (
+        ("train_100",256),("test_id",256),("val_id",32),("test_ood",256),("test_drift",256))}
+    initial={k:sha(v) for k,v in starts.items()}
+    fields={k:sha([k]) for k in starts}
+    bank=dict(initial=initial["test_id"],forcing=sha(0),noise=sha(1),mask=sha(2))
+    gen=dict(starts=starts,initial_id=initial,split_hashes=fields,
+             bank=dict(eval_seed=740000+ds,hashes=bank,input_id=sha(bank)))
+    teachers=[dict(input_id=sha([j]),ds=ds,training_seed=5000000+100*ds+j,
+                   split="train_100") for j in range(8)]
+    a=dict(dataset_seed=ds,environment="jets",metrics=gen)
+    b=dict(dataset_seed=ds,environment="jets",metrics=dict(prepare_id=sha(gen),continuations=teachers))
+    row=verify.reference(ds,a,b)
+    assert row["starts"]["test_id"]["ordered"]==sha(starts["test_id"])
+    assert row["teachers"]==[sha([k]) for k in range(8)]
+    teachers.reverse()
+    with pytest.raises(ValueError,match="teacher"):
+        verify.reference(ds,a,b)
+    teachers.clear()
+    with pytest.raises(ValueError,match="Incomplete"):
+        verify.reference(ds,a,b)
+
+
+def test_all_refit_receipts_and_source(monkeypatch):
+    from scripts import check_wave10_refit_inputs as verify
+    from hashlib import sha256
+    rows=[dict(dataset=ds) for ds in verify.draw.SEEDS]
+    monkeypatch.setattr(builder,"code",lambda:b"code")
+    summary=dict(generated=320,starts=337920,splits=1600,teachers=2560,
+                 workers=14,threads=1,complete=True,process_seconds=1.,
+                 source=sha256(b"code").hexdigest(),
+                 receipts={str(r["dataset"]):builder.digest(r) for r in rows})
+    assert verify.validate(rows,summary)==rows
+    with pytest.raises(ValueError,match="Incomplete"):
+        verify.validate(rows[:-1],summary)
+    with pytest.raises(ValueError,match="generator"):
+        verify.validate(rows,dict(summary,source="bad"))
+    summary["receipts"][str(rows[-1]["dataset"])]="0"*64
+    with pytest.raises(ValueError,match="discrepancy"):
+        verify.validate(rows,summary)
+
+
+def test_jets_projection_differences():
+    import torch
+    rng=np.random.default_rng(1111)
+    white=rng.normal(size=(32,1,64,64)).astype("f4")
+    kernel=np.exp(-np.arange(64*33).reshape(64,33)*.01).astype("f4")
+    starts=precision.rebuild(torch,white,kernel)
+    data={"gaussian":white,"initial":starts,"filter_spec":kernel}
+    assert all(v["changed"]==0 for v in precision.crossed(data,data).values())
+    altered=white.copy()
+    altered[0,0,32,27]+=.25
+    updated=dict(data,gaussian=altered,initial=precision.rebuild(torch,altered,kernel))
+    check=precision.crossed(updated,data)
+    assert check["fixed_gaussian_and_filter"]["changed"]==0
+    assert check["fixed_gaussian"]["changed"]==0
+    assert 0<check["change_gaussian_locally"]["changed"]<=4096

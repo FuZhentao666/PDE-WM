@@ -905,3 +905,9 @@ The full reproduction plan now includes the Jets preparation and evaluation swit
 Windows and Linux generated the same seven-file CPU example, SHA-256 `43e9e0ebf4b58fcde8c01f9ec0786a7bbaf6096a20c83b217cffbdcdee4e2ec8`. The standalone programs completed on both.
 
 Before examining any of the 320 additional Jets outcomes, prepare a separate input reconstruction. It imports only the extracted data-generation functions in an isolated working directory. From the assigned seeds, regenerate all five splits, evaluation inputs and eight sets of training extension inputs for every fit. Save digests only. Compare to the study receipts after the complete export. This repeats input generation alone. It adds no model or fit to the study and cannot certify independence. A synthetic resume test checks that reversing start order is rejected.
+
+## 2026-12-20 08:06 China Standard Time · Jets input clearance
+
+All 320 preparations completed. The frozen comparison checked 76,488 earlier starts, 337,920 new starts and 262,400 seed assignments. The clearance digest is `162f8fe674866694afb55ecd71f83093cd18a848ac854ab135104fea7472aac4`. The two preassigned GPU pilots started at 08:04:35. The independent CPU input reconstruction is separate from these tasks and remains in progress.
+
+Both Windows input pilots differed from the independent Linux draws on initial fields and noise. Their held external forcing and observation masks matched. We added a paired diagnostic holding the Gaussian input and Fourier filter fixed. The first diagnostic counted additional draws for decorrelated goals, causing the start-order assertion to fail. The correction preserves the full draw sequence then selects the initial fields entering the five split payloads. The frozen study routines are unchanged.

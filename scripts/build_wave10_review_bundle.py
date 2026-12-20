@@ -13,14 +13,14 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from paper.wave10.review import audit, verify
-from scripts import build_wave10_supplement as main
+from scripts import build_wave10_supplement as main, check_wave10_refit_inputs as jets
 from scripts.wave10_review_storage import write_packet
 
 
 def generate(results, folder, workers):
     from scripts import build_wave10_input_packet as inputs, build_wave10_example as example
     from scripts import build_wave10_crossing_packet as crossing
-    inputs.packet(inputs.references(results), folder/"inputs.zip")
+    inputs.packet(inputs.references(results), folder/"inputs.zip", jets.checked(results/"wave10_archive"))
     example.build(folder/"example.zip")
     main.build(results, folder/"supplement.zip")
     crossing.build(results/"wave10_archive", folder/"crossing.zip", workers=workers, stats_only=True)
@@ -32,7 +32,7 @@ def check_optional(name, archive, results):
     if name == "example.zip":
         expected = example.sources()
     elif name == "inputs.zip":
-        expected = inputs.sources(inputs.references(results))
+        expected = inputs.sources(inputs.references(results), jets.checked(results/"wave10_archive"))
     else:
         raise ValueError("Unexpected optional archive")
     audit.need(sorted(archive.namelist()) == sorted(expected)
