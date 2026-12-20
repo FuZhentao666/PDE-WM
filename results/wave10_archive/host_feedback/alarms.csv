@@ -1,0 +1,16 @@
+environment,arm,starts,compared,different,sign_changed,positive_lost,positive_gained,undefined_gpu,undefined_cpu,identical_actions,first_nonfinite_changed,first_nonfinite_new,first_nonfinite_lost,first_latent_changed,first_latent_new,first_latent_lost,first_physical_changed,first_physical_new,first_physical_lost,gpu_bad,cpu_bad,new_bad,lost_bad
+ks,zero,8192,8192,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0
+ks,contrast,8192,8192,8164,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ks,state,8192,8192,8158,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ks,direct,8192,8192,8160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ks,fir,8192,8192,8174,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+jets,zero,8192,8192,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0
+jets,contrast,8192,8192,8192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+jets,state,8192,8192,8192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+jets,direct,8192,8192,8192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+jets,fir,8192,8192,8192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+turb,zero,8192,8189,0,0,0,0,1,2,32,3,2,1,0,0,0,3,2,1,1,2,2,1
+turb,contrast,8192,8189,8189,993,523,470,1,2,0,0,0,0,0,0,0,0,0,0,1,2,2,1
+turb,state,8192,8189,8189,408,206,202,1,2,0,0,0,0,0,0,0,0,0,0,1,2,2,1
+turb,direct,8192,8189,8189,1230,627,603,1,2,0,0,0,0,0,0,0,0,0,0,1,2,2,1
+turb,fir,8192,8189,8189,514,251,263,1,2,0,0,0,0,0,0,0,0,0,0,1,2,2,1

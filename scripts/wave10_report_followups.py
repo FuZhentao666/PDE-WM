@@ -649,7 +649,7 @@ def host_feedback(a):
             lost+=x
             desc="多数反转" if rev else "C 减 "+NAMES[arm]
             comparisons.append([NAMES[e],desc,gpu,host,x,y,"是" if d else "否",r["sign_changed"],
-                                r["compared"],ci(r,"delta",3,100 if rev else 1,("_low","_high"))])
+                                r["compared"],ci(r,"delta",6,100 if rev else 1,("_low","_high"))])
         for name in ("zero","contrast","state","direct","fir"):
             z=arms[e,name]
             flags=[int(z[k]) for k in ("gpu_bad","cpu_bad","new_bad","lost_bad")]
@@ -661,7 +661,7 @@ def host_feedback(a):
             "Wrong total number of flips")
     return f"""### 换成 CPU 后，闭环反馈是否改变原决策
 
-[平台复核](../docs/WAVE10_HOST_FEEDBACK.md)重新运行 192 个原始批次，使用同一组输入与权重，保留各自完整的批量结构。每一步根据 CPU 演化出来的状态重新观测、计算和执行动作。三个任务共用原有 24,576 个初态。对照原加速器结果，重新算 12 个主比较和 3 个多数反转事件。每项仍有 32 个配对块，按原门槛 26 票检查。这里重放了 {stats['paired_decisions']} 个判断，CPU 新增 {won} 票、失去 {lost} 票，{changes} 项跨越门槛。它们不增加原有独立样本或检验数。
+[平台复核](../docs/WAVE10_HOST_RESULTS.md)依照[冻结方案](../docs/WAVE10_HOST_FEEDBACK.md)重新运行 192 个原始批次，使用同一组输入与权重，保留各自完整的批量结构。每一步根据 CPU 演化出来的状态重新观测、计算和执行动作。三个任务共用原有 24,576 个初态。对照原加速器结果，重新算 12 个主比较和 3 个多数反转事件。每项仍有 32 个配对块，按原门槛 26 票检查。这里重放了 {stats['paired_decisions']} 个判断，CPU 新增 {won} 票、失去 {lost} 票，{changes} 项跨越门槛。它们不增加原有独立样本或检验数。
 
 原列与 CPU 列是整块合格次数，单侧两列对应只在一个平台成立的块。“符号变化”按可比较初态计，包括从零变为非零或相反。多数反转对应每个初态是否同时有正的一步总节省和负的长期收益。末列为 CPU 减原平台的平均配对差，每个任务的前四行按收益百分点，多数反转按初态比例的百分点。区间以块重采样，缺失时不补值。
 

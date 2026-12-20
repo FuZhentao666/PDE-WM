@@ -1,0 +1,25 @@
+{
+  "version": "feedback-host-1",
+  "commit": "e1c32d2ab2e7f7c327fe85bc4d75c6dd74faff68",
+  "jobs": 192,
+  "series_sha256": "3e866dc8ee9f19ab566b228789160e10e3429cfdd17ea731dae7a10be19cbfbd",
+  "recipe_sha256": "cf02b6c44d7138e4087d70df2afca89892070c584468e66a0e9ce5ceb9f4bdb6",
+  "roster_sha256": "6243da95e61f64eb21b268632f91b681a8470519a26f48c9abbbd5b03afa9955",
+  "software": [
+    "2.7.1"
+  ],
+  "architectures": [
+    "x86_64"
+  ],
+  "sum_of_process_seconds": 1077555.6806309316,
+  "starts": 24576,
+  "paired_decisions": 480,
+  "primary_decisions": 384,
+  "wins_lost": 5,
+  "wins_gained": 5,
+  "rule_changes": 0,
+  "original_threshold": 26,
+  "bootstrap_blocks": 32,
+  "bootstrap_repeats": 20000,
+  "seed": 20261217
+}

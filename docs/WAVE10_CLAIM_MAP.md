@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 早期开发策略是否受训练随机数复用影响 | [两种修正](WAVE10_STREAM_REPAIR.md) · [全部收益](../results/wave10_archive/dev_streams/endpoints.csv) · [配对差](../results/wave10_archive/dev_streams/changes.csv) | 三套训练安排在 H20 与 H500 都有符号反转。每个配置只有一次拟合，换批次的效应与随机数复用的效应不可分离 |
 | 每次训练与评测的输入能否从种子复原 | [核对范围](WAVE10_INPUT_REPLAY.md) · [111 项指纹](../results/wave10_archive/evidence/input_digests.csv) · [跨平台偏差](../results/wave10_archive/evidence/input_precision.json) | 主比较的 37 组输入在每个环境内核对。共同代码缺陷、结果驱动的研究决策和随机流相关性须另查 |
+| CPU 闭环是否复现原判断 | [平台复核](WAVE10_HOST_RESULTS.md) · [全部块](../results/wave10_archive/host_feedback/blocks.csv) · [符号与缺失](../results/wave10_archive/host_feedback/paired.csv) | 15 组总票数不变，480 个分块判断中有 10 个改变。Turb 有 993 个起点的 C 收益符号改变，原来 1 个与新增 2 个未定义参考不重合 |
 | 默认阵列能否长期节省代价 | [锁定方案](WAVE10_INTERNAL_PREREGISTRATION.md) · [十二项主比较](../results/wave10_archive/internal/primary.csv) · [逐训练标签](../results/wave10_archive/internal/by_seed.csv) · [逐数据集](../results/wave10_archive/internal/by_dataset.csv) | H500 为主。每任务每个随机策略有 1,280 个不同起点。八次训练共享这些起点。FIR 只拟合五次 |
 | 模型训练是否遵守各自的数据预算 | [训练处置](WAVE10_METHOD_DESIGN.md) · [有效监督行数](../results/wave10_archive/evidence/teacher_counts.csv) · [759 个模型](../results/wave10_archive/evidence/primary_fits.csv) | 8 个分片共用训练起点池，屏蔽仅在训练失效后生效。与只用短轨迹的控制器不能作等数据量比较 |
 | C 额外强调控制方向是否有益 | [独立配对](../results/wave10_archive/replication/comparison_blocks.csv) · [完整块判决](../results/wave10_archive/replication/batch_events.csv) · [53 项检验](../results/wave10_archive/replication/sign_tests.csv) | 只有 C 与 S 隔离训练损失。胜率门槛针对每块 256 个起点的合格事件。C 对 D 三项都不通过 |
