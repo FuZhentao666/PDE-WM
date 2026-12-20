@@ -160,3 +160,34 @@ def test_endpoint_receipt(tmp_path,case):
     (tmp_path/"identity.json").write_bytes(b"{}")
     with pytest.raises(ValueError,match="File digest mismatch"):
         chk.verify_run(tmp_path)
+
+
+def test_report_verifies_all_cpu_horizons(tmp_path,monkeypatch):
+    from scripts import check_wave10_rehearsal as chk, wave10_report_followups as report
+    root=tmp_path/"rehearsal"
+    assert report.rehearsal(tmp_path)==""
+    root.mkdir()
+    (root/"assignment.json").write_text(json.dumps(dict(runtime=120,earlier_attempts=[])))
+    before=chk.ref.blank(False)
+    after=chk.ref.blank(False)
+    for z in (before,after):
+        z["costs"].fill(0)
+    before["first"][1,14,2]=20
+    after["first"][1,16,3]=22
+    after["costs"][1,:,16,3]=np.nan
+    actual=chk.summarize(before,after)
+    monkeypatch.setattr(chk,"check",lambda a:actual)
+    def save():
+        with (root/"comparison.csv").open("w",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=list(actual[0]))
+            writer.writeheader()
+            writer.writerows(actual)
+    save()
+    result=report.rehearsal(tmp_path)
+    assert "新增 1 个，消失 1 个" in result and "CPU 无效" in result and "—" in result
+    table=actual[1]
+    table["cost_changed"]+=1
+    save()
+    table["cost_changed"]-=1
+    with pytest.raises(ValueError,match="Unverified CPU"):
+        report.rehearsal(tmp_path)

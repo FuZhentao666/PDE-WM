@@ -1376,6 +1376,7 @@ def reproduction(partial):
                               "python scripts/build_wave10_distance_packet.py\n"
                               "python scripts/build_wave10_charge_packet.py\n"
                               "python scripts/check_wave10_refit_inputs.py\n"
+                              "python scripts/check_wave10_rehearsal.py\n"
                               "python scripts/build_wave10_precision_packet.py --with-width\n"
                               "python scripts/build_wave10_crossing_packet.py --workers 4\n"
                               "python scripts/build_wave10_device_packet.py\n"
@@ -1465,7 +1466,7 @@ def report(root,partial):
 
 本版不提前给最终分数。整组结果与论文附录齐备后，由独立审稿人检查测试信息泄漏、基线的可比性、不同重采样单位、失败入账、理论量词和主张强度。上一轮 4/10 的模拟评分仅用于了解项目起点。"""
     parts=[opening(partial,a),historical(a),scope,followups.technical(a),inputs(a),followups.stream_inventory(a),training(a),followups.dev_replay(a),followups.actuation(a),followups.platform(a),
-           primary(a),followups.block_risk(a),followups.precision(a),followups.width(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
+           primary(a),followups.block_risk(a),followups.precision(a),followups.width(a),followups.rehearsal(a),followups.feedback_pair(a),followups.host_feedback(a),completion(a),weighting(a),mechanism(a),
            ablations(a),continuation(a),margins(a),followups.veto(a),followups.crossing(a),followups.drive_signs(a),followups.margin(a),followups.charge(a),followups.separation(a),
            ks(a),persistence(a),signed(a),followups.feedback(a),resolution(a),external(a),followups.epoch_replay(a),followups.multiplicity(a),
            theory(a),ratio(a),transport(a),earlier(a),local_margin(a),driven(a),rollout(a),window_bound(a),joint_bound(a),critical_window(a),two_step(a),fixed_system(a),expansion(a),preview(a),flips(a),forced(a),shear(a),limitations(),novelty(),pending,route(),reproduction(partial)]

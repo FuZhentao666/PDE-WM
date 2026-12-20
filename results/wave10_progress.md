@@ -963,3 +963,7 @@ The [sensitivity calculation](../docs/WAVE10_RISK_SENSITIVITY.md) was fixed at 8
 Linux at 86e2661 rebuilt 445 statistical products plus the associated checks in 2,766 seconds using an isolated copy. This partial rehearsal excludes the later studies. It does not certify the final release.
 
 The anonymous outer verifier now checks ordered identities across all 111 original input banks and 320 prospective assignments. It independently rehashes each split's ordered starting-field digests for the latter. Windows matched the 111 public input records to their actual evaluation identities, and 101 related tests passed. Synthetic substitutions of blocks, masks, teachers, training labels, bank identities and within-split positions were rejected. The check runs in both short and full modes. The original 320-block outcome file is still unopened. The linkage reads supplied fingerprints and cannot prove the provenance of a simulation.
+
+## 2026-12-20 09:36 CST · Preparing to report the one-block CPU check
+
+The Windows and Linux tests of the input links passed 101 cases on each system. The anonymous primary package matched byte for byte (SHA-256 `8d07436ee4ab98c0fdfbbb6ec7f73008fc02902aa5c86df09df494897fa55967`). Reporting for the separate CPU reconstruction now checks all 30 rows against recomputed endpoints, including failure changes in either direction and unavailable means. A synthetic change at an earlier horizon prevented publication. 91 relevant Windows tests passed. The assigned reconstruction will start after the parent and input checks finish.
