@@ -1,0 +1,19 @@
+{
+  "accelerator": 8,
+  "added_tests": 0,
+  "block": 12,
+  "candidates": 325000,
+  "cpu": 2,
+  "decisions": 65000,
+  "estimates": 650,
+  "manifest": "2dcc892a160e18418078d18803097e2cedde121b7c2ca7e80b4a349aa9528ae2",
+  "new_starts": 0,
+  "parent_dataset": 211621411,
+  "periods": 500,
+  "policy": "oracle_each4",
+  "selected_after_outcomes": true,
+  "slot": 15,
+  "starts": 16,
+  "table": "8a876c775ca8df81174f652d15c4aab119998d0b63b115afb9602b1218bb23f1",
+  "technical_runs": 10
+}

@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "checks": 2075,
+  "new_independent_tests": 0,
+  "groups": {
+    "actuation": {
+      "jobs": 327,
+      "device": "cuda",
+      "recorded_prior_failures": 0,
+      "seconds": 23691.173678801395
+    },
+    "cg_epochs": {
+      "jobs": 216,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 56186.59066024376
+    },
+    "crossed_fixed": {
+      "jobs": 135,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 558939.0383040861
+    },
+    "crossed_online": {
+      "jobs": 135,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 748635.1666516806
+    },
+    "crossing": {
+      "jobs": 192,
+      "device": "cuda",
+      "recorded_prior_failures": 0,
+      "seconds": 25686.702868640656
+    },
+    "dev_streams": {
+      "jobs": 16,
+      "device": "cuda",
+      "recorded_prior_failures": 0,
+      "seconds": 7975.949901103508
+    },
+    "field_flux": {
+      "jobs": 8,
+      "device": "cuda",
+      "recorded_prior_failures": 0,
+      "seconds": 12814.914103441406
+    },
+    "field_gradient": {
+      "jobs": 2,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 1570.972187514184
+    },
+    "host_pilot": {
+      "jobs": 6,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 9330.746992622502
+    },
+    "independent_host": {
+      "jobs": 192,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 1077555.6806309316
+    },
+    "inspection": {
+      "jobs": 327,
+      "device": "cpu",
+      "recorded_prior_failures": 6,
+      "seconds": 29.682573889847845
+    },
+    "mask": {
+      "jobs": 6,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 9820.2
+    },
+    "panel_width": {
+      "jobs": 320,
+      "device": "cuda",
+      "recorded_prior_failures": 0,
+      "seconds": 36490.988
+    },
+    "rehearsal": {
+      "jobs": 1,
+      "device": "cpu",
+      "recorded_prior_failures": 0,
+      "seconds": 3587.5638666909654
+    },
+    "separation": {
+      "jobs": 192,
+      "device": "cuda",
+      "recorded_prior_failures": 0,
+      "seconds": 45587.038252056576
+    }
+  },
+  "devices": {
+    "cpu": {
+      "jobs": 1020,
+      "process_hours": 684.9043449632387
+    },
+    "cuda": {
+      "jobs": 1055,
+      "process_hours": 42.29076855667876
+    }
+  },
+  "ledger": "wave10_archive/checks/assignments.csv",
+  "sha256": "089542c0b657db038d5045af27aefcb53b05daeb1f46232be94df5458ec0bcff"
+}

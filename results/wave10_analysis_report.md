@@ -1,6 +1,6 @@
-# Wave-10 阶段报告｜部分观测 PDE 控制中，单步节省何时伴随长期损失
+# Wave-10 研究报告｜部分观测 PDE 控制中，单步节省何时伴随长期损失
 
-> 本版只读已发布且可复核的结果。各项补充研究均在全组完成后纳入，已发布数量见第二节。最终反方评分将在论文和附录齐备后提供。
+> 本版包含完整研究清单与单列的技术复核。所有确认性结论以各自锁定的比较及失败规则为准。第十节单列反方评审。
 
 ## 结论速读
 
@@ -75,15 +75,15 @@ C 和 S 都从观测历史预测低维状态，C 额外关注动作方向的二�
 
 ## 2　实验口径和实际完成情况
 
-[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)保留了数据边界及报告选择。当前可读取的清单共列 **41,928 项**。计数包括训练、评测和共享输入。尚未发布的运行不计入此数。完整总清单以各批次结束后的报告为准。
+[执行计划](../docs/WAVE10_EXECUTION_PLAN.md)记录了问题、数据边界及查看主结果前的报告决定。[主清单](wave10_manifest.json)与[历史配方](wave10_archive/planning)可以交叉核对。原清单有 40,112 项，其中 CPU 30,509 项、加速器 9,603 项。后续特权干预 192 项、受迫剪切流 24 项、局部阈值与预见期 192 项、逐项与累计检查 192 项、Jets 新数据准备和重训评测 640 项、外部同状态动作检查 576 项，合计 **41,928 项**。计数包括数据、拟合、共享输入和评测。一次任务可以包含多个策略。追加的同轨迹诊断不算新样本。
 
-| 已发布清单 | 任务数 | 用途 |
+| 归档 | 任务数 | 用途 |
 | --- | ---: | --- |
-| [核心](wave10_manifest.json) | 32642 | 核心研究含内部交叉 22,187 项及独立复核 3,520 项等 |
+| 历史与核心 | 32642 | 早期开发、外部确认、内部交叉 22,187 与独立复核 3,520 等 |
 | [phase](wave10_archive/phase/manifest.json) | 236 | 传感器平移、执行器平移和固定校准 |
 | [return](wave10_archive/return/manifest.json) | 392 | 上一动作反馈、方向、时间步与重拟合 |
-| [failure](wave10_archive/failure/step_manifest.json) | 152 | 积分步长、同动作回放和在线闭环 |
 | [poles](wave10_archive/poles/manifest.json) | 16 | 反馈特征根与等幅方向干预 |
+| [failure](wave10_archive/failure/step_manifest.json) | 152 | 积分步长、同动作回放和在线闭环 |
 | [substeps](wave10_archive/substeps/manifest.json) | 180 | 精度、离散化和自适应时钟 |
 | [flux](wave10_archive/flux/manifest.json) | 172 | 外力、控制、黏性和预算闭合 |
 | [cg_blocks](wave10_archive/cg_blocks/manifest.json) | 2112 | 三个外部系统各 32 个独立块 |
@@ -95,12 +95,14 @@ C 和 S 都从观测历史预测低维状态，C 额外关注动作方向的二�
 | [signed_replay](wave10_archive/signed_replay/manifest.json) | 64 | 固定动作与反号动作、错配动作和中点 |
 | [persistence](wave10_archive/persistence/manifest.json) | 96 | 原始 Jets、相位和幅度的四组干预 |
 | [resolution](wave10_archive/resolution/manifest.json) | 192 | 开放环谱截断与物理时钟 |
-| [veto](wave10_archive/veto/manifest.json) | 192 | 逐步特权否决诊断 |
-| [shear](wave10_archive/shear/manifest.json) | 24 | 受迫剪切流旋转实验 |
-| [margin](wave10_archive/margin/manifest.json) | 192 | 局部阈值与预见期 |
-| [charge](wave10_archive/charge/manifest.json) | 192 | 逐项与累计检查 |
-| [jets_precision](wave10_archive/jets_precision/manifest.json) | 640 | Jets 独立风险测量 |
-| [cg_veto](wave10_archive/cg_veto/manifest.json) | 576 | 外部同状态动作检查 |
+| [后续 · veto](wave10_archive/veto/manifest.json) | 192 | 另外锁定。4,096 个新初态、三套离散化、五个提案源 |
+| [后续 · shear](wave10_archive/shear/manifest.json) | 24 | 另行锁定。背景方向、三种初相位、32 条共用测量噪声序列 |
+| [后续 · margin](wave10_archive/margin/manifest.json) | 192 | 复用否决实验中预定的 1,024 个初态，改变局部阈值和预见期 |
+| [后续 · charge](wave10_archive/charge/manifest.json) | 192 | 新抽 1,024 个初态，两期、四期逐项或累计检验 |
+| [后续 · Jets](wave10_archive/jets_precision/manifest.json) | 640 | 320 个新数据块，每块重新拟合四个策略并与零控制配对 |
+| [后续 · ControlGym](wave10_archive/cg_veto/manifest.json) | 576 | 外部原生计费与项目计费，沿用 96 组拟合，KS 含两处单精度历史重复 |
+
+原清单有 62 次前序尝试，涉及 52 个任务。后续研究有 0 次前序尝试。原清单可计时进程累计 CPU 2880.7 小时、GPU 350.7 小时，另有 0 项缺时长。Jets 新组单计 CPU 22.0 小时、GPU 12.5 小时。外部动作检查单计 CPU 343.3 小时。其余追加干预计 GPU 225.6 进程小时。并行进程时间相加会重复统计墙钟时间。任务正常退出与每条轨迹都有效是两项独立要求。
 
 ### 训练、校准与测试的边界
 
@@ -115,6 +117,30 @@ C 和 S 都从观测历史预测低维状态，C 额外关注动作方向的二�
 交叉区间采用 20,000 次配对重采样，种子 20261217。分开重抽数据和共享训练标签，在每份抽到的数据中联合抽初态，始终保持方法配对。独立复核只重抽整块。以下区间默认是点态 95% 描述区间。主表另给 12 项较宽的分位区间。五份数据难以准确刻画极端分位数，附表保留逐数据集与留一结果。
 
 Worst10 取最差的向上取整 10% 初态。CVaR10 按边界初态的分数权重精确取最低 10%。先在规定的初态组内算尾部再平均。缺失无条件量用“—”表示，负收益或无效的联合比例保留全部分母。只有比较所需的所有路径都有效且无指定报警、块均值差严格为正，才计一次合格胜出。平局和异常都计为未胜出。正式检验针对整块成功概率超过一半。该检验与总体平均收益是不同问题。
+
+### 单列复核成本
+
+下列 2,075 项技术复核复用原实验的输入或拟合，包括逐步重放和训练随机数敏感性。它们在 41,928 项研究作业之外，没有新增独立检验。按成功执行记录内的计时窗口，CPU 共 684.9 进程小时，加速卡共 42.3 进程小时。
+
+| 用途 | 设备 | 项数 | 进程小时 |
+| --- | ---: | ---: | ---: |
+| 输入、权重、动作及成本核对 | CPU | 327 | 0.008 |
+| 先导逐步差异定位 | CPU | 6 | 2.728 |
+| 固定命令 CPU 先导 | CPU | 6 | 2.592 |
+| 原设备逐步重放 | 加速卡 | 327 | 6.581 |
+| 独立块在 CPU 重新闭环 | CPU | 192 | 299.321 |
+| 交叉组 CPU 固定命令 | CPU | 135 | 155.261 |
+| 交叉组 CPU 重新闭环 | CPU | 135 | 207.954 |
+| 外部训练轮次修正 | CPU | 216 | 15.607 |
+| Turb 开发流修正 | 加速卡 | 16 | 2.216 |
+| 首次超支与固定时刻干预 | 加速卡 | 192 | 7.135 |
+| 场距离与自由演化 | 加速卡 | 192 | 12.663 |
+| Jets 评测批量和策略位置复核 | 加速卡 | 320 | 10.136 |
+| 匿名代码重建 Jets 首块 | CPU | 1 | 0.997 |
+| 真场提案的通量积分 | 加速卡 | 8 | 3.560 |
+| 选中起点的梯度形式积分 | CPU | 2 | 0.436 |
+
+同卡并行时会重复计算经过的时间，进程小时不能换算成独享卡时、费用或能耗。首轮 6 个输入检查因噪声帧数校验错误而中止，修正后检查全部 501 帧，控制器按时间只接收前 500 帧。失败尝试没有计入这些时长。[计时范围](../docs/WAVE10_TECHNICAL_INDEX.md) · [逐项记录](wave10_archive/checks/assignments.csv) · [历史检查与失败](wave10_archive/checks/inspections.json)。
 
 ### 从锁定的种子复原主实验输入
 
@@ -1032,6 +1058,29 @@ Turb 中 1,089 个 C 起点在三次计算里都严格反转，超过半数的�
 
 [分块代价](wave10_archive/charge/policy_blocks.csv) · [逐块预见](wave10_archive/charge/preview_blocks.csv) · [全部对照](wave10_archive/charge/paired.csv) · [共同起点](wave10_archive/charge/agreement.csv) · [核验计数](wave10_archive/charge/validation.json)。
 
+### 一个真场反例对离散化有多敏感
+
+这是由结局触发的[数值复核](../docs/WAVE10_FIELD_CASE_PROTOCOL.md)。在 512 个 Turb 起点中，有一个在两种提案、两种条件、两种窗口和三种离散化的所有组合下都出现累计反转。它位于第 12 块第 15 个位置，从 0 开始计数。保留整块 16 个起点，用真场提案和四期逐项比较重新计算。原三种设置下，该起点的收益依次为 −7.16%、−4.73% 和 −2.49%。
+
+下表前四个结果列只描述该起点，依次为 H500 收益、重叠试验的总节省（按未控代价归一化）、500 次中非零动作数和反转标记。末三列覆盖当行全部起点。通量形式在加速卡上运行，梯度形式在 CPU 上只算选中起点。新实现都用双精度计算读出，系数仍由同一单精度矩阵提供。空间分辨率变化时读出网格保持 64×64，更高频率可能混叠。
+
+| 形式 | 网格边长 | 截断 | 子步 | 收益 % | 预见 pp | 非零数 | 反转 | 整行反转数 | 无效 | 报警 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 通量 | 64 | 21 | 40 | 0.597 | 4.375 | 491 | 0 | 0/16 | 0 | 0 |
+| 通量 | 128 | 42 | 40 | 0.421 | 5.325 | 494 | 0 | 0/16 | 0 | 0 |
+| 通量 | 128 | 42 | 80 | -3.167 | 5.060 | 491 | 1 | 1/16 | 0 | 0 |
+| 通量 | 128 | 42 | 160 | -0.595 | 5.004 | 495 | 1 | 1/16 | 0 | 0 |
+| 通量 | 192 | 63 | 80 | 22.426 | 3.725 | 496 | 0 | 0/16 | 0 | 0 |
+| 通量 | 192 | 63 | 160 | 24.659 | 3.634 | 499 | 0 | 0/16 | 0 | 0 |
+| 通量 | 256 | 84 | 80 | 23.974 | 3.675 | 497 | 0 | 0/16 | 0 | 0 |
+| 通量 | 256 | 84 | 160 | 28.198 | 3.558 | 493 | 0 | 1/16 | 0 | 0 |
+| 梯度 | 64 | 21 | 40 | 0.592 | 4.385 | 491 | 0 | 0/1 | 0 | 0 |
+| 梯度 | 128 | 42 | 80 | -3.178 | 5.055 | 491 | 1 | 1/1 | 0 | 0 |
+
+选中的第 15 个位置在 128 网格、80 子步时两种实现都亏损约 3.17%。在 192 和 256 网格的四种设置中，它的收益均超过 22%。最细设置唯一亏损的是第 1 个位置（−1.72%），与预先选定的起点不同。原例对数值设置敏感。[全场复核结果](../docs/WAVE10_FIELD_CASE_RESULTS.md)单列这一反证。
+
+实际积分涵盖 65,000 次闭环选择，共复查 325,000 个候选动作。[逐起点的五个期限](wave10_archive/field_case/endpoints.csv)和[独立程序](../paper/wave10/review/field_check.py)包含所有设置。此例不能用于推断总体频率，也不能把有限分辨率的持久性外推为连续 PDE 的结论。
+
 ### 访问到的两条轨迹是否靠拢
 
 [距离核查](../docs/WAVE10_SEPARATION_PROTOCOL.md)使用同一批实际动作，重新积分各期的未控后继和零动作备选。核对 38,400,000 个能量及位移值，0 个批次需恢复五候选的原始批量形状。先测量受控历史和全程未控历史在决策前的距离，再让二者接受相同外力与零动作，测量两个后继的距离。扩张指至少一期距离增加。稳健扩张要求半平方距离的增加超过能量积分余项的绝对值与协议容差之和。表内为 42 阶半步的 512 个初态。
@@ -1858,29 +1907,44 @@ $$
 
 ## 12　复现实验与统计
 
-使用包含历史提交的完整克隆，在仓库根目录执行。先安装与设备兼容的 PyTorch，再按[依赖列表](../requirements-wave10.txt)准备隔离环境。使用[复现说明](../docs/WAVE10_REPRODUCTION.md)区分离线证据核对和重新训练。当前命令仅验证已发布部分。
+使用包含历史提交的完整克隆，在仓库根目录执行。先安装与设备兼容的 PyTorch，再按[依赖列表](../requirements-wave10.txt)准备隔离环境。使用[复现说明](../docs/WAVE10_REPRODUCTION.md)区分离线证据核对和重新训练。完整核对会重算清单关联和独立检验。
 
 **一键复算统计。** 在临时目录重建受支持的统计表和图，按键、种子、计数、判决和浮点容差检查。它不启动训练。
 
 ~~~bash
-python scripts/reproduce_wave10.py --statistics --workers 8 --partial
+python scripts/reproduce_wave10.py --statistics --workers 8
 ~~~
 
 **离线复核和 CPU 小示例。** 第一条生成一个经过隔离运行验证的离线包。第二条提取已固定版本的求解器和学习代码，使用新的示例数据在 CPU 上完成三个环境的闭环回放和一组 Jets 特权干预演练。[示例说明](../paper/wave10/review/SIMULATION.md)列出输入、输出和完整规模选项。演练结果不进入论文统计。
 
 ~~~bash
-python scripts/build_wave10_supplement.py --partial
+python scripts/build_wave10_supplement.py
 python scripts/build_wave10_example.py --check
 ~~~
 
 **重建报告、分项复核及全量调度计划。**
 
 ~~~bash
-python scripts/build_wave10_report.py --partial --check
-python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip
+python scripts/build_wave10_report.py --check
+python scripts/build_wave10_input_packet.py --verify results/wave10_archive/evidence/input_replay.json --packet output/review/inputs.zip --with-refits
 python scripts/build_wave10_review_packet.py
 python scripts/build_wave10_path_packet.py
 python scripts/check_wave10_rotation.py --packet output/review/rotation-audit.zip
+python scripts/build_wave10_feedback_packet.py
+python scripts/build_wave10_intervention_packet.py
+python scripts/build_wave10_distance_packet.py
+python scripts/build_wave10_charge_packet.py
+python scripts/build_wave10_field_packet.py
+python scripts/check_wave10_refit_inputs.py
+python scripts/check_wave10_rehearsal.py
+python scripts/build_wave10_precision_packet.py --with-width
+python scripts/build_wave10_crossing_packet.py --workers 4
+python scripts/build_wave10_native_packet.py
+python scripts/build_wave10_device_packet.py
+python scripts/build_wave10_replay_packet.py
+python scripts/build_wave10_seed_packet.py
+python scripts/check_wave10_multiplicity.py --packet output/review/multiplicity-audit.zip
+python scripts/build_wave10_review_bundle.py --existing output/review --workers 4
 python -I paper/wave10/review/bounds.py output/review/primary-audit.zip --prefixes results/wave10_archive/evidence/prefixes.csv
 python -I paper/wave10/review/majority.py output/review/paths-audit.zip
 python -I -S paper/wave10/review/check_shear.py
