@@ -443,6 +443,10 @@ class Rebuild:
                 files = "first.csv counts.csv risk_blocks.csv policy.csv policy_blocks.csv paired.csv paired_blocks.csv validation.json"
                 self.rebuild(paths(d, files), "summarize_wave10_precision", *out)
                 self.rebuild((fig/"jets_precision.png",), "plot_wave10_precision", *base, "--out", fig)
+                if (a/"panel_width/manifest.json").is_file():
+                    panel = a/"panel_width"
+                    files = "risk_blocks.csv risk.csv trace.csv timing.csv prefix.csv validation.json"
+                    self.rebuild(paths(panel,files),"summarize_wave10_width","--out",panel)
             elif suite == "charge":
                 names = [k+ext+".csv" for k in ("policy", "preview", "paired", "agreement")
                          for ext in ("", "_blocks")]
@@ -543,7 +547,8 @@ def suites(root, partial, only):
         return SUITES
     a = root/"wave10_archive"
     deferred = {"internal", "replication", "integration", "substeps", "flux", "cg_blocks", "crossflow", "kernel", "ridge", "ks_histories", "ks_actions", "ks_blocks", "ks_analytic", "ks_block_branches", "signed_replay", "persistence", "resolution", "veto", "shear", "margin", "charge", "jets_precision", "families", "joint_family", "all_families", "overview"}
-    return tuple(s for s in SUITES if s not in deferred or (a/s).is_dir())
+    return tuple(s for s in SUITES if s not in deferred or
+                 ((a/s/"manifest.json").is_file() if s in ("charge","jets_precision") else (a/s).is_dir()))
 
 
 def audit(root, tmp, partial):

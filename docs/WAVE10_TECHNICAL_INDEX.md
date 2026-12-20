@@ -2,7 +2,7 @@
 
 The [study inventory](../scripts/index_wave10_release.py) describes the assigned experiments, development runs and physical follow-ups. It retains 40,112 original jobs, 192 privileged comparisons, 192 comparisons of acceptance margins, 24 rotating-flow panels, 192 separate versus cumulative charge comparisons and 640 new Jets preparation and evaluation jobs. These add to 41,352. Some jobs use the same fitted policies or starts. A job is a dispatch unit. Counts of independent data draws and inferential units come from the protocol of each study.
 
-The [technical index](../scripts/index_wave10_technical.py) separately accumulates the following eleven sets of checks. Each group has its own expected membership. Do not pool these technical runs into the study denominators. For example, a development repair fits one model and evaluates one panel in one job. A ControlGym repair schedules fits and evaluations separately.
+The [technical index](../scripts/index_wave10_technical.py) separately accumulates the following twelve sets of checks. Each group has its own expected membership. Do not pool these technical runs into the study denominators. For example, a development repair fits one model and evaluates one panel in one job. A ControlGym repair schedules fits and evaluations separately.
 
 | Purpose | Device | Number | What is repeated |
 | --- | --- | ---: | --- |
@@ -17,8 +17,9 @@ The [technical index](../scripts/index_wave10_technical.py) separately accumulat
 | Turb development sensitivity | Accelerator | 16 | Two separate changes to eight fits and their evaluations |
 | Cost crossing | Accelerator | 192 | One-period equation changes on the veto panels |
 | Separation | Accelerator | 192 | Controlled, free and untreated histories on the margin panels |
+| [Jets regrouping](WAVE10_PANEL_WIDTH.md) | Accelerator | 320 | Same fits and starts, with one repeated parent call and two groups of four arms |
 
-There are 1,017 CPU and 727 accelerator tasks here. A pilot reused in a longer sweep of the *same* roster contributes once. A distinct repeated computation contributes again to elapsed process time. The multiple copies of the inspection files on the worker match byte for byte. They count once.
+There are 2,064 technical assignments, comprising 1,017 CPU and 1,047 accelerator tasks. A pilot reused in a longer sweep of the *same* roster contributes once. A distinct repeated computation contributes again to elapsed process time. The multiple copies of the inspection files on the worker match byte for byte. They count once.
 
 ## How to read the clock
 

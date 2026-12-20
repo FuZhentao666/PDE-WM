@@ -125,3 +125,13 @@ def test_nested_csv_vector():
     for wrong in ("[2.0,2,0.2]", "[1.0,2.0,0.2]", "[1.0, 2]", "[1.0,2,0.2,0]", "[1.0,2,0.201]"):
         with pytest.raises(ValueError):
             check.values("[1.0, 2, 0.2]", wrong, "witness", csv_cell=True)
+
+
+def test_earlier_start_certificate_does_not_release_an_unfinished_followup(tmp_path):
+    for name in ("charge","jets_precision"):
+        d=tmp_path/"wave10_archive"/name
+        d.mkdir(parents=True)
+        (d/"preflight.json.gz").write_bytes(b"input only")
+        assert name not in check.suites(tmp_path,True,None)
+        (d/"manifest.json").write_bytes(b"{}")
+        assert name in check.suites(tmp_path,True,None)

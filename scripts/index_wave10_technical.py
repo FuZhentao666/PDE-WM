@@ -23,11 +23,12 @@ PINS={"inspection":PILOT,"mask":None,"host_pilot":PILOT,
       "actuation":"7f6490de5a794786ae775a638d59a73f54eb1a3c","independent_host":"e1c32d2ab2e7f7c327fe85bc4d75c6dd74faff68",
       "crossed_fixed":"15564ddc813f5fe3f5db05279fb37e9cf50da8a6","crossed_online":"15564ddc813f5fe3f5db05279fb37e9cf50da8a6",
       "cg_epochs":"58073c302a2b4b12e343dbdc664922eb5ed60aa5","dev_streams":"b98f51f57fd735d57c3f6e7b68cef286de9b2b1d",
-      "crossing":"9029a637b0ea268dd958bb780e6226d8502b7660","separation":"18a96e5296a28508b2cf9bf7a4f5dc5def1bb093"}
+      "crossing":"9029a637b0ea268dd958bb780e6226d8502b7660","separation":"18a96e5296a28508b2cf9bf7a4f5dc5def1bb093",
+      "panel_width":"c943d7433baf6e400a1e0f9a1783b9e0750b64c8"}
 SIZES={"inspection":327,"mask":6,"host_pilot":6,"actuation":327,"independent_host":192,
        "crossed_fixed":135,"crossed_online":135,"cg_epochs":216,"dev_streams":16,
-       "crossing":192,"separation":192}
-GPU={"actuation","dev_streams","crossing","separation"}
+       "crossing":192,"separation":192,"panel_width":320}
+GPU={"actuation","dev_streams","crossing","separation","panel_width"}
 AUDIT="71441a87eb74a4e3b37925409fa922ca824c09340b69b1f8186b8c00119c91f4"
 
 
@@ -148,6 +149,14 @@ def enumerate_checks(a,partial):
             ver=r["commit"] if kind=="crossing" else r["version"]
             require(base in task,"Unexpected parent")
             out.append(row(kind,task,ver,name,clk,r))
+    if not partial or (a/"panel_width/manifest.json").is_file():
+        from scripts import export_wave10_width as width
+        for i,(entry,_,_) in enumerate(width.records(a/"panel_width")):
+            config=entry["configuration"]
+            require(config["block"]==i and entry["device"]=="cuda","Unmatched grouping replay")
+            name=f"panel_width/blocks_{i//width.SHARD*width.SHARD:03d}.jsonl.gz"
+            out.append(row("panel_width",entry["experiment_id"],entry["git_commit"],name,entry["runtime"],
+                           entry,config["parent"],len(entry["earlier_attempts"])))
     return sorted(out,key=lambda r:r["check_id"])
 
 
@@ -166,7 +175,7 @@ def summary(rows,partial=False):
         subset=[r for r in rows if r["device"]==kind]
         hardware[kind]=dict(jobs=len(subset),process_hours=math.fsum(r["process_seconds"] for r in subset)/3600)
     if not partial:
-        require((len(rows),hardware["cpu"]["jobs"],hardware["cuda"]["jobs"])==(1744,1017,727),
+        require((len(rows),hardware["cpu"]["jobs"],hardware["cuda"]["jobs"])==(2064,1017,1047),
                 "Total instrumentation differs")
     buf=io.StringIO(newline="")
     writer=csv.DictWriter(buf,fieldnames=list(rows[0]),lineterminator="\n")
